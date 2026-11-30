@@ -1008,3 +1008,35 @@
     .radio-reply-form { grid-template-columns: 1fr; }
     .radio-reply-submit { justify-self: start; }
 }
+
+
+/* STELLARS Radio — on-page Spotify playback */
+.radio-song-player-button {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 7px;
+    min-height: 34px;
+    margin-top: 12px;
+    padding: 7px 12px;
+    border: 1px solid rgba(29, 185, 84, .2);
+    border-radius: 10px;
+    color: #176b3c;
+    background: #eaf8ef;
+    font: 700 10px 'Ubuntu', sans-serif;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.radio-song-player-button:hover { background: #dcf3e4; transform: translateY(-1px); }
+.radio-song-player-button i { font-size: 17px; }
+.radio-song-player-button:focus-visible { outline: 3px solid rgba(29, 185, 84, .28); outline-offset: 2px; }
+.radio-song-player-panel { width: 100%; min-width: 0; margin-top: 10px; }
+.radio-song-player-panel[hidden] { display: none; }
+.radio-song-player-panel iframe {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    border-radius: 12px;
+    background: #121212;
+}

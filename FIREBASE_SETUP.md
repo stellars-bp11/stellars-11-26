@@ -129,7 +129,10 @@ The Firebase UID is the document ID, which limits each member to one current
 entry per Jakarta calendar day. Members can edit their own entry until reset.
 Artwork lookup uses the public Apple/iTunes Search API; a member may replace
 the result with an uploaded image using the existing Cloudinary
-`stellar-library` unsigned upload preset (maximum 5 MB).
+`stellar-library` unsigned upload preset (maximum 5 MB). Members may also add
+an optional Spotify track or album URL. Song cards load the official Spotify
+Embed player only after a visitor chooses **Play here**; playback remains
+inside the Radio page, subject to Spotify's availability and account rules.
 
 ### Required Firebase deployment
 

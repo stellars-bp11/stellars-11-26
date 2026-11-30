@@ -13,7 +13,7 @@
 
     <link rel="stylesheet" href="account.css?v=activation-v1-20261125">
     <link rel="stylesheet" href="responsive.css">
-    <link rel="stylesheet" href="radio.css?v=spotify-artwork-fallback-v1-20261128">
+    <link rel="stylesheet" href="radio.css?v=spotify-inline-player-v1-20261130">
     <link rel="stylesheet" href="playful-theme.css?v=simple-motion-20261125">
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=stellars-constellation-20261125">
     <meta name="theme-color" content="#17152D">
@@ -220,7 +220,7 @@
                     <span>Use Spotify if Apple artwork search is unavailable.</span>
                 </div>
                 <label class="radio-field radio-spotify-link-field">
-                    <span>Paste a Spotify track or album link</span>
+                    <span>Spotify track or album link <small>Optional · enables in-page playback</small></span>
                     <div class="radio-spotify-link-row">
                         <input id="spotifyTrackUrlInput" type="url" inputmode="url"
                                placeholder="https://open.spotify.com/track/..." autocomplete="url">
@@ -229,7 +229,7 @@
                         </button>
                     </div>
                 </label>
-                <small class="radio-spotify-help">Open Spotify search, copy the song or album link, then paste it here to load its cover.</small>
+                <small class="radio-spotify-help">Paste the song or album link to add a player to your song card. You can still use Apple artwork or upload your own cover. “Use cover” also loads Spotify artwork.</small>
             </div>
 
             <div class="radio-artwork-results" id="artworkResults" hidden></div>
@@ -268,7 +268,7 @@
 
     <div class="radio-toast" id="radioToast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="radio.js?v=cloudinary-xhr-upload-progress-v2-20261128"></script>
+    <script type="module" src="radio.js?v=spotify-inline-player-v1-20261130"></script>
     <script type="module" src="account.js?v=login-check-optimized-v11-20261127"></script>
     <script src="letters-launcher.js?v=radio-comment-notifications-v8-20261127" defer></script>
 </body>

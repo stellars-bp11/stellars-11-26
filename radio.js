@@ -91,6 +91,7 @@ let replySubscriptions = new Map();
 let pendingReplyTarget = null;
 let radioNotifications = [];
 let toastTimeout = null;
+let activeSpotifyPlayer = null;
 
 function getJakartaParts(date = new Date()) {
     const parts = new Intl.DateTimeFormat("en-CA", {
@@ -205,6 +206,8 @@ function openComposer() {
         elements.artist.value = mySubmission.artistName || "";
         elements.story.value = mySubmission.story || "";
         elements.storyCount.textContent = `${elements.story.value.length} / 240`;
+        elements.spotifyUrl.value = mySubmission.spotifyTrackUrl ||
+            (mySubmission.artworkSource === "spotify" ? (mySubmission.storeUrl || "") : "");
         selectedArtwork = {
             url: mySubmission.artworkUrl,
             source: mySubmission.artworkSource || "itunes",
@@ -904,6 +907,47 @@ function buildSongCard(song, uid) {
 
     copy.append(tag, title, artist, member, story);
 
+    const savedSpotifyUrl = song.spotifyTrackUrl ||
+        (song.artworkSource === "spotify" ? song.storeUrl : "");
+    const spotifyPlayback = getSpotifyEmbedDetails(savedSpotifyUrl);
+    if (spotifyPlayback) {
+        const playButton = document.createElement("button");
+        playButton.type = "button";
+        playButton.className = "radio-song-player-button";
+        playButton.setAttribute("aria-expanded", "false");
+        playButton.innerHTML = '<i class="bx bx-play-circle" aria-hidden="true"></i><span>Play here</span>';
+
+        const playerPanel = document.createElement("div");
+        playerPanel.className = "radio-song-player-panel";
+        playerPanel.hidden = true;
+
+        playButton.addEventListener("click", () => {
+            if (!playerPanel.hidden) {
+                if (activeSpotifyPlayer?.panel === playerPanel) closeActiveSpotifyPlayer();
+                return;
+            }
+
+            closeActiveSpotifyPlayer();
+            const iframe = document.createElement("iframe");
+            iframe.src = spotifyPlayback.embedUrl;
+            iframe.width = "100%";
+            iframe.height = String(spotifyPlayback.height);
+            iframe.title = `Spotify player for ${song.songTitle || "this song"}`;
+            iframe.loading = "lazy";
+            iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+            iframe.allowFullscreen = true;
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.setAttribute("frameborder", "0");
+            playerPanel.replaceChildren(iframe);
+            playerPanel.hidden = false;
+            playButton.setAttribute("aria-expanded", "true");
+            playButton.querySelector("span").textContent = "Hide player";
+            activeSpotifyPlayer = { panel: playerPanel, button: playButton };
+        });
+
+        copy.append(playButton, playerPanel);
+    }
+
     const spotifySearchUrl = buildSpotifySearchUrl(song.songTitle, song.artistName);
     if (spotifySearchUrl) {
         const link = document.createElement("a");
@@ -938,6 +982,73 @@ function buildSpotifySearchUrl(songTitle, artistName) {
     return "https://open.spotify.com/search/" + encodeURIComponent(queryText);
 }
 
+function getSpotifyEmbedDetails(value) {
+    try {
+        const url = new URL(String(value || ""));
+        if (url.protocol !== "https:" ||
+            !["open.spotify.com", "www.open.spotify.com"].includes(url.hostname.toLowerCase())) {
+            return null;
+        }
+
+        const segments = url.pathname.split("/").filter(Boolean);
+        const typeIndex = segments.findIndex(segment => segment === "track" || segment === "album");
+        if (typeIndex < 0) return null;
+
+        const type = segments[typeIndex];
+        const id = segments[typeIndex + 1] || "";
+        if (!/^[A-Za-z0-9]{10,64}$/.test(id)) return null;
+
+        return {
+            type,
+            id,
+            shareUrl: `https://open.spotify.com/${type}/${id}`,
+            embedUrl: `https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`,
+            height: type === "track" ? 152 : 352
+        };
+    } catch {
+        return null;
+    }
+}
+
+function extractSpotifyEmbedDetails(markup) {
+    if (typeof markup !== "string" || !markup) return null;
+    const parsed = new DOMParser().parseFromString(markup, "text/html");
+    const iframeUrl = parsed.querySelector("iframe")?.getAttribute("src");
+    return iframeUrl ? getSpotifyEmbedDetails(iframeUrl) : null;
+}
+
+async function resolveSpotifyPlaybackUrl(value) {
+    const directDetails = getSpotifyEmbedDetails(value);
+    if (directDetails) return directDetails.shareUrl;
+
+    const validatedUrl = validateSpotifyTrackOrAlbumUrl(value);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    try {
+        const endpoint = "https://open.spotify.com/oembed?url=" + encodeURIComponent(validatedUrl);
+        const response = await fetch(endpoint, { signal: controller.signal });
+        if (!response.ok) throw new Error("Spotify could not resolve that link.");
+        const metadata = await response.json();
+        const details = extractSpotifyEmbedDetails(metadata.html);
+        if (!details) throw new Error("Spotify did not return a playable track or album link. Use the full open.spotify.com link.");
+        return details.shareUrl;
+    } catch (error) {
+        if (error.name === "AbortError") throw new Error("Spotify took too long to resolve that link. Try the full open.spotify.com link.");
+        throw error;
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
+function closeActiveSpotifyPlayer() {
+    if (!activeSpotifyPlayer) return;
+    activeSpotifyPlayer.panel.replaceChildren();
+    activeSpotifyPlayer.panel.hidden = true;
+    activeSpotifyPlayer.button.setAttribute("aria-expanded", "false");
+    activeSpotifyPlayer.button.querySelector("span").textContent = "Play here";
+    activeSpotifyPlayer = null;
+}
+
 function isSafeHttpUrl(value) {
     try {
         const url = new URL(value);
@@ -948,6 +1059,7 @@ function isSafeHttpUrl(value) {
 }
 
 function renderFeed(songs) {
+    closeActiveSpotifyPlayer();
     stopCommentSubscriptions();
     elements.feed.replaceChildren();
     elements.count.textContent = `${songs.length} song${songs.length === 1 ? "" : "s"} shared today`;
@@ -1222,6 +1334,8 @@ async function useSpotifyArtwork() {
         }
 
         const metadata = await response.json();
+        const playbackDetails = extractSpotifyEmbedDetails(metadata.html);
+        if (playbackDetails) elements.spotifyUrl.value = playbackDetails.shareUrl;
         const thumbnailUrl = String(metadata.thumbnail_url || "");
         if (!thumbnailUrl || new URL(thumbnailUrl).protocol !== "https:") {
             throw new Error("Spotify did not return a usable cover for that link.");
@@ -1236,7 +1350,8 @@ async function useSpotifyArtwork() {
         selectedArtwork = {
             url: thumbnailUrl,
             source: "spotify",
-            storeUrl: spotifyUrl,
+            storeUrl: playbackDetails?.shareUrl || spotifyUrl,
+            playbackUrl: playbackDetails?.shareUrl || "",
             albumName: String(metadata.title || "Spotify artwork")
         };
         setCoverPreview(
@@ -1457,10 +1572,18 @@ async function submitSong(event) {
     }
 
     elements.submitButton.disabled = true;
-    elements.submitButton.querySelector("span").textContent = uploadedArtworkFile ? "Uploading cover…" : "Sharing…";
+    elements.submitButton.querySelector("span").textContent = "Preparing…";
 
-    let saveStage = "firestore";
+    let saveStage = "spotify";
     try {
+        let spotifyTrackUrl = "";
+        const rawSpotifyUrl = elements.spotifyUrl.value.trim();
+        if (rawSpotifyUrl) {
+            setComposerMessage("Preparing the in-page Spotify player…", "info");
+            spotifyTrackUrl = await resolveSpotifyPlaybackUrl(rawSpotifyUrl);
+            elements.spotifyUrl.value = spotifyTrackUrl;
+        }
+
         let artworkUrl = selectedArtwork.url;
         let artworkSource = selectedArtwork.source;
         if (uploadedArtworkFile) {
@@ -1482,6 +1605,7 @@ async function submitSong(event) {
         const payload = {
             uid: currentUser.uid,
             dayKey: activeDayKey,
+            spotifyTrackUrl,
             displayName: currentProfile.fullName || currentUser.displayName || "STELLARS Member",
             songTitle,
             artistName,
@@ -1508,7 +1632,9 @@ async function submitSong(event) {
     } catch (error) {
         console.error("STELLARS Radio submission failed during " + saveStage + ":", error);
         let message;
-        if (saveStage === "cloudinary") {
+        if (saveStage === "spotify") {
+            message = "Spotify player link could not be prepared: " + (error?.message || "Check the Spotify track or album link.");
+        } else if (saveStage === "cloudinary") {
             message = "Cover upload failed: " + (error?.message || "Unknown Cloudinary error.");
         } else if (error?.code === "permission-denied") {
             message = "The cover is uploaded, but Firestore rejected the song entry. Publish the latest firestore.rules, then retry.";
