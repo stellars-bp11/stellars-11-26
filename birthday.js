@@ -131,9 +131,41 @@ const db = getFirestore(app);
         units.append(unit);
     }
 
+    function setHomeBirthdayPresentation(isToday, count = 1) {
+        const section = document.getElementById("birthdayHomeSection");
+        if (!section) return;
+        section.classList.toggle("has-birthday-today", isToday);
+
+        const kicker = section.querySelector(".birthday-home-heading .home-section-kicker");
+        const title = section.querySelector("#birthday-home-title");
+        const description = section.querySelector(".birthday-home-heading p");
+        const link = section.querySelector(".birthday-home-link");
+
+        if (kicker) kicker.textContent = isToday ? "TODAY'S CELEBRATION" : "A LITTLE CELEBRATION AHEAD";
+        if (title) {
+            const emphasis = document.createElement("em");
+            emphasis.textContent = isToday
+                ? (count > 1 ? "Birthday Stars!" : "Birthday Star!")
+                : "Birthday";
+            title.replaceChildren(
+                document.createTextNode(isToday ? "Today's " : "Upcoming "),
+                emphasis
+            );
+        }
+        if (description) {
+            description.textContent = isToday
+                ? "Someone in our STELLARS crew is celebrating today. Let's make their day shine a little brighter!"
+                : "Every star deserves a little moment in the spotlight.";
+        }
+        if (link) link.innerHTML = isToday
+            ? 'Send a birthday wish <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>'
+            : 'See all birthdays <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>';
+    }
+
     function createPreviewCard(person, next, sameDayPeople) {
+        const birthdayIsToday = next.days === 0;
         const article = document.createElement("article");
-        article.className = "birthday-preview-card";
+        article.className = "birthday-preview-card" + (birthdayIsToday ? " is-birthday-today" : "");
         const photoGroup = document.createElement("div");
         photoGroup.className = "birthday-preview-people " + (sameDayPeople.length > 1 ? "is-shared" : "is-single");
 
@@ -151,8 +183,19 @@ const db = getFirestore(app);
             photoGroup.append(figure);
         });
 
+        if (birthdayIsToday) {
+            const photoBadge = document.createElement("span");
+            photoBadge.className = "birthday-preview-photo-badge";
+            photoBadge.textContent = "✦ TODAY'S STAR ✦";
+            photoGroup.append(photoBadge);
+        }
+
         const copy = document.createElement("div");
         copy.className = "birthday-preview-copy";
+        const celebration = document.createElement("div");
+        celebration.className = "birthday-preview-celebration";
+        celebration.textContent = birthdayIsToday ? "🎉 HAPPY BIRTHDAY! 🎂" : "";
+        celebration.hidden = !birthdayIsToday;
         const kicker = document.createElement("span");
         kicker.className = "birthday-preview-kicker";
         kicker.textContent = sameDayPeople.length > 1
@@ -184,9 +227,11 @@ const db = getFirestore(app);
         function updateCountdown() {
             const difference = next.date.getTime() - Date.now();
             if (next.days === 0 || difference <= 0) {
-                countdownLabel.textContent = "IT'S THEIR BIRTHDAY!";
+                countdownLabel.textContent = "TODAY, THE STARS CELEBRATE YOU!";
                 units.hidden = true;
                 article.classList.add("is-birthday-today");
+                celebration.hidden = false;
+                setHomeBirthdayPresentation(true, sameDayPeople.length);
                 return false;
             }
             const totalSeconds = Math.floor(difference / 1000);
@@ -202,7 +247,17 @@ const db = getFirestore(app);
             });
             return true;
         }
-        copy.append(kicker, name, date, countdown);
+        const wishesLink = document.createElement("a");
+        wishesLink.className = "birthday-preview-wishes-link";
+        wishesLink.href = "birthday.html";
+        wishesLink.textContent = "Leave a birthday wish";
+        wishesLink.hidden = !birthdayIsToday;
+        const wishesIcon = document.createElement("i");
+        wishesIcon.className = "bx bx-heart";
+        wishesIcon.setAttribute("aria-hidden", "true");
+        wishesLink.append(wishesIcon);
+
+        copy.append(celebration, kicker, name, date, countdown, wishesLink);
         article.append(photoGroup, copy);
         if (updateCountdown()) {
             const intervalId = window.setInterval(() => {
@@ -243,9 +298,13 @@ const db = getFirestore(app);
 
     function renderPreview(upcoming, container) {
         if (!container) return;
-        if (!upcoming.length) return showEmpty(container, "Upcoming birthday details are being updated.");
+        if (!upcoming.length) {
+            setHomeBirthdayPresentation(false);
+            return showEmpty(container, "Upcoming birthday details are being updated.");
+        }
         const soonestDate = upcoming[0].next.date.getTime();
         const sameDay = upcoming.filter(item => item.next.date.getTime() === soonestDate).map(item => item.person);
+        setHomeBirthdayPresentation(upcoming[0].next.days === 0, sameDay.length);
         container.replaceChildren(createPreviewCard(upcoming[0].person, upcoming[0].next, sameDay));
     }
 

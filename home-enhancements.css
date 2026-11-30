@@ -1838,3 +1838,140 @@ body > header.site-header > .site-nav {
 @media (max-width: 380px) {
     body > header.site-header > .site-nav { width: calc(100% - 20px); }
 }
+
+
+/* TODAY'S BIRTHDAY — a brighter homepage celebration */
+.birthday-home-section.has-birthday-today {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: rgba(213, 164, 94, .35);
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(255, 203, 133, .25), transparent 37%),
+        radial-gradient(ellipse at 95% 8%, rgba(231, 169, 222, .25), transparent 35%),
+        linear-gradient(125deg, #fffaf0, #fff4fb 52%, #f3f0ff);
+    box-shadow: 0 20px 54px rgba(113, 73, 123, .12);
+}
+.birthday-home-section.has-birthday-today::before,
+.birthday-home-section.has-birthday-today::after {
+    position: absolute;
+    z-index: -1;
+    content: "✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";
+    color: rgba(190, 137, 87, .22);
+    font-size: 21px;
+    letter-spacing: 18px;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: birthday-sparkle-drift 13s ease-in-out infinite alternate;
+}
+.birthday-home-section.has-birthday-today::before { top: 15px; right: -18px; }
+.birthday-home-section.has-birthday-today::after { bottom: 13px; left: -20px; animation-delay: -5s; }
+.birthday-home-section.has-birthday-today .home-section-kicker { color: #a76a50; }
+.birthday-home-section.has-birthday-today .birthday-home-heading h2 { color: #62345f; }
+.birthday-home-section.has-birthday-today .birthday-home-heading h2 em { color: #bd6e8d; }
+.birthday-home-section.has-birthday-today .birthday-home-heading p { color: #86647a; }
+.birthday-home-section.has-birthday-today .birthday-home-link { color: #9a537f; }
+.birthday-preview-card.is-birthday-today {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(215, 159, 111, .42);
+    background:
+        radial-gradient(ellipse at 90% 0%, rgba(255, 213, 147, .23), transparent 40%),
+        linear-gradient(115deg, #fff, #fff6fa 55%, #fff8ea);
+    box-shadow: 0 18px 44px rgba(127, 73, 106, .12);
+}
+.birthday-preview-card.is-birthday-today::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 5px;
+    content: "";
+    background: linear-gradient(90deg, #efbd78, #d78bb3, #a99ce6, #efbd78);
+    background-size: 220% 100%;
+    animation: birthday-ribbon-shimmer 5s linear infinite;
+}
+.birthday-preview-card.is-birthday-today .birthday-preview-people { position: relative; }
+.birthday-preview-card.is-birthday-today .birthday-preview-person {
+    outline: 3px solid rgba(238, 190, 130, .44);
+    outline-offset: -3px;
+}
+.birthday-preview-photo-badge {
+    position: absolute;
+    top: 11px;
+    left: 11px;
+    z-index: 2;
+    padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 30px;
+    color: #fff;
+    background: linear-gradient(110deg, #b46b82, #8a6bb1);
+    box-shadow: 0 5px 16px rgba(55, 33, 73, .2);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.birthday-preview-celebration {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 9px 13px;
+    border: 1px solid rgba(211, 159, 100, .3);
+    border-radius: 30px;
+    color: #8f536d;
+    background: linear-gradient(100deg, #fff0d9, #fce8f3);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    animation: birthday-celebration-bob 2.8s ease-in-out infinite;
+}
+.birthday-preview-celebration[hidden],
+.birthday-preview-wishes-link[hidden] { display: none; }
+.birthday-preview-card.is-birthday-today .birthday-preview-kicker { color: #a16a69 !important; }
+.birthday-preview-card.is-birthday-today .birthday-preview-copy .birthday-preview-name { color: #693a69; }
+.birthday-preview-card.is-birthday-today .birthday-preview-date i { color: #d18e77; }
+.birthday-preview-card.is-birthday-today .birthday-countdown-label {
+    color: #a15d7e;
+    letter-spacing: 1.1px;
+}
+.birthday-preview-wishes-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 17px;
+    padding: 10px 14px;
+    border: 1px solid rgba(177, 112, 145, .25);
+    border-radius: 30px;
+    color: #8b4f76;
+    background: rgba(255,255,255,.75);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s, background .2s, box-shadow .2s;
+}
+.birthday-preview-wishes-link:hover {
+    transform: translateY(-2px);
+    background: #fff;
+    box-shadow: 0 7px 18px rgba(113, 73, 123, .12);
+}
+.birthday-preview-wishes-link i { font-size: 16px; }
+@keyframes birthday-sparkle-drift {
+    from { transform: translate3d(0,0,0) rotate(-2deg); opacity: .55; }
+    to { transform: translate3d(-13px,7px,0) rotate(2deg); opacity: 1; }
+}
+@keyframes birthday-ribbon-shimmer { to { background-position: -220% 0; } }
+@keyframes birthday-celebration-bob {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .birthday-home-section.has-birthday-today::before,
+    .birthday-home-section.has-birthday-today::after,
+    .birthday-preview-card.is-birthday-today::before,
+    .birthday-preview-celebration { animation: none; }
+}
+@media (max-width: 760px) {
+    .birthday-preview-photo-badge { top: 9px; left: 9px; font-size: 7px; }
+    .birthday-preview-wishes-link { margin-top: 13px; }
+}
