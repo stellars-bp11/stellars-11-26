@@ -2,7 +2,7 @@ import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebase
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
     getFirestore, collection, getDocs, doc, getDoc,
-    addDoc, onSnapshot, query, orderBy, limit, serverTimestamp
+    addDoc, deleteDoc, onSnapshot, query, orderBy, limit, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -181,7 +181,7 @@ const db = getFirestore(app);
         }).format(date) + " WIB";
     }
 
-    function renderBirthdayWishes(list, snapshot) {
+    function renderBirthdayWishes(list, snapshot, monthDay) {
         list.replaceChildren();
         if (snapshot.empty) {
             const empty = document.createElement("p");
@@ -205,8 +205,43 @@ const db = getFirestore(app);
             const text = document.createElement("p");
             text.textContent = String(wish.text || "").slice(0, WISHES_MAX_LENGTH);
             message.append(meta, text);
+
+            // Members can remove only the wishes posted from their own account.
+            if (currentMember?.uid && wish.uid === currentMember.uid) {
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "birthday-wish-delete";
+                remove.textContent = "Delete";
+                remove.setAttribute("aria-label", "Delete your birthday wish");
+                remove.addEventListener("click", async () => {
+                    if (!currentMember?.uid || wish.uid !== currentMember.uid || remove.disabled) return;
+                    if (!window.confirm("Delete your birthday wish? This cannot be undone.")) return;
+                    remove.disabled = true;
+                    remove.textContent = "Deleting…";
+                    try {
+                        await deleteDoc(doc(db, "birthdayWishes", monthDay, "comments", item.id));
+                    } catch (error) {
+                        console.error("STELLARS Birthday: Could not delete birthday wish.", error);
+                        remove.disabled = false;
+                        remove.textContent = "Delete";
+                        statusForWishDelete(
+                            list,
+                            error?.code === "permission-denied"
+                                ? "You can only delete wishes posted by your own account."
+                                : "The wish could not be deleted. Please try again."
+                        );
+                    }
+                });
+                message.append(remove);
+            }
             list.append(message);
         });
+    }
+
+    function statusForWishDelete(list, message) {
+        const panel = list.closest(".birthday-wishes-panel");
+        const status = panel?.querySelector(".birthday-wishes-status");
+        if (status) status.textContent = message;
     }
 
     function stopBirthdayWishes() {
@@ -273,7 +308,7 @@ const db = getFirestore(app);
             limit(WISHES_LIMIT)
         );
         unsubscribeBirthdayWishes = onSnapshot(wishesQuery, snapshot => {
-            renderBirthdayWishes(list, snapshot);
+            renderBirthdayWishes(list, snapshot, monthDay);
             const total = snapshot.size;
             status.textContent = total
                 ? total + (total === 1 ? " wish from the crew" : " wishes from the crew")

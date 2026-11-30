@@ -2084,6 +2084,20 @@ body > header.site-header > .site-nav {
     line-height: 1.5;
     white-space: pre-wrap;
 }
+.birthday-wish-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 7px;
+    padding: 3px 0;
+    border: 0;
+    color: #a16b88;
+    background: transparent;
+    font: 700 10px 'Ubuntu', sans-serif;
+    cursor: pointer;
+}
+.birthday-wish-delete:hover:not(:disabled) { color: #80415f; text-decoration: underline; }
+.birthday-wish-delete:disabled { opacity: .5; cursor: wait; }
 .birthday-wishes-empty {
     margin: 0;
     padding: 13px;
