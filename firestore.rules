@@ -196,7 +196,8 @@ service cloud.firestore {
       (data.storeUrl == '' || data.storeUrl.matches('^https://.*')) &&
       data.spotifyTrackUrl is string &&
       data.spotifyTrackUrl.size() <= 2048 &&
-      (data.spotifyTrackUrl == '' || data.spotifyTrackUrl.matches('^https://open[.]spotify[.]com/(track|album)/[A-Za-z0-9]+([/?].*)?      data.story.size() <= 240 &&
+      (data.spotifyTrackUrl == '' || data.spotifyTrackUrl.matches('^https://open[.]spotify[.]com/(track|album)/[A-Za-z0-9]+([/?].*)?$')) &&
+      data.story.size() <= 240 &&
       data.createdAt is timestamp &&
       data.updatedAt is timestamp;
     }
