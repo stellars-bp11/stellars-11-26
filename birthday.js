@@ -1,6 +1,9 @@
 import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import {
+    getFirestore, collection, getDocs, doc, getDoc,
+    addDoc, onSnapshot, query, orderBy, limit, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyD3ptwKTkLqFCmvrTVJFooFiVLE63mh83c",
@@ -17,6 +20,10 @@ const db = getFirestore(app);
 
 (function () {
     const FALLBACK = "images/placeholder.jpg";
+    const WISHES_LIMIT = 20;
+    const WISHES_MAX_LENGTH = 280;
+    let currentMember = null;
+    let unsubscribeBirthdayWishes = null;
 
     const PHOTO_ALIASES = {
         "anita lestari elisabet siregar": "anita lestari elisabet",
@@ -97,6 +104,7 @@ const db = getFirestore(app);
         return {
             name,
             birthday,
+            memberId: String(record.id || ""),
             image: photos.get(key) || photos.get(PHOTO_ALIASES[key] || key) || fallbackImage,
             fallbackImage
         };
@@ -157,9 +165,129 @@ const db = getFirestore(app);
                 ? "Someone in our STELLARS crew is celebrating today. Let's make their day shine a little brighter!"
                 : "Every star deserves a little moment in the spotlight.";
         }
-        if (link) link.innerHTML = isToday
-            ? 'Send a birthday wish <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>'
-            : 'See all birthdays <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>';
+        if (link) {
+            link.href = isToday ? "#birthdayWishForm" : "birthday.html";
+            link.innerHTML = isToday
+                ? 'Write a birthday wish <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>'
+                : 'See all birthdays <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>';
+        }
+    }
+
+    function formatWishTime(timestamp) {
+        const date = timestamp?.toDate ? timestamp.toDate() : timestamp instanceof Date ? timestamp : null;
+        if (!date || Number.isNaN(date.getTime())) return "just now";
+        return new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false
+        }).format(date) + " WIB";
+    }
+
+    function renderBirthdayWishes(list, snapshot) {
+        list.replaceChildren();
+        if (snapshot.empty) {
+            const empty = document.createElement("p");
+            empty.className = "birthday-wishes-empty";
+            empty.textContent = "No wishes yet. Be the first to make their day! ✨";
+            list.append(empty);
+            return;
+        }
+
+        snapshot.docs.forEach(item => {
+            const wish = item.data() || {};
+            const message = document.createElement("article");
+            message.className = "birthday-wish-message";
+            const meta = document.createElement("div");
+            meta.className = "birthday-wish-meta";
+            const author = document.createElement("strong");
+            author.textContent = String(wish.displayName || "STELLARS Member").slice(0, 100);
+            const time = document.createElement("time");
+            time.textContent = formatWishTime(wish.createdAt);
+            meta.append(author, time);
+            const text = document.createElement("p");
+            text.textContent = String(wish.text || "").slice(0, WISHES_MAX_LENGTH);
+            message.append(meta, text);
+            list.append(message);
+        });
+    }
+
+    function stopBirthdayWishes() {
+        if (unsubscribeBirthdayWishes) {
+            unsubscribeBirthdayWishes();
+            unsubscribeBirthdayWishes = null;
+        }
+    }
+
+    function attachBirthdayWishes(monthDay, section) {
+        stopBirthdayWishes();
+        const list = section.querySelector(".birthday-wishes-list");
+        const status = section.querySelector(".birthday-wishes-status");
+        const input = section.querySelector("textarea");
+        const form = section.querySelector("form");
+        const submit = section.querySelector("button[type='submit']");
+        const counter = section.querySelector(".birthday-wishes-counter");
+
+        const updateAvailability = () => {
+            const allowed = Boolean(currentMember?.uid && currentMember?.displayName);
+            input.disabled = !allowed;
+            submit.disabled = !allowed;
+            if (!allowed) status.textContent = "Sign in with an active STELLARS account to leave a wish.";
+        };
+        updateAvailability();
+
+        input.addEventListener("input", () => {
+            counter.textContent = input.value.length + "/" + WISHES_MAX_LENGTH;
+        });
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const text = String(input.value || "").trim();
+            if (!currentMember?.uid || !currentMember?.displayName || !text || text.length > WISHES_MAX_LENGTH || submit.disabled) return;
+
+            submit.disabled = true;
+            input.disabled = true;
+            status.textContent = "Sending your wish…";
+            try {
+                await addDoc(collection(db, "birthdayWishes", monthDay, "comments"), {
+                    uid: currentMember.uid,
+                    displayName: currentMember.displayName,
+                    text,
+                    createdAt: serverTimestamp()
+                });
+                input.value = "";
+                counter.textContent = "0/" + WISHES_MAX_LENGTH;
+                status.textContent = "Your birthday wish has been shared. ✨";
+            } catch (error) {
+                console.error("STELLARS Birthday: Could not send birthday wish.", error);
+                status.textContent = error?.code === "permission-denied"
+                    ? "Could not send yet. The latest Firestore Rules need to be deployed."
+                    : "Your wish couldn't be sent. Please try again.";
+            } finally {
+                input.disabled = !(currentMember?.uid && currentMember?.displayName);
+                submit.disabled = input.disabled;
+            }
+        });
+
+        status.textContent = "Loading wishes…";
+        const wishesQuery = query(
+            collection(db, "birthdayWishes", monthDay, "comments"),
+            orderBy("createdAt", "desc"),
+            limit(WISHES_LIMIT)
+        );
+        unsubscribeBirthdayWishes = onSnapshot(wishesQuery, snapshot => {
+            renderBirthdayWishes(list, snapshot);
+            const total = snapshot.size;
+            status.textContent = total
+                ? total + (total === 1 ? " wish from the crew" : " wishes from the crew")
+                : "Be the first to leave a wish";
+        }, error => {
+            console.error("STELLARS Birthday: Could not load birthday wishes.", error);
+            list.replaceChildren();
+            const notice = document.createElement("p");
+            notice.className = "birthday-wishes-empty";
+            notice.textContent = error?.code === "permission-denied"
+                ? "Birthday wishes are waiting for the latest Firestore Rules to be deployed."
+                : "Birthday wishes could not be loaded. Please refresh the page.";
+            list.append(notice);
+        });
     }
 
     function createPreviewCard(person, next, sameDayPeople) {
@@ -247,18 +375,51 @@ const db = getFirestore(app);
             });
             return true;
         }
-        const wishesLink = document.createElement("a");
-        wishesLink.className = "birthday-preview-wishes-link";
-        wishesLink.href = "birthday.html";
-        wishesLink.textContent = "Leave a birthday wish";
-        wishesLink.hidden = !birthdayIsToday;
-        const wishesIcon = document.createElement("i");
-        wishesIcon.className = "bx bx-heart";
-        wishesIcon.setAttribute("aria-hidden", "true");
-        wishesLink.append(wishesIcon);
-
-        copy.append(celebration, kicker, name, date, countdown, wishesLink);
+        copy.append(celebration, kicker, name, date, countdown);
         article.append(photoGroup, copy);
+
+        if (birthdayIsToday) {
+            const birthdayMonthDay = String(next.date.getMonth() + 1).padStart(2, "0") +
+                "-" + String(next.date.getDate()).padStart(2, "0");
+            const wishes = document.createElement("section");
+            wishes.className = "birthday-wishes-panel";
+            wishes.setAttribute("aria-label", "Birthday wishes from the STELLARS crew");
+
+            const wishesHeading = document.createElement("div");
+            wishesHeading.className = "birthday-wishes-heading";
+            const wishesTitle = document.createElement("h4");
+            wishesTitle.textContent = "💌 Leave a little birthday wish";
+            const wishesStatus = document.createElement("span");
+            wishesStatus.className = "birthday-wishes-status";
+            wishesHeading.append(wishesTitle, wishesStatus);
+
+            const wishesForm = document.createElement("form");
+            wishesForm.className = "birthday-wishes-form";
+            wishesForm.id = "birthdayWishForm";
+            const wishesInput = document.createElement("textarea");
+            wishesInput.rows = 2;
+            wishesInput.maxLength = WISHES_MAX_LENGTH;
+            wishesInput.placeholder = "Write something kind for today's birthday star…";
+            wishesInput.setAttribute("aria-label", "Your birthday wish");
+            wishesInput.required = true;
+            const formFooter = document.createElement("div");
+            formFooter.className = "birthday-wishes-form-footer";
+            const counter = document.createElement("small");
+            counter.className = "birthday-wishes-counter";
+            counter.textContent = "0/" + WISHES_MAX_LENGTH;
+            const sendButton = document.createElement("button");
+            sendButton.type = "submit";
+            sendButton.textContent = "Send wish ↗";
+            formFooter.append(counter, sendButton);
+            wishesForm.append(wishesInput, formFooter);
+
+            const wishesList = document.createElement("div");
+            wishesList.className = "birthday-wishes-list";
+            wishesList.setAttribute("aria-live", "polite");
+            wishes.append(wishesHeading, wishesForm, wishesList);
+            article.append(wishes);
+            attachBirthdayWishes(birthdayMonthDay, wishes);
+        }
         if (updateCountdown()) {
             const intervalId = window.setInterval(() => {
                 if (!updateCountdown()) window.clearInterval(intervalId);
@@ -318,20 +479,25 @@ const db = getFirestore(app);
 
     async function readPrivateDirectory(photos, fallbackImage) {
         const snapshot = await getDocs(collection(db, "birthdayDirectory"));
-        return makeUpcoming(snapshot.docs.map(item => item.data() || {}), photos, fallbackImage);
+        return makeUpcoming(snapshot.docs.map(item => ({ id: item.id, ...(item.data() || {}) })), photos, fallbackImage);
     }
 
     async function isActiveMember(user) {
-        if (!user) return false;
+        if (!user) return null;
         try {
             const profile = await getDoc(doc(db, "users", user.uid));
-            if (!profile.exists()) return false;
+            if (!profile.exists()) return null;
             const data = profile.data() || {};
-            return data.isActive === true &&
+            const active = data.isActive === true &&
                 ["student", "member", "admin", "superAdmin", "super_admin"].includes(data.role);
+            if (!active) return null;
+            return {
+                uid: user.uid,
+                displayName: String(data.fullName || "").trim()
+            };
         } catch (error) {
             console.warn("STELLARS Birthday: Could not verify member status.", error);
-            return false;
+            return null;
         }
     }
 
@@ -351,9 +517,10 @@ const db = getFirestore(app);
         if (accessNotice) accessNotice.hidden = true;
 
         onAuthStateChanged(auth, async user => {
-            const activeMember = await isActiveMember(user);
+            stopBirthdayWishes();
+            currentMember = await isActiveMember(user);
 
-            if (!activeMember) {
+            if (!currentMember) {
                 if (homeSection) homeSection.hidden = true;
                 if (birthdayMain) birthdayMain.hidden = true;
                 if (accessNotice) accessNotice.hidden = false;

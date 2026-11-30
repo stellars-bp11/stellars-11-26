@@ -949,6 +949,28 @@ service cloud.firestore {
       allow delete: if isSuperAdmin();
     }
 
+    // Active class members can read and create short wishes for each birthday.
+    // The month-day key keeps the crew's wishes together for each annual celebration.
+    match /birthdayWishes/{monthDay}/comments/{commentId} {
+      allow get: if isBirthdayMember() && validBirthdayMonthDay(monthDay);
+      allow list: if isBirthdayMember() &&
+        validBirthdayMonthDay(monthDay) &&
+        request.query.limit <= 20;
+      allow create: if isBirthdayMember() &&
+        validBirthdayMonthDay(monthDay) &&
+        request.resource.data.keys().hasAll(['uid', 'displayName', 'text', 'createdAt']) &&
+        request.resource.data.keys().hasOnly(['uid', 'displayName', 'text', 'createdAt']) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.displayName == get(profilePath()).data.fullName &&
+        request.resource.data.text is string &&
+        request.resource.data.text.size() > 0 &&
+        request.resource.data.text.size() <= 280 &&
+        request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+
+
     match /nimIndex/{nim} {
       // Active members can search the minimal directory fields (UID, name, NIM, status).
       allow get: if activeMember() && resource.data.isActive == true;

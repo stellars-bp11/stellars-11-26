@@ -291,3 +291,21 @@ firebase deploy --only database --project class-web-7241e
 The chat becomes available after the member is allowlisted and the Realtime
 Database Rules deployment succeeds. GitHub Pages deployment alone does not
 publish these rules.
+
+
+## STELLARS Birthday — homepage wishes
+
+The homepage's featured birthday card can collect short wishes for the
+celebration happening today. Wishes are stored in
+`birthdayWishes/{MM-DD}/comments`, so the same celebration thread is reused
+each year. Active STELLARS members can read and post; comments are limited to
+280 characters and cannot be edited or deleted from the client.
+
+After pulling the latest changes, publish the updated Firestore Rules:
+
+```bash
+firebase deploy --only firestore:rules --project class-web-7241e
+```
+
+The homepage feature is published by GitHub Pages, but posting and reading
+wishes requires the new Firestore Rules to be deployed separately.

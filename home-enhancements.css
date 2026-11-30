@@ -1975,3 +1975,127 @@ body > header.site-header > .site-nav {
     .birthday-preview-photo-badge { top: 9px; left: 9px; font-size: 7px; }
     .birthday-preview-wishes-link { margin-top: 13px; }
 }
+
+
+/* Birthday wishes — inline, live comments on the homepage birthday feature */
+.birthday-preview-card.is-birthday-today {
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+}
+.birthday-wishes-panel {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin-top: 1px;
+    padding: 17px;
+    border: 1px solid rgba(179, 129, 165, .2);
+    border-radius: 16px;
+    background: rgba(255,255,255,.67);
+}
+.birthday-wishes-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 11px;
+}
+.birthday-wishes-heading h4 {
+    margin: 0;
+    color: #74496f;
+    font-size: 14px;
+    font-weight: 700;
+}
+.birthday-wishes-status {
+    color: #9a8296;
+    font-size: 10px;
+    text-align: right;
+}
+.birthday-wishes-form { display: grid; gap: 8px; }
+.birthday-wishes-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 68px;
+    resize: vertical;
+    padding: 11px 13px;
+    border: 1px solid rgba(165, 133, 181, .26);
+    border-radius: 10px;
+    outline: none;
+    color: #493c59;
+    background: rgba(255,255,255,.9);
+    font: 12px/1.55 inherit;
+}
+.birthday-wishes-form textarea:focus {
+    border-color: rgba(168, 119, 167, .65);
+    box-shadow: 0 0 0 3px rgba(194, 152, 190, .12);
+}
+.birthday-wishes-form textarea:disabled { opacity: .55; cursor: not-allowed; }
+.birthday-wishes-form textarea::placeholder { color: #a99baa; }
+.birthday-wishes-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.birthday-wishes-counter { color: #a38e9f; font-size: 10px; }
+.birthday-wishes-form button {
+    min-height: 37px;
+    padding: 0 15px;
+    border: 1px solid rgba(160, 105, 143, .25);
+    border-radius: 9px;
+    color: #fff;
+    background: linear-gradient(110deg, #a96d8b, #8874bc);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .18s, box-shadow .18s, opacity .18s;
+}
+.birthday-wishes-form button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(126, 78, 121, .17);
+}
+.birthday-wishes-form button:disabled { opacity: .45; cursor: not-allowed; }
+.birthday-wishes-list {
+    display: grid;
+    gap: 8px;
+    max-height: 270px;
+    overflow-y: auto;
+    margin-top: 13px;
+    padding-right: 3px;
+    scrollbar-width: thin;
+    scrollbar-color: #d2bad0 transparent;
+}
+.birthday-wish-message {
+    padding: 10px 12px;
+    border: 1px solid rgba(179, 146, 176, .14);
+    border-radius: 10px;
+    background: rgba(255,255,255,.8);
+    overflow-wrap: anywhere;
+}
+.birthday-wish-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+.birthday-wish-meta strong { color: #76506f; font-size: 11px; }
+.birthday-wish-meta time { color: #aa98a8; font-size: 9px; }
+.birthday-wish-message p {
+    margin: 5px 0 0;
+    color: #5d5265;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+.birthday-wishes-empty {
+    margin: 0;
+    padding: 13px;
+    border: 1px dashed rgba(179, 146, 176, .24);
+    border-radius: 10px;
+    color: #9a8296;
+    font-size: 11px;
+    text-align: center;
+}
+@media (max-width: 760px) {
+    .birthday-preview-card.is-birthday-today { grid-template-columns: minmax(0,1fr); }
+    .birthday-wishes-panel { padding: 13px; }
+    .birthday-wishes-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+    .birthday-wishes-status { text-align: left; }
+}
