@@ -1319,7 +1319,7 @@ async function useSpotifyArtwork() {
     }
 
     elements.spotifyArtworkButton.disabled = true;
-    elements.spotifyArtworkButton.textContent = "Loading…";
+    elements.spotifyArtworkButton.textContent = "Loading song…";
     setComposerMessage("Getting the cover from Spotify…", "info");
 
     const controller = new AbortController();
@@ -1336,6 +1336,12 @@ async function useSpotifyArtwork() {
         const metadata = await response.json();
         const playbackDetails = extractSpotifyEmbedDetails(metadata.html);
         if (playbackDetails) elements.spotifyUrl.value = playbackDetails.shareUrl;
+
+        // Spotify oEmbed provides the linked item's title and artwork. The artist
+        // remains editable because Spotify's documented response does not include it.
+        const linkedSongTitle = String(metadata.title || "").trim();
+        if (linkedSongTitle) elements.title.value = linkedSongTitle;
+
         const thumbnailUrl = String(metadata.thumbnail_url || "");
         if (!thumbnailUrl || new URL(thumbnailUrl).protocol !== "https:") {
             throw new Error("Spotify did not return a usable cover for that link.");
@@ -1359,7 +1365,12 @@ async function useSpotifyArtwork() {
             String(metadata.title || "Spotify cover selected"),
             "Cover loaded from Spotify. You can replace it manually if needed."
         );
-        setComposerMessage("Spotify cover selected. You can now share your song.", "success");
+        setComposerMessage(
+            linkedSongTitle
+                ? "Song title and cover loaded. Check the artist, then share to add the player."
+                : "Spotify cover and player link loaded. Add the song title and artist, then share.",
+            "success"
+        );
     } catch (error) {
         console.error("Spotify artwork lookup failed:", error);
         setComposerMessage(
@@ -1371,7 +1382,7 @@ async function useSpotifyArtwork() {
     } finally {
         clearTimeout(timeoutId);
         elements.spotifyArtworkButton.disabled = false;
-        elements.spotifyArtworkButton.textContent = "Use cover";
+        elements.spotifyArtworkButton.textContent = "Load song + cover";
     }
 }
 
