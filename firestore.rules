@@ -650,7 +650,11 @@ service cloud.firestore {
     }
 
     function pulseQuestionIds() {
-      return ['ceo', 'chaos-mascot', 'alien-buddy', 'human-calendar', 'plot-twist', 'travel-guide', 'snack-ambassador', 'idea-machine', 'main-character', 'future-millionaire', 'tech-support', 'event-planner', 'adventure', 'peacekeeper', 'fashion-icon', 'random-facts', 'comedian', 'night-owl', 'meme-dealer', 'secret-talent', 'group-chat', 'overthinker', 'mystery-box', 'good-vibes'];
+      return [
+        'monyet-king-queen', 'absurd-quotes', 'heboh-sekelas', 'laughter-speaker', 'meme-face', 'power-napper', 'creative-late', 'instant-serious', 'where-are-you', 'notes-archive', 'quiz-panic', 'task-negotiator', 'overthinking-delegate', 'exam-or-not', 'seriousness-resistant', 'loading-screen', 'action-movie-leader', 'snack-stealth', 'mood-plot-twist', 'future-billionaire', 'prank-reaction', 'sleepyhead', 'awkwardness-fixer', 'mystery-bag', 'class-organizer', 'campus-updater', 'quietly-chaotic', 'terserah-protester', 'drama-queen-king', 'missing-presence',
+        'groupwork-savior', 'campus-gps', 'slide-magician', 'deadline-sprinter', 'playlist-curator', 'budget-survivor', 'instant-presenter', 'class-photographer', 'charger-hero', 'menu-decider', 'side-hustle-starter', 'explain-like-im-five', 'human-reminder', 'spontaneous-trip', 'class-podcast', 'lost-in-thought', 'connector', 'backup-plan', 'fashion-detail', 'voice-note-podcast', 'class-mediator', 'one-more-photo', 'micro-celebrity', 'unexpected-expert', 'group-chat-responder', 'human-calculator', 'idea-to-action', 'comfort-person', 'last-minute-finder', 'future-mentor',
+        'ceo', 'chaos-mascot', 'alien-buddy', 'human-calendar', 'plot-twist', 'travel-guide', 'snack-ambassador', 'idea-machine', 'main-character', 'future-millionaire', 'tech-support', 'event-planner', 'adventure', 'peacekeeper', 'fashion-icon', 'random-facts', 'comedian', 'night-owl', 'meme-dealer', 'secret-talent', 'group-chat', 'overthinker', 'mystery-box', 'good-vibes'
+      ];
     }
 
     function validPulsePoll(dayId) {

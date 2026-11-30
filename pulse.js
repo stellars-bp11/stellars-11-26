@@ -595,7 +595,7 @@ async function ensureDailyPoll() {
     } catch (error) {
         console.error("Could not initialize today's STELLARS Pulse:", error);
         currentPollError = error?.code === "permission-denied"
-            ? "Voting is only open from 09:30 to 13:00 WIB. Make sure the latest Pulse Firestore Rules are deployed."
+            ? "Firebase rejected today's poll. Confirm voting is open (09:30–13:00 WIB) and deploy the latest Firestore Rules so the new question bank is allowed."
             : "Today's random poll could not be initialized. Refresh and try again.";
         renderPollError();
     } finally {
