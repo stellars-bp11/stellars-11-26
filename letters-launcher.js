@@ -54,6 +54,22 @@
                 <span class="stellars-drawer-unread-badge stellars-radio-unread-badge" hidden aria-label="Unread Radio comments"></span>
                 <i class="bx bx-chevron-right stellars-drawer-item-arrow" aria-hidden="true"></i>
             </a>
+            <a class="stellars-drawer-item" href="study-corner.html">
+                <span class="stellars-drawer-item-icon"><i class="bx bx-book-reader" aria-hidden="true"></i></span>
+                <span class="stellars-drawer-item-copy">
+                    <strong>Study Corner</strong>
+                    <small>Shared folders · notes and materials</small>
+                </span>
+                <i class="bx bx-chevron-right stellars-drawer-item-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="stellars-drawer-item" href="suggestion-box.html">
+                <span class="stellars-drawer-item-icon"><i class="bx bx-message-square-dots" aria-hidden="true"></i></span>
+                <span class="stellars-drawer-item-copy">
+                    <strong>Suggestion Box</strong>
+                    <small>Ideas and feedback for the crew</small>
+                </span>
+                <i class="bx bx-chevron-right stellars-drawer-item-arrow" aria-hidden="true"></i>
+            </a>
         </div>
         <div class="stellars-drawer-footer"><i class="bx bxs-star" aria-hidden="true"></i><span>MORE STELLARS FEATURES CAN FIND A HOME HERE.</span></div>
     `;
@@ -195,6 +211,8 @@
     const currentPath = window.location.pathname.toLowerCase();
     if (currentPath.endsWith("/letters.html")) lettersLink.setAttribute("aria-current", "page");
     if (currentPath.endsWith("/radio.html")) radioLink.setAttribute("aria-current", "page");
+    if (currentPath.endsWith("/study-corner.html")) drawer.querySelector('a[href="study-corner.html"]').setAttribute("aria-current", "page");
+    if (currentPath.endsWith("/suggestion-box.html")) drawer.querySelector('a[href="suggestion-box.html"]').setAttribute("aria-current", "page");
 
     const openDrawer = () => {
         drawer.classList.add("is-open");
