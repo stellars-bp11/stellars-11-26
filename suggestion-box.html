@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STELLARS — Suggestion Box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Roboto:wght@400;500;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="account.css?v=activation-v1-20261125"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="navbar-unification.css?v=full-width-v1-20261126"><link rel="stylesheet" href="suggestion-box.css?v=suggestion-box-v2-20261201"><link rel="icon" href="favicon.svg"><meta name="theme-color" content="#17152D">
+</head><body class="suggestion-page">
+<header class="site-header"><nav class="site-nav" aria-label="Main navigation">
+<a href="index.html" class="logo" data-stellars-drawer-trigger aria-controls="stellarsFeatureDrawer" aria-expanded="false"><span>Stellars</span><i class="bx bx-chevron-down stellars-drawer-chevron" aria-hidden="true"></i></a>
+<ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="lecturers.html">Lecturers</a></li><li><a href="crewmates.html">Crewmates</a></li><li><a href="library.html">Library</a></li><li><a href="academic.html">Academics</a></li></ul>
+<div class="site-nav-actions"><div class="site-account-wrap"><button class="site-account-button" id="siteAccountButton" type="button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false"><span id="siteAccountAvatar">★</span></button><div class="site-account-menu" id="siteAccountMenu" hidden><div class="site-account-heading"><strong id="siteAccountName">Welcome, Star!</strong><span id="siteAccountMeta">Sign in to see your profile</span></div><button id="siteAccountLoginButton" type="button">Sign In</button><a id="siteAccountPortalLink" href="academic.html">Academic Results</a><a id="siteAccountProfileLink" href="academic.html?profile=1" hidden>My Profile</a><button id="siteAccountLogout" type="button" hidden>Log Out</button></div></div></div>
+</nav></header>
+<main class="suggestion-main">
+<section class="suggestion-hero"><div class="suggestion-hero-orb"></div><span class="suggestion-hero-symbol" aria-hidden="true">✦</span><div class="suggestion-hero-copy"><p class="suggestion-kicker">STELLARS BP11 · YOUR VOICE MATTERS</p><h1>Suggestion <em>Box</em></h1><p>Have an idea, spotted a problem, or want to make our class better? Send it here.</p></div></section>
+<section class="suggestion-gate" id="suggestionGate"><div class="suggestion-gate-card"><i class="bx bx-lock-alt"></i><h2 id="suggestionGateTitle">A space for our crew.</h2><p id="suggestionGateMessage">Sign in with an active STELLARS account to share a suggestion.</p><button class="suggestion-button primary" id="suggestionSignIn" type="button">Sign in to STELLARS</button></div></section>
+<div id="suggestionContent" hidden>
+<section class="suggestion-panel"><div class="suggestion-panel-heading"><div><p class="suggestion-kicker">SEND A NOTE TO THE CLASS TEAM</p><h2>What should we <em>improve?</em></h2><p>Your suggestion goes to the admin inbox, not to the public class feed.</p></div><span class="suggestion-icon"><i class="bx bx-bulb"></i></span></div>
+<form id="suggestionForm" class="suggestion-form">
+<label>Category<select id="suggestionCategory"><option value="academic">Academic</option><option value="website">Website / Technical Issue</option><option value="event">Class Event</option><option value="facilities">Facilities</option><option value="other">Other</option></select></label>
+<label>Suggestion title<input id="suggestionTitle" maxlength="100" required placeholder="Give your idea a short title"></label>
+<label>Your message<textarea id="suggestionMessage" rows="5" maxlength="1000" required placeholder="Explain your suggestion or the problem..."></textarea></label>
+<label class="suggestion-check"><input id="suggestionAnonymous" type="checkbox"> Hide my name in the admin review list</label>
+<p class="suggestion-privacy">Your account remains linked privately for moderation. This option hides your name in the review interface; it is not fully untraceable.</p>
+<div class="suggestion-submit-row"><p id="suggestionFormStatus" role="status" aria-live="polite"></p><button class="suggestion-button primary" id="suggestionSubmit" type="submit"><i class="bx bx-send"></i> Send suggestion</button></div>
+</form></section>
+<section class="suggestion-panel suggestion-history"><div class="suggestion-history-heading"><div><p class="suggestion-kicker" id="suggestionListKicker">YOUR SUBMISSIONS</p><h2 id="suggestionListTitle">My suggestions</h2></div><span id="suggestionCount">—</span></div><div id="suggestionList" class="suggestion-list" aria-live="polite"><p class="suggestion-empty">Loading suggestions...</p></div></section>
+</div></main>
+<footer class="suggestion-footer">STELLARS BP11 · Together We Shine Beyond The Limits.</footer>
+<script type="module" src="suggestion-box.js?v=suggestion-box-v2-20261201"></script><script type="module" src="account.js?v=suggestion-account-v1-20261201"></script><script src="letters-launcher.js?v=hub-drawer-v2-20261201" defer></script>
+</body></html>
