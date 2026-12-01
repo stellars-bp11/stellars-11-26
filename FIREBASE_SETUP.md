@@ -314,17 +314,33 @@ The homepage feature is published by GitHub Pages, but posting and reading
 wishes requires the new Firestore Rules to be deployed separately.
 
 
-## STELLARS Hub — Suggestion Box and Study Corner
 
-The member-only Hub is available at `hub.html`.
 
-- **Suggestion Box:** active members can send private suggestions and track their own submissions. Admins can review submissions, update status, reply, and delete inappropriate items. The anonymous display option hides the member's name in the admin review interface, while the authenticated UID remains attached for moderation and abuse prevention. It is pseudonymous, not fully untraceable.
-- **Study Corner:** active members can browse published notes, slides, practice questions, recordings, and reference links. Admins can add, publish/unpublish, and delete resources. The first version stores HTTPS links and metadata rather than binary files to keep Firebase storage and bandwidth use low.
+## STELLARS Study Corner — shared folders, notes, and files
 
-After pulling the latest repository changes, publish the updated rules from the repository root:
+The separate page is `study-corner.html`. Every active STELLARS member can create shared folders, write notes, and add learning materials inside any folder. Active members can read all folders and materials. A member can remove their own material listing; folder deletion is disabled to prevent orphaned content.
+
+Folder metadata and note text are stored in Firestore (`studyFolders` and `studyMaterials`). Photos and document files are uploaded to Cloudinary; Firestore stores their metadata and secure URL. The page accepts PDF, PPT/PPTX, DOC/DOCX, XLS/XLSX, CSV, TXT, RTF, PNG, JPG/JPEG, WEBP, and GIF files up to 15 MB.
+
+### One-time Cloudinary preset setup
+
+Create a separate unsigned upload preset:
+
+1. Cloudinary Console → Settings → Upload → Upload presets.
+2. Create a preset named `stellars-study-files`.
+3. Set signing mode to **Unsigned**.
+4. Restrict allowed formats to `pdf,ppt,pptx,doc,docx,xls,xlsx,csv,txt,rtf,png,jpg,jpeg,webp,gif`.
+5. Enable **Disallow public ID** if available.
+6. Save and test one image plus one PDF/PPT file.
+
+The code uses cloud name `b88nrr3l`. Never put the Cloudinary API Secret in website code. Unsigned preset names are visible in client-side code and can be invoked outside the website; restrict allowed formats and monitor Cloudinary usage. The 15 MB limit is checked in the browser. Cloudinary upload presets do not provide a per-preset file-size limit, so set account-level usage limits too. Study files use public delivery URLs: anyone who obtains a link may open it. Do not upload grades, personal IDs, or confidential documents. Proper authenticated/signed uploads and private downloads require a trusted backend.
+
+After pulling the latest changes, deploy Firestore Rules from the repository root:
 
 ```bash
 firebase deploy --only firestore:rules --project class-web-7241e
 ```
 
-GitHub Pages publishes the Hub interface; Firestore Rules must be deployed separately for submissions, moderation, and resource management.
+## STELLARS Suggestion Box
+
+The separate page is `suggestion-box.html`. Active members can send private suggestions and track their own status and admin response. Admins can review the inbox, change status, reply, and delete submissions. The anonymous display option hides the sender's name in the admin interface while the authenticated UID remains stored for moderation; it is pseudonymous, not fully untraceable.
