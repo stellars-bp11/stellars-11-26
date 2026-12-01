@@ -2113,3 +2113,28 @@ body > header.site-header > .site-nav {
     .birthday-wishes-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
     .birthday-wishes-status { text-align: left; }
 }
+
+
+/* STELLARS Explore Your Space — balanced 3 x 3 shortcut grid */
+.home-quick-access .quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+.home-quick-access .quick-access-card {
+    min-width: 0;
+    min-height: 116px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+.home-quick-access .quick-access-copy { flex: 1; min-width: 0; }
+.home-quick-access .quick-access-copy strong,
+.home-quick-access .quick-access-copy small { display: block; }
+.home-quick-access .quick-access-copy small { margin-top: 5px; line-height: 1.45; }
+@media (max-width: 900px) {
+    .home-quick-access .quick-access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .home-quick-access .quick-access-grid { grid-template-columns: minmax(0, 1fr); }
+}
