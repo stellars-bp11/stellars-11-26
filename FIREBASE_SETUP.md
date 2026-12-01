@@ -312,3 +312,19 @@ firebase deploy --only firestore:rules --project class-web-7241e
 
 The homepage feature is published by GitHub Pages, but posting and reading
 wishes requires the new Firestore Rules to be deployed separately.
+
+
+## STELLARS Hub — Suggestion Box and Study Corner
+
+The member-only Hub is available at `hub.html`.
+
+- **Suggestion Box:** active members can send private suggestions and track their own submissions. Admins can review submissions, update status, reply, and delete inappropriate items. The anonymous display option hides the member's name in the admin review interface, while the authenticated UID remains attached for moderation and abuse prevention. It is pseudonymous, not fully untraceable.
+- **Study Corner:** active members can browse published notes, slides, practice questions, recordings, and reference links. Admins can add, publish/unpublish, and delete resources. The first version stores HTTPS links and metadata rather than binary files to keep Firebase storage and bandwidth use low.
+
+After pulling the latest repository changes, publish the updated rules from the repository root:
+
+```bash
+firebase deploy --only firestore:rules --project class-web-7241e
+```
+
+GitHub Pages publishes the Hub interface; Firestore Rules must be deployed separately for submissions, moderation, and resource management.

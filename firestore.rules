@@ -979,6 +979,62 @@ service cloud.firestore {
 
 
 
+
+    function validSuggestionCreate() {
+      let data = request.resource.data;
+      return isPulseMember() &&
+        data.keys().hasAll(['submittedByUid', 'submittedByName', 'displayAsAnonymous', 'category', 'title', 'message', 'status', 'adminReply', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['submittedByUid', 'submittedByName', 'displayAsAnonymous', 'category', 'title', 'message', 'status', 'adminReply', 'createdAt', 'updatedAt']) &&
+        data.submittedByUid == request.auth.uid &&
+        data.submittedByName == get(profilePath()).data.fullName &&
+        data.displayAsAnonymous is bool &&
+        data.category in ['academic', 'website', 'event', 'facilities', 'other'] &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 100 &&
+        data.message is string && data.message.size() >= 10 && data.message.size() <= 1000 &&
+        data.status == 'new' && data.adminReply == '' &&
+        data.createdAt == request.time && data.updatedAt == request.time;
+    }
+
+    function validStudyResourceCreate() {
+      let data = request.resource.data;
+      return isAdmin() &&
+        data.keys().hasAll(['title', 'subject', 'resourceType', 'description', 'url', 'createdByUid', 'createdByName', 'isPublished', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['title', 'subject', 'resourceType', 'description', 'url', 'createdByUid', 'createdByName', 'isPublished', 'createdAt', 'updatedAt']) &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
+        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 80 &&
+        data.resourceType in ['notes', 'slides', 'practice', 'recording', 'reference'] &&
+        data.description is string && data.description.size() <= 500 &&
+        data.url is string && data.url.size() <= 2048 && data.url.matches('^https://.*') &&
+        data.createdByUid == request.auth.uid &&
+        data.createdByName == get(profilePath()).data.fullName &&
+        data.isPublished is bool &&
+        data.createdAt == request.time && data.updatedAt == request.time;
+    }
+
+    match /suggestions/{suggestionId} {
+      allow get: if isPulseMember() && (isAdmin() || resource.data.submittedByUid == request.auth.uid);
+      allow list: if isPulseMember() && request.query.limit <= 100 &&
+        (isAdmin() || resource.data.submittedByUid == request.auth.uid);
+      allow create: if validSuggestionCreate();
+      allow update: if isAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'adminReply', 'updatedAt']) &&
+        request.resource.data.status in ['new', 'reviewing', 'planned', 'completed', 'declined'] &&
+        request.resource.data.adminReply is string && request.resource.data.adminReply.size() <= 500 &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /studyResources/{resourceId} {
+      allow get: if isPulseMember() && (isAdmin() || resource.data.isPublished == true);
+      allow list: if isPulseMember() && request.query.limit <= 100 &&
+        (isAdmin() || resource.data.isPublished == true);
+      allow create: if validStudyResourceCreate();
+      allow update: if isAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isPublished', 'updatedAt']) &&
+        request.resource.data.isPublished is bool && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
     match /nimIndex/{nim} {
       // Active members can search the minimal directory fields (UID, name, NIM, status).
       allow get: if activeMember() && resource.data.isActive == true;
