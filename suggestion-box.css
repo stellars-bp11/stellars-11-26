@@ -16,3 +16,6 @@
 .suggestion-admin-controls{display:grid;grid-template-columns:135px minmax(0,1fr) auto auto;gap:8px;margin-top:13px}.suggestion-admin-controls textarea{resize:vertical;min-height:38px}.suggestion-admin-controls button{padding:9px 10px;border:0;border-radius:8px;background:#f0edfa;color:#62518e;font:700 10px Ubuntu,sans-serif;cursor:pointer}.suggestion-admin-controls button.danger{background:#fff0f1;color:#a33d4c}
 .suggestion-empty{padding:28px;text-align:center;color:#77728c;border:1px dashed #7965bd29;border-radius:14px;font-size:12px}.suggestion-footer{text-align:center;padding:25px;color:#807794;font-size:10px;letter-spacing:1px}
 @media(max-width:700px){.suggestion-main{width:calc(100% - 24px)}.suggestion-hero{min-height:230px;margin-top:20px;padding:35px 22px}.suggestion-hero-symbol{right:5%;top:10%;font-size:90px}.suggestion-panel{padding:22px 16px}.suggestion-panel-heading{align-items:flex-start}.suggestion-icon{width:48px;height:48px;font-size:23px}.suggestion-admin-controls{grid-template-columns:1fr}.suggestion-submit-row{align-items:stretch;flex-direction:column}.suggestion-submit-row button{width:100%}}
+
+/* The HTML hidden state must win over panel/layout display rules. */
+.suggestion-gate[hidden], #suggestionContent[hidden] { display: none !important; }

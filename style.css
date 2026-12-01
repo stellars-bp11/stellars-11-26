@@ -1320,3 +1320,6 @@ nav .site-account-wrap { margin-left: 0; }
         transform: none;
     }
 }
+
+/* Library access state: never show the gate over authenticated content. */
+.library-access-gate[hidden], #libraryMemberContent[hidden] { display: none !important; }

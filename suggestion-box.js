@@ -8,7 +8,7 @@ const gate=$("suggestionGate"),content=$("suggestionContent");
 const categoryName=v=>({academic:"Academic",website:"Website / Technical Issue",event:"Class Event",facilities:"Facilities",other:"Other"})[v]||"Other";
 const statusName=v=>({new:"New",reviewing:"Reviewing",planned:"Planned",completed:"Completed",declined:"Declined"})[v]||"New";
 function setStatus(el,msg,type=""){el.textContent=msg||"";el.dataset.type=msg?type:"";}
-function showGate(msg,title="A space for our crew."){gate.hidden=false;content.hidden=true;$("suggestionGateTitle").textContent=title;$("suggestionGateMessage").textContent=msg;}
+function showGate(msg,title="A space for our crew."){gate.hidden=false;gate.style.setProperty("display","grid","important");content.hidden=true;content.style.setProperty("display","none","important");$("suggestionGateTitle").textContent=title;$("suggestionGateMessage").textContent=msg;}
 function dateLabel(v){const d=v&&v.toDate?v.toDate():null;return d?new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Jakarta"}).format(d):"Recently";}
 function makeButton(text,cls,fn){const b=document.createElement("button");b.type="button";b.textContent=text;b.className=cls;b.addEventListener("click",fn);return b;}
 async function loadSuggestions(){
@@ -52,6 +52,6 @@ onAuthStateChanged(auth,async signed=>{
  showGate("Checking your STELLARS membership...","One moment, Star.");
  try{const snap=await getDoc(doc(db,"users",currentUser.uid));if(!snap.exists()){showGate("Your STELLARS profile could not be found.","Account not recognized");return;}
   profile=snap.data()||{};const role=String(profile.role||"");if(profile.isActive!==true||!["student","admin","superAdmin","super_admin"].includes(role)){showGate("This page is available to active STELLARS members only.","Member access required");return;}
-  isAdmin=["admin","superAdmin","super_admin"].includes(role);gate.hidden=true;content.hidden=false;await loadSuggestions();
- }catch(e){console.error(e);showGate("Could not verify access. Refresh the page and try again.","Access check unavailable");}
+  isAdmin=["admin","superAdmin","super_admin"].includes(role);gate.hidden=true;gate.style.setProperty("display","none","important");content.hidden=false;content.style.removeProperty("display");await loadSuggestions();
+ }catch(e){console.error(e);const reason=e?.code?e.code+(e.message?": "+e.message:""):(e?.message||"Unknown error");showGate("Account verification failed ("+reason+"). Check your connection and Firestore Rules, then refresh.","Access check unavailable");}
 });

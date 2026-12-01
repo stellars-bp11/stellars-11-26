@@ -43,7 +43,9 @@ function setStatus(element, message, type = "") {
 }
 function showGate(message, title = "Your study space awaits.") {
   gate.hidden = false;
+  gate.style.setProperty("display", "grid", "important");
   content.hidden = true;
+  content.style.setProperty("display", "none", "important");
   $("studyGateTitle").textContent = title;
   $("studyGateMessage").textContent = message;
 }
@@ -496,10 +498,13 @@ onAuthStateChanged(auth, async (signedInUser) => {
 
     isAdmin = ["admin", "superAdmin", "super_admin"].includes(role);
     gate.hidden = true;
+    gate.style.setProperty("display", "none", "important");
     content.hidden = false;
+    content.style.removeProperty("display");
     await loadFolders();
   } catch (error) {
     console.error("Study Corner access check failed:", error);
-    showGate("Could not verify access. Refresh the page and try again.", "Access check unavailable");
+    const reason = error?.code ? error.code + (error.message ? ": " + error.message : "") : (error?.message || "Unknown error");
+    showGate("Account verification failed (" + reason + "). Check your connection and Firestore Rules, then refresh.", "Access check unavailable");
   }
 });

@@ -547,8 +547,14 @@ function updateDeleteButtons() {
 }
 
 function setLibraryAccess(isAllowed) {
-    if (libraryMemberContent) libraryMemberContent.hidden = !isAllowed;
-    if (libraryAccessGate) libraryAccessGate.hidden = isAllowed;
+    if (libraryMemberContent) {
+        libraryMemberContent.hidden = !isAllowed;
+        libraryMemberContent.style.setProperty("display", isAllowed ? "block" : "none", "important");
+    }
+    if (libraryAccessGate) {
+        libraryAccessGate.hidden = isAllowed;
+        libraryAccessGate.style.setProperty("display", isAllowed ? "none" : "grid", "important");
+    }
 }
 
 function startMemoriesListener() {
