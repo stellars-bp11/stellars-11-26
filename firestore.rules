@@ -995,19 +995,55 @@ service cloud.firestore {
         data.createdAt == request.time && data.updatedAt == request.time;
     }
 
-    function validStudyResourceCreate() {
+    function validStudyFolderCreate() {
       let data = request.resource.data;
-      return isAdmin() &&
-        data.keys().hasAll(['title', 'subject', 'resourceType', 'description', 'url', 'createdByUid', 'createdByName', 'isPublished', 'createdAt', 'updatedAt']) &&
-        data.keys().hasOnly(['title', 'subject', 'resourceType', 'description', 'url', 'createdByUid', 'createdByName', 'isPublished', 'createdAt', 'updatedAt']) &&
-        data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
-        data.subject is string && data.subject.size() >= 2 && data.subject.size() <= 80 &&
-        data.resourceType in ['notes', 'slides', 'practice', 'recording', 'reference'] &&
-        data.description is string && data.description.size() <= 500 &&
-        data.url is string && data.url.size() <= 2048 && data.url.matches('^https://.*') &&
+      return isPulseMember() &&
+        data.keys().hasAll(['title', 'description', 'createdByUid', 'createdByName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['title', 'description', 'createdByUid', 'createdByName', 'createdAt', 'updatedAt']) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 80 &&
+        data.description is string && data.description.size() <= 300 &&
         data.createdByUid == request.auth.uid &&
         data.createdByName == get(profilePath()).data.fullName &&
-        data.isPublished is bool &&
+        data.createdAt == request.time && data.updatedAt == request.time;
+    }
+
+    function canManageStudyFolder(folderId) {
+      let folderPath = /databases/$(database)/documents/studyFolders/$(folderId);
+      return exists(folderPath) && get(folderPath).data.createdByUid == request.auth.uid;
+    }
+
+    function validStudyNoteCreate(folderId) {
+      let data = request.resource.data;
+      let folderPath = /databases/$(database)/documents/studyFolders/$(folderId);
+      return isPulseMember() && exists(folderPath) &&
+        data.keys().hasAll(['folderId', 'kind', 'title', 'description', 'noteText', 'createdByUid', 'createdByName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['folderId', 'kind', 'title', 'description', 'noteText', 'createdByUid', 'createdByName', 'createdAt', 'updatedAt']) &&
+        data.folderId == folderId && data.kind == 'note' &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+        data.description is string && data.description.size() <= 500 &&
+        data.noteText is string && data.noteText.size() >= 1 && data.noteText.size() <= 15000 &&
+        data.createdByUid == request.auth.uid &&
+        data.createdByName == get(profilePath()).data.fullName &&
+        data.createdAt == request.time && data.updatedAt == request.time;
+    }
+
+    function validStudyFileCreate(folderId) {
+      let data = request.resource.data;
+      let folderPath = /databases/$(database)/documents/studyFolders/$(folderId);
+      return isPulseMember() && exists(folderPath) &&
+        data.keys().hasAll(['folderId', 'kind', 'title', 'description', 'fileUrl', 'fileName', 'mimeType', 'fileSize', 'fileResourceType', 'createdByUid', 'createdByName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['folderId', 'kind', 'title', 'description', 'fileUrl', 'fileName', 'mimeType', 'fileSize', 'fileResourceType', 'createdByUid', 'createdByName', 'createdAt', 'updatedAt']) &&
+        data.folderId == folderId && data.kind == 'file' &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.description is string && data.description.size() <= 500 &&
+        data.fileUrl is string && data.fileUrl.size() <= 2048 &&
+        data.fileUrl.matches('^https://res[.]cloudinary[.]com/b88nrr3l/(image|raw)/upload/.*') &&
+        data.fileName is string && data.fileName.size() > 0 && data.fileName.size() <= 200 &&
+        data.mimeType is string && data.mimeType.size() <= 150 &&
+        data.fileSize is number && data.fileSize > 0 && data.fileSize <= 15728640 &&
+        data.fileResourceType in ['image', 'raw'] &&
+        data.createdByUid == request.auth.uid &&
+        data.createdByName == get(profilePath()).data.fullName &&
         data.createdAt == request.time && data.updatedAt == request.time;
     }
 
@@ -1024,15 +1060,31 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    match /studyResources/{resourceId} {
-      allow get: if isPulseMember() && (isAdmin() || resource.data.isPublished == true);
+    match /studyFolders/{folderId} {
+      allow get: if isPulseMember();
+      allow list: if isPulseMember() && request.query.limit <= 100;
+      allow create: if validStudyFolderCreate();
+      allow update: if isPulseMember() &&
+        (isAdmin() || resource.data.createdByUid == request.auth.uid) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'description', 'updatedAt']) &&
+        request.resource.data.title is string && request.resource.data.title.size() >= 2 &&
+        request.resource.data.title.size() <= 80 &&
+        request.resource.data.description is string && request.resource.data.description.size() <= 300 &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /studyMaterials/{materialId} {
+      allow get: if isPulseMember() &&
+        exists(/databases/$(database)/documents/studyFolders/$(resource.data.folderId));
       allow list: if isPulseMember() && request.query.limit <= 100 &&
-        (isAdmin() || resource.data.isPublished == true);
-      allow create: if validStudyResourceCreate();
-      allow update: if isAdmin() &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isPublished', 'updatedAt']) &&
-        request.resource.data.isPublished is bool && request.resource.data.updatedAt == request.time;
-      allow delete: if isAdmin();
+        exists(/databases/$(database)/documents/studyFolders/$(resource.data.folderId));
+      allow create: if validStudyNoteCreate(request.resource.data.folderId) ||
+        validStudyFileCreate(request.resource.data.folderId);
+      allow update: if false;
+      allow delete: if isPulseMember() &&
+        (isAdmin() || resource.data.createdByUid == request.auth.uid ||
+         canManageStudyFolder(resource.data.folderId));
     }
 
     match /nimIndex/{nim} {
