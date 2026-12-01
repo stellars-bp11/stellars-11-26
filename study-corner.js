@@ -130,11 +130,21 @@ function uploadToCloudinary(file, resourceType, onProgress) {
 async function loadFolders() {
   const grid = $("folderGrid");
   grid.replaceChildren(emptyState("Loading shared folders..."));
-  const snapshot = await getDocs(query(collection(db, "studyFolders"), limit(100)));
-  folders = snapshot.docs
-    .map((item) => ({ id: item.id, data: item.data() }))
-    .sort((a, b) => (b.data.createdAt?.toMillis?.() || 0) - (a.data.createdAt?.toMillis?.() || 0));
-  renderFolders();
+  try {
+    const snapshot = await getDocs(query(collection(db, "studyFolders"), limit(100)));
+    folders = snapshot.docs
+      .map((item) => ({ id: item.id, data: item.data() }))
+      .sort((a, b) => (b.data.createdAt?.toMillis?.() || 0) - (a.data.createdAt?.toMillis?.() || 0));
+    renderFolders();
+  } catch (error) {
+    console.error("Study Corner folder query failed:", error);
+    const code = error?.code || "unknown";
+    const message = code === "permission-denied"
+      ? "Firestore Rules belum mengizinkan folder dibaca. Jalankan firebase deploy --only firestore:rules --project class-web-7241e dari folder repository."
+      : "Folder gagal dimuat (" + code + "): " + (error?.message || "Unknown error");
+    grid.replaceChildren(emptyState(message));
+    $("folderCount").textContent = "Unable to load";
+  }
 }
 
 function renderFolders() {

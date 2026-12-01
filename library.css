@@ -2040,6 +2040,8 @@ body {
 
 
 /* MEMBER-ONLY LIBRARY ACCESS GATE */
+.library-access-gate[hidden], #libraryMemberContent[hidden] { display: none !important; }
+
 .library-access-gate {
     min-height: 68vh;
     display: grid;
