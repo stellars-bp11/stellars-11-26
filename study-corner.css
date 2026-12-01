@@ -30,3 +30,54 @@
 
 /* Keep member gates and protected content mutually exclusive. */
 .study-gate[hidden], #studyContent[hidden], #studyFolderWorkspace[hidden], #studyFolderHome[hidden] { display: none !important; }
+
+
+/* STUDY CORNER — interactive constellation shelves */
+.study-page {
+  background:radial-gradient(ellipse at 12% 18%,rgba(177,158,255,.19),transparent 30%),radial-gradient(ellipse at 88% 42%,rgba(119,103,204,.1),transparent 28%),linear-gradient(180deg,#f5f2ff,#faf9ff 52%,#f0eef9);
+}
+.study-main{animation:studyPageEnter .65s cubic-bezier(.2,.75,.25,1) both}
+.study-hero{min-height:305px;border:1px solid rgba(226,219,255,.2);box-shadow:0 28px 70px rgba(41,31,91,.18),inset 0 1px 0 rgba(255,255,255,.12);isolation:isolate}
+.study-hero:before{content:"";position:absolute;z-index:-1;width:340px;height:340px;right:8%;top:-190px;border:1px solid rgba(231,225,255,.16);border-radius:50%;box-shadow:0 0 0 34px rgba(231,225,255,.035),0 0 0 72px rgba(231,225,255,.025);animation:studyOrbit 26s linear infinite}
+.study-orbit-one{animation:studyOrbit 34s linear infinite}.study-orbit-two{animation:studyOrbit 48s linear infinite reverse}
+.study-hero-star{animation:studyStarFloat 5.5s ease-in-out infinite;text-shadow:0 0 35px rgba(192,174,255,.22)}
+.study-hero-tags span{transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.study-hero-tags span:hover{transform:translateY(-3px);background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.48)}
+.study-panel{border-color:rgba(125,105,196,.16);background:rgba(255,255,255,.84);box-shadow:0 18px 48px rgba(49,38,100,.07),inset 0 1px 0 #fff;backdrop-filter:blur(12px)}
+.study-folder-create{position:relative;overflow:hidden;padding:22px;border:1px solid rgba(128,108,198,.2);border-radius:20px;background:radial-gradient(circle at 100% 0%,rgba(184,169,255,.2),transparent 38%),linear-gradient(135deg,#f8f6ff,#fff 72%);box-shadow:inset 0 1px 0 #fff,0 10px 25px rgba(48,37,93,.045)}
+.study-folder-create:before{content:"CREATE A SHARED SPACE";display:block;margin-bottom:14px;color:#8979c4;font-size:9px;font-weight:700;letter-spacing:1.7px}
+.study-folder-grid{gap:16px;margin-top:18px}
+.study-folder-card{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:205px;overflow:hidden;padding:20px;border:1px solid rgba(122,101,194,.16);border-radius:20px;background:linear-gradient(150deg,#fff 0%,#fcfbff 68%,#f5f2ff 100%);box-shadow:0 10px 28px rgba(45,35,94,.055),inset 0 1px 0 #fff;transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,border-color .28s ease;animation:studyCardEnter .55s both}
+.study-folder-card:nth-child(2){animation-delay:.06s}.study-folder-card:nth-child(3){animation-delay:.12s}.study-folder-card:nth-child(4){animation-delay:.18s}.study-folder-card:nth-child(5){animation-delay:.24s}.study-folder-card:nth-child(6){animation-delay:.3s}
+.study-folder-card:before{content:"";position:absolute;z-index:-1;width:145px;height:145px;right:-65px;top:-73px;border-radius:50%;background:radial-gradient(circle,rgba(173,155,239,.17),rgba(173,155,239,0) 70%);transition:transform .35s ease}
+.study-folder-card:after{content:"";position:absolute;top:0;left:20px;right:20px;height:2px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,transparent,#b5a4f1,transparent);opacity:.55}
+.study-folder-card:hover{transform:translateY(-7px) scale(1.012);border-color:rgba(131,109,209,.42);box-shadow:0 22px 42px rgba(65,48,131,.13),0 0 0 4px rgba(153,133,224,.055)}
+.study-folder-card:hover:before{transform:scale(1.45)}
+.study-folder-card-head{min-height:48px}
+.study-folder-card-head i{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(134,112,205,.16);border-radius:15px;color:#705db6;background:linear-gradient(145deg,#f0ebff,#e7e0ff);box-shadow:0 7px 16px rgba(89,69,157,.1);font-size:26px;transition:transform .3s ease,box-shadow .3s ease}
+.study-folder-card:nth-child(3n+2) .study-folder-card-head i{color:#5d70b0;background:linear-gradient(145deg,#edf2ff,#e3eaff)}
+.study-folder-card:nth-child(3n) .study-folder-card-head i{color:#8b62a6;background:linear-gradient(145deg,#fbecff,#f1e3ff)}
+.study-folder-card:hover .study-folder-card-head i{transform:rotate(-7deg) scale(1.08);box-shadow:0 10px 22px rgba(89,69,157,.17)}
+.study-folder-card .study-folder-meta{font-size:9px;letter-spacing:.15px}
+.study-folder-card h3{margin:16px 0 7px;font-size:16px;letter-spacing:-.35px}
+.study-folder-card p{min-height:36px;font-size:11px;line-height:1.65}
+.study-folder-card .study-folder-meta:last-of-type{margin-top:auto;padding-top:12px}
+.study-open-folder{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:9px 13px;border:1px solid rgba(119,96,190,.12);border-radius:11px;color:#5f4c9b;background:#f2efff;box-shadow:inset 0 1px 0 #fff;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.study-open-folder:hover{transform:translateX(3px);color:#fff;background:linear-gradient(120deg,#8976d0,#5840a8);box-shadow:0 9px 18px rgba(76,54,153,.2)}
+.study-folder-toolbar{margin-top:22px}
+.study-search{border-color:rgba(127,105,196,.18);box-shadow:0 5px 16px rgba(45,35,94,.035);transition:border-color .2s ease,box-shadow .2s ease}
+.study-search:focus-within{border-color:#a594e6;box-shadow:0 0 0 4px rgba(149,131,217,.12),0 8px 20px rgba(45,35,94,.06)}
+.study-content-form{border-color:rgba(127,105,196,.16);border-radius:19px;background:linear-gradient(145deg,#fff,#faf8ff);box-shadow:0 9px 25px rgba(45,35,94,.045),inset 0 1px 0 #fff;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.study-content-form:hover{transform:translateY(-3px);border-color:rgba(145,122,217,.35);box-shadow:0 16px 32px rgba(45,35,94,.08)}
+.study-content-form-heading>i{transition:transform .25s ease,box-shadow .25s ease}
+.study-content-form:hover .study-content-form-heading>i{transform:rotate(-7deg) scale(1.06);box-shadow:0 7px 16px rgba(103,82,174,.14)}
+.study-material-card{border-color:rgba(127,105,196,.15);border-radius:17px;box-shadow:0 8px 20px rgba(45,35,94,.04);transition:transform .23s ease,border-color .23s ease,box-shadow .23s ease}
+.study-material-card:hover{transform:translateY(-4px);border-color:rgba(145,122,217,.38);box-shadow:0 15px 28px rgba(45,35,94,.09)}
+.study-button,.study-back-button,.study-material-remove{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.study-button:hover:not(:disabled),.study-back-button:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(76,54,153,.16)}
+@keyframes studyPageEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes studyCardEnter{from{opacity:0;transform:translateY(13px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes studyOrbit{to{transform:rotate(360deg)}}
+@keyframes studyStarFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(8deg)}}
+@media(max-width:700px){.study-folder-card{min-height:190px;padding:18px}.study-folder-card:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.study-main,.study-hero-star,.study-orbit-one,.study-orbit-two,.study-folder-card{animation:none!important}.study-folder-card,.study-folder-card-head i,.study-content-form,.study-material-card,.study-button{transition:none!important}}
