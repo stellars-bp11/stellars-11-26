@@ -669,7 +669,11 @@ service cloud.firestore {
 
     match /letterTestingMailboxes/{adminUid}/accounts/{accountUid}/{folder}/{letterId} {
       // Test data is private to the Super Admin who created the testing session.
-      allow get, list: if isSuperAdmin() &&
+      allow get: if isSuperAdmin() &&
+        request.auth.uid == adminUid &&
+        activeTestingStudent(accountUid) &&
+        folder in ['received', 'sent'];
+      allow list: if isSuperAdmin() &&
         request.auth.uid == adminUid &&
         activeTestingStudent(accountUid) &&
         folder in ['received', 'sent'] &&
