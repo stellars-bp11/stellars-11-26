@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  --testing-bg: #090d1d;
+  --testing-panel: rgba(21, 22, 50, .84);
+  --testing-line: rgba(198, 190, 255, .17);
+  --testing-muted: #aaa7c6;
+  --testing-violet: #a99bff;
+}
+* { box-sizing: border-box; }
+body.superadmin-testing-page {
+  min-height: 100vh;
+  margin: 0;
+  color: #f8f7ff;
+  background:
+    radial-gradient(ellipse at 14% 18%, rgba(87, 64, 190, .25), transparent 42%),
+    radial-gradient(ellipse at 90% 8%, rgba(33, 70, 167, .22), transparent 40%),
+    var(--testing-bg);
+  font-family: 'Ubuntu', sans-serif;
+}
+.superadmin-testing-page [hidden] { display: none !important; }
+.testing-header {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 clamp(20px, 5vw, 76px);
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  background: rgba(9, 11, 31, .65);
+  backdrop-filter: blur(16px);
+}
+.testing-logo {
+  color: #fff;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -.8px;
+  text-decoration: none;
+}
+.testing-logo span { margin-left: 7px; color: #c4b9ff; font-size: 17px; }
+.testing-header-actions { display: flex; align-items: center; gap: 17px; }
+.testing-role, .testing-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #dedaff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.testing-role { padding: 9px 12px; border: 1px solid var(--testing-line); border-radius: 999px; background: rgba(255,255,255,.05); }
+.testing-home-link { color: #fff; font-size: 13px; letter-spacing: 0; text-decoration: none; }
+.testing-main { width: min(100% - 40px, 1060px); margin: 0 auto; padding: 66px 0 54px; }
+.testing-intro { max-width: 710px; margin: 0 auto 34px; text-align: center; }
+.testing-eyebrow, .testing-kicker {
+  color: #b9adff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+.testing-intro h1 { margin: 13px 0; color: #fff; font-size: clamp(42px, 7vw, 67px); letter-spacing: -2.6px; }
+.testing-intro h1 span { color: #bfb4ff; }
+.testing-description { max-width: 630px; margin: 0 auto; color: var(--testing-muted); font-size: 15px; line-height: 1.8; }
+.testing-panel {
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid var(--testing-line);
+  border-radius: 25px;
+  background: var(--testing-panel);
+  box-shadow: 0 24px 80px rgba(0,0,0,.28);
+  backdrop-filter: blur(18px);
+}
+.testing-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.testing-panel-heading h2 { margin-top: 7px; font-size: clamp(21px, 3vw, 27px); letter-spacing: -.6px; }
+.testing-count { display: grid; gap: 3px; min-width: 100px; padding: 12px 16px; border: 1px solid var(--testing-line); border-radius: 15px; background: rgba(255,255,255,.05); text-align: center; }
+.testing-count strong { color: #fff; font-size: 24px; }
+.testing-count span { color: var(--testing-muted); font-size: 10px; }
+.testing-search-wrap {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding: 0 16px;
+  border: 1px solid var(--testing-line);
+  border-radius: 13px;
+  background: rgba(4, 7, 24, .48);
+}
+.testing-search-wrap i { color: #bfb4ff; font-size: 20px; }
+.testing-search-wrap input { width: 100%; height: 50px; border: 0; outline: 0; color: #fff; background: transparent; font: inherit; font-size: 14px; }
+.testing-search-wrap input::placeholder { color: #85819f; }
+.testing-status { min-height: 20px; margin: 16px 0; color: var(--testing-muted); font-size: 12px; line-height: 1.6; }
+.testing-status[data-type="error"] { color: #ffb2c2; }
+.testing-status[data-type="success"] { color: #a8edc7; }
+.testing-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.testing-student-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px;
+  border: 1px solid rgba(198,190,255,.13);
+  border-radius: 16px;
+  background: rgba(255,255,255,.045);
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.testing-student-card:hover { transform: translateY(-2px); border-color: rgba(185,173,255,.42); background: rgba(255,255,255,.07); }
+.testing-student-info { min-width: 0; }
+.testing-student-info strong { display: block; overflow-wrap: anywhere; color: #fff; font-size: 14px; line-height: 1.45; }
+.testing-student-info span { display: block; margin-top: 5px; color: var(--testing-muted); font-size: 11px; }
+.testing-student-action {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(185,173,255,.35);
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(109,87,207,.27);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+.testing-student-action:hover { background: rgba(123,99,225,.42); }
+.testing-empty { grid-column: 1 / -1; padding: 28px 15px; border: 1px dashed var(--testing-line); border-radius: 14px; color: var(--testing-muted); font-size: 13px; text-align: center; }
+.testing-notice { display: flex; align-items: flex-start; gap: 11px; margin-top: 24px; padding: 15px; border: 1px solid rgba(185,173,255,.15); border-radius: 13px; background: rgba(255,255,255,.035); }
+.testing-notice i { margin-top: 1px; color: #c5bbff; font-size: 19px; }
+.testing-notice p { margin: 0; color: #b7b3ce; font-size: 11px; line-height: 1.7; }
+.testing-notice strong { color: #e6e0ff; }
+.testing-footer { padding: 24px; color: #797592; font-size: 10px; letter-spacing: 1.4px; text-align: center; }
+@media (max-width: 680px) {
+  .testing-header { min-height: 68px; padding: 0 18px; }
+  .testing-logo { font-size: 23px; }
+  .testing-role { display: none; }
+  .testing-main { width: min(100% - 28px, 1060px); padding-top: 42px; }
+  .testing-panel-heading { align-items: flex-start; }
+  .testing-directory { grid-template-columns: 1fr; }
+  .testing-student-card { align-items: flex-start; flex-direction: column; }
+  .testing-student-action { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testing-student-card { transition: none; }
+  .testing-student-card:hover { transform: none; }
+}
