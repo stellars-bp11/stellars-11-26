@@ -1384,3 +1384,274 @@ h1 em { color: #bd4d91; }
   .scrapbook-quote-bottom { margin-top: 23px; padding: 15px 8px 0; }
   .scrapbook-quote-bottom blockquote { font-size: 16px; }
 }
+
+/* Gift-unlocking mini game */
+.gift-check-step,
+.gift-game,
+.physical-letter-step {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  padding: clamp(24px,4vw,38px);
+  border: 1px solid #edc9dc;
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(255,229,241,.97), rgba(255,245,250,.97) 58%, rgba(244,233,250,.96));
+  box-shadow: 0 18px 48px rgba(139,75,125,.12);
+  text-align: center;
+}
+.gift-check-step .letter-step-title,
+.physical-letter-step .letter-step-title {
+  margin: 0 0 9px;
+  color: #70496c;
+  font: 500 clamp(27px,4vw,36px) 'Playfair Display',Georgia,serif;
+}
+.gift-check-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 22px;
+}
+.flow-button-primary {
+  border-color: #c75c9b;
+  color: #fff8fc;
+  background: linear-gradient(115deg,#dc69a7,#9b5bb0);
+}
+.flow-button-secondary {
+  border-color: #dbb5d1;
+  color: #885b88;
+  background: rgba(255,248,252,.82);
+}
+.gift-feedback,
+.gift-quiz-feedback {
+  min-height: 22px;
+  margin: 15px 0 0;
+  color: #9a6b92;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.collection-heading { margin: 0 auto 20px; }
+.collection-heading .letter-step-title {
+  margin: 0 0 8px;
+  color: #70496c;
+  font: 500 clamp(27px,4vw,36px) 'Playfair Display',Georgia,serif;
+}
+.collection-progress {
+  width: min(100%,330px);
+  margin: 18px auto 0;
+}
+.collection-progress-count {
+  display: block;
+  margin-bottom: 8px;
+  color: #a45493;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.collection-progress-track {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #ecd4e5;
+  box-shadow: inset 0 1px 2px rgba(110,66,107,.08);
+}
+.collection-progress-track > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#ec8eb8,#aa69bb);
+  transition: width .5s ease;
+}
+.gift-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+}
+.gift-collection-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e5c1d8;
+  border-radius: 18px;
+  background: rgba(255,249,252,.94);
+  box-shadow: 0 10px 24px rgba(135,73,125,.09);
+  text-align: left;
+  transition: border-color .35s ease, transform .35s ease, box-shadow .35s ease;
+}
+.gift-collection-card.is-locked .gift-collection-image img {
+  filter: grayscale(1) brightness(.58);
+  transform: scale(.98);
+}
+.gift-collection-card.is-unlocked {
+  border-color: #d58bb8;
+  box-shadow: 0 13px 28px rgba(170,81,145,.15);
+  transform: translateY(-3px);
+}
+.gift-collection-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / .88;
+  overflow: hidden;
+  padding: 8px;
+  background: #261e2b;
+}
+.gift-collection-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 9px;
+  transition: filter .45s ease, transform .45s ease;
+}
+.gift-lock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #fff7fb;
+  background: rgba(79,51,78,.32);
+  text-shadow: 0 2px 8px rgba(0,0,0,.28);
+  transition: opacity .35s ease, visibility .35s ease;
+}
+.gift-lock-overlay > span { font-size: 29px; }
+.gift-lock-overlay small {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+.gift-collection-card.is-unlocked .gift-lock-overlay {
+  opacity: 0;
+  visibility: hidden;
+}
+.gift-collection-card.is-unlocked .gift-collection-image img {
+  filter: none;
+  transform: scale(1);
+}
+.gift-collection-card.is-collected .gift-collection-copy::after {
+  content: "✓";
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #a65eaa;
+  font-size: 12px;
+  font-weight: 700;
+}
+.gift-collection-copy {
+  position: relative;
+  padding: 13px 13px 15px;
+}
+.gift-collection-kicker {
+  margin: 0 0 5px;
+  color: #b06c9b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.gift-collection-copy h4 {
+  margin: 0 0 8px;
+  color: #70496c;
+  font: 500 clamp(16px,2vw,20px) 'Playfair Display',Georgia,serif;
+}
+.gift-collection-status {
+  display: inline-block;
+  color: #a27d9a;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  line-height: 1.4;
+}
+.gift-collection-card.is-collected .gift-collection-status { color: #9752a0; }
+.gift-quiz-panel {
+  width: min(100%,570px);
+  margin: 19px auto 0;
+  padding: clamp(20px,3vw,28px);
+  border: 1px solid #ebc9dd;
+  border-radius: 22px;
+  background: linear-gradient(145deg,rgba(255,247,251,.98),rgba(250,239,250,.97));
+  box-shadow: 0 12px 28px rgba(142,79,126,.08);
+  text-align: center;
+  animation: giftRevealEnter .5s ease both;
+}
+.gift-quiz-panel h3 {
+  margin: 0 0 8px;
+  color: #70496c;
+  font: 500 clamp(22px,3.4vw,29px) 'Playfair Display',Georgia,serif;
+}
+.gift-quiz-panel .flow-instruction { margin-bottom: 16px; }
+.gift-answer-options {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 9px;
+}
+.gift-answer-options-stacked { grid-template-columns: 1fr; }
+.gift-answer-button {
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #dcb5d2;
+  border-radius: 13px;
+  color: #81547f;
+  background: #fff8fc;
+  box-shadow: 0 5px 12px rgba(139,75,125,.06);
+  font: 600 11px 'DM Sans',sans-serif;
+  cursor: pointer;
+  transition: transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.gift-answer-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #bd75a9;
+  background: #fce9f3;
+}
+.gift-answer-button:disabled { cursor: default; opacity: .76; }
+.gift-answer-button.is-correct {
+  border-color: #a866ad;
+  color: #fff;
+  background: linear-gradient(110deg,#d66ca7,#9860b4);
+  opacity: 1;
+}
+.gift-quiz-feedback.is-success { color: #8e559e; font-weight: 700; }
+.gift-quiz-feedback.is-error { color: #bc5f8b; }
+.gift-next-button { margin-top: 11px; }
+.gift-unlock-summary {
+  margin-top: 14px;
+  padding-top: 15px;
+  border-top: 1px dashed #dfbdd8;
+}
+.gift-unlock-summary p {
+  margin: 0 auto 14px;
+  color: #8a6686;
+  font: italic 15px/1.6 'Playfair Display',Georgia,serif;
+}
+.gift-letter-unlock { margin-top: 22px; }
+.physical-letter-step {
+  margin-top: 22px;
+  animation: giftRevealEnter .55s ease both;
+}
+.physical-letter-step .flow-button { margin-top: 8px; }
+@media(max-width:680px) {
+  .gift-check-step,.gift-game,.physical-letter-step { padding: 22px 14px; border-radius: 22px; }
+  .gift-collection-grid { grid-template-columns: 1fr; gap: 11px; }
+  .gift-collection-card { display: grid; grid-template-columns: 112px minmax(0,1fr); align-items: stretch; }
+  .gift-collection-image { aspect-ratio: 1; min-height: 112px; }
+  .gift-collection-copy { display: flex; flex-direction: column; justify-content: center; padding: 12px; }
+  .gift-collection-copy h4 { font-size: 18px; }
+  .gift-collection-card.is-collected .gift-collection-copy::after { top: 12px; right: 12px; }
+  .gift-answer-options { grid-template-columns: 1fr; }
+  .gift-check-actions { flex-direction: column; align-items: stretch; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gift-collection-card,.gift-collection-image img,.gift-lock-overlay,.collection-progress-track > span {
+    transition: none !important;
+  }
+  .gift-quiz-panel,.physical-letter-step { animation: none !important; }
+}
