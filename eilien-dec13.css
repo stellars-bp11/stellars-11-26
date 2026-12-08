@@ -672,3 +672,82 @@ body.letter-modal-open { overflow:hidden; }
   .gift-box-button,.letter-envelope { animation:none; }
   .letter-modal.is-open .full-letter-paper { animation:none; opacity:1; transform:none; }
 }
+
+
+/* Gift box symmetry refinement: centered lid, body, ribbons and balanced bow. */
+.gift-box-button {
+  width: 210px;
+  height: 190px;
+  transform-origin: 50% 82%;
+}
+.gift-box-body {
+  left: 24%;
+  bottom: 22px;
+  width: 52%;
+  height: 57%;
+  border-radius: 4px 4px 9px 9px;
+  background: linear-gradient(90deg, #d98da6 0%, #e8a7ba 16%, #f0bfd0 50%, #e8a7ba 84%, #d98da6 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 13px 19px rgba(120,84,79,.12);
+}
+.gift-box-lid {
+  left: 16%;
+  top: 37px;
+  width: 68%;
+  height: 29%;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #e5a2b7 0%, #f4cbd6 50%, #e5a2b7 100%);
+  box-shadow: inset 0 1px rgba(255,255,255,.52), 0 6px 11px rgba(120,84,79,.13);
+  transform-origin: 50% 100%;
+}
+.gift-ribbon-vertical {
+  left: calc(50% - 7px);
+  top: 0;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(90deg,#f6e2d5,#fff4e8 50%,#f6e2d5);
+}
+.gift-ribbon-horizontal {
+  left: 0;
+  top: calc(50% - 7px);
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(180deg,#f6e2d5,#fff4e8 50%,#f6e2d5);
+}
+.gift-bow {
+  left: 50%;
+  top: -25px;
+  width: 72px;
+  height: 32px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 52%, #f8e7d9 0 7px, transparent 7.5px);
+}
+.gift-bow::before,
+.gift-bow::after {
+  top: 3px;
+  width: 31px;
+  height: 23px;
+  border: 5px solid #f8e7d9;
+  border-radius: 85% 85% 35% 85%;
+}
+.gift-bow::before {
+  left: 2px;
+  transform: rotate(18deg);
+}
+.gift-bow::after {
+  right: 2px;
+  transform: scaleX(-1) rotate(18deg);
+}
+.gift-box-shadow {
+  left: 24%;
+  bottom: 12px;
+  width: 52%;
+}
+.gift-box-button.is-open .gift-box-lid {
+  transform: translate(0, -31px) rotate(-13deg);
+}
+@keyframes giftBoxBounce {
+  0%,100% { transform: translateY(0); }
+  22% { transform: translateY(-7px); }
+  48% { transform: translateY(0); }
+  68% { transform: translateY(-4px); }
+}
