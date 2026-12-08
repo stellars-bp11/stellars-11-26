@@ -309,13 +309,7 @@ function showProfile(profile, authUser) {
         window.history.replaceState({}, "", window.location.pathname);
     }
 
-    // Only Eilien's verified profile receives the birthday opening.
-    const normalizedMemberName = String(fullName).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    if (normalizedMemberName.includes("eilien ardelia")) {
-        import("./eilien-opening.js?v=dec13-surprise-opening-v1")
-            .then(({ showEilienOpening }) => showEilienOpening())
-            .catch(error => console.error("Eilien opening could not be loaded:", error));
-    }
+
 }
 
 function makeElement(tag, className, text) {
