@@ -58,9 +58,12 @@ export function showEilienBirthdayLauncher() {
     countdownTimer = window.setInterval(updateCountdown, 1000);
   }
 
-  button.addEventListener("click", () => {
-    window.location.assign("eilien-dec13.html");
-  });
+  if (button.dataset.navigationBound !== "true") {
+    button.dataset.navigationBound = "true";
+    button.addEventListener("click", () => {
+      window.location.assign("eilien-dec13.html");
+    });
+  }
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => launcher.classList.add("is-visible"));
