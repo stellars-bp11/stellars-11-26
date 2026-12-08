@@ -154,13 +154,40 @@
       </section>
 
       <section class="letter-section" id="little-note" aria-labelledby="noteTitle">
-        <div class="letter-card">
-          <div class="letter-topline"><span>✿</span><span>a note for you</span><span>✿</span></div>
-          <h2 id="noteTitle">A little reminder</h2>
-          <p>Semoga kamu selalu dikelilingi kebaikan, diberi kekuatan untuk menjalani hari-hari yang tidak mudah, dan tetap punya ruang untuk hal-hal yang membuatmu bersemangat.</p>
-          <p>Terus bertumbuh dengan caramu sendiri. Ada banyak hal baik yang masih menunggumu di depan.</p>
-          <p class="letter-signoff">— Jasper</p>
-          <span class="letter-doodle" aria-hidden="true">🧸 &nbsp; ✧ &nbsp; ✿</span>
+        <div class="letter-heading">
+          <p class="eyebrow">something written just for you</p>
+          <h2 id="noteTitle">A little letter</h2>
+          <p>Ada satu surat kecil yang menunggu untuk dibuka.</p>
+        </div>
+
+        <div class="letter-interaction" id="letterInteraction">
+          <div class="letter-scene">
+            <article class="letter-paper" id="letterPaper" aria-hidden="true">
+              <div class="letter-paper-inner">
+                <p class="letter-paper-kicker">a little note · 13.12.2026</p>
+                <span class="letter-paper-flower" aria-hidden="true">✿</span>
+                <h3>For Eilien</h3>
+                <div class="letter-paper-rule"></div>
+                <p class="letter-placeholder">Isi suratnya akan kita letakkan di sini nanti.</p>
+                <span class="letter-paper-footer" aria-hidden="true">with care · Jasper</span>
+              </div>
+            </article>
+
+            <div class="envelope" aria-hidden="true">
+              <div class="envelope-back"></div>
+              <div class="envelope-pocket"></div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-seal">✿</div>
+              <span class="envelope-stamp">✧</span>
+            </div>
+          </div>
+
+          <button class="letter-toggle-button" id="letterToggleButton" type="button"
+                  aria-expanded="false" aria-controls="letterPaper">
+            <span id="letterButtonLabel">Buka surat</span>
+            <span class="letter-button-sparkle" aria-hidden="true">✧</span>
+          </button>
+          <p class="letter-hint" id="letterHint" aria-live="polite">Tekan tombolnya untuk membuka amplop.</p>
         </div>
       </section>
     </section>
