@@ -96,6 +96,7 @@ function setMemberOnlyVisibility(visible) {
 }
 setMemberOnlyVisibility(false);
 const profileMenuButton = document.getElementById("profileMenuButton");
+const messageTestingButton = document.getElementById("messageTestingButton");
 const profileMenu = document.getElementById("profileMenu");
 const logoutButton = document.getElementById("logoutButton");
 const openProfileButton = document.getElementById("openProfileButton");
@@ -188,6 +189,7 @@ function getInitials(name) {
 }
 
 function showLogin(message = "") {
+    if (messageTestingButton) messageTestingButton.hidden = true;
     setMemberOnlyVisibility(false);
     currentProfile = null;
     currentAuthUser = null;
@@ -217,6 +219,10 @@ function openProfileMenu() {
 
 function showProfile(profile, authUser) {
     setMemberOnlyVisibility(true);
+    if (messageTestingButton) {
+        const role = String(profile.role || "").trim().toLowerCase();
+        messageTestingButton.hidden = !["superadmin", "super_admin"].includes(role);
+    }
     currentProfile = profile;
     currentAuthUser = authUser;
 
@@ -858,6 +864,12 @@ document.addEventListener("click", event => {
 
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") closeProfileMenu();
+});
+
+/* Superadmin Message Testing */
+messageTestingButton?.addEventListener("click", () => {
+    closeProfileMenu();
+    window.location.assign("superadmin-testing.html");
 });
 
 /* Account security */

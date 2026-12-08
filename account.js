@@ -76,6 +76,13 @@ securityMenuButton.textContent = "Secure My Account";
 securityMenuButton.hidden = true;
 menu.insertBefore(securityMenuButton, portalLink);
 
+const testingMenuLink = document.createElement("a");
+testingMenuLink.id = "siteAccountTestingLink";
+testingMenuLink.href = "superadmin-testing.html";
+testingMenuLink.textContent = "Superadmin Message Testing";
+testingMenuLink.hidden = true;
+menu.insertBefore(testingMenuLink, portalLink);
+
 const profileRetryButton = document.createElement("button");
 profileRetryButton.type = "button";
 profileRetryButton.id = "siteAccountRetryButton";
@@ -755,7 +762,7 @@ registrationForm.addEventListener("submit", async event => {
         portalLink.textContent = "Open Academic Results";
         portalLink.href = "academic.html";
 
-        if (["academic.html", "world.html"].includes(returnTarget)) {
+        if (["academic.html", "world.html", "superadmin-testing.html"].includes(returnTarget)) {
             window.location.assign(returnTarget);
         }
     } catch (error) {
@@ -856,8 +863,8 @@ loginForm.addEventListener("submit", async event => {
         loginPassword.value = "";
         loginDialog.close();
 
-        if (returnTarget === "academic.html") {
-            window.location.assign("academic.html");
+        if (["academic.html", "superadmin-testing.html", "world.html"].includes(returnTarget)) {
+            window.location.assign(returnTarget);
         }
     } catch (error) {
         const messages = {
@@ -905,6 +912,7 @@ authReady
             profileLink.hidden = true;
             logoutButton.hidden = true;
             securityMenuButton.hidden = true;
+            testingMenuLink.hidden = true;
             profileRetryButton.hidden = true;
 
             if ((shouldAutoOpenLogin || shouldAutoOpenSecurity) && !loginDialog.open) {
@@ -958,6 +966,7 @@ authReady
                 portalLink.hidden = !canSecureAccount;
                 profileLink.hidden = !canSecureAccount;
                 securityMenuButton.hidden = !canSecureAccount;
+                testingMenuLink.hidden = !(isActiveProfile && ["superadmin", "super_admin"].includes(normalizedRole));
 
                 if (shouldAutoOpenSecurity) {
                     shouldAutoOpenSecurity = false;
@@ -979,6 +988,7 @@ authReady
             portalLink.hidden = true;
             profileLink.hidden = true;
             securityMenuButton.hidden = true;
+            testingMenuLink.hidden = true;
             if (shouldAutoOpenSecurity) {
                 shouldAutoOpenSecurity = false;
                 alert("Profil akun belum berhasil dimuat. Muat ulang halaman lalu coba lagi.");

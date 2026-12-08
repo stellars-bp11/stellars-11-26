@@ -48,6 +48,39 @@ After changing `firestore.rules`, publish the complete rules in Firebase
 Console (Firestore Database > Rules). A GitHub commit alone does not deploy
 Firestore Rules.
 
+## Superadmin Message Testing
+
+The shared account menu shows **Superadmin Message Testing** only for an active
+`superAdmin` / `super_admin` profile. The directory reads the active
+`nimIndex` roster and lists existing students without creating or modifying
+their accounts, passwords, activation codes, or real inboxes.
+
+Selecting a student opens the Letters page in a clearly marked testing mode.
+The Super Admin's Firebase Authentication session remains unchanged, while
+the selected active student's profile is used as the test mailbox identity.
+The testing UI supports **Write privately**, **Received**, and **Sent**.
+
+All test messages are written to the separate
+`letterTestingMailboxes/{superAdminUid}/accounts/{studentUid}/...`
+namespace. A test message sent from one selected student to another appears
+only in the sandbox Received/Sent views when those students are selected for
+testing. It is never delivered to `privateMailboxes`, and it never appears in
+a real student's inbox. Existing production messages are intentionally not
+read by the testing screen.
+
+Firestore Rules restrict this sandbox namespace to the active Super Admin
+who created the test messages and validate that both selected accounts are
+active students. To deploy the added rule block after pulling this branch, run:
+
+```bash
+firebase deploy --only firestore:rules --project class-web-7241e
+```
+
+This test mode intentionally does not impersonate a student's Firebase Auth
+UID. A production-authenticated impersonation flow would require a trusted
+backend and short-lived custom tokens; it is not needed for testing the private
+message UI against isolated test mailboxes.
+
 ## Academic Results importer
 
 The Academic admin workspace reads `.xlsx`, `.xls`, and `.csv` files with

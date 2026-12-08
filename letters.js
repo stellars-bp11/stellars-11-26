@@ -84,6 +84,9 @@ const elements = {
 
 let currentUser = null;
 let currentProfile = null;
+let testingMode = false;
+let testingAccountUid = null;
+let testingBanner = null;
 let myLetter = null;
 let ownLetterId = null;
 let hasPrivateOwnerRecord = false;
@@ -96,6 +99,57 @@ let feedLoaded = false;
 let unsubscribeLetters = null;
 let toastTimeout = null;
 let submitting = false;
+
+
+function activeMailboxUid() {
+    return testingMode ? testingAccountUid : currentUser?.uid;
+}
+
+function testingMailboxCollection(ownerUid, folder) {
+    return collection(db, "letterTestingMailboxes", currentUser.uid, "accounts", ownerUid, folder);
+}
+
+function testingMailboxDocument(ownerUid, folder, letterId) {
+    return doc(db, "letterTestingMailboxes", currentUser.uid, "accounts", ownerUid, folder, letterId);
+}
+
+function mountTestingBanner(profile) {
+    testingBanner?.remove();
+    const banner = document.createElement("aside");
+    banner.className = "letters-testing-banner";
+
+    const copy = document.createElement("div");
+    copy.className = "letters-testing-banner-copy";
+    const title = document.createElement("strong");
+    title.textContent = "MESSAGE TESTING · " + (profile.fullName || "Student");
+    const note = document.createElement("span");
+    note.textContent = "Sandbox mode: test messages stay separate from real student inboxes.";
+    copy.append(title, note);
+
+    const exit = document.createElement("button");
+    exit.type = "button";
+    exit.className = "letters-testing-exit";
+    exit.textContent = "Back to account picker";
+    exit.addEventListener("click", () => window.location.assign("superadmin-testing.html"));
+
+    banner.append(copy, exit);
+    const header = document.querySelector(".site-header");
+    if (header) header.after(banner);
+    else document.body.prepend(banner);
+    testingBanner = banner;
+
+    document.querySelector('[data-letters-view="open"]')?.setAttribute("hidden", "");
+    elements.composeSection.hidden = true;
+    elements.wallSection.hidden = true;
+    document.querySelector(".letters-guidelines")?.setAttribute("hidden", "");
+    elements.safetyButton.hidden = true;
+    elements.safetyPanel.hidden = true;
+    elements.signInButton.hidden = true;
+    elements.openButton.disabled = true;
+    elements.count.textContent = "TEST MAILBOX";
+    elements.status.textContent = "Testing the private mailbox as " + (profile.fullName || "this student") + ".";
+    document.body.classList.add("is-letter-testing");
+}
 
 function showToast(message, type = "success") {
     clearTimeout(toastTimeout);
@@ -307,11 +361,26 @@ async function loadMemberDirectory() {
         limit(100)
     );
     const snapshot = await getDocs(directoryQuery);
-    memberDirectory = snapshot.docs.map(item => ({
+    const roster = snapshot.docs.map(item => ({
         nim: item.id,
         uid: item.data().uid,
         fullName: item.data().fullName
     })).filter(member => member.uid && member.fullName && member.nim);
+
+    if (testingMode) {
+        const verifiedMembers = await Promise.all(roster.map(async member => {
+            const profileSnapshot = await getDoc(doc(db, "users", member.uid));
+            if (!profileSnapshot.exists()) return null;
+            const profile = profileSnapshot.data() || {};
+            if (profile.isActive !== true || String(profile.role || "").trim().toLowerCase() !== "student") {
+                return null;
+            }
+            return { ...member, fullName: String(profile.fullName || member.fullName) };
+        }));
+        memberDirectory = verifiedMembers.filter(Boolean);
+    } else {
+        memberDirectory = roster;
+    }
     return memberDirectory;
 }
 
@@ -362,7 +431,7 @@ async function searchPrivateRecipients() {
     try {
         const directory = await loadMemberDirectory();
         const matches = directory.filter(member =>
-            member.uid !== currentUser?.uid &&
+            member.uid !== activeMailboxUid() &&
             (member.fullName.toLowerCase().includes(term) || member.nim.includes(term))
         ).slice(0, 8);
 
@@ -446,9 +515,11 @@ function createPrivateMailCard({ letter, mode }) {
             markRead.disabled = true;
             markRead.textContent = "Saving…";
             try {
-                const readRef = letter._mailboxPath
-                    ? doc(db, "privateMailboxes", currentUser.uid, "received", letter.id)
-                    : doc(db, "privateLetters", letter.id);
+                const readRef = testingMode
+                    ? testingMailboxDocument(testingAccountUid, "received", letter.id)
+                    : letter._mailboxPath
+                        ? doc(db, "privateMailboxes", currentUser.uid, "received", letter.id)
+                        : doc(db, "privateLetters", letter.id);
                 await updateDoc(readRef, { readAt: serverTimestamp() });
                 loadPrivateInbox();
             } catch (error) {
@@ -471,7 +542,9 @@ async function loadPrivateInbox() {
 
     try {
         const mailboxSnapshot = await getDocs(query(
-            collection(db, "privateMailboxes", currentUser.uid, "received"),
+            testingMode
+                ? testingMailboxCollection(testingAccountUid, "received")
+                : collection(db, "privateMailboxes", currentUser.uid, "received"),
             limit(100)
         ));
         const letters = mailboxSnapshot.docs.map(item => ({
@@ -480,7 +553,8 @@ async function loadPrivateInbox() {
             _mailboxPath: true
         }));
 
-        // Keep old test messages readable while new sends use path-scoped inboxes.
+        // Production legacy mail is intentionally not included in testing mode.
+        if (!testingMode) {
         try {
             const legacySnapshot = await getDocs(query(
                 collection(db, "privateLetters"),
@@ -495,6 +569,7 @@ async function loadPrivateInbox() {
             });
         } catch (legacyError) {
             console.warn("Legacy private inbox lookup skipped:", legacyError);
+        }
         }
 
         letters.sort((a, b) =>
@@ -525,7 +600,9 @@ async function loadPrivateSent() {
 
     try {
         const mailboxSnapshot = await getDocs(query(
-            collection(db, "privateMailboxes", currentUser.uid, "sent"),
+            testingMode
+                ? testingMailboxCollection(testingAccountUid, "sent")
+                : collection(db, "privateMailboxes", currentUser.uid, "sent"),
             limit(100)
         ));
         const sent = mailboxSnapshot.docs.map(item => ({
@@ -534,7 +611,8 @@ async function loadPrivateSent() {
             _mailboxPath: true
         }));
 
-        // Retain compatibility with test entries written before the mailbox-path migration.
+        // Production legacy sent mail is intentionally not included in testing mode.
+        if (!testingMode) {
         try {
             const legacySnapshot = await getDocs(query(
                 collection(db, "privateLetterSenders", currentUser.uid, "letters"),
@@ -563,6 +641,7 @@ async function loadPrivateSent() {
             }
         } catch (legacyError) {
             console.warn("Legacy private sent archive lookup skipped:", legacyError);
+        }
         }
 
         sent.sort((a, b) =>
@@ -623,41 +702,77 @@ async function submitPrivateLetter(event) {
     privateSubmitting = true;
     elements.privateSubmitButton.disabled = true;
     elements.privateSubmitButton.querySelector("span").textContent = "Sending…";
-    elements.privateFormMessage.textContent = "Sending your private letter…";
+    elements.privateFormMessage.textContent = testingMode
+        ? "Saving test message in the isolated sandbox…"
+        : "Sending your private letter…";
 
     try {
+        const senderUid = activeMailboxUid();
         const senderName = isAnonymous
             ? "Anonymous Star"
             : String(currentProfile.fullName || currentUser.displayName || "A STELLARS Star").trim().slice(0, 100);
-        const letterId = doc(collection(db, "privateMailboxes")).id;
-        const receivedRef = doc(db, "privateMailboxes", selectedRecipient.uid, "received", letterId);
-        const sentRef = doc(db, "privateMailboxes", currentUser.uid, "sent", letterId);
+        const letterId = testingMode
+            ? doc(testingMailboxCollection(senderUid, "sent")).id
+            : doc(collection(db, "privateMailboxes")).id;
+        const receivedRef = testingMode
+            ? testingMailboxDocument(selectedRecipient.uid, "received", letterId)
+            : doc(db, "privateMailboxes", selectedRecipient.uid, "received", letterId);
+        const sentRef = testingMode
+            ? testingMailboxDocument(senderUid, "sent", letterId)
+            : doc(db, "privateMailboxes", senderUid, "sent", letterId);
         const batch = writeBatch(db);
 
-        // Received document contains no sender UID. Anonymous Star stays anonymous
-        // to the recipient, while the sender keeps a separate private Sent copy.
-        batch.set(receivedRef, {
-            senderName,
-            isAnonymous,
-            title,
-            message,
-            createdAt: serverTimestamp(),
-            readAt: null
-        });
-        batch.set(sentRef, {
-            letterId,
-            recipientUid: selectedRecipient.uid,
-            recipientName: selectedRecipient.fullName,
-            senderName,
-            isAnonymous,
-            title,
-            message,
-            createdAt: serverTimestamp()
-        });
-        await batch.commit();
+        if (testingMode) {
+            // Test mail lives only under the signed-in Super Admin's testing namespace.
+            // It never appears in the actual student's private inbox.
+            const createdAt = serverTimestamp();
+            batch.set(receivedRef, {
+                senderTestUid: senderUid,
+                senderName,
+                isAnonymous,
+                title,
+                message,
+                createdAt,
+                readAt: null
+            });
+            batch.set(sentRef, {
+                letterId,
+                senderUid,
+                recipientUid: selectedRecipient.uid,
+                recipientName: selectedRecipient.fullName,
+                senderName,
+                isAnonymous,
+                title,
+                message,
+                createdAt
+            });
+        } else {
+            // Production mail keeps the existing strict sender/recipient ownership rules.
+            batch.set(receivedRef, {
+                senderName,
+                isAnonymous,
+                title,
+                message,
+                createdAt: serverTimestamp(),
+                readAt: null
+            });
+            batch.set(sentRef, {
+                letterId,
+                recipientUid: selectedRecipient.uid,
+                recipientName: selectedRecipient.fullName,
+                senderName,
+                isAnonymous,
+                title,
+                message,
+                createdAt: serverTimestamp()
+            });
+        }
 
+        await batch.commit();
         clearPrivateLetterComposer();
-        showToast("Your private letter has been delivered.");
+        showToast(testingMode
+            ? "Test message saved in the sandbox."
+            : "Your private letter has been delivered.");
         switchLettersView("sent");
     } catch (error) {
         console.error("Could not send a private STELLARS letter:", error);
@@ -905,7 +1020,12 @@ async function submitLetter(event) {
 
 elements.openButton.addEventListener("click", openComposer);
 elements.signInButton.addEventListener("click", () => {
-    window.location.assign("letters.html?login=1");
+    const testingTargetUid = new URLSearchParams(window.location.search).get("testingUid");
+    window.location.assign(
+        testingTargetUid
+            ? "index.html?login=1&return=superadmin-testing.html"
+            : "letters.html?login=1"
+    );
 });
 elements.form.addEventListener("submit", submitLetter);
 elements.viewTabs.forEach(button => {
@@ -933,6 +1053,11 @@ elements.dialog.addEventListener("click", event => {
 onAuthStateChanged(auth, async user => {
     currentUser = user;
     currentProfile = null;
+    testingMode = false;
+    testingAccountUid = null;
+    testingBanner?.remove();
+    testingBanner = null;
+    document.body.classList.remove("is-letter-testing");
     myLetter = null;
     memberDirectory = null;
     selectedRecipient = null;
@@ -951,6 +1076,11 @@ onAuthStateChanged(auth, async user => {
 
     if (!user) {
         renderSignedOutState();
+        const testingTargetUid = new URLSearchParams(window.location.search).get("testingUid");
+        if (testingTargetUid) {
+            elements.status.textContent = "Sign in as an active Super Admin to open message testing.";
+            elements.signInButton.hidden = false;
+        }
         return;
     }
 
@@ -972,6 +1102,48 @@ onAuthStateChanged(auth, async user => {
                 "bx-lock-alt"
             );
             updateComposerState();
+            return;
+        }
+
+        const testingTargetUid = new URLSearchParams(window.location.search).get("testingUid");
+        if (testingTargetUid) {
+            const ownRole = String(profile.role || "").trim().toLowerCase();
+            if (!["superadmin", "super_admin"].includes(ownRole)) {
+                currentProfile = null;
+                showFeedState(
+                    "Super Admin access required.",
+                    "Only an active STELLARS Super Admin can open the private-message testing sandbox.",
+                    "bx-lock-alt"
+                );
+                elements.status.textContent = "Testing access denied.";
+                elements.count.textContent = "SUPERADMIN ONLY";
+                elements.signInButton.hidden = true;
+                return;
+            }
+
+            const targetSnapshot = await getDoc(doc(db, "users", testingTargetUid));
+            if (!targetSnapshot.exists()) {
+                currentProfile = null;
+                showFeedState("Student account not found.", "Return to the account picker and select an active student.");
+                elements.status.textContent = "The selected account is unavailable.";
+                return;
+            }
+
+            const targetProfile = targetSnapshot.data() || {};
+            if (targetProfile.isActive !== true ||
+                String(targetProfile.role || "").trim().toLowerCase() !== "student") {
+                currentProfile = null;
+                showFeedState("Active student account required.", "Message testing is available only for existing active student accounts.");
+                elements.status.textContent = "The selected account is not an active student.";
+                return;
+            }
+
+            testingMode = true;
+            testingAccountUid = testingTargetUid;
+            currentProfile = targetProfile;
+            canReviewSafety = false;
+            mountTestingBanner(targetProfile);
+            switchLettersView("inbox");
             return;
         }
 

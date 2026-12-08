@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17152D">
+  <meta name="description" content="STELLARS Superadmin Message Testing">
+  <title>STELLARS — Message Testing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Ubuntu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="superadmin-testing.css?v=superadmin-testing-v1">
+  <link rel="stylesheet" href="account.css?v=activation-v1-20261125">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="playful-theme.css?v=simple-motion-20261125">
+  <link rel="stylesheet" href="navbar-unification.css?v=full-width-v1-20261126">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body class="superadmin-testing-page">
+  <header class="testing-header">
+    <a class="testing-logo" href="index.html">STELLARS<span>✦</span></a>
+    <div class="testing-header-actions">
+      <span class="testing-role"><i class="bx bx-shield-quarter"></i> SUPERADMIN ONLY</span>
+      <a href="index.html" class="testing-home-link"><i class="bx bx-home"></i> Home</a>
+    </div>
+  </header>
+
+  <main class="testing-main">
+    <section class="testing-intro">
+      <p class="testing-eyebrow">STELLARS · CONTROL ROOM</p>
+      <h1>Message <span>Testing</span></h1>
+      <p class="testing-description">Pilih akun mahasiswa aktif untuk mencoba Write privately, Received, dan Sent menggunakan sandbox. Akun asli tetap utuh dan tidak perlu login ulang.</p>
+    </section>
+
+    <section class="testing-panel" aria-labelledby="testingPanelTitle">
+      <div class="testing-panel-heading">
+        <div>
+          <p class="testing-kicker">ACTIVE ACCOUNTS</p>
+          <h2 id="testingPanelTitle">Choose a student account</h2>
+        </div>
+        <div class="testing-count">
+          <strong id="activeStudentCount">—</strong>
+          <span>active students</span>
+        </div>
+      </div>
+
+      <div class="testing-search-wrap">
+        <i class="bx bx-search" aria-hidden="true"></i>
+        <input id="studentSearch" type="search" placeholder="Cari nama mahasiswa atau NIM..." autocomplete="off" disabled>
+      </div>
+
+      <p id="testingStatus" class="testing-status" role="status" aria-live="polite">Memeriksa akses superadmin…</p>
+      <button id="retryDirectory" class="testing-retry" type="button" hidden>Try again</button>
+      <div id="studentDirectory" class="testing-directory" aria-live="polite"></div>
+
+      <div class="testing-notice">
+        <i class="bx bx-info-circle" aria-hidden="true"></i>
+        <p><strong>Message testing:</strong> pesan uji disimpan di sandbox terpisah. Pesan tidak masuk ke inbox asli mahasiswa dan pesan pribadi produksi tidak dibuka.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="testing-footer">STELLARS BP11 · Together We Shine Beyond The Limits.</footer>
+
+  <script type="module" src="superadmin-testing.js?v=message-testing-v1"></script>
+</body>
+</html>
