@@ -13,6 +13,14 @@ export function showEilienOpening() {
   },{once:true});
   openLetterButton.addEventListener("click",()=>{
     openLetterButton.disabled=true;
-    window.setTimeout(()=>window.location.assign("eilien-dec13.html"),420);
+    window.setTimeout(() => {
+      // Local testing should reveal the full page immediately; the public site
+      // keeps the scheduled Dec 13 reveal and countdown.
+      const isLocalPreview = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+      const destination = isLocalPreview
+        ? "eilien-dec13.html?preview=1"
+        : "eilien-dec13.html";
+      window.location.assign(destination);
+    }, 420);
   },{once:true});
 }
