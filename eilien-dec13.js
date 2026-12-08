@@ -5,9 +5,11 @@
   const surpriseView = document.getElementById("surpriseView");
   const openNoteButton = document.getElementById("openNoteButton");
 
-  // 13 December 2026, 00:00 in Asia/Jakarta (UTC+7).
-  const revealAt = Date.UTC(2026, 11, 12, 17, 0, 0);
-  const previewMode = new URLSearchParams(window.location.search).get("preview") === "1";
+  // 13 December 2026, 12:00 in Asia/Jakarta (UTC+7).
+  const revealAt = Date.UTC(2026, 11, 13, 5, 0, 0);
+  const previewRequested = new URLSearchParams(window.location.search).get("preview") === "1";
+  const isLocalHost = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+  const previewMode = previewRequested && isLocalHost;
 
   const clock = {
     days: document.getElementById("days"),
