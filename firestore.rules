@@ -567,6 +567,133 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Super Admin-only, isolated mailbox data for testing private Messages.
+    // These documents never overlap with real privateMailboxes.
+    function activeTestingStudent(studentUid) {
+      let studentPath = /databases/$(database)/documents/users/$(studentUid);
+      return exists(studentPath) &&
+        get(studentPath).data.isActive == true &&
+        get(studentPath).data.role == 'student';
+    }
+
+    function letterTestingSentPath(adminUid, senderUid, letterId) {
+      return /databases/$(database)/documents/letterTestingMailboxes/$(adminUid)/accounts/$(senderUid)/sent/$(letterId);
+    }
+
+    function letterTestingReceivedPath(adminUid, recipientUid, letterId) {
+      return /databases/$(database)/documents/letterTestingMailboxes/$(adminUid)/accounts/$(recipientUid)/received/$(letterId);
+    }
+
+    function validLetterTestingSent(adminUid, senderUid, letterId) {
+      let data = request.resource.data;
+      let senderProfilePath = /databases/$(database)/documents/users/$(senderUid);
+      let recipientProfilePath = /databases/$(database)/documents/users/$(data.recipientUid);
+      let receivedPath = letterTestingReceivedPath(adminUid, data.recipientUid, letterId);
+      return adminUid == request.auth.uid &&
+        data.keys().hasAll([
+          'letterId', 'senderUid', 'recipientUid', 'recipientName',
+          'senderName', 'isAnonymous', 'title', 'message', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'letterId', 'senderUid', 'recipientUid', 'recipientName',
+          'senderName', 'isAnonymous', 'title', 'message', 'createdAt'
+        ]) &&
+        data.letterId == letterId &&
+        data.senderUid == senderUid &&
+        activeTestingStudent(senderUid) &&
+        data.recipientUid is string &&
+        data.recipientUid != senderUid &&
+        activeTestingStudent(data.recipientUid) &&
+        data.recipientName == get(recipientProfilePath).data.fullName &&
+        data.senderName is string &&
+        data.senderName.size() > 0 &&
+        data.senderName.size() <= 100 &&
+        data.isAnonymous is bool &&
+        (data.isAnonymous
+          ? data.senderName == 'Anonymous Star'
+          : data.senderName == get(senderProfilePath).data.fullName) &&
+        data.title is string &&
+        data.title.size() <= 90 &&
+        data.message is string &&
+        data.message.size() > 0 &&
+        data.message.size() <= 2200 &&
+        data.createdAt is timestamp &&
+        existsAfter(receivedPath) &&
+        getAfter(receivedPath).data.senderTestUid == senderUid &&
+        getAfter(receivedPath).data.senderName == data.senderName &&
+        getAfter(receivedPath).data.isAnonymous == data.isAnonymous &&
+        getAfter(receivedPath).data.title == data.title &&
+        getAfter(receivedPath).data.message == data.message &&
+        getAfter(receivedPath).data.createdAt == data.createdAt;
+    }
+
+    function validLetterTestingReceived(adminUid, recipientUid, letterId) {
+      let data = request.resource.data;
+      let sentPath = letterTestingSentPath(adminUid, data.senderTestUid, letterId);
+      return adminUid == request.auth.uid &&
+        activeTestingStudent(recipientUid) &&
+        data.keys().hasAll([
+          'senderTestUid', 'senderName', 'isAnonymous',
+          'title', 'message', 'createdAt', 'readAt'
+        ]) &&
+        data.keys().hasOnly([
+          'senderTestUid', 'senderName', 'isAnonymous',
+          'title', 'message', 'createdAt', 'readAt'
+        ]) &&
+        data.senderTestUid is string &&
+        data.senderTestUid != recipientUid &&
+        activeTestingStudent(data.senderTestUid) &&
+        data.senderName is string &&
+        data.senderName.size() > 0 &&
+        data.senderName.size() <= 100 &&
+        data.isAnonymous is bool &&
+        (data.isAnonymous
+          ? data.senderName == 'Anonymous Star'
+          : data.senderName == get(/databases/$(database)/documents/users/$(data.senderTestUid)).data.fullName) &&
+        data.title is string &&
+        data.title.size() <= 90 &&
+        data.message is string &&
+        data.message.size() > 0 &&
+        data.message.size() <= 2200 &&
+        data.createdAt is timestamp &&
+        data.readAt == null &&
+        existsAfter(sentPath) &&
+        getAfter(sentPath).data.senderUid == data.senderTestUid &&
+        getAfter(sentPath).data.recipientUid == recipientUid &&
+        getAfter(sentPath).data.senderName == data.senderName &&
+        getAfter(sentPath).data.isAnonymous == data.isAnonymous &&
+        getAfter(sentPath).data.title == data.title &&
+        getAfter(sentPath).data.message == data.message &&
+        getAfter(sentPath).data.createdAt == data.createdAt;
+    }
+
+    match /letterTestingMailboxes/{adminUid}/accounts/{accountUid}/{folder}/{letterId} {
+      // Test data is private to the Super Admin who created the testing session.
+      allow get, list: if isSuperAdmin() &&
+        request.auth.uid == adminUid &&
+        activeTestingStudent(accountUid) &&
+        folder in ['received', 'sent'] &&
+        request.query.limit <= 100;
+
+      // Sender and recipient test copies are created together in one batch.
+      allow create: if isSuperAdmin() &&
+        request.auth.uid == adminUid &&
+        (
+          (folder == 'sent' && validLetterTestingSent(adminUid, accountUid, letterId)) ||
+          (folder == 'received' && validLetterTestingReceived(adminUid, accountUid, letterId))
+        );
+
+      // Only the selected recipient's sandbox inbox can mark a test message read.
+      allow update: if isSuperAdmin() &&
+        request.auth.uid == adminUid &&
+        activeTestingStudent(accountUid) &&
+        folder == 'received' &&
+        resource.data.readAt == null &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt']) &&
+        request.resource.data.readAt is timestamp;
+      allow delete: if false;
+    }
+
 // Library media metadata. Legacy entries without visibility remain member-only.
     function validMemoryCreate() {
       let data = request.resource.data;
