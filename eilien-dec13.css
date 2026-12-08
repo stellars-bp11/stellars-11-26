@@ -1163,3 +1163,83 @@ body.letter-modal-open { overflow:hidden; }
   .full-letter-paper-inner { min-height: 780px; padding: 38px 24px 36px; }
   .letter-finish-button { margin-top: 28px; }
 }
+
+/* Scrapbook quotes — quiet notes between the memories and the final message. */
+.scrapbook-quote {
+  color: #806b60;
+  text-align: center;
+}
+.scrapbook-quote-label {
+  margin: 0;
+  color: #aa8582;
+  font: 700 9px/1.4 'DM Sans',sans-serif;
+  letter-spacing: .2em;
+}
+.scrapbook-quote blockquote {
+  max-width: 38ch;
+  margin: 9px auto 0;
+  color: #765b54;
+  font: italic 500 clamp(18px,2.6vw,23px)/1.45 'Playfair Display',Georgia,serif;
+}
+.scrapbook-quote-memory {
+  width: min(100%, 560px);
+  margin: -2px auto 25px;
+  padding: 17px 20px 18px;
+  border-top: 1px dashed #d8c9b9;
+  border-bottom: 1px dashed #d8c9b9;
+}
+.scrapbook-quote-memory blockquote {
+  color: #8c786b;
+  font-size: clamp(17px,2.3vw,20px);
+}
+.scrapbook-quote-featured {
+  position: relative;
+  width: min(100%, 650px);
+  margin: 22px auto 25px;
+  padding: clamp(24px,4vw,34px) clamp(20px,5vw,44px);
+  border: 1px solid rgba(220,202,187,.9);
+  border-radius: 17px;
+  background: linear-gradient(145deg,rgba(255,253,248,.96),rgba(246,237,228,.92));
+  box-shadow: 0 13px 30px rgba(103,83,62,.08);
+  animation: scrapbookQuoteIn .85s cubic-bezier(.2,.8,.2,1) both;
+}
+.scrapbook-quote-featured::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: calc(50% - 35px);
+  width: 70px;
+  height: 17px;
+  border: 1px solid rgba(202,177,151,.12);
+  background: rgba(218,195,166,.48);
+  transform: rotate(-2deg);
+}
+.scrapbook-quote-featured blockquote {
+  max-width: 34ch;
+  margin-top: 12px;
+  color: #75565a;
+  font-size: clamp(22px,3.8vw,31px);
+  line-height: 1.4;
+}
+.mascot-closing-quote {
+  max-width: 34ch;
+  margin: 20px auto 0 !important;
+  padding-top: 15px;
+  border-top: 1px dashed #d9c7ba;
+  color: #a06f7b;
+  text-align: center;
+  font: italic 15px/1.55 'Playfair Display',Georgia,serif;
+}
+@keyframes scrapbookQuoteIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media(max-width:620px) {
+  .scrapbook-quote-memory { margin-bottom: 21px; padding: 14px 10px 15px; }
+  .scrapbook-quote-featured { margin: 20px auto 22px; padding: 25px 17px 23px; }
+  .scrapbook-quote-featured blockquote { font-size: clamp(21px,6vw,26px); }
+  .mascot-closing-quote { font-size: 14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scrapbook-quote-featured { animation: none; }
+}
