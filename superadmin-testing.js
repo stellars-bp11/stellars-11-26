@@ -101,8 +101,8 @@ async function loadStudentDirectory(user) {
     login.href = "index.html?login=1&return=superadmin-testing.html";
     login.className = "testing-student-action";
     login.textContent = "Sign in";
-    directoryElement.append(login);
     renderDirectory();
+    directoryElement.append(login);
     return;
   }
 
