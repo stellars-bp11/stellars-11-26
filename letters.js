@@ -361,11 +361,26 @@ async function loadMemberDirectory() {
         limit(100)
     );
     const snapshot = await getDocs(directoryQuery);
-    memberDirectory = snapshot.docs.map(item => ({
+    const roster = snapshot.docs.map(item => ({
         nim: item.id,
         uid: item.data().uid,
         fullName: item.data().fullName
     })).filter(member => member.uid && member.fullName && member.nim);
+
+    if (testingMode) {
+        const verifiedMembers = await Promise.all(roster.map(async member => {
+            const profileSnapshot = await getDoc(doc(db, "users", member.uid));
+            if (!profileSnapshot.exists()) return null;
+            const profile = profileSnapshot.data() || {};
+            if (profile.isActive !== true || String(profile.role || "").trim().toLowerCase() !== "student") {
+                return null;
+            }
+            return { ...member, fullName: String(profile.fullName || member.fullName) };
+        }));
+        memberDirectory = verifiedMembers.filter(Boolean);
+    } else {
+        memberDirectory = roster;
+    }
     return memberDirectory;
 }
 
@@ -696,10 +711,9 @@ async function submitPrivateLetter(event) {
         const senderName = isAnonymous
             ? "Anonymous Star"
             : String(currentProfile.fullName || currentUser.displayName || "A STELLARS Star").trim().slice(0, 100);
-        const letterId = doc(collection(
-            db,
-            testingMode ? "letterTestingMailboxes" : "privateMailboxes"
-        )).id;
+        const letterId = testingMode
+            ? doc(testingMailboxCollection(senderUid, "sent")).id
+            : doc(collection(db, "privateMailboxes")).id;
         const receivedRef = testingMode
             ? testingMailboxDocument(selectedRecipient.uid, "received", letterId)
             : doc(db, "privateMailboxes", selectedRecipient.uid, "received", letterId);
