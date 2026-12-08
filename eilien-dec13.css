@@ -1097,3 +1097,69 @@ body.letter-modal-open { overflow:hidden; }
 @media(prefers-reduced-motion:reduce) {
   .final-mascot-step { animation:none; }
 }
+
+
+/* Read-through interaction: instruction above the physical paper, continue at its bottom. */
+.letter-modal-dialog {
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 11px;
+  padding: 62px 0 12px;
+  overflow: hidden;
+}
+.letter-read-guide {
+  width: min(100%, 780px);
+  margin: 0;
+  padding: 0 54px;
+  color: rgba(255,253,247,.96);
+  font: 500 13px/1.5 'DM Sans',sans-serif;
+  letter-spacing: .025em;
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(35,27,24,.25);
+}
+.full-letter-paper {
+  width: min(100%, 780px);
+  height: min(76svh, 760px);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d7bcb0 #f6eee5;
+}
+.full-letter-paper-inner {
+  min-height: 800px;
+  padding-bottom: 44px;
+}
+.letter-finish-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 34px auto 3px;
+  padding: 11px 19px;
+  border: 1px solid #dfc9bd;
+  border-radius: 999px;
+  color: #80665c;
+  background: rgba(249,239,229,.9);
+  box-shadow: 0 6px 16px rgba(113,84,68,.08);
+  font: 700 10px 'DM Sans',sans-serif;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: transform .2s ease,background .2s ease;
+}
+.letter-finish-button:hover { transform: translateY(-2px); background:#f5e7de; }
+.letter-finish-button span { color:#ad8187; font-size:15px; }
+.mascot-final-thanks {
+  margin-top: 7px !important;
+  color: #9a6877;
+  font-size: 1.2em;
+  font-weight: 700;
+  text-align: center;
+}
+@media(max-width:620px) {
+  .letter-modal { padding: 12px; }
+  .letter-modal-dialog { padding: 60px 0 8px; gap: 9px; }
+  .letter-read-guide { padding: 0 12px; font-size: 11px; }
+  .full-letter-paper { height: min(72svh, 620px); max-height:100%; }
+  .full-letter-paper-inner { min-height: 780px; padding: 38px 24px 36px; }
+  .letter-finish-button { margin-top: 28px; }
+}
