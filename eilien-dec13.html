@@ -8,6 +8,7 @@
   <title>For Eilien ✿</title>
   <link rel="stylesheet" href="eilien-dec13.css">
   <script src="eilien-dec13.js" defer></script>
+  <script src="eilien-gallery.js" defer></script>
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -109,39 +110,10 @@
           <h2 id="memoryTitle">Little moments</h2>
           <p>Some lovely memories deserve their own little frame.</p>
         </div>
-        <div class="memory-grid">
-          <figure class="memory-card memory-card-landscape" data-photo-slot="1">
-            <div class="memory-photo-frame memory-photo-frame-landscape">
-              <img class="memory-photo" src="assets/eilien/WhatsApp Image 2026-12-08 at 14.53.49 (1).jpeg" alt="A quiet classroom moment together" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>01</span> a quiet classroom moment</figcaption>
-          </figure>
-          <figure class="memory-card memory-card-offset memory-card-landscape" data-photo-slot="2">
-            <div class="memory-photo-frame memory-photo-frame-landscape">
-              <img class="memory-photo" src="assets/eilien/WhatsApp Image 2026-12-08 at 14.53.49.jpeg" alt="Friends gathered around a table" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>02</span> friends & little moments</figcaption>
-          </figure>
-          <figure class="memory-card memory-card-portrait" data-photo-slot="3">
-            <div class="memory-photo-frame memory-photo-frame-portrait">
-              <img class="memory-photo" src="assets/eilien/WhatsApp Image 2026-12-08 at 14.53.48 (1).jpeg" alt="A cheerful holiday gift display" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>03</span> a little Christmas cheer</figcaption>
-          </figure>
-          <figure class="memory-card memory-card-offset memory-card-portrait" data-photo-slot="4">
-            <div class="memory-photo-frame memory-photo-frame-portrait">
-              <img class="memory-photo" src="assets/eilien/WhatsApp Image 2026-12-08 at 14.53.48.jpeg" alt="A festive holiday portrait" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>04</span> a little holiday portrait</figcaption>
-          </figure>
-          <figure class="memory-card memory-card-landscape" data-photo-slot="5">
-            <div class="memory-photo-frame memory-photo-frame-landscape">
-              <img class="memory-photo" src="assets/eilien/WhatsApp Image 2026-12-08 at 14.53.47.jpeg" alt="A group Christmas memory together" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>05</span> a Christmas memory together</figcaption>
-          </figure>
+        <div class="memory-grid" id="memoryGallery" aria-live="polite">
+          <p class="memory-loading">Gathering little moments…</p>
         </div>
-        <p class="memory-footnote">five little memories, saved in one place</p>
+        <p class="memory-footnote" id="memoryFootnote">a growing collection of little memories</p>
       </section>
 
       <section class="wish-section" aria-label="A few little wishes">
