@@ -18,6 +18,9 @@
   const modal = document.getElementById("letterModal");
   const dialog = modal?.querySelector(".letter-modal-dialog");
   const closeButton = document.getElementById("closeFullLetterButton");
+  const finalMascotStep = document.getElementById("finalMascotStep");
+  const finalReturnButton = document.getElementById("finalReturnButton");
+  let finalStageShown = false;
   let giftOpened = false;
 
   function openGift() {
@@ -86,13 +89,32 @@
     document.body.classList.remove("letter-modal-open");
     window.setTimeout(() => {
       modal.hidden = true;
-      openLetterButton?.focus();
+      if (finalMascotStep && !finalStageShown) {
+        finalStageShown = true;
+        finalMascotStep.hidden = false;
+        window.setTimeout(() => {
+          finalMascotStep.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            block: "center"
+          });
+          finalReturnButton?.focus({ preventScroll: true });
+        }, 80);
+      } else {
+        openLetterButton?.focus();
+      }
     }, 380);
   }
 
   openLetterButton?.addEventListener("click", openLetter);
   closeButton?.addEventListener("click", closeLetter);
   modal?.querySelector("[data-close-letter]")?.addEventListener("click", closeLetter);
+  finalReturnButton?.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  });
+
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && modal && !modal.hidden) closeLetter();
   });
