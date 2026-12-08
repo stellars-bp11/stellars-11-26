@@ -1,0 +1,70 @@
+(() => {
+  "use strict";
+
+  const countdownView = document.getElementById("countdownView");
+  const surpriseView = document.getElementById("surpriseView");
+  const openNoteButton = document.getElementById("openNoteButton");
+
+  // 13 December 2026, 00:00 in Asia/Jakarta (UTC+7).
+  const revealAt = Date.UTC(2026, 11, 12, 17, 0, 0);
+  const previewMode = new URLSearchParams(window.location.search).get("preview") === "1";
+
+  const clock = {
+    days: document.getElementById("days"),
+    hours: document.getElementById("hours"),
+    minutes: document.getElementById("minutes"),
+    seconds: document.getElementById("seconds")
+  };
+
+  let timerId = null;
+
+  function revealPage() {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+    countdownView.hidden = true;
+    surpriseView.hidden = false;
+    document.title = "For Eilien ✿";
+  }
+
+  function pad(value) {
+    return String(value).padStart(2, "0");
+  }
+
+  function updateCountdown() {
+    const remainingMs = revealAt - Date.now();
+    if (remainingMs <= 0) {
+      revealPage();
+      return;
+    }
+
+    const remainingSeconds = Math.floor(remainingMs / 1000);
+    const days = Math.floor(remainingSeconds / 86400);
+    const hours = Math.floor((remainingSeconds % 86400) / 3600);
+    const minutes = Math.floor((remainingSeconds % 3600) / 60);
+    const seconds = remainingSeconds % 60;
+
+    clock.days.textContent = pad(days);
+    clock.hours.textContent = pad(hours);
+    clock.minutes.textContent = pad(minutes);
+    clock.seconds.textContent = pad(seconds);
+  }
+
+  if (previewMode || Date.now() >= revealAt) {
+    revealPage();
+  } else {
+    countdownView.hidden = false;
+    surpriseView.hidden = true;
+    updateCountdown();
+    timerId = window.setInterval(updateCountdown, 1000);
+  }
+
+  openNoteButton?.addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("little-note")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "center"
+    });
+  });
+})();
