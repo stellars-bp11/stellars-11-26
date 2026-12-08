@@ -143,73 +143,110 @@
         </div>
 
         <div class="birthday-flow" id="birthdayFlow">
-          <div class="flow-step gift-step" id="giftStep">
-            <div class="gift-stage">
-              <button class="gift-box-button" id="giftOpenButton" type="button"
-                      aria-label="Buka kotak hadiah" aria-expanded="false" aria-controls="giftReveal">
-                <span class="gift-box-lid">
-                  <span class="gift-bow"></span>
-                </span>
-                <span class="gift-box-body">
-                  <span class="gift-ribbon-vertical"></span>
-                  <span class="gift-ribbon-horizontal"></span>
-                </span>
-                <span class="gift-box-shadow"></span>
-              </button>
+          <section class="gift-check-step" id="giftCheckStep" aria-labelledby="giftCheckTitle">
+            <p class="flow-kicker">01 · QUICK CHECK</p>
+            <h3 class="letter-step-title" id="giftCheckTitle">Eitsss, tunggu dulu!</h3>
+            <p class="flow-instruction">Sebelum mulai, coba pegang dulu semua hadiah fisiknya, ya. Udah di tangan semua belum nih?</p>
+            <div class="gift-check-actions">
+              <button class="flow-button flow-button-primary" id="giftHeldYesButton" type="button">UDAH DONG! <span>✦</span></button>
+              <button class="flow-button flow-button-secondary" id="giftHeldNoButton" type="button">BENTAR, SABAR 😭</button>
             </div>
-            <p class="flow-kicker">01 · OPEN YOUR GIFT</p>
-            <p class="flow-instruction" id="giftHint" aria-live="polite">Buka hadiahnya dulu!</p>
-            <button class="flow-button" id="giftOpenTextButton" type="button">Open your gift <span>✦</span></button>
-          </div>
+            <p class="gift-feedback" id="giftCheckFeedback" role="status" aria-live="polite"></p>
+          </section>
 
-          <div class="gift-reveal" id="giftReveal" hidden>
-            <div class="gift-art-frame">
-              <p class="gift-art-label">02 · YOUR LITTLE GIFT</p>
-              <div class="gift-art-placeholder" role="img" aria-label="Ilustrasi tote bag pink dan boneka gantungan tas putih abu-abu dengan kacamata dan syal hitam putih">
-                <div class="gift-item gift-bag" aria-hidden="true">
-                  <span class="gift-tote-handle gift-tote-handle-left"></span>
-                  <span class="gift-tote-handle gift-tote-handle-right"></span>
-                  <span class="gift-bag-front-seam"></span>
-                  <span class="gift-bag-tag">for you</span>
-                </div>
-                <div class="gift-item gift-plush" aria-hidden="true">
-                  <span class="plush-keyring"><i></i></span>
-                  <span class="plush-ear plush-ear-left"></span><span class="plush-ear plush-ear-right"></span>
-                  <span class="plush-face"><i></i><i></i><b></b></span>
-                  <span class="plush-glasses"></span>
-                  <span class="plush-body"></span>
-                  <span class="plush-scarf"></span>
-                </div>
+          <section class="gift-game" id="giftGame" aria-labelledby="collectionTitle" hidden>
+            <div class="collection-heading">
+              <p class="flow-kicker">02 · YOUR LITTLE COLLECTION</p>
+              <h3 class="letter-step-title" id="collectionTitle">Ayo kumpulin semuanya!</h3>
+              <p class="flow-instruction">WUIHHH, siap! Tapi kok dikunci semua?! Selesaikan misi kecilnya dulu, ya 😭</p>
+              <div class="collection-progress" aria-live="polite">
+                <span class="collection-progress-count" id="collectionProgressCount">0 / 3 COLLECTED</span>
+                <span class="collection-progress-track"><span id="collectionProgressFill"></span></span>
               </div>
-              <p class="gift-art-caption">Sebuah tote bag yang kamu inginkan, plus teman kecil yang bisa menemani ke mana pun — gantungan boneka untuk tasmu.</p>
             </div>
-            <p class="flow-instruction gift-reveal-copy">Satu tas yang kamu inginkan, dan satu teman kecil yang bisa ikut menemanimu. Semoga suka, ya!</p>
-            <button class="flow-button" id="continueToLetterButton" type="button">Waitt, ada sesuatu lagi <span>→</span></button>
-          </div>
 
-          <div class="letter-step" id="letterStep" hidden>
-            <p class="flow-kicker">03 · WAIT, THERE'S A LETTER</p>
-            <h3 class="letter-step-title">Waitt, ada surat!</h3>
-            <p class="flow-instruction" id="holdLetterHint">Pegang suratnya dulu, ada sesuatu yang mau kusampaikan.</p>
-            <div class="letter-arrangement" id="letterArrangement">
-              <button class="letter-envelope" id="holdLetterButton" type="button"
-                      aria-label="Pegang surat yang ada di depanmu">
-                <span class="letter-envelope-paper"></span>
-                <span class="letter-envelope-flap"></span>
-                <span class="letter-envelope-seal">✿</span>
-                <span class="letter-envelope-sprig"><i></i><i></i><i></i><b></b></span>
-              </button>
-              <span class="letter-hand" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div class="gift-collection-grid" id="giftCollectionGrid">
+              <article class="gift-collection-card is-locked" id="bagCollectionCard" aria-label="Tas pink, masih terkunci">
+                <div class="gift-collection-image">
+                  <img src="assets/eilien/gift-pink-bag.jpeg" alt="Tas tote berwarna pink" loading="eager" decoding="async">
+                  <span class="gift-lock-overlay" aria-hidden="true"><span>🔒</span><small>LOCKED</small></span>
+                </div>
+                <div class="gift-collection-copy">
+                  <p class="gift-collection-kicker">GIFT 01</p>
+                  <h4>The Pink Bag</h4>
+                  <span class="gift-collection-status" id="bagCollectionStatus">WAITING TO BE UNLOCKED</span>
+                </div>
+              </article>
+
+              <article class="gift-collection-card is-locked" id="plushCollectionCard" aria-label="Boneka gantungan, masih terkunci">
+                <div class="gift-collection-image">
+                  <img src="assets/eilien/gift-plush-keychain.jpeg" alt="Boneka gantungan putih dengan aksen hitam, kacamata, dan syal" loading="eager" decoding="async">
+                  <span class="gift-lock-overlay" aria-hidden="true"><span>🔒</span><small>LOCKED</small></span>
+                </div>
+                <div class="gift-collection-copy">
+                  <p class="gift-collection-kicker">GIFT 02</p>
+                  <h4>Little Companion</h4>
+                  <span class="gift-collection-status" id="plushCollectionStatus">WAITING TO BE UNLOCKED</span>
+                </div>
+              </article>
+
+              <article class="gift-collection-card is-locked" id="letterCollectionCard" aria-label="Surat kecil, masih terkunci">
+                <div class="gift-collection-image">
+                  <img src="assets/eilien/gift-letter.jpeg" alt="Kartu kecil dengan bunga kering bertuliskan Especially For You" loading="eager" decoding="async">
+                  <span class="gift-lock-overlay" aria-hidden="true"><span>🔒</span><small>LOCKED</small></span>
+                </div>
+                <div class="gift-collection-copy">
+                  <p class="gift-collection-kicker">GIFT 03</p>
+                  <h4>A Little Letter</h4>
+                  <span class="gift-collection-status" id="letterCollectionStatus">WAITING TO BE UNLOCKED</span>
+                </div>
+              </article>
             </div>
-            <p class="letter-pickup-caption">tap the letter to pick it up</p>
-            <div class="letter-held-step" id="letterHeldStep" hidden>
-              <p class="flow-kicker">04 · NOW, OPEN IT</p>
-              <h3 class="letter-step-title">Suratnya sudah di tanganmu.</h3>
-              <p class="flow-instruction">Dibuka dong surat yang ada di tanganmu. Baca dulu surat fisiknya, baru scroll ke bawah... okeyyyy.</p>
-              <button class="flow-button" id="openFullLetterButton" type="button">Buka suratnya <span>✉</span></button>
-            </div>
-          </div>
+
+            <section class="gift-quiz-panel" id="bagQuiz" aria-labelledby="bagQuizTitle">
+              <p class="flow-kicker">MISSION 01 · THE PINK BAG</p>
+              <h3 id="bagQuizTitle">Detektif Elin, warna apa tasnya?</h3>
+              <p class="flow-instruction">Coba perhatikan tas yang lagi kamu pegang. Warnanya apa hayo?</p>
+              <div class="gift-answer-options" role="group" aria-label="Pilih warna tas">
+                <button class="gift-answer-button" type="button" data-answer="pink">Pink 🎀</button>
+                <button class="gift-answer-button" type="button" data-answer="black">Hitam</button>
+                <button class="gift-answer-button" type="button" data-answer="purple">Ungu</button>
+              </div>
+              <p class="gift-quiz-feedback" id="bagQuizFeedback" role="status" aria-live="polite"></p>
+              <button class="flow-button gift-next-button" id="bagNextButton" type="button" hidden>Lanjut ke hadiah kedua <span>→</span></button>
+            </section>
+
+            <section class="gift-quiz-panel" id="plushQuiz" aria-labelledby="plushQuizTitle" hidden>
+              <p class="flow-kicker">MISSION 02 · LITTLE COMPANION</p>
+              <h3 id="plushQuizTitle">Sekarang giliran si kecil!</h3>
+              <p class="flow-instruction">Apa dua warna utama boneka gantung yang lagi kamu pegang?</p>
+              <div class="gift-answer-options gift-answer-options-stacked" role="group" aria-label="Pilih dua warna utama boneka">
+                <button class="gift-answer-button" type="button" data-answer="pink-white">Pink dan putih</button>
+                <button class="gift-answer-button" type="button" data-answer="black-white">Hitam dan putih</button>
+                <button class="gift-answer-button" type="button" data-answer="rainbow">Pelangi 🌈</button>
+              </div>
+              <p class="gift-quiz-feedback" id="plushQuizFeedback" role="status" aria-live="polite"></p>
+              <div class="gift-unlock-summary" id="giftUnlockSummary" hidden>
+                <p>Satu tas buat bawa barang, satu teman kecil buat nemenin perjalanan. WAH, paket komplit!</p>
+                <button class="flow-button" id="openLastGiftButton" type="button">Lihat hadiah terakhir <span>✉</span></button>
+              </div>
+            </section>
+
+            <section class="gift-quiz-panel gift-letter-unlock" id="letterUnlockStep" aria-labelledby="letterUnlockTitle" hidden>
+              <p class="flow-kicker">MISSION 03 · THE LAST ONE!</p>
+              <h3 id="letterUnlockTitle">LAHHH, masih ada satu lagi?!</h3>
+              <p class="flow-instruction">Ternyata bukan cuma barang yang bisa dikoleksi. Ada sedikit tulisan juga nih. Baca surat yang ada di layar dulu, ya!</p>
+              <button class="flow-button" id="openDigitalLetterButton" type="button">Buka suratnya dulu! <span>✉</span></button>
+            </section>
+          </section>
         </div>
+      </section>
+
+      <section class="physical-letter-step" id="physicalLetterStep" aria-labelledby="physicalLetterTitle" hidden>
+        <p class="flow-kicker">ONE LAST THING BEFORE YOU GO</p>
+        <h3 class="letter-step-title" id="physicalLetterTitle">YEAY, surat digitalnya selesai!</h3>
+        <p class="flow-instruction">Sekarang cari surat fisiknya dan baca juga, ya. Jangan cuma lihat bunganya doang 😭</p>
+        <button class="flow-button" id="physicalLetterDoneButton" type="button">UDAH DIBACA! LANJUTTT <span>→</span></button>
       </section>
 
       <div class="letter-modal" id="letterModal" hidden>
@@ -218,7 +255,7 @@
                  aria-labelledby="fullLetterTitle" tabindex="-1">
           <button class="letter-modal-close" id="closeFullLetterButton" type="button"
                   aria-label="Tutup surat">×</button>
-          <p class="letter-read-guide">Baca dulu surat fisiknya, baru scroll ke bawah... okeyyyy.</p>
+          <p class="letter-read-guide">Baca surat yang di layar dulu sampai selesai, ya. Kalau udah, pencet tombol di bawah! ✿</p>
           <article class="full-letter-paper">
             <div class="full-letter-paper-inner">
               <p class="full-letter-date">13 December 2026 · a little note for you</p>
@@ -232,7 +269,7 @@
               </div>
               <p class="full-letter-signoff">With warm wishes,<br><span>Jasper</span></p>
               <span class="full-letter-bottom-flower" aria-hidden="true">✿</span>
-              <button class="letter-finish-button" id="letterDoneButton" type="button">Okeyyyy, lanjut <span>↓</span></button>
+              <button class="letter-finish-button" id="letterDoneButton" type="button">UDAH DIBACA! SEKARANG SURAT FISIK TIME <span>↓</span></button>
             </div>
           </article>
         </section>
