@@ -1748,9 +1748,28 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
   animation: floaty 5.8s ease-in-out infinite; animation-delay: .6s;
 }
 .easter-egg-trigger {
-  display: block; padding: 0; border: 0; background: transparent; cursor: pointer;
-  appearance: none; -webkit-appearance: none; pointer-events: auto;
+  position: fixed;
+  z-index: 12003;
+  right: 21px;
+  bottom: 22px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: #a65b9e;
+  background: rgba(255,245,251,.55);
+  border-radius: 50%;
+  box-shadow: 0 3px 12px rgba(131,76,132,.08);
+  font: 700 17px/1 'DM Sans',sans-serif;
+  opacity: .58;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: auto;
 }
+.easter-egg-trigger:hover { opacity: 1; }
 .easter-egg-trigger:focus-visible { outline: 2px dashed #b85c9e; outline-offset: 7px; border-radius: 50%; }
 .easter-egg-trigger.is-hunting { animation: easterEggTwinkle .38s ease both; }
 @keyframes easterEggTwinkle {
