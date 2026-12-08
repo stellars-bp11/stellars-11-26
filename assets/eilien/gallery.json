@@ -65,14 +65,17 @@
   },
   {
     "file": "lin17.jpeg",
-    "alt": "Scrapbook memory 17"
+    "alt": "Scrapbook memory 17",
+    "orientation": "portrait"
   },
   {
     "file": "lin18.jpeg",
-    "alt": "Scrapbook memory 18"
+    "alt": "Scrapbook memory 18",
+    "orientation": "portrait"
   },
   {
     "file": "lin19.jpeg",
-    "alt": "Scrapbook memory 19"
+    "alt": "Scrapbook memory 19",
+    "orientation": "portrait"
   }
 ]
