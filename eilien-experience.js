@@ -58,24 +58,103 @@
     if (collectionProgressFill) {
       collectionProgressFill.style.width = (collectedCount / 3 * 100) + "%";
     }
+    if (collectionProgressCount) {
+      collectionProgressCount.classList.remove("is-count-pop");
+      void collectionProgressCount.offsetWidth;
+      collectionProgressCount.classList.add("is-count-pop");
+      window.setTimeout(() => collectionProgressCount.classList.remove("is-count-pop"), 520);
+    }
+  }
+
+  function burstParticles(target, amount = 18) {
+    if (reducedMotion || !target) return;
+    const rect = target.getBoundingClientRect();
+    const originX = rect.left + rect.width / 2;
+    const originY = rect.top + rect.height / 2;
+    const palette = ["#e66da9", "#b16bc0", "#f4a9c9", "#9b78c5", "#ffd4e7", "#ffffff"];
+
+    for (let i = 0; i < amount; i++) {
+      const particle = document.createElement("span");
+      const angle = Math.PI * 2 * i / amount + (Math.random() - .5) * .28;
+      const distance = 42 + Math.random() * 82;
+      particle.className = "celebration-particle";
+      particle.style.left = originX + "px";
+      particle.style.top = originY + "px";
+      particle.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+      particle.style.setProperty("--dy", Math.sin(angle) * distance - 18 + "px");
+      particle.style.setProperty("--spin", (Math.random() * 520 - 260) + "deg");
+      particle.style.setProperty("--confetti-color", palette[i % palette.length]);
+      particle.style.setProperty("--delay", Math.random() * 110 + "ms");
+      document.body.append(particle);
+      window.setTimeout(() => particle.remove(), 1250);
+    }
+  }
+
+  function addTapSparkles(control) {
+    if (reducedMotion || !control) return;
+    const rect = control.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    [["✦",-17,-12],["✧",17,-9],["✳",0,17]].forEach(([symbol, dx, dy], index) => {
+      const sparkle = document.createElement("span");
+      sparkle.className = "tap-sparkle";
+      sparkle.textContent = symbol;
+      sparkle.style.left = x + "px";
+      sparkle.style.top = y + "px";
+      sparkle.style.setProperty("--sparkle-x", dx + "px");
+      sparkle.style.setProperty("--sparkle-y", dy + "px");
+      sparkle.style.setProperty("--sparkle-delay", index * 35 + "ms");
+      document.body.append(sparkle);
+      window.setTimeout(() => sparkle.remove(), 780);
+    });
+  }
+
+  function wiggle(element) {
+    if (!element) return;
+    element.classList.remove("is-wiggle");
+    void element.offsetWidth;
+    element.classList.add("is-wiggle");
+    window.setTimeout(() => element.classList.remove("is-wiggle"), 520);
+  }
+
+  function showPanel(from, to) {
+    if (from) {
+      from.classList.add("is-leaving");
+      window.setTimeout(() => {
+        from.hidden = true;
+        from.classList.remove("is-leaving");
+      }, reducedMotion ? 0 : 190);
+    }
+    if (to) {
+      window.setTimeout(() => {
+        to.hidden = false;
+        to.classList.add("is-entering");
+        scrollToElement(to);
+        window.setTimeout(() => to.classList.remove("is-entering"), 760);
+      }, reducedMotion ? 0 : 150);
+    }
   }
 
   function collectGift(card, status, label) {
     if (!card || card.classList.contains("is-collected")) return;
     card.classList.remove("is-locked");
-    card.classList.add("is-unlocked", "is-collected");
+    card.classList.add("is-unlocked", "is-collected", "is-revealing");
     card.setAttribute("aria-label", label + ", berhasil dimasukkan ke koleksi");
     if (status) status.textContent = "ADDED TO YOUR COLLECTION ✓";
     collectedCount = Math.min(3, collectedCount + 1);
     updateProgress();
+    burstParticles(card, 22);
+    window.setTimeout(() => card.classList.remove("is-revealing"), 850);
   }
 
   function unlockGift(card, status, label) {
     if (!card) return;
     card.classList.remove("is-locked");
-    card.classList.add("is-unlocked");
+    card.classList.add("is-unlocked", "is-revealing");
     card.setAttribute("aria-label", label + ", sudah terbuka");
     if (status) status.textContent = "READY TO OPEN";
+    burstParticles(card, 14);
+    window.setTimeout(() => card.classList.remove("is-revealing"), 850);
   }
 
   function setFeedback(element, message, kind) {
@@ -93,16 +172,26 @@
   }
 
   giftHeldYesButton?.addEventListener("click", () => {
-    giftCheckStep.hidden = true;
-    giftGame.hidden = false;
-    scrollToElement(giftGame);
-    window.setTimeout(() => scrollToElement(bagQuiz), reducedMotion ? 0 : 180);
+    giftHeldYesButton.disabled = true;
+    giftCheckStep.classList.add("is-leaving");
+    burstParticles(giftHeldYesButton, 16);
+    window.setTimeout(() => {
+      giftCheckStep.hidden = true;
+      giftGame.hidden = false;
+      giftGame.classList.add("is-entering");
+      scrollToElement(giftGame);
+      window.setTimeout(() => {
+        giftGame.classList.remove("is-entering");
+        scrollToElement(bagQuiz);
+      }, reducedMotion ? 0 : 260);
+    }, reducedMotion ? 0 : 180);
   });
 
   giftHeldNoButton?.addEventListener("click", () => {
     if (giftCheckFeedback) {
       giftCheckFeedback.textContent = "Santaiii, aku tunggu di sini. Jangan sampai ada hadiah yang ketinggalan wkwkwk.";
     }
+    wiggle(giftHeldNoButton);
   });
 
   bagQuiz?.querySelectorAll(".gift-answer-button").forEach(button => {
@@ -113,16 +202,17 @@
         lockAnswerButtons(bagQuiz, button);
         collectGift(bagCollectionCard, bagCollectionStatus, "Tas pink");
         bagNextButton.hidden = false;
+        bagNextButton.classList.add("is-entering");
+        window.setTimeout(() => bagNextButton.classList.remove("is-entering"), 700);
       } else {
         setFeedback(bagQuizFeedback, "Eits, belum tepat! Coba lihat sekali lagi, Detektif Elin 😭", "error");
+        wiggle(button);
       }
     });
   });
 
   bagNextButton?.addEventListener("click", () => {
-    bagQuiz.hidden = true;
-    plushQuiz.hidden = false;
-    scrollToElement(plushQuiz);
+    showPanel(bagQuiz, plushQuiz);
   });
 
   plushQuiz?.querySelectorAll(".gift-answer-button").forEach(button => {
@@ -133,23 +223,25 @@
         lockAnswerButtons(plushQuiz, button);
         collectGift(plushCollectionCard, plushCollectionStatus, "Boneka gantung");
         giftUnlockSummary.hidden = false;
+        giftUnlockSummary.classList.add("is-entering");
+        window.setTimeout(() => giftUnlockSummary.classList.remove("is-entering"), 700);
       } else {
         setFeedback(plushQuizFeedback, "Hampirrr! Coba perhatikan lagi dua warna yang paling kelihatan di bonekanya 👀", "error");
+        wiggle(button);
       }
     });
   });
 
   openLastGiftButton?.addEventListener("click", () => {
-    giftUnlockSummary.hidden = true;
     unlockGift(letterCollectionCard, letterCollectionStatus, "Surat kecil");
-    letterUnlockStep.hidden = false;
-    scrollToElement(letterUnlockStep);
+    showPanel(plushQuiz, letterUnlockStep);
   });
 
   function openLetter() {
     if (!modal || digitalLetterFinished) return;
     modal.hidden = false;
     document.body.classList.add("letter-modal-open");
+    burstParticles(openDigitalLetterButton, 16);
     requestAnimationFrame(() => {
       modal.classList.add("is-open");
       closeButton?.focus();
@@ -182,21 +274,35 @@
     window.setTimeout(() => {
       if (physicalLetterStep) {
         physicalLetterStep.hidden = false;
+        physicalLetterStep.classList.add("is-entering");
         scrollToElement(physicalLetterStep);
+        window.setTimeout(() => physicalLetterStep.classList.remove("is-entering"), 760);
       }
     }, 420);
   });
 
   physicalLetterDoneButton?.addEventListener("click", () => {
     collectGift(letterCollectionCard, letterCollectionStatus, "Surat kecil");
-    if (physicalLetterStep) physicalLetterStep.hidden = true;
+    burstParticles(physicalLetterDoneButton, 30);
+    if (physicalLetterStep) {
+      physicalLetterStep.classList.add("is-leaving");
+      window.setTimeout(() => {
+        physicalLetterStep.hidden = true;
+        physicalLetterStep.classList.remove("is-leaving");
+      }, reducedMotion ? 0 : 200);
+    }
     if (finalMascotStep && !finalStageShown) {
       finalStageShown = true;
-      finalMascotStep.hidden = false;
       window.setTimeout(() => {
+        finalMascotStep.hidden = false;
+        finalMascotStep.classList.add("is-entering");
         scrollToElement(finalMascotStep);
-        finalReturnButton?.focus({ preventScroll: true });
-      }, 80);
+        burstParticles(finalMascotStep, 26);
+        window.setTimeout(() => {
+          finalMascotStep.classList.remove("is-entering");
+          finalReturnButton?.focus({ preventScroll: true });
+        }, reducedMotion ? 0 : 850);
+      }, reducedMotion ? 0 : 220);
     }
   });
 
@@ -209,6 +315,42 @@
 
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && modal && !modal.hidden) closeLetter();
+  });
+
+  document.addEventListener("click", event => {
+    const control = event.target.closest("button, a.note-button");
+    if (!control || control.disabled || control.id === "easterEggTrigger") return;
+    addTapSparkles(control);
+  }, true);
+
+  const easterEggTrigger = $("easterEggTrigger");
+  const easterEggToast = $("easterEggToast");
+  let easterEggTaps = 0;
+  let easterEggFound = false;
+  let easterEggResetTimer = null;
+  let easterEggToastTimer = null;
+
+  easterEggTrigger?.addEventListener("click", () => {
+    if (easterEggFound) return;
+    easterEggTaps += 1;
+    easterEggTrigger.classList.add("is-hunting");
+    window.setTimeout(() => easterEggTrigger.classList.remove("is-hunting"), 420);
+    if (easterEggResetTimer !== null) window.clearTimeout(easterEggResetTimer);
+    easterEggResetTimer = window.setTimeout(() => { easterEggTaps = 0; }, 2200);
+
+    if (easterEggTaps >= 5) {
+      easterEggFound = true;
+      if (easterEggToast) {
+        easterEggToast.hidden = false;
+        easterEggToast.classList.add("is-visible");
+        burstParticles(easterEggTrigger, 24);
+        easterEggToastTimer = window.setTimeout(() => {
+          easterEggToast.classList.remove("is-visible");
+          window.setTimeout(() => { easterEggToast.hidden = true; }, 300);
+        }, 4200);
+      }
+      easterEggTrigger.setAttribute("aria-label", "Easter Egg ditemukan");
+    }
   });
 
   updateProgress();
