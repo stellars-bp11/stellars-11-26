@@ -864,3 +864,59 @@
 @keyframes lettersPageEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes lettersArtFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
 @media(prefers-reduced-motion:reduce){.letters-main,.letters-hero-art{animation:none!important}.letters-compose-section,.letters-private-view,.letters-safety-panel,.letters-view-tab,.private-mail-card{transition:none!important}}
+
+/* Super Admin private-message testing sandbox */
+.letters-testing-banner {
+    position: relative;
+    z-index: 24;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px clamp(18px, 5vw, 76px);
+    border-bottom: 1px solid rgba(190, 179, 255, .26);
+    color: #fff;
+    background: linear-gradient(110deg, rgba(50, 37, 116, .98), rgba(23, 33, 100, .98));
+    box-shadow: 0 8px 24px rgba(11, 8, 40, .20);
+}
+.letters-testing-banner-copy {
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+}
+.letters-testing-banner-copy strong {
+    color: #fff;
+    font-family: 'Ubuntu', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.letters-testing-banner-copy span {
+    color: rgba(245, 243, 255, .8);
+    font-family: 'Ubuntu', sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.letters-testing-exit {
+    flex: 0 0 auto;
+    min-height: 37px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.34);
+    border-radius: 10px;
+    color: #2a2251;
+    background: #f4f0ff;
+    cursor: pointer;
+    font: 600 11px 'Ubuntu', sans-serif;
+}
+.letters-testing-exit:hover { background: #fff; }
+body.is-letter-testing .letters-main { padding-top: 35px; }
+body.is-letter-testing .letters-view-tabs { margin-top: 0; }
+body.is-letter-testing .letters-private-heading > p::after {
+    content: " Test data is stored separately from real student messages.";
+    color: #8b7bd0;
+    font-weight: 600;
+}
+@media (max-width: 650px) {
+    .letters-testing-banner { align-items: stretch; flex-direction: column; gap: 10px; }
+    .letters-testing-exit { align-self: flex-start; }
+}
