@@ -8,7 +8,13 @@
   const giftHint = document.getElementById("giftHint");
   const continueButton = document.getElementById("continueToLetterButton");
   const letterStep = document.getElementById("letterStep");
+  const holdLetterButton = document.getElementById("holdLetterButton");
+  const letterArrangement = document.getElementById("letterArrangement");
+  const holdLetterHint = document.getElementById("holdLetterHint");
+  const letterHeldStep = document.getElementById("letterHeldStep");
+  const pickupCaption = document.querySelector(".letter-pickup-caption");
   const openLetterButton = document.getElementById("openFullLetterButton");
+  let letterPickedUp = false;
   const modal = document.getElementById("letterModal");
   const dialog = modal?.querySelector(".letter-modal-dialog");
   const closeButton = document.getElementById("closeFullLetterButton");
@@ -44,6 +50,24 @@
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "center"
     });
+  });
+
+  holdLetterButton?.addEventListener("click", () => {
+    if (letterPickedUp || !letterArrangement || !letterHeldStep) return;
+    letterPickedUp = true;
+    letterArrangement.classList.add("is-held");
+    holdLetterButton.disabled = true;
+    holdLetterButton.setAttribute("aria-label", "Surat sudah dipegang");
+    if (holdLetterHint) holdLetterHint.textContent = "Nah, suratnya sudah kamu pegang!";
+    if (pickupCaption) pickupCaption.classList.add("is-hidden");
+
+    window.setTimeout(() => {
+      letterHeldStep.hidden = false;
+      letterHeldStep.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+    }, 680);
   });
 
   function openLetter() {
