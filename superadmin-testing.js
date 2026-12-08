@@ -1,6 +1,6 @@
 import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, limit, where, query } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD3ptwKTkLqFCmvrTVJFooFiVLE63mh83c",
@@ -75,7 +75,7 @@ function renderDirectory() {
     action.className = "testing-student-action";
     action.textContent = "Preview account";
     action.addEventListener("click", () => {
-      const url = new URL("academic.html", window.location.href);
+      const url = new URL("letters.html", window.location.href);
       url.searchParams.set("testingUid", student.uid);
       window.location.assign(url.toString());
     });
@@ -119,12 +119,20 @@ async function loadStudentDirectory(user) {
     }
 
     setStatus("Memuat daftar mahasiswa aktif…");
-    const usersSnapshot = await getDocs(collection(db, "users"));
+    const rosterSnapshot = await getDocs(query(
+      collection(db, "nimIndex"),
+      where("isActive", "==", true),
+      limit(100)
+    ));
 
-    activeStudents = usersSnapshot.docs
-      .map(profileDoc => ({ uid: profileDoc.id, ...(profileDoc.data() || {}) }))
-      .filter(profile => profile.isActive === true && roleKey(profile.role) === "student")
-      .sort((a, b) => String(a.fullName || "").localeCompare(String(b.fullName || ""), "id"));
+    activeStudents = rosterSnapshot.docs
+      .map(profileDoc => ({
+        uid: String(profileDoc.data().uid || ""),
+        fullName: String(profileDoc.data().fullName || ""),
+        nim: profileDoc.id
+      }))
+      .filter(profile => profile.uid && profile.fullName && profile.nim)
+      .sort((a, b) => a.fullName.localeCompare(b.fullName, "id"));
 
     accountDirectoryLoaded = true;
     countElement.textContent = String(activeStudents.length);
