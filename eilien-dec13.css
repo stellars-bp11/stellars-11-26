@@ -206,23 +206,23 @@ h1 em { color: var(--rose-deep); font-weight: 500; }
 .section-heading .eyebrow { margin-bottom: 8px; }
 .section-heading h2 { margin: 0; color: #67584b; font-size: clamp(30px, 5vw, 41px); }
 .section-heading p:last-child { margin: 9px 0 0; color: #968879; font-size: 12px; }
-.memory-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 17px; align-items: start; }
+.memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; align-items: start; }
 .memory-card {
-  grid-column: span 2; min-width: 0; margin: 0; padding: 12px 12px 14px;
+  min-width: 0; margin: 0; padding: 12px 12px 14px;
   border: 1px solid #e6ddce; border-radius: 9px; background: #fffdf8;
-  box-shadow: 0 12px 28px rgba(103,83,62,.09); transform: rotate(-1.4deg);
+  box-shadow: 0 12px 28px rgba(103,83,62,.09); transform: rotate(-1.2deg);
 }
-.memory-card:nth-child(3) { transform: rotate(1.2deg); }
-.memory-card:nth-child(4) { grid-column: 2 / span 2; }
-.memory-card:nth-child(5) { grid-column: 4 / span 2; }
-.memory-card-offset { margin-top: 17px; transform: rotate(1.5deg); }
+.memory-card:nth-child(2n) { transform: rotate(1.2deg); }
+.memory-card-offset { margin-top: 17px; }
 .memory-photo-frame { width: 100%; overflow: hidden; background: #f2ece2; border: 1px solid #eee5d8; }
 .memory-photo-frame-landscape { aspect-ratio: 4 / 3; }
 .memory-photo-frame-portrait { aspect-ratio: 3 / 4; }
-.memory-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.memory-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .45s ease; }
+.memory-card:hover .memory-photo { transform: scale(1.035); }
 .memory-card figcaption { display: flex; align-items: flex-start; gap: 9px; padding: 11px 2px 0; color: #786958; font-family: 'Playfair Display', Georgia, serif; font-size: 13px; line-height: 1.45; }
 .memory-card figcaption span { flex: 0 0 auto; color: #a1a98f; font-family: 'DM Sans', sans-serif; font-size: 9px; letter-spacing: .1em; }
 .memory-footnote { margin: 17px 0 0; color: #a09283; font-size: 10px; font-style: italic; text-align: center; }
+.memory-loading { grid-column: 1 / -1; padding: 30px; color: #968879; font-size: 12px; text-align: center; }
 
 .wish-section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: min(100%, 900px); margin: 0 auto; }
 .wish-card { padding: 23px 18px 21px; border: 1px solid #e8e0d2; border-radius: 19px; background: rgba(255,253,248,.7); box-shadow: 0 10px 28px rgba(103,83,62,.06); text-align: center; }
@@ -258,14 +258,9 @@ h1 em { color: var(--rose-deep); font-weight: 500; }
   .hero-sticker-top { right: 29px; top: 42px; }
   .hero-sticker-bottom { left: 25px; bottom: 20px; }
   .hero-art { height: 180px; }
-  .memory-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .memory-card { grid-column: auto; padding: 8px 8px 11px; }
-  .memory-card:nth-child(4) { grid-column: auto; }
-  .memory-card:nth-child(5) { grid-column: 1 / -1; width: 72%; justify-self: center; }
-  .memory-photo-frame-landscape { aspect-ratio: 4 / 3; }
-  .memory-photo-frame-portrait { aspect-ratio: 3 / 4; }
+  .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .memory-card { padding: 8px 8px 11px; }
   .memory-card figcaption { gap: 6px; font-size: 11px; }
-  .memory-card-offset { margin-top: 12px; }
   .memory-card-offset { margin-top: 12px; }
   .wish-section { grid-template-columns: 1fr; gap: 10px; }
   .wish-card { padding: 17px; }
