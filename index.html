@@ -28,6 +28,7 @@
     <title>Stellars</title>
 
     <link rel="stylesheet" href="account.css?v=activation-v1-20261125">
+    <link rel="stylesheet" href="eilien-home-birthday.css?v=dec13-noon-countdown-v1">
     <link rel="stylesheet" href="responsive.css">
     <link rel="stylesheet" href="home-enhancements.css?v=birthday-wishes-delete-v1-20261130">
     <link rel="stylesheet" href="playful-theme.css?v=simple-motion-20261125">
@@ -635,6 +636,28 @@
     </script>
     <script type="module" src="pulse.js?v=firestore-question-bank-sync-v2-20261130"></script>
     <script type="module" src="birthday.js?v=inline-birthday-wishes-delete-v1-20261130"></script>
+    <aside class="eilien-birthday-launcher" id="eilienBirthdayLauncher" aria-label="Eilien's birthday countdown" hidden>
+        <button class="eilien-birthday-launcher__button" id="eilienBirthdayLauncherButton" type="button"
+                aria-label="Open the birthday countdown">
+            <span class="eilien-birthday-launcher__spark eilien-birthday-launcher__spark--one" aria-hidden="true">✦</span>
+            <span class="eilien-birthday-launcher__spark eilien-birthday-launcher__spark--two" aria-hidden="true">✧</span>
+            <span class="eilien-birthday-launcher__cake" aria-hidden="true">🎂</span>
+            <span class="eilien-birthday-launcher__eyebrow">A LITTLE SURPRISE</span>
+            <strong class="eilien-birthday-launcher__title">Birthday<br>countdown</strong>
+            <span class="eilien-birthday-launcher__date">13 DECEMBER · 12:00 WIB</span>
+            <span class="eilien-birthday-launcher__timer" aria-label="Time remaining">
+                <span><b data-count-unit="days">00</b><small>DAYS</small></span>
+                <i>:</i>
+                <span><b data-count-unit="hours">00</b><small>HRS</small></span>
+                <i>:</i>
+                <span><b data-count-unit="minutes">00</b><small>MIN</small></span>
+                <i>:</i>
+                <span><b data-count-unit="seconds">00</b><small>SEC</small></span>
+            </span>
+            <span class="eilien-birthday-launcher__action" id="eilienBirthdayLauncherAction">Open countdown <span aria-hidden="true">↗</span></span>
+        </button>
+    </aside>
+
     <script type="module" src="account.js?v=login-check-optimized-v11-20261127"></script>
 
     <script src="letters-launcher.js?v=hub-drawer-v2-20261201" defer></script>
