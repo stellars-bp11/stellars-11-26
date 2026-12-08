@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="eilien-dec13.css">
   <script src="eilien-dec13.js" defer></script>
   <script src="eilien-gallery.js" defer></script>
+  <script src="eilien-experience.js" defer></script>
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -136,41 +137,98 @@
 
       <section class="letter-section" id="little-note" aria-labelledby="noteTitle">
         <div class="letter-heading">
-          <p class="eyebrow">something written just for you</p>
-          <h2 id="noteTitle">A little letter</h2>
-          <p>Ada satu surat kecil yang menunggu untuk dibuka.</p>
+          <p class="eyebrow">one more little surprise</p>
+          <h2 id="noteTitle">Before the letter…</h2>
+          <p>Ada sesuatu kecil yang mau aku kasih dulu. Buka pelan-pelan, ya.</p>
         </div>
 
-        <div class="letter-interaction" id="letterInteraction">
-          <div class="letter-scene">
-            <article class="letter-paper" id="letterPaper" aria-hidden="true">
-              <div class="letter-paper-inner">
-                <p class="letter-paper-kicker">a little note · 13.12.2026</p>
-                <span class="letter-paper-flower" aria-hidden="true">✿</span>
-                <h3>For Eilien</h3>
-                <div class="letter-paper-rule"></div>
-                <p class="letter-placeholder">Isi suratnya akan kita letakkan di sini nanti.</p>
-                <span class="letter-paper-footer" aria-hidden="true">with care · Jasper</span>
-              </div>
-            </article>
-
-            <div class="envelope" aria-hidden="true">
-              <div class="envelope-back"></div>
-              <div class="envelope-pocket"></div>
-              <div class="envelope-flap"></div>
-              <div class="envelope-seal">✿</div>
-              <span class="envelope-stamp">✧</span>
+        <div class="birthday-flow" id="birthdayFlow">
+          <div class="flow-step gift-step" id="giftStep">
+            <div class="gift-stage">
+              <button class="gift-box-button" id="giftOpenButton" type="button"
+                      aria-label="Buka kotak hadiah" aria-expanded="false" aria-controls="giftReveal">
+                <span class="gift-box-lid">
+                  <span class="gift-bow"></span>
+                </span>
+                <span class="gift-box-body">
+                  <span class="gift-ribbon-vertical"></span>
+                  <span class="gift-ribbon-horizontal"></span>
+                </span>
+                <span class="gift-box-shadow"></span>
+              </button>
             </div>
+            <p class="flow-kicker">a little something, just for you</p>
+            <p class="flow-instruction" id="giftHint" aria-live="polite">Kotak kecil ini punya kejutan. Coba buka dulu!</p>
+            <button class="flow-button" id="giftOpenTextButton" type="button">Open your gift <span>✦</span></button>
           </div>
 
-          <button class="letter-toggle-button" id="letterToggleButton" type="button"
-                  aria-expanded="false" aria-controls="letterPaper">
-            <span id="letterButtonLabel">Buka surat</span>
-            <span class="letter-button-sparkle" aria-hidden="true">✧</span>
-          </button>
-          <p class="letter-hint" id="letterHint" aria-live="polite">Tekan tombolnya untuk membuka amplop.</p>
+          <div class="gift-reveal" id="giftReveal" hidden>
+            <div class="gift-art-frame">
+              <p class="gift-art-label">a little gift set</p>
+              <div class="gift-art-placeholder" role="img" aria-label="Pratinjau sementara tas pink, boneka lucu, dan surat dengan bunga kering pink">
+                <div class="gift-item gift-bag" aria-hidden="true">
+                  <span class="gift-bag-handle"></span><span class="gift-bag-ribbon"></span>
+                  <span class="gift-bag-tag">for you</span>
+                </div>
+                <div class="gift-item gift-plush" aria-hidden="true">
+                  <span class="plush-ear plush-ear-left"></span><span class="plush-ear plush-ear-right"></span>
+                  <span class="plush-face"><i></i><i></i><b></b></span>
+                  <span class="plush-body"></span>
+                </div>
+                <div class="gift-item gift-mini-letter" aria-hidden="true">
+                  <span class="mini-letter-lines"></span>
+                  <span class="dried-flower dried-flower-one"></span>
+                  <span class="dried-flower dried-flower-two"></span>
+                  <span class="dried-flower dried-flower-three"></span>
+                </div>
+              </div>
+              <p class="gift-art-caption">Tas kecil, boneka kesayangan, dan surat dengan bunga kering.</p>
+              <p class="gift-art-note">Ilustrasi ini masih sementara — nanti aku ganti dengan ilustrasi dari foto hadiah yang kamu kirim.</p>
+            </div>
+            <p class="flow-instruction gift-reveal-copy">Semoga hadiah kecil ini bisa jadi pengingat dari satu hari yang spesial.</p>
+            <button class="flow-button" id="continueToLetterButton" type="button">There's one more thing <span>→</span></button>
+          </div>
+
+          <div class="letter-step" id="letterStep" hidden>
+            <div class="letter-arrangement">
+              <div class="letter-envelope" aria-hidden="true">
+                <span class="letter-envelope-paper"></span>
+                <span class="letter-envelope-flap"></span>
+                <span class="letter-envelope-seal">✿</span>
+                <span class="letter-envelope-sprig"><i></i><i></i><i></i><b></b></span>
+              </div>
+            </div>
+            <p class="flow-kicker">and, one last little thing…</p>
+            <h3 class="letter-step-title">A letter, just for you.</h3>
+            <p class="flow-instruction">Ada beberapa kalimat yang ingin kusampaikan. Buka kalau kamu sudah siap, ya.</p>
+            <button class="flow-button" id="openFullLetterButton" type="button">Open the letter <span>✉</span></button>
+          </div>
         </div>
       </section>
+
+      <div class="letter-modal" id="letterModal" hidden>
+        <div class="letter-modal-backdrop" data-close-letter></div>
+        <section class="letter-modal-dialog" role="dialog" aria-modal="true"
+                 aria-labelledby="fullLetterTitle" tabindex="-1">
+          <button class="letter-modal-close" id="closeFullLetterButton" type="button"
+                  aria-label="Tutup surat">×</button>
+          <article class="full-letter-paper">
+            <div class="full-letter-paper-inner">
+              <p class="full-letter-date">13 December 2026 · a little note for you</p>
+              <span class="full-letter-flower" aria-hidden="true">✿</span>
+              <h2 id="fullLetterTitle">Happy Birthday, Eilien!</h2>
+              <div class="full-letter-divider"><span>✧</span></div>
+              <div class="handwritten-letter">
+                <p>Semoga di umur yang baru ini kamu semakin dekat dengan Tuhan, selalu diberi kesehatan, dan dikelilingi hal-hal baik.</p>
+                <p>Semoga setiap proses yang sedang kamu jalani membawa kamu semakin bertumbuh. I hope this new chapter treats you kindly, gives you many little reasons to smile, and becomes a beautiful part of your story.</p>
+                <p>Enjoy your day, Eilien. Wishing you a lovely year ahead. ♡</p>
+              </div>
+              <p class="full-letter-signoff">With warm wishes,<br><span>Jasper</span></p>
+              <span class="full-letter-bottom-flower" aria-hidden="true">✿</span>
+            </div>
+          </article>
+        </section>
+      </div>
     </section>
 
     <footer class="page-footer">
