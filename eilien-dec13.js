@@ -67,4 +67,24 @@
       block: "center"
     });
   });
+
+  const letterInteraction = document.getElementById("letterInteraction");
+  const letterToggleButton = document.getElementById("letterToggleButton");
+  const letterButtonLabel = document.getElementById("letterButtonLabel");
+  const letterPaper = document.getElementById("letterPaper");
+  const letterHint = document.getElementById("letterHint");
+
+  letterToggleButton?.addEventListener("click", () => {
+    const isOpen = letterInteraction.classList.toggle("is-open");
+    letterToggleButton.setAttribute("aria-expanded", String(isOpen));
+    letterPaper?.setAttribute("aria-hidden", String(!isOpen));
+    if (letterButtonLabel) {
+      letterButtonLabel.textContent = isOpen ? "Tutup surat" : "Buka surat";
+    }
+    if (letterHint) {
+      letterHint.textContent = isOpen
+        ? "Surat kecil ini sudah terbuka. Tekan lagi untuk menutupnya."
+        : "Tekan tombolnya untuk membuka amplop.";
+    }
+  });
 })();
