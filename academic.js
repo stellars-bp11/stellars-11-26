@@ -170,6 +170,8 @@ bindAcademicWorkspaceShell();
 
 let currentProfile = null;
 let currentAuthUser = null;
+let testingPreviewActive = false;
+let testingPreviewBanner = null;
 function roleLabel(role) {
     if (role === "superAdmin" || role === "super_admin") return "Super Admin";
     if (role === "admin") return "Admin";
@@ -187,7 +189,48 @@ function getInitials(name) {
         .join("") || "S";
 }
 
+
+function mountTestingPreviewBanner(profile) {
+    testingPreviewBanner?.remove();
+    const banner = document.createElement("aside");
+    banner.className = "academic-testing-banner";
+
+    const copy = document.createElement("div");
+    copy.className = "academic-testing-banner-copy";
+    const title = document.createElement("strong");
+    title.textContent = "TESTING PREVIEW · " + (profile.fullName || "Student");
+    const note = document.createElement("span");
+    note.textContent = "Profil dan hasil terbit dibaca menggunakan akses superadmin. Perubahan sebagai mahasiswa tidak dikirim dalam mode ini.";
+    copy.append(title, note);
+
+    const exit = document.createElement("button");
+    exit.type = "button";
+    exit.className = "academic-testing-exit";
+    exit.textContent = "Exit preview";
+    exit.addEventListener("click", () => window.location.assign("superadmin-testing.html"));
+
+    banner.append(copy, exit);
+    const header = document.querySelector(".academic-header, .site-header");
+    if (header) header.before(banner);
+    else document.body.prepend(banner);
+    testingPreviewBanner = banner;
+}
+
+function restrictTestingPreviewControls() {
+    testingPreviewActive = true;
+    if (openProfileButton) openProfileButton.hidden = true;
+    const secureButton = document.getElementById("secureAccountButton");
+    if (secureButton) secureButton.hidden = true;
+    if (logoutButton) logoutButton.hidden = true;
+    if (profileBirthDateInput) profileBirthDateInput.disabled = true;
+    if (profileSloganInput) profileSloganInput.disabled = true;
+    if (saveProfileButton) saveProfileButton.hidden = true;
+}
+
 function showLogin(message = "") {
+    testingPreviewActive = false;
+    testingPreviewBanner?.remove();
+    testingPreviewBanner = null;
     setMemberOnlyVisibility(false);
     currentProfile = null;
     currentAuthUser = null;
@@ -833,6 +876,36 @@ async function handleAuthState(user) {
             return;
         }
 
+        const testingTargetUid = new URLSearchParams(window.location.search).get("testingUid");
+        if (testingTargetUid) {
+            const signedInRole = String(profile.role || "").trim().toLowerCase();
+            if (!["superadmin", "super_admin"].includes(signedInRole)) {
+                showLogin("Testing Access hanya dapat dibuka oleh Super Admin aktif.");
+                return;
+            }
+
+            const targetSnapshot = await getDoc(doc(db, "users", testingTargetUid));
+            if (!targetSnapshot.exists()) {
+                showLogin("Akun mahasiswa yang dipilih tidak ditemukan.");
+                return;
+            }
+
+            const targetProfile = targetSnapshot.data() || {};
+            if (targetProfile.isActive !== true ||
+                String(targetProfile.role || "").trim().toLowerCase() !== "student") {
+                showLogin("Preview hanya tersedia untuk akun mahasiswa yang masih aktif.");
+                return;
+            }
+
+            showProfile(targetProfile, {
+                uid: testingTargetUid,
+                displayName: targetProfile.fullName || "STELLARS Student"
+            });
+            mountTestingPreviewBanner(targetProfile);
+            restrictTestingPreviewControls();
+            return;
+        }
+
         showProfile(profile, user);
     } catch (error) {
         console.error("Unable to load account profile:", error);
@@ -875,7 +948,7 @@ openProfileButton.addEventListener("click", () => {
 
 profileDetailsForm.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!currentAuthUser || !currentProfile) return;
+    if (testingPreviewActive || !currentAuthUser || !currentProfile) return;
 
     const birthDate = profileBirthDateInput.value;
     const slogan = profileSloganInput.value.trim().slice(0, 120);
@@ -916,6 +989,10 @@ profileDialog.addEventListener("click", event => {
 
 /* Logout */
 logoutButton.addEventListener("click", async () => {
+    if (testingPreviewActive) {
+        window.location.assign("superadmin-testing.html");
+        return;
+    }
     closeProfileMenu();
     try {
         await signOut(auth);
