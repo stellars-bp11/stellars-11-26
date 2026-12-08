@@ -48,6 +48,27 @@ After changing `firestore.rules`, publish the complete rules in Firebase
 Console (Firestore Database > Rules). A GitHub commit alone does not deploy
 Firestore Rules.
 
+## Superadmin Testing Access
+
+The main account menu shows **Superadmin Testing Access** only for an active
+`superAdmin` / `super_admin` profile. The testing directory reads
+`users` and lists existing active accounts with role `student`; it does
+not create accounts, change passwords, or alter activation records.
+
+Selecting an account opens its Academic Portal in a clearly marked **read-only
+testing preview**. The selected student's profile and published academic
+results are queried using the signed-in Super Admin's existing Firestore
+permissions. The Firebase Authentication session itself remains the Super
+Admin session. Student-owned writes and actions are not impersonated and are
+intentionally disabled in this preview.
+
+A true writable, full-site impersonation session requires a trusted backend
+that authenticates the requesting Super Admin, issues short-lived Firebase
+custom tokens for an eligible active student, and records an audit trail.
+Do not mint custom tokens or use an Admin SDK service-account key in browser
+code. The current preview does not require new Firestore Rules or Cloud
+Functions deployment; existing active-admin read rules are used.
+
 ## Academic Results importer
 
 The Academic admin workspace reads `.xlsx`, `.xls`, and `.csv` files with
