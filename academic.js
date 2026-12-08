@@ -308,6 +308,8 @@ function showProfile(profile, authUser) {
         if (typeof profileDialog.showModal === "function") profileDialog.showModal();
         window.history.replaceState({}, "", window.location.pathname);
     }
+
+
 }
 
 function makeElement(tag, className, text) {

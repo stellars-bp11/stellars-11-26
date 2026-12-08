@@ -68,6 +68,17 @@ setMemberOnlyVisibility(false);
 portalLink.hidden = true;
 profileLink.hidden = true;
 
+function hideEilienBirthdayLauncher() {
+    const launcher = document.getElementById("eilienBirthdayLauncher");
+    if (launcher) {
+        launcher.classList.remove("is-visible");
+        launcher.hidden = true;
+    }
+    import("./eilien-home-birthday.js?v=dec13-noon-countdown-v1")
+        .then(({ hideEilienBirthdayLauncher: hideLauncher }) => hideLauncher())
+        .catch(() => {});
+}
+
 const securityMenuButton = document.createElement("button");
 securityMenuButton.type = "button";
 securityMenuButton.id = "siteAccountSecurityButton";
@@ -893,6 +904,7 @@ authReady
         if (registrationInProgress) return;
 
         if (!user) {
+            hideEilienBirthdayLauncher();
             setMemberOnlyVisibility(false);
             portalLink.hidden = true;
             profileLink.hidden = true;
@@ -915,6 +927,7 @@ authReady
         }
 
         shouldAutoOpenLogin = false;
+        hideEilienBirthdayLauncher();
         if (loginDialog.open) loginDialog.close();
         setMemberOnlyVisibility(false);
         portalLink.hidden = true;
@@ -938,6 +951,12 @@ authReady
             if (profileSnapshot.exists()) {
                 const profile = profileSnapshot.data();
                 const fullName = profile.fullName || user.displayName || "STELLARS Member";
+                const normalizedBirthdayName = String(fullName).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+                if (profile.isActive === true && normalizedBirthdayName === "eilien ardelia") {
+                    import("./eilien-home-birthday.js?v=dec13-noon-countdown-v1")
+                        .then(({ showEilienBirthdayLauncher }) => showEilienBirthdayLauncher())
+                        .catch(error => console.error("Eilien birthday launcher could not be loaded:", error));
+                }
                 avatar.textContent = initials(fullName);
                 nameLabel.textContent = fullName;
                 const normalizedRole = String(profile.role || "").trim().toLowerCase();
