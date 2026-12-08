@@ -21,7 +21,7 @@
     const image = document.createElement("img");
     image.className = "memory-photo";
     image.src = new URL("assets/eilien/" + encodeURIComponent(photo.file), document.baseURI).href;
-    image.alt = photo.alt || photo.caption || "A scrapbook memory";
+    image.alt = photo.alt || "A scrapbook memory";
     image.loading = "lazy";
     image.decoding = "async";
 
@@ -43,12 +43,7 @@
 
     frame.append(image);
 
-    const caption = document.createElement("figcaption");
-    const number = document.createElement("span");
-    number.textContent = String(index + 1).padStart(2, "0");
-    caption.append(number, document.createTextNode(photo.caption || "a little memory"));
-
-    figure.append(frame, caption);
+    figure.append(frame);
     return figure;
   }
 
