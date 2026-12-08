@@ -751,3 +751,259 @@ body.letter-modal-open { overflow:hidden; }
   48% { transform: translateY(0); }
   68% { transform: translateY(-4px); }
 }
+
+
+/* Gift illustration update: pink tote bag + grey/white plush keychain. */
+.gift-art-placeholder { gap: 36px; }
+.gift-bag {
+  width: 116px;
+  height: 112px;
+  margin-bottom: 10px;
+  border: 2px solid #d58ca5;
+  border-top: 3px solid #c77e98;
+  border-radius: 5px 5px 13px 13px;
+  background: linear-gradient(90deg,#e9a8bd 0%,#f5d3dc 48%,#e8a4bb 100%);
+  transform: none;
+  box-shadow: inset 0 -8px rgba(164,91,119,.06);
+}
+.gift-tote-handle {
+  position:absolute;
+  top:-31px;
+  width:27px;
+  height:34px;
+  border:5px solid #c77e98;
+  border-bottom:0;
+  border-radius:16px 16px 0 0;
+  background:transparent;
+}
+.gift-tote-handle-left { left:25px; }
+.gift-tote-handle-right { right:25px; }
+.gift-bag-front-seam {
+  position:absolute;
+  left:15px;
+  right:15px;
+  bottom:18px;
+  height:27px;
+  border:1px solid rgba(177,111,135,.42);
+  border-radius:3px 3px 7px 7px;
+  background:rgba(255,241,244,.23);
+}
+.gift-bag-tag {
+  right:7px;
+  bottom:52px;
+  padding:3px 6px;
+  border:1px solid rgba(196,143,155,.35);
+  border-radius:3px;
+  color:#986b79;
+  background:#fff8ef;
+  font:italic 12px 'Caveat',cursive;
+  transform:rotate(0);
+}
+.gift-plush {
+  width:102px;
+  height:151px;
+  margin-bottom:1px;
+}
+.plush-keyring {
+  position:absolute;
+  z-index:5;
+  top:0;
+  left:50%;
+  width:20px;
+  height:20px;
+  border:4px solid #a8aaa8;
+  border-radius:50%;
+  background:transparent;
+  transform:translateX(-50%);
+  box-shadow:0 1px 2px rgba(0,0,0,.15);
+}
+.plush-keyring::after {
+  content:"";
+  position:absolute;
+  left:4px;
+  top:15px;
+  width:4px;
+  height:16px;
+  border-radius:3px;
+  background:#a8aaa8;
+}
+.plush-ear {
+  top:24px;
+  width:34px;
+  height:37px;
+  border:5px solid #bfc1c1;
+  background:#eceeed;
+}
+.plush-ear-left { left:12px; transform:rotate(-14deg); }
+.plush-ear-right { right:12px; transform:rotate(14deg); }
+.plush-face {
+  top:34px;
+  left:12px;
+  width:78px;
+  height:72px;
+  border:1px solid #c7c9c8;
+  border-radius:48%;
+  background:linear-gradient(145deg,#f4f4f1 0%,#d8dcda 72%,#c6cbca 100%);
+  box-shadow:inset -5px -5px rgba(90,96,96,.08);
+}
+.plush-face i {
+  top:31px;
+  width:5px;
+  height:6px;
+  background:#343538;
+}
+.plush-face i:first-child { left:21px; }
+.plush-face i:nth-child(2) { right:21px; }
+.plush-face b {
+  left:33px;
+  top:42px;
+  width:12px;
+  height:8px;
+  background:#55565a;
+}
+.plush-body {
+  left:21px;
+  bottom:0;
+  width:62px;
+  height:58px;
+  border:1px solid #c7c9c8;
+  border-radius:45% 45% 38% 38%;
+  background:linear-gradient(145deg,#f2f3f0,#cbd0cf);
+}
+.plush-glasses {
+  position:absolute;
+  z-index:4;
+  left:19px;
+  top:61px;
+  width:64px;
+  height:19px;
+  background:linear-gradient(#303136,#303136) center 7px/8px 3px no-repeat;
+}
+.plush-glasses::before,
+.plush-glasses::after {
+  content:"";
+  position:absolute;
+  top:0;
+  width:24px;
+  height:16px;
+  border:3px solid #303136;
+  border-radius:6px 6px 8px 8px;
+  background:rgba(255,255,255,.12);
+}
+.plush-glasses::before { left:0; }
+.plush-glasses::after { right:0; }
+.plush-scarf {
+  position:absolute;
+  z-index:5;
+  left:14px;
+  top:101px;
+  width:74px;
+  height:13px;
+  border:1px solid #414248;
+  border-radius:8px;
+  background:repeating-linear-gradient(90deg,#303136 0 7px,#f5f4f0 7px 14px);
+  transform:rotate(2deg);
+}
+.plush-scarf::after {
+  content:"";
+  position:absolute;
+  right:9px;
+  top:7px;
+  width:13px;
+  height:23px;
+  border:1px solid #414248;
+  border-radius:0 0 5px 5px;
+  background:repeating-linear-gradient(180deg,#303136 0 6px,#f5f4f0 6px 12px);
+  transform:rotate(-8deg);
+}
+.gift-art-caption { max-width:420px; margin:0 auto; line-height:1.6; }
+.letter-step { text-align:center; }
+.letter-pickup-caption {
+  margin:0 auto 16px;
+  color:#a18d7c;
+  font:italic 13px 'Playfair Display',Georgia,serif;
+}
+.letter-arrangement { position:relative; }
+.letter-envelope {
+  display:block;
+  padding:0;
+  color:inherit;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  outline-offset:6px;
+}
+.letter-envelope:focus-visible { outline:3px solid #bb8792; }
+.letter-arrangement.is-held .letter-envelope {
+  animation:letterPickedUp .65s cubic-bezier(.2,.8,.2,1) forwards;
+  cursor:default;
+}
+.letter-hand {
+  position:absolute;
+  z-index:5;
+  left:50%;
+  bottom:-16px;
+  width:82px;
+  height:82px;
+  opacity:0;
+  transform:translate(-50%,28px) rotate(-7deg);
+  transition:opacity .35s ease,transform .55s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.letter-hand::before {
+  content:"";
+  position:absolute;
+  left:27px;
+  bottom:0;
+  width:29px;
+  height:42px;
+  border:1px solid #d8aeb0;
+  border-radius:9px 9px 4px 4px;
+  background:linear-gradient(90deg,#e9bdc0,#f4d5d2);
+}
+.letter-hand::after {
+  content:"";
+  position:absolute;
+  left:17px;
+  bottom:23px;
+  width:48px;
+  height:31px;
+  border:1px solid #d2a59e;
+  border-radius:45% 48% 45% 45%;
+  background:linear-gradient(145deg,#f4d3c5,#e9bfae);
+}
+.letter-hand i {
+  position:absolute;
+  z-index:2;
+  top:9px;
+  width:10px;
+  height:29px;
+  border:1px solid #d2a59e;
+  border-bottom:0;
+  border-radius:9px 9px 4px 4px;
+  background:linear-gradient(90deg,#e9bfae,#f6d8c9);
+}
+.letter-hand i:nth-child(1) { left:18px; transform:rotate(-12deg); }
+.letter-hand i:nth-child(2) { left:30px; top:2px; }
+.letter-hand i:nth-child(3) { left:42px; top:5px; }
+.letter-hand i:nth-child(4) { left:53px; top:13px; transform:rotate(12deg); }
+.letter-arrangement.is-held .letter-hand {
+  opacity:1;
+  transform:translate(-50%,0) rotate(-7deg);
+}
+.letter-held-step {
+  padding-top:10px;
+  animation:giftRevealEnter .55s ease both;
+}
+.letter-pickup-caption.is-hidden { display:none; }
+@keyframes letterPickedUp {
+  0% { transform:translateY(0) rotate(0) scale(1); }
+  55% { transform:translateY(-17px) rotate(-5deg) scale(.96); }
+  100% { transform:translateY(-11px) rotate(-3deg) scale(.96); }
+}
+@media(max-width:620px) {
+  .gift-art-placeholder { gap:18px; }
+  .gift-bag { width:104px; height:103px; }
+  .gift-plush { transform:scale(.94); transform-origin:bottom center; }
+  .letter-arrangement { height:180px; }
+}
