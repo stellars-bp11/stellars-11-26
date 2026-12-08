@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@400;500;600;700&display=swap');
 
 :root {
   color-scheme: light;
@@ -515,4 +515,160 @@ h1 em { color: var(--rose-deep); font-weight: 500; }
   .letter-paper, .envelope-flap, .envelope-seal, .letter-toggle-button {
     transition-duration: .01ms !important;
   }
+}
+
+
+/* Guided gift -> handwritten letter experience */
+.birthday-flow { width: min(100%, 760px); margin: 0 auto; text-align: center; }
+.flow-step, .gift-reveal, .letter-step { padding: 12px 0 28px; }
+.gift-stage { height: 224px; display: grid; place-items: center; perspective: 850px; }
+.gift-box-button {
+  position: relative; width: 190px; height: 190px; padding: 0; border: 0;
+  background: transparent; cursor: pointer; transform-origin: 50% 80%;
+  animation: giftBoxBounce 2.5s ease-in-out infinite;
+}
+.gift-box-button:focus-visible, .flow-button:focus-visible, .letter-modal-close:focus-visible {
+  outline: 3px solid #ba8792; outline-offset: 5px;
+}
+.gift-box-body {
+  position: absolute; left: 28%; bottom: 22px; width: 44%; height: 58%;
+  border: 1px solid #bd778d; border-radius: 5px 5px 10px 10px;
+  background: linear-gradient(90deg,#d98da6,#edb7c6 48%,#d98da6);
+  box-shadow: inset -7px 0 rgba(155,84,109,.09), 0 15px 20px rgba(120,84,79,.12);
+  transition: transform .5s ease;
+}
+.gift-box-lid {
+  position: absolute; z-index: 3; left: 19%; top: 37px; width: 62%; height: 27%;
+  border: 1px solid #c98299; border-radius: 7px;
+  background: linear-gradient(110deg,#f1bdcc,#e8a9bd 55%,#d98da6);
+  box-shadow: 0 7px 12px rgba(120,84,79,.14);
+  transform-origin: 50% 95%; transition: transform .72s cubic-bezier(.2,.8,.2,1);
+}
+.gift-ribbon-vertical,.gift-ribbon-horizontal { position:absolute; z-index:2; display:block; background:#f8e7d9; box-shadow: inset 0 0 0 1px rgba(180,125,121,.12); }
+.gift-ribbon-vertical { left:43%; top:0; width:14%; height:100%; }
+.gift-ribbon-horizontal { left:0; top:47%; width:100%; height:13%; }
+.gift-bow { position:absolute; left:50%; top:-20px; width:48px; height:26px; transform:translateX(-50%); }
+.gift-bow::before,.gift-bow::after { content:""; position:absolute; top:2px; width:23px; height:17px; border:5px solid #f8e7d9; border-radius:80% 80% 20% 80%; }
+.gift-bow::before { left:0; transform:rotate(23deg); }
+.gift-bow::after { right:0; transform:scaleX(-1) rotate(23deg); }
+.gift-box-shadow { position:absolute; left:27%; bottom:12px; width:46%; height:13px; border-radius:50%; background:rgba(115,91,72,.16); filter:blur(5px); }
+.gift-box-button.is-open { animation:none; }
+.gift-box-button.is-open .gift-box-lid { transform:translate(-9px,-30px) rotate(-27deg); }
+.gift-box-button.is-open .gift-box-body { transform:scale(.98); }
+.flow-kicker { margin:12px 0 7px; color:#a0847a; font-size:9px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+.flow-instruction { max-width:440px; margin:0 auto 17px; color:#817568; font-size:12px; line-height:1.8; }
+.flow-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:13px;
+  min-height:43px; padding:12px 21px; border:1px solid #d9c5b6; border-radius:999px;
+  color:#715d53; background:linear-gradient(120deg,#fffdf8,#f2e8df);
+  box-shadow:0 8px 20px rgba(112,93,73,.1); font:700 11px 'DM Sans',sans-serif;
+  letter-spacing:.04em; cursor:pointer; transition:transform .2s,box-shadow .2s;
+}
+.flow-button:hover { transform:translateY(-2px); box-shadow:0 12px 24px rgba(112,93,73,.15); }
+.flow-button span { color:#a88085; font-size:16px; }
+.gift-reveal { animation:giftRevealEnter .65s cubic-bezier(.2,.8,.2,1) both; }
+.gift-art-frame {
+  width:min(100%,520px); margin:0 auto 18px; padding:17px 18px 15px;
+  border:1px solid #e7dbcf; border-radius:22px; background:rgba(255,253,248,.78);
+  box-shadow:0 13px 32px rgba(103,83,62,.08);
+}
+.gift-art-label { margin:0; color:#a58b80; font-size:9px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+.gift-art-placeholder {
+  position:relative; display:flex; align-items:flex-end; justify-content:center; gap:17px;
+  min-height:210px; margin:10px auto 8px; padding:16px 10px;
+  overflow:hidden; border-radius:16px;
+  background:radial-gradient(circle at 50% 55%,#fffdf8 0,#f7eee8 62%,#efe8df 100%);
+}
+.gift-item { position:relative; flex:0 0 auto; filter:drop-shadow(0 7px 6px rgba(99,77,67,.12)); }
+.gift-bag { width:92px; height:110px; margin-bottom:10px; border:2px solid #d58ca5; border-radius:6px 6px 12px 12px; background:linear-gradient(110deg,#efb4c6,#f7d5dc 54%,#eaa8bd); transform:rotate(-5deg); }
+.gift-bag-handle { position:absolute; left:24px; top:-25px; width:40px; height:30px; border:5px solid #c77e98; border-bottom:0; border-radius:22px 22px 0 0; }
+.gift-bag-ribbon { position:absolute; top:0; bottom:0; left:42px; width:9px; background:#f8e8dc; }
+.gift-bag-tag { position:absolute; right:6px; bottom:13px; padding:4px 5px; border-radius:3px; color:#9a6877; background:#fff8ef; font:italic 11px 'Caveat',cursive; transform:rotate(-5deg); }
+.gift-plush { width:108px; height:144px; margin-bottom:1px; }
+.plush-ear { position:absolute; top:5px; width:38px; height:44px; border:6px solid #c89d85; border-radius:60% 60% 35% 35%; background:#e5c8b4; }
+.plush-ear-left { left:9px; transform:rotate(-17deg); }.plush-ear-right { right:9px; transform:rotate(17deg); }
+.plush-face { position:absolute; z-index:2; top:18px; left:14px; width:80px; height:76px; border-radius:48%; background:#e9d0bd; box-shadow:inset -5px -5px rgba(130,94,76,.08); }
+.plush-face i { position:absolute; top:34px; width:5px; height:6px; border-radius:50%; background:#59483f; }
+.plush-face i:first-child { left:23px; }.plush-face i:nth-child(2) { right:23px; }
+.plush-face b { position:absolute; left:34px; top:43px; width:13px; height:9px; border-radius:50%; background:#bd8585; }
+.plush-body { position:absolute; left:21px; bottom:1px; width:66px; height:65px; border-radius:45% 45% 38% 38%; background:#d6b39e; }
+.gift-mini-letter { width:105px; height:139px; margin-bottom:7px; border:1px solid #dfcdbb; border-radius:4px; background:repeating-linear-gradient(to bottom,transparent 0 17px,#eee4d8 18px 19px),#fffdf6; transform:rotate(6deg); }
+.mini-letter-lines { position:absolute; left:15px; right:15px; top:32px; height:55px; background:repeating-linear-gradient(to bottom,transparent 0 12px,#dfd1c1 13px 14px); }
+.dried-flower { position:absolute; z-index:2; width:6px; height:25px; border-radius:100% 0; background:#c88d9b; transform-origin:bottom center; }
+.dried-flower-one { right:18px; top:8px; transform:rotate(24deg); }.dried-flower-two { right:25px; top:17px; transform:rotate(-13deg); }.dried-flower-three { right:10px; top:20px; height:19px; transform:rotate(43deg); }
+.gift-art-caption { margin:0; color:#766659; font:italic 17px 'Playfair Display',Georgia,serif; }
+.gift-art-note { margin:7px 0 0; color:#a49688; font-size:9px; line-height:1.6; }
+.gift-reveal-copy { margin-top:20px; }
+.letter-step { animation:giftRevealEnter .6s cubic-bezier(.2,.8,.2,1) both; }
+.letter-arrangement { height:195px; display:grid; place-items:center; }
+.letter-envelope {
+  position:relative; width:210px; height:137px; border:1px solid #d8bcae; border-radius:8px;
+  background:linear-gradient(145deg,#f3d9d8,#e9c7ca); box-shadow:0 16px 25px rgba(115,82,77,.13);
+  animation:letterEnvelopeBob 2.8s ease-in-out infinite;
+}
+.letter-envelope::before,.letter-envelope::after { content:""; position:absolute; inset:0; border-radius:8px; }
+.letter-envelope::before { background:linear-gradient(145deg,transparent 49%,#e2b9bd 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#e9c9ca 50%) right/50% 100% no-repeat; }
+.letter-envelope-paper { position:absolute; left:23px; right:23px; top:-12px; height:89px; border:1px solid #eadfd1; border-radius:4px; background:#fffdf6; }
+.letter-envelope-flap { position:absolute; z-index:2; inset:0 0 auto; height:76px; clip-path:polygon(0 0,100% 0,50% 100%); background:#f1d9d4; }
+.letter-envelope-seal { position:absolute; z-index:3; left:calc(50% - 15px); top:57px; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; color:#fff9ee; background:#bb8790; font-size:16px; }
+.letter-envelope-sprig { position:absolute; z-index:4; right:-25px; top:-25px; width:75px; height:90px; transform:rotate(12deg); }
+.letter-envelope-sprig::before { content:""; position:absolute; left:37px; top:11px; width:2px; height:75px; background:#a5a788; transform:rotate(27deg); }
+.letter-envelope-sprig i { position:absolute; width:12px; height:18px; border-radius:90% 0 90% 0; background:#c88996; }
+.letter-envelope-sprig i:nth-child(1){left:25px;top:7px;transform:rotate(22deg)}.letter-envelope-sprig i:nth-child(2){left:48px;top:26px;transform:rotate(76deg)}.letter-envelope-sprig i:nth-child(3){left:20px;top:43px;transform:rotate(-25deg)}
+.letter-envelope-sprig b { position:absolute; left:41px; top:0; width:17px; height:17px; border:4px dotted #c88996; border-radius:50%; }
+.letter-step-title { margin:0 0 8px; color:#725d51; font:500 28px 'Playfair Display',Georgia,serif; }
+.letter-modal[hidden] { display:none !important; }
+.letter-modal { position:fixed; z-index:10050; inset:0; display:grid; place-items:center; padding:22px; }
+.letter-modal-backdrop { position:absolute; inset:0; background:rgba(71,59,52,.58); opacity:0; backdrop-filter:blur(8px); transition:opacity .35s ease; }
+.letter-modal-dialog { position:relative; z-index:1; display:grid; place-items:center; width:100%; height:100%; outline:none; pointer-events:none; }
+.letter-modal.is-open .letter-modal-backdrop { opacity:1; }
+.full-letter-paper {
+  position:relative; width:min(100%,780px); max-height:min(88svh,850px); overflow-y:auto;
+  border:1px solid #e8dccb; border-radius:7px;
+  background:linear-gradient(110deg,rgba(255,255,255,.46),transparent 34%),repeating-linear-gradient(to bottom,transparent 0 34px,rgba(195,177,154,.12) 35px 36px),#fffdf6;
+  box-shadow:0 30px 90px rgba(35,27,24,.28); pointer-events:auto;
+  opacity:0; transform:translateY(105vh) rotate(4deg) scale(.95);
+}
+.letter-modal.is-open .full-letter-paper { animation:letterPaperRise .95s cubic-bezier(.2,.82,.22,1) forwards; }
+.full-letter-paper::before { content:""; position:absolute; inset:12px; border:1px dashed rgba(184,158,130,.32); pointer-events:none; }
+.full-letter-paper-inner { position:relative; min-height:560px; padding:clamp(36px,7vw,70px) clamp(28px,8vw,88px) 38px; text-align:center; }
+.full-letter-date { margin:0; color:#a28e7c; font-size:9px; font-weight:700; letter-spacing:.17em; text-transform:uppercase; }
+.full-letter-flower { display:block; margin:13px 0 4px; color:#bc8793; font-size:25px; }
+.full-letter-paper h2 { margin:0; color:#765c52; font:500 clamp(31px,5vw,44px) 'Playfair Display',Georgia,serif; }
+.full-letter-divider { display:flex; align-items:center; gap:14px; width:125px; margin:20px auto 15px; color:#bb8792; }
+.full-letter-divider::before,.full-letter-divider::after { content:""; flex:1; border-top:1px solid #decac0; }
+.handwritten-letter { max-width:590px; margin:0 auto; color:#706156; font:500 clamp(21px,3vw,27px)/1.55 'Caveat',cursive; text-align:left; }
+.handwritten-letter p { margin:0 0 15px; }
+.full-letter-signoff { margin:22px 0 0; color:#9b8879; font:italic 14px 'Playfair Display',Georgia,serif; line-height:1.7; }
+.full-letter-signoff span { color:#9a6f76; font-size:21px; }
+.full-letter-bottom-flower { display:block; margin-top:22px; color:#bc8793; font-size:19px; }
+.letter-modal-close {
+  position:absolute; z-index:5; top:clamp(12px,3vw,25px); right:clamp(12px,3vw,25px);
+  width:42px; height:42px; border:1px solid rgba(255,255,255,.56); border-radius:50%;
+  color:#fffdf7; background:rgba(75,61,54,.25); font:300 29px/1 'DM Sans',sans-serif; cursor:pointer;
+  pointer-events:auto; backdrop-filter:blur(6px);
+}
+body.letter-modal-open { overflow:hidden; }
+@keyframes giftBoxBounce { 0%,100%{transform:translateY(0) rotate(0)} 22%{transform:translateY(-8px) rotate(-2deg)} 48%{transform:translateY(0) rotate(1.6deg)} 68%{transform:translateY(-4px) rotate(-1deg)} }
+@keyframes giftRevealEnter { from{opacity:0;transform:translateY(28px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes letterEnvelopeBob { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-7px) rotate(1.2deg)} }
+@keyframes letterPaperRise {
+  0%{opacity:0;transform:translateY(105vh) rotate(4deg) scale(.95)}
+  58%{opacity:1;transform:translateY(-13px) rotate(-1.2deg) scale(1)}
+  73%{transform:translateY(5px) rotate(.8deg)}
+  86%{transform:translateY(-2px) rotate(-.35deg)}
+  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+}
+@media(max-width:620px) {
+  .gift-art-placeholder { gap:10px; min-height:185px; transform:scale(.98); }
+  .gift-bag { width:75px; height:98px; }
+  .gift-plush { transform:scale(.9); transform-origin:bottom center; margin-left:-6px; margin-right:-6px; }
+  .gift-mini-letter { width:84px; height:120px; }
+  .full-letter-paper { max-height:90svh; }
+  .full-letter-paper-inner { min-height:520px; padding:46px 27px 30px; }
+  .handwritten-letter { font-size:22px; line-height:1.48; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gift-box-button,.letter-envelope { animation:none; }
+  .letter-modal.is-open .full-letter-paper { animation:none; opacity:1; transform:none; }
 }
