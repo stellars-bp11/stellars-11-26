@@ -1655,3 +1655,129 @@ h1 em { color: #bd4d91; }
   }
   .gift-quiz-panel,.physical-letter-step { animation: none !important; }
 }
+
+/* Delightful micro-interactions across the scrapbook */
+button, a.note-button {
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center;
+}
+button:not(:disabled), a.note-button {
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease,
+    filter .22s ease, background-color .22s ease, border-color .22s ease;
+}
+button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
+@media (hover:hover) and (pointer:fine) {
+  button:not(:disabled):not(.gift-box-button):not(.letter-envelope):not(.easter-egg-trigger):hover,
+  a.note-button:hover { transform: translateY(-2px); filter: saturate(1.08); }
+  .gift-collection-card:not(.is-locked):hover {
+    box-shadow: 0 17px 34px rgba(170,81,145,.19);
+    transform: translateY(-5px) rotate(-.4deg);
+  }
+}
+.tap-sparkle {
+  position: fixed; z-index: 12000; color: #bd69aa; font-size: 15px; line-height: 1;
+  pointer-events: none; text-shadow: 0 2px 8px rgba(196,104,163,.22);
+  animation: tapSparkleBurst .68s cubic-bezier(.15,.7,.2,1) var(--sparkle-delay,0ms) both;
+}
+@keyframes tapSparkleBurst {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.2) rotate(-25deg); }
+  28% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sparkle-x)),calc(-50% + var(--sparkle-y))) scale(1.25) rotate(45deg); }
+}
+.celebration-particle {
+  position: fixed; z-index: 12001; width: 8px; height: 12px; border-radius: 3px 3px 5px 5px;
+  background: var(--confetti-color,#e66da9); box-shadow: 0 2px 5px rgba(92,53,87,.12);
+  pointer-events: none;
+  animation: confettiBurst 1.05s cubic-bezier(.12,.68,.2,1) var(--delay,0ms) both;
+}
+@keyframes confettiBurst {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.3) rotate(0); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin,220deg)) scale(.8); }
+}
+.is-wiggle { animation: gentleWiggle .46s ease both !important; }
+@keyframes gentleWiggle {
+  0%,100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-5px) rotate(-1.5deg); }
+  40% { transform: translateX(5px) rotate(1.5deg); }
+  60% { transform: translateX(-3px) rotate(-.8deg); }
+  80% { transform: translateX(3px) rotate(.8deg); }
+}
+.is-entering { animation: stageSoftEnter .68s cubic-bezier(.2,.8,.2,1) both; }
+.is-leaving { animation: stageSoftLeave .2s ease both; pointer-events: none; }
+@keyframes stageSoftEnter {
+  from { opacity: 0; transform: translateY(20px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes stageSoftLeave { to { opacity: 0; transform: translateY(-9px) scale(.985); } }
+.gift-collection-card.is-revealing { animation: giftCardFlip .78s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes giftCardFlip {
+  0% { transform: perspective(800px) rotateY(0) scale(1); }
+  38% { transform: perspective(800px) rotateY(76deg) scale(.96); }
+  70% { transform: perspective(800px) rotateY(-12deg) scale(1.02); }
+  100% { transform: perspective(800px) rotateY(0) scale(1); }
+}
+.gift-collection-card.is-collected .gift-collection-image::after {
+  content: "COLLECTED! ✦"; position: absolute; right: 9px; bottom: 11px;
+  padding: 6px 9px 5px; border: 1px solid rgba(255,255,255,.68); border-radius: 5px;
+  color: #fff; background: linear-gradient(110deg,#d85e9d,#9059ad);
+  box-shadow: 0 5px 13px rgba(91,48,91,.22);
+  font: 800 8px/1 'DM Sans',sans-serif; letter-spacing: .13em;
+  transform: rotate(-8deg) scale(.5); opacity: 0;
+  animation: collectionStamp .48s .28s cubic-bezier(.18,.85,.25,1.35) forwards;
+}
+@keyframes collectionStamp {
+  0% { opacity: 0; transform: rotate(-14deg) scale(1.8); }
+  65% { opacity: 1; transform: rotate(-8deg) scale(.9); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+.collection-progress-count.is-count-pop { animation: countPop .45s cubic-bezier(.18,.85,.25,1.35); }
+@keyframes countPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); color: #c54f96; }
+  100% { transform: scale(1); }
+}
+
+/* Extra slow-moving scrapbook stickers */
+.sticker-heart {
+  top: 53%; right: 12%; color: #d66ba8; font-size: 17px;
+  animation: floaty 7.2s ease-in-out infinite; animation-delay: 1.4s;
+}
+.sticker-mini-sparkle {
+  bottom: 18%; left: 16%; color: #9860b5; font-size: 19px;
+  animation: floaty 5.8s ease-in-out infinite; animation-delay: .6s;
+}
+.easter-egg-trigger {
+  display: block; padding: 0; border: 0; background: transparent; cursor: pointer;
+  appearance: none; -webkit-appearance: none; pointer-events: auto;
+}
+.easter-egg-trigger:focus-visible { outline: 2px dashed #b85c9e; outline-offset: 7px; border-radius: 50%; }
+.easter-egg-trigger.is-hunting { animation: easterEggTwinkle .38s ease both; }
+@keyframes easterEggTwinkle {
+  50% { transform: scale(1.55) rotate(35deg); color: #df61a6; text-shadow: 0 0 15px rgba(224,97,166,.7); }
+}
+.easter-egg-toast {
+  position: fixed; z-index: 12002; right: 18px; bottom: 18px;
+  display: flex; align-items: center; gap: 10px; width: min(360px,calc(100vw - 36px));
+  padding: 14px 16px; border: 1px solid rgba(255,255,255,.9); border-radius: 16px;
+  color: #fff9fd; background: linear-gradient(115deg,rgba(203,83,151,.97),rgba(137,83,174,.97));
+  box-shadow: 0 14px 35px rgba(92,50,105,.25); font-size: 12px; line-height: 1.5;
+  opacity: 0; transform: translateY(16px) scale(.97);
+  transition: opacity .28s ease,transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.easter-egg-toast[hidden] { display: none; }
+.easter-egg-toast.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+.easter-egg-toast-icon { color: #ffe1f1; font-size: 22px; }
+@media(max-width:620px) {
+  .easter-egg-toast { right: 13px; bottom: 13px; width: calc(100vw - 26px); }
+  .sticker-heart { right: 6%; top: 57%; }
+  .sticker-mini-sparkle { left: 7%; bottom: 14%; }
+  .gift-collection-card.is-collected .gift-collection-image::after { right: 6px; bottom: 7px; font-size: 7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .tap-sparkle,.celebration-particle { display: none !important; }
+  .is-wiggle,.is-entering,.is-leaving,.gift-collection-card.is-revealing,
+  .easter-egg-trigger.is-hunting,.collection-progress-count.is-count-pop,
+  .gift-collection-card.is-collected .gift-collection-image::after { animation: none !important; }
+  .easter-egg-toast { transition: none !important; }
+}
