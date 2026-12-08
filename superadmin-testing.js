@@ -73,7 +73,7 @@ function renderDirectory() {
     const action = document.createElement("button");
     action.type = "button";
     action.className = "testing-student-action";
-    action.textContent = "Preview account";
+    action.textContent = "Test messages";
     action.addEventListener("click", () => {
       const url = new URL("letters.html", window.location.href);
       url.searchParams.set("testingUid", student.uid);
