@@ -125,13 +125,29 @@ async function loadStudentDirectory(user) {
       limit(100)
     ));
 
-    activeStudents = rosterSnapshot.docs
+    const rosterEntries = rosterSnapshot.docs
       .map(profileDoc => ({
         uid: String(profileDoc.data().uid || ""),
         fullName: String(profileDoc.data().fullName || ""),
         nim: profileDoc.id
       }))
-      .filter(profile => profile.uid && profile.fullName && profile.nim)
+      .filter(member => member.uid && member.nim);
+
+    // nimIndex is the minimal directory. Verify the role before showing an account.
+    const verifiedStudents = await Promise.all(rosterEntries.map(async member => {
+      const profileSnapshot = await getDoc(doc(db, "users", member.uid));
+      if (!profileSnapshot.exists()) return null;
+      const profile = profileSnapshot.data() || {};
+      if (profile.isActive !== true || roleKey(profile.role) !== "student") return null;
+      return {
+        uid: member.uid,
+        nim: member.nim,
+        fullName: String(profile.fullName || member.fullName || "")
+      };
+    }));
+
+    activeStudents = verifiedStudents
+      .filter(member => member && member.fullName)
       .sort((a, b) => a.fullName.localeCompare(b.fullName, "id"));
 
     accountDirectoryLoaded = true;
