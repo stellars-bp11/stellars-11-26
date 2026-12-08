@@ -8,13 +8,15 @@
   const manifestUrl = new URL("assets/eilien/gallery.json", document.baseURI);
 
   function makePhotoCard(photo, index) {
-    const orientation = photo.orientation === "portrait" ? "portrait" : "landscape";
+    const declaredOrientation = ["portrait", "landscape"].includes(photo.orientation)
+      ? photo.orientation
+      : null;
     const figure = document.createElement("figure");
-    figure.className = "memory-card memory-card-" + orientation +
+    figure.className = "memory-card" +
       (index % 3 === 1 ? " memory-card-offset" : "");
 
     const frame = document.createElement("div");
-    frame.className = "memory-photo-frame memory-photo-frame-" + orientation;
+    frame.className = "memory-photo-frame";
 
     const image = document.createElement("img");
     image.className = "memory-photo";
@@ -22,6 +24,23 @@
     image.alt = photo.alt || photo.caption || "A scrapbook memory";
     image.loading = "lazy";
     image.decoding = "async";
+
+    function setOrientation(orientation) {
+      figure.classList.remove("memory-card-portrait", "memory-card-landscape");
+      frame.classList.remove("memory-photo-frame-portrait", "memory-photo-frame-landscape");
+      figure.classList.add("memory-card-" + orientation);
+      frame.classList.add("memory-photo-frame-" + orientation);
+    }
+
+    setOrientation(declaredOrientation || "landscape");
+    if (!declaredOrientation) {
+      image.addEventListener("load", () => {
+        if (image.naturalWidth && image.naturalHeight) {
+          setOrientation(image.naturalHeight > image.naturalWidth ? "portrait" : "landscape");
+        }
+      }, { once: true });
+    }
+
     frame.append(image);
 
     const caption = document.createElement("figcaption");
