@@ -74,6 +74,9 @@ function hideEilienBirthdayLauncher() {
         launcher.classList.remove("is-visible");
         launcher.hidden = true;
     }
+    import("./eilien-home-birthday.js?v=dec13-noon-countdown-v1")
+        .then(({ hideEilienBirthdayLauncher: hideLauncher }) => hideLauncher())
+        .catch(() => {});
 }
 
 const securityMenuButton = document.createElement("button");
