@@ -141,3 +141,17 @@ body.superadmin-testing-page {
   .testing-student-card { transition: none; }
   .testing-student-card:hover { transform: none; }
 }
+
+.testing-retry {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid rgba(185,173,255,.35);
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(109,87,207,.27);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+.testing-retry:hover { background: rgba(123,99,225,.42); }
