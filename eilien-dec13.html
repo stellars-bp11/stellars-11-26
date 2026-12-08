@@ -157,51 +157,57 @@
                 <span class="gift-box-shadow"></span>
               </button>
             </div>
-            <p class="flow-kicker">a little something, just for you</p>
-            <p class="flow-instruction" id="giftHint" aria-live="polite">Kotak kecil ini punya kejutan. Coba buka dulu!</p>
+            <p class="flow-kicker">01 · OPEN YOUR GIFT</p>
+            <p class="flow-instruction" id="giftHint" aria-live="polite">Buka hadiahnya dulu!</p>
             <button class="flow-button" id="giftOpenTextButton" type="button">Open your gift <span>✦</span></button>
           </div>
 
           <div class="gift-reveal" id="giftReveal" hidden>
             <div class="gift-art-frame">
-              <p class="gift-art-label">a little gift set</p>
-              <div class="gift-art-placeholder" role="img" aria-label="Pratinjau sementara tas pink, boneka lucu, dan surat dengan bunga kering pink">
+              <p class="gift-art-label">02 · YOUR LITTLE GIFT</p>
+              <div class="gift-art-placeholder" role="img" aria-label="Ilustrasi tote bag pink dan boneka gantungan tas putih abu-abu dengan kacamata dan syal hitam putih">
                 <div class="gift-item gift-bag" aria-hidden="true">
-                  <span class="gift-bag-handle"></span><span class="gift-bag-ribbon"></span>
+                  <span class="gift-tote-handle gift-tote-handle-left"></span>
+                  <span class="gift-tote-handle gift-tote-handle-right"></span>
+                  <span class="gift-bag-front-seam"></span>
                   <span class="gift-bag-tag">for you</span>
                 </div>
                 <div class="gift-item gift-plush" aria-hidden="true">
+                  <span class="plush-keyring"><i></i></span>
                   <span class="plush-ear plush-ear-left"></span><span class="plush-ear plush-ear-right"></span>
                   <span class="plush-face"><i></i><i></i><b></b></span>
+                  <span class="plush-glasses"></span>
                   <span class="plush-body"></span>
-                </div>
-                <div class="gift-item gift-mini-letter" aria-hidden="true">
-                  <span class="mini-letter-lines"></span>
-                  <span class="dried-flower dried-flower-one"></span>
-                  <span class="dried-flower dried-flower-two"></span>
-                  <span class="dried-flower dried-flower-three"></span>
+                  <span class="plush-scarf"></span>
                 </div>
               </div>
-              <p class="gift-art-caption">Tas kecil, boneka kesayangan, dan surat dengan bunga kering.</p>
-              <p class="gift-art-note">Ilustrasi ini masih sementara — nanti aku ganti dengan ilustrasi dari foto hadiah yang kamu kirim.</p>
+              <p class="gift-art-caption">Sebuah tote bag yang kamu inginkan, plus teman kecil yang bisa menemani ke mana pun — gantungan boneka untuk tasmu.</p>
             </div>
-            <p class="flow-instruction gift-reveal-copy">Semoga hadiah kecil ini bisa jadi pengingat dari satu hari yang spesial.</p>
-            <button class="flow-button" id="continueToLetterButton" type="button">There's one more thing <span>→</span></button>
+            <p class="flow-instruction gift-reveal-copy">Satu tas yang kamu inginkan, dan satu teman kecil yang bisa ikut menemanimu. Semoga suka, ya!</p>
+            <button class="flow-button" id="continueToLetterButton" type="button">Waitt, ada sesuatu lagi <span>→</span></button>
           </div>
 
           <div class="letter-step" id="letterStep" hidden>
-            <div class="letter-arrangement">
-              <div class="letter-envelope" aria-hidden="true">
+            <p class="flow-kicker">03 · WAIT, THERE'S A LETTER</p>
+            <h3 class="letter-step-title">Waitt, ada surat!</h3>
+            <p class="flow-instruction" id="holdLetterHint">Pegang suratnya dulu, ada sesuatu yang mau kusampaikan.</p>
+            <div class="letter-arrangement" id="letterArrangement">
+              <button class="letter-envelope" id="holdLetterButton" type="button"
+                      aria-label="Pegang surat yang ada di depanmu">
                 <span class="letter-envelope-paper"></span>
                 <span class="letter-envelope-flap"></span>
                 <span class="letter-envelope-seal">✿</span>
                 <span class="letter-envelope-sprig"><i></i><i></i><i></i><b></b></span>
-              </div>
+              </button>
+              <span class="letter-hand" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </div>
-            <p class="flow-kicker">and, one last little thing…</p>
-            <h3 class="letter-step-title">A letter, just for you.</h3>
-            <p class="flow-instruction">Ada beberapa kalimat yang ingin kusampaikan. Buka kalau kamu sudah siap, ya.</p>
-            <button class="flow-button" id="openFullLetterButton" type="button">Open the letter <span>✉</span></button>
+            <p class="letter-pickup-caption">tap the letter to pick it up</p>
+            <div class="letter-held-step" id="letterHeldStep" hidden>
+              <p class="flow-kicker">04 · NOW, OPEN IT</p>
+              <h3 class="letter-step-title">Suratnya sudah di tanganmu.</h3>
+              <p class="flow-instruction">Dibuka dong surat yang ada di tanganmu. Ada sedikit ucapan yang kutulis khusus untuk hari ini.</p>
+              <button class="flow-button" id="openFullLetterButton" type="button">Buka suratnya <span>✉</span></button>
+            </div>
           </div>
         </div>
       </section>
