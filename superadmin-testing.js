@@ -22,6 +22,8 @@ const searchInput = document.getElementById("studentSearch");
 const directoryElement = document.getElementById("studentDirectory");
 
 let activeStudents = [];
+let accountDirectoryLoaded = false;
+const retryButton = document.getElementById("retryDirectory");
 
 function roleKey(value) {
   return String(value || "").trim().toLowerCase();
@@ -44,7 +46,11 @@ function renderDirectory() {
   if (!filtered.length) {
     const empty = document.createElement("p");
     empty.className = "testing-empty";
-    empty.textContent = term ? "Tidak ada akun yang cocok dengan pencarian." : "Belum ada akun mahasiswa aktif.";
+    if (!accountDirectoryLoaded) {
+      empty.textContent = "Daftar akun belum tersedia. Kolom pencarian bisa digunakan, tetapi hasil akan muncul setelah koneksi Firestore pulih.";
+    } else {
+      empty.textContent = term ? "Tidak ada akun yang cocok dengan pencarian." : "Belum ada akun mahasiswa aktif.";
+    }
     directoryElement.append(empty);
     return;
   }
@@ -79,20 +85,24 @@ function renderDirectory() {
   });
 }
 
+searchInput.disabled = false;
 searchInput.addEventListener("input", renderDirectory);
 
-onAuthStateChanged(auth, async user => {
-  searchInput.disabled = true;
+async function loadStudentDirectory(user) {
+  accountDirectoryLoaded = false;
+  activeStudents = [];
   directoryElement.replaceChildren();
   countElement.textContent = "—";
+  if (retryButton) retryButton.hidden = true;
 
   if (!user) {
-    setStatus("Silakan sign in menggunakan akun superadmin untuk membuka Testing Access.", "error");
+    setStatus("Silakan sign in menggunakan akun superadmin untuk memuat daftar akun.", "error");
     const login = document.createElement("a");
     login.href = "index.html?login=1&return=superadmin-testing.html";
     login.className = "testing-student-action";
     login.textContent = "Sign in";
     directoryElement.append(login);
+    renderDirectory();
     return;
   }
 
@@ -116,8 +126,8 @@ onAuthStateChanged(auth, async user => {
       .filter(profile => profile.isActive === true && roleKey(profile.role) === "student")
       .sort((a, b) => String(a.fullName || "").localeCompare(String(b.fullName || ""), "id"));
 
+    accountDirectoryLoaded = true;
     countElement.textContent = String(activeStudents.length);
-    searchInput.disabled = false;
     renderDirectory();
     setStatus(activeStudents.length + " akun mahasiswa aktif tersedia untuk preview.", "success");
   } catch (error) {
@@ -125,8 +135,17 @@ onAuthStateChanged(auth, async user => {
     setStatus(
       error.code === "permission-denied"
         ? "Firestore menolak daftar akun. Pastikan Rules mengizinkan Super Admin aktif membaca collection users."
-        : "Daftar akun belum berhasil dimuat. " + (error.message || "Periksa koneksi lalu coba lagi."),
+        : "Daftar akun belum berhasil dimuat: " + (error.message || "Periksa koneksi lalu coba lagi."),
       "error"
     );
+    if (retryButton) retryButton.hidden = false;
+    renderDirectory();
   }
+}
+
+retryButton?.addEventListener("click", () => loadStudentDirectory(auth.currentUser));
+window.addEventListener("online", () => {
+  if (auth.currentUser && !accountDirectoryLoaded) loadStudentDirectory(auth.currentUser);
 });
+
+onAuthStateChanged(auth, user => loadStudentDirectory(user));
