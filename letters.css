@@ -920,3 +920,8 @@ body.is-letter-testing .letters-private-heading > p::after {
     .letters-testing-banner { align-items: stretch; flex-direction: column; gap: 10px; }
     .letters-testing-exit { align-self: flex-start; }
 }
+
+body.letters-page .letters-view-tab[hidden],
+body.letters-page .letters-guidelines[hidden] {
+    display: none !important;
+}
