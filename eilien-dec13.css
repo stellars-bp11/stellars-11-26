@@ -1007,3 +1007,93 @@ body.letter-modal-open { overflow:hidden; }
   .gift-plush { transform:scale(.94); transform-origin:bottom center; }
   .letter-arrangement { height:180px; }
 }
+
+
+/* Stage 05 — Jasper's mascot signs off after the letter is closed. */
+.final-mascot-step {
+  width: min(100%, 760px);
+  margin: 34px auto 55px;
+  padding: 32px clamp(16px,4vw,34px) 38px;
+  border: 1px solid rgba(255,255,255,.86);
+  border-radius: 30px;
+  background: linear-gradient(145deg,rgba(255,253,248,.94),rgba(247,241,231,.9));
+  box-shadow: 0 22px 62px rgba(113,94,75,.11);
+  text-align: center;
+  animation: finalMascotEnter .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.mascot-message-card {
+  display: grid;
+  grid-template-columns: minmax(190px,270px) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(18px,4vw,32px);
+  margin: 18px auto 0;
+}
+.mascot-image-frame {
+  position: relative;
+  width: min(100%,270px);
+  aspect-ratio: 1;
+  justify-self: center;
+  overflow: hidden;
+  border: 8px solid #fffdf7;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%,#292727 0,#111 72%);
+  box-shadow: 0 15px 30px rgba(62,49,43,.18), inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.mascot-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.32) translateY(3%);
+}
+.mascot-speech {
+  position: relative;
+  padding: 27px 25px 22px;
+  border: 1px solid #e8d7d0;
+  border-radius: 23px 23px 23px 7px;
+  background: #fffdf8;
+  box-shadow: 0 12px 27px rgba(103,83,62,.07);
+  text-align: left;
+}
+.mascot-speech-tail {
+  position: absolute;
+  left: -10px;
+  top: 47%;
+  width: 18px;
+  height: 18px;
+  border-left: 1px solid #e8d7d0;
+  border-bottom: 1px solid #e8d7d0;
+  background: #fffdf8;
+  transform: rotate(45deg);
+}
+.mascot-speech h2 {
+  margin: 0 0 12px;
+  color: #765b54;
+  font: 500 clamp(25px,3.4vw,34px) 'Playfair Display',Georgia,serif;
+}
+.mascot-handwritten-message {
+  color: #75665b;
+  font: 500 clamp(19px,2.3vw,23px)/1.5 'Caveat',cursive;
+}
+.mascot-handwritten-message p { margin: 0 0 11px; }
+.mascot-signoff {
+  margin: 14px 0 0;
+  color: #a06f7b;
+  font: italic 15px 'Playfair Display',Georgia,serif;
+}
+.final-return-button { margin-top: 27px; }
+@keyframes finalMascotEnter {
+  from { opacity:0; transform:translateY(22px) scale(.985); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@media(max-width:620px) {
+  .final-mascot-step { padding:25px 15px 30px; border-radius:23px; }
+  .mascot-message-card { grid-template-columns:1fr; gap:21px; }
+  .mascot-image-frame { width:min(68vw,240px); }
+  .mascot-speech { padding:23px 21px 20px; border-radius:21px; }
+  .mascot-speech-tail { left:calc(50% - 9px); top:-10px; transform:rotate(135deg); }
+  .mascot-handwritten-message { font-size:21px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .final-mascot-step { animation:none; }
+}
