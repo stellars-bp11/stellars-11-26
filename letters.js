@@ -1020,7 +1020,12 @@ async function submitLetter(event) {
 
 elements.openButton.addEventListener("click", openComposer);
 elements.signInButton.addEventListener("click", () => {
-    window.location.assign("letters.html?login=1");
+    const testingTargetUid = new URLSearchParams(window.location.search).get("testingUid");
+    window.location.assign(
+        testingTargetUid
+            ? "index.html?login=1&return=superadmin-testing.html"
+            : "letters.html?login=1"
+    );
 });
 elements.form.addEventListener("submit", submitLetter);
 elements.viewTabs.forEach(button => {
