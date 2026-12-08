@@ -262,7 +262,7 @@ h1 em { color: var(--rose-deep); font-weight: 500; }
   .hero-sticker-bottom { left: 25px; bottom: 20px; }
   .hero-art { height: 180px; }
   .memory-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .memory-card:last-child { display: none; }
+  .memory-card:last-child { display: block; grid-column: 1 / -1; width: 72%; justify-self: center; }
   .photo-placeholder { min-height: 165px; }
   .memory-card-offset { margin-top: 12px; }
   .wish-section { grid-template-columns: 1fr; gap: 10px; }
