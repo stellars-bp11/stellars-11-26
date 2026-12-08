@@ -79,7 +79,7 @@ menu.insertBefore(securityMenuButton, portalLink);
 const testingMenuLink = document.createElement("a");
 testingMenuLink.id = "siteAccountTestingLink";
 testingMenuLink.href = "superadmin-testing.html";
-testingMenuLink.textContent = "Superadmin Testing Access";
+testingMenuLink.textContent = "Superadmin Message Testing";
 testingMenuLink.hidden = true;
 menu.insertBefore(testingMenuLink, portalLink);
 
