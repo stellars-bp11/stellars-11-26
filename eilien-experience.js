@@ -18,6 +18,7 @@
   const modal = document.getElementById("letterModal");
   const dialog = modal?.querySelector(".letter-modal-dialog");
   const closeButton = document.getElementById("closeFullLetterButton");
+  const letterDoneButton = document.getElementById("letterDoneButton");
   const finalMascotStep = document.getElementById("finalMascotStep");
   const finalReturnButton = document.getElementById("finalReturnButton");
   let finalStageShown = false;
@@ -105,6 +106,7 @@
     }, 380);
   }
 
+  letterDoneButton?.addEventListener("click", closeLetter);
   openLetterButton?.addEventListener("click", openLetter);
   closeButton?.addEventListener("click", closeLetter);
   modal?.querySelector("[data-close-letter]")?.addEventListener("click", closeLetter);
