@@ -353,5 +353,257 @@
     }
   });
 
+
+  // A soft original ambient loop made with Web Audio; it starts only after a tap.
+  function setupAmbientPlayer() {
+    const dock = $("ambientPlayer");
+    const toggle = $("ambientToggleButton");
+    const toggleIcon = $("ambientToggleIcon");
+    const status = $("ambientPlayerStatus");
+    const volume = $("ambientVolume");
+    const volumeValue = $("ambientVolumeValue");
+    if (!dock || !toggle || !volume) return;
+
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const chordProgression = [
+      [261.63, 329.63, 392.00, 493.88], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 392.00]  // G6
+    ];
+
+    let context = null;
+    let masterGain = null;
+    let voices = [];
+    let chordIndex = 0;
+    let chordTimer = null;
+    let suspendTimer = null;
+    let isPlaying = false;
+
+    function updateVolumeLabel() {
+      if (volumeValue) volumeValue.textContent = volume.value + "%";
+    }
+
+    function setStatus(message) {
+      if (status) status.textContent = message;
+    }
+
+    function setChord(index) {
+      if (!context) return;
+      const frequencies = chordProgression[index];
+      voices.forEach((voice, voiceIndex) => {
+        voice.frequency.setTargetAtTime(frequencies[voiceIndex], context.currentTime, 2.2);
+      });
+    }
+
+    function createAudioGraph() {
+      if (!AudioContextClass) {
+        setStatus("audio is not supported in this browser");
+        toggle.disabled = true;
+        volume.disabled = true;
+        return false;
+      }
+
+      context = new AudioContextClass();
+      const filter = context.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 1120;
+      filter.Q.value = 0.45;
+
+      masterGain = context.createGain();
+      masterGain.gain.value = 0;
+      filter.connect(masterGain);
+      masterGain.connect(context.destination);
+
+      const slowWave = context.createOscillator();
+      const slowWaveDepth = context.createGain();
+      slowWave.type = "sine";
+      slowWave.frequency.value = 0.075;
+      slowWaveDepth.gain.value = 145;
+      slowWave.connect(slowWaveDepth);
+      slowWaveDepth.connect(filter.frequency);
+      slowWave.start();
+
+      chordProgression[0].forEach((frequency, index) => {
+        const oscillator = context.createOscillator();
+        const voiceGain = context.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        oscillator.detune.value = index % 2 === 0 ? -2 : 2;
+        voiceGain.gain.value = index === 0 ? 0.17 : 0.12;
+        oscillator.connect(voiceGain);
+        voiceGain.connect(filter);
+        oscillator.start();
+        voices.push(oscillator);
+      });
+      return true;
+    }
+
+    async function playAmbient() {
+      if (!context && !createAudioGraph()) return;
+      if (suspendTimer !== null) {
+        window.clearTimeout(suspendTimer);
+        suspendTimer = null;
+      }
+      await context.resume();
+      isPlaying = true;
+      masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.22, context.currentTime, 0.8);
+      if (chordTimer === null) {
+        chordTimer = window.setInterval(() => {
+          chordIndex = (chordIndex + 1) % chordProgression.length;
+          setChord(chordIndex);
+        }, 8200);
+      }
+      dock.classList.add("is-playing");
+      toggle.setAttribute("aria-pressed", "true");
+      toggle.setAttribute("aria-label", "Jeda musik ambient");
+      toggleIcon.textContent = "Ⅱ";
+      setStatus("playing · original ambient loop");
+    }
+
+    function pauseAmbient() {
+      isPlaying = false;
+      if (chordTimer !== null) {
+        window.clearInterval(chordTimer);
+        chordTimer = null;
+      }
+      if (context && masterGain) {
+        masterGain.gain.setTargetAtTime(0, context.currentTime, 0.45);
+        if (suspendTimer !== null) window.clearTimeout(suspendTimer);
+        suspendTimer = window.setTimeout(() => {
+          if (!isPlaying && context && context.state === "running") context.suspend();
+          suspendTimer = null;
+        }, 900);
+      }
+      dock.classList.remove("is-playing");
+      toggle.setAttribute("aria-pressed", "false");
+      toggle.setAttribute("aria-label", "Putar musik ambient");
+      toggleIcon.textContent = "▶";
+      setStatus("paused · tap to play");
+    }
+
+    toggle.addEventListener("click", async () => {
+      if (isPlaying) {
+        pauseAmbient();
+        return;
+      }
+      try {
+        await playAmbient();
+      } catch (error) {
+        isPlaying = false;
+        setStatus("couldn't start audio · try again");
+        toggle.setAttribute("aria-pressed", "false");
+        toggleIcon.textContent = "▶";
+      }
+    });
+
+    volume.addEventListener("input", () => {
+      updateVolumeLabel();
+      if (isPlaying && context && masterGain) {
+        masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.22, context.currentTime, 0.18);
+      }
+    });
+
+    updateVolumeLabel();
+  }
+
+  // Type the digital letter once; reduced-motion users receive the complete text immediately.
+  const handwrittenLetter = $("handwrittenLetter");
+  const skipLetterTyping = $("skipLetterTyping");
+  const letterTypingStatus = $("letterTypingStatus");
+  let letterTypingStarted = false;
+  let letterTypingFinished = false;
+  let letterTypingTimer = null;
+  let letterTypingParagraphs = [];
+  let letterTypingParagraphIndex = 0;
+  let letterTypingCharacterIndex = 0;
+
+  function finishLetterTyping() {
+    if (letterTypingTimer !== null) {
+      window.clearTimeout(letterTypingTimer);
+      letterTypingTimer = null;
+    }
+    letterTypingParagraphs.forEach(item => {
+      item.element.textContent = item.text;
+    });
+    letterTypingFinished = true;
+    if (skipLetterTyping) skipLetterTyping.hidden = true;
+    if (letterDoneButton) letterDoneButton.disabled = false;
+    if (letterTypingStatus) letterTypingStatus.textContent = "Suratnya selesai ditulis. ✿";
+  }
+
+  function typeLetterCharacter() {
+    if (letterTypingParagraphIndex >= letterTypingParagraphs.length) {
+      finishLetterTyping();
+      return;
+    }
+    const current = letterTypingParagraphs[letterTypingParagraphIndex];
+    if (letterTypingCharacterIndex >= current.text.length) {
+      letterTypingParagraphIndex += 1;
+      letterTypingCharacterIndex = 0;
+      letterTypingTimer = window.setTimeout(typeLetterCharacter, 180);
+      return;
+    }
+    current.element.textContent += current.text.charAt(letterTypingCharacterIndex);
+    letterTypingCharacterIndex += 1;
+    letterTypingTimer = window.setTimeout(typeLetterCharacter, 14);
+  }
+
+  function startLetterTyping() {
+    if (letterTypingStarted || letterTypingFinished || !handwrittenLetter) return;
+    letterTypingStarted = true;
+    letterTypingParagraphs = Array.from(handwrittenLetter.querySelectorAll("p")).map(element => ({
+      element,
+      text: element.textContent
+    }));
+    if (reducedMotion) {
+      finishLetterTyping();
+      return;
+    }
+    letterTypingParagraphs.forEach(item => { item.element.textContent = ""; });
+    if (letterDoneButton) letterDoneButton.disabled = true;
+    if (skipLetterTyping) skipLetterTyping.hidden = false;
+    if (letterTypingStatus) letterTypingStatus.textContent = "Suratnya sedang ditulis...";
+    typeLetterCharacter();
+  }
+
+  skipLetterTyping?.addEventListener("click", finishLetterTyping);
+
+  // Reveal a tiny post-credit note after the final mascot message.
+  const postCreditTrigger = $("postCreditTrigger");
+  const postCreditScene = $("postCreditScene");
+  postCreditTrigger?.addEventListener("click", () => {
+    if (!postCreditScene || !postCreditScene.hidden) return;
+    postCreditScene.hidden = false;
+    postCreditScene.classList.add("is-revealed");
+    postCreditTrigger.disabled = true;
+    postCreditTrigger.setAttribute("aria-expanded", "true");
+    postCreditTrigger.textContent = "SECRET UNLOCKED ✓";
+    burstParticles(postCreditScene, 24);
+    scrollToElement(postCreditScene);
+  });
+
+  // A restrained cursor glow follows the pointer on devices with a precise pointer.
+  const cursorGlow = $("cursorGlow");
+  if (cursorGlow && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    let cursorFrame = 0;
+    let cursorX = window.innerWidth / 2;
+    let cursorY = window.innerHeight / 2;
+    window.addEventListener("pointermove", event => {
+      cursorX = event.clientX;
+      cursorY = event.clientY;
+      if (cursorFrame) return;
+      cursorFrame = window.requestAnimationFrame(() => {
+        cursorGlow.style.setProperty("--cursor-x", cursorX + "px");
+        cursorGlow.style.setProperty("--cursor-y", cursorY + "px");
+        cursorFrame = 0;
+      });
+    }, { passive: true });
+    window.addEventListener("blur", () => cursorGlow.classList.add("is-away"));
+    window.addEventListener("focus", () => cursorGlow.classList.remove("is-away"));
+  }
+
+  setupAmbientPlayer();
+
   updateProgress();
 })();
