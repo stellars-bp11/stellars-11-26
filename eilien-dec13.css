@@ -3420,3 +3420,222 @@ body.is-sakura-garden .sakura-meadow-flower .meadow-head {
   .gift-box-inner,.gift-box-mini-present,.gift-box-glow { transition:none !important; }
   .gift-box-spark { animation:none !important; }
 }
+
+
+/* ── Pastel scrapbook direction ─────────────────────────────────────────── */
+:root {
+  --ink:#665267;
+  --muted:#927b91;
+  --rose:#e9a4c6;
+  --rose-deep:#b85e92;
+  --rose-soft:#f8dce9;
+  --sage:#b6cba8;
+  --sage-deep:#829a83;
+  --cream:#fff3f8;
+  --paper:rgba(255,251,254,.92);
+  --line:rgba(181,139,175,.22);
+  --shadow:0 22px 62px rgba(144,93,137,.13);
+}
+
+body {
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 7% 7%,rgba(255,230,139,.62),transparent 22%),
+    radial-gradient(ellipse at 96% 17%,rgba(203,239,161,.54),transparent 22%),
+    radial-gradient(ellipse at 10% 78%,rgba(255,190,220,.7),transparent 27%),
+    radial-gradient(ellipse at 88% 83%,rgba(255,178,148,.48),transparent 25%),
+    radial-gradient(ellipse at 52% 42%,rgba(255,255,255,.7),transparent 42%),
+    linear-gradient(135deg,#ffeaf3 0%,#f8e7f3 46%,#fff0e9 100%);
+}
+.paper-grain {
+  opacity:.13;
+  background-image:
+    linear-gradient(rgba(181,145,184,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(181,145,184,.16) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.ambient-one { background:radial-gradient(circle,rgba(255,180,211,.78),transparent 68%);opacity:.42; }
+.ambient-two { background:radial-gradient(circle,rgba(197,229,163,.75),transparent 68%);opacity:.42; }
+.sticker-star,.sticker-flower,.sticker-sparkle { color:#bd73a7; }
+.sticker-cloud { color:#93a99a; }
+.wordmark { color:#765978; }
+.wordmark-mark { color:#bd78a8; }
+.topbar-note { color:#a27f9c; }
+
+/* The hero and countdown now feel like layered sheets from a handmade journal. */
+.countdown-card,.hero-card,.letter-card {
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 18px 48px rgba(148,91,139,.14),inset 0 1px 0 rgba(255,255,255,.92);
+}
+.countdown-card {
+  border-radius:8px 12px 9px 11px;
+  background-color:#fffafd;
+  background-image:
+    linear-gradient(rgba(193,164,204,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(193,164,204,.12) 1px,transparent 1px),
+    linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,248,252,.94));
+  background-size:22px 22px,22px 22px,auto;
+}
+.hero-card {
+  border-radius:7px 11px 8px 10px;
+  background-color:#fffafd;
+  background-image:
+    linear-gradient(rgba(186,158,201,.14) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(186,158,201,.14) 1px,transparent 1px),
+    linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,248,252,.95));
+  background-size:22px 22px,22px 22px,auto;
+}
+.hero-card::after {
+  content:"";position:absolute;top:0;right:0;width:60px;height:60px;
+  background:linear-gradient(225deg,rgba(239,211,230,.45) 0 49%,transparent 50%);
+  pointer-events:none;
+}
+.hero-tape {
+  background:rgba(255,221,236,.68);
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 2px 6px rgba(175,114,155,.08);
+}
+.hero-tape-right { background:rgba(226,215,244,.68); }
+.hero-sticker { color:#bc76a5; }
+.hero-art { box-shadow:0 7px 18px rgba(134,104,140,.1);border:5px solid rgba(255,255,255,.74); }
+.countdown-card h1,.hero-card h1 { color:#634d68; }
+h1 em { color:#c36598; }
+.eyebrow { color:#ae79a2; }
+.hero-subtitle,.hero-intro { color:#8d7590; }
+.stitched-divider { color:#d180aa; }
+.note-button {
+  border-color:#dda6c8;
+  background:linear-gradient(120deg,#f5c4dc,#d9c1eb);
+  box-shadow:0 6px 0 rgba(187,127,171,.2),0 12px 22px rgba(160,105,151,.12);
+}
+.button-sticker,.signature-line span { color:#a86da6; }
+
+/* Scrapbook photo board: pinned snapshots, washi tape, paper edges and little labels. */
+.memory-section {
+  position:relative;width:min(100%,960px);margin:0 auto 42px;padding:30px 22px 23px;
+  border:1px solid rgba(255,255,255,.88);border-radius:8px 12px 10px 7px;
+  background:rgba(255,250,253,.72);
+  box-shadow:0 17px 42px rgba(151,104,145,.1);
+}
+.memory-section::before {
+  content:"";position:absolute;top:-10px;left:calc(50% - 42px);width:84px;height:20px;
+  background:rgba(255,220,235,.78);border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 2px 5px rgba(154,102,145,.08);transform:rotate(-2deg);
+}
+.section-heading { position:relative;margin-bottom:24px; }
+.section-heading::before,.section-heading::after {
+  position:absolute;top:8px;color:#d58ab7;font-size:24px;opacity:.8;
+}
+.section-heading::before { content:"✳";left:9%;transform:rotate(-16deg); }
+.section-heading::after { content:"✧";right:9%;transform:rotate(13deg); }
+.section-heading h2 { color:#765578;font-size:clamp(30px,5vw,42px); }
+.section-heading p:last-child { color:#9a8098; }
+
+.memory-grid {
+  position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px 22px;align-items:start;padding:22px 17px 20px;
+  border:1px dashed rgba(183,151,185,.38);border-radius:7px;
+  background-color:rgba(255,248,252,.72);
+  background-image:
+    linear-gradient(rgba(189,164,202,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(189,164,202,.13) 1px,transparent 1px);
+  background-size:20px 20px;
+}
+.memory-card {
+  position:relative;min-width:0;margin:4px 0 7px;padding:10px 10px 12px;
+  border:1px solid #f0e0ec;border-radius:3px 5px 4px 3px;
+  background:linear-gradient(145deg,#fff 0%,#fffdfd 76%,#fff7fb 100%);
+  box-shadow:0 7px 17px rgba(110,77,105,.13),0 1px 2px rgba(110,77,105,.08);
+  transform:rotate(-1.6deg);
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.memory-card:nth-child(2n) { transform:rotate(1.7deg); }
+.memory-card-offset { margin-top:18px; }
+.memory-card-angle-1 { transform:rotate(-2.1deg); }
+.memory-card-angle-2 { transform:rotate(1.8deg); }
+.memory-card-angle-3 { transform:rotate(-.8deg); }
+.memory-card-angle-4 { transform:rotate(2.3deg); }
+.memory-card-angle-5 { transform:rotate(-1.5deg); }
+.memory-card-angle-6 { transform:rotate(1.1deg); }
+.memory-card:nth-child(5n+2) { margin-top:24px; }
+.memory-card:nth-child(5n+4) { margin-top:9px; }
+.memory-card::before {
+  content:"";position:absolute;z-index:4;top:-9px;left:calc(50% - 36px);
+  width:72px;height:21px;border:1px solid rgba(255,255,255,.56);
+  background:rgba(255,213,232,.75);
+  box-shadow:0 2px 5px rgba(122,87,116,.09);
+  transform:rotate(-3deg);
+}
+.memory-card:nth-child(3n+2)::before { background:rgba(223,211,244,.76);transform:rotate(4deg); }
+.memory-card:nth-child(3n)::before { background:rgba(255,232,174,.72);transform:rotate(-1deg); }
+.memory-card::after {
+  content:"✧";position:absolute;z-index:5;top:10px;right:-12px;
+  color:#c77aa9;font-size:22px;text-shadow:0 2px 5px rgba(160,98,147,.12);
+  transform:rotate(13deg);
+}
+.memory-card:nth-child(3n+2)::after { content:"✿";color:#a98ac5;font-size:18px;top:14px;right:-10px; }
+.memory-card:nth-child(3n)::after { content:"✦";color:#d39a65;font-size:20px;top:8px;right:-11px; }
+.memory-photo-frame {
+  width:100%;overflow:hidden;padding:5px;
+  border:1px solid #f0e9ef;background:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);
+}
+.memory-photo-frame-landscape { aspect-ratio:4 / 3; }
+.memory-photo-frame-portrait { aspect-ratio:3 / 4; }
+.memory-photo { display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s ease,filter .5s ease; }
+.memory-card:hover { transform:translateY(-5px) rotate(0deg);box-shadow:0 14px 25px rgba(124,83,119,.18); }
+.memory-card:hover .memory-photo { transform:scale(1.045);filter:saturate(1.04); }
+.memory-scrap-caption {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  min-height:27px;padding:9px 2px 0;color:#90758d;
+}
+.memory-scrap-caption span {
+  color:#b083a6;font:800 7px/1.2 'DM Sans',sans-serif;letter-spacing:.16em;
+}
+.memory-scrap-caption em {
+  color:#8c7590;font:600 16px/1 'Caveat',cursive;white-space:nowrap;
+}
+.memory-footnote {
+  margin:17px 0 0;color:#9d809a;font:italic 15px 'Caveat',cursive;text-align:center;
+}
+.memory-loading { grid-column:1 / -1;padding:30px;color:#9b8298;font-size:12px;text-align:center; }
+
+/* The rest of the page keeps the same handmade palette and paper details. */
+.wish-card {
+  border:1px solid rgba(255,255,255,.9);border-radius:6px 11px 7px 9px;
+  background:rgba(255,250,253,.82);
+  box-shadow:0 10px 24px rgba(142,97,140,.1);
+}
+.wish-card-featured { background:rgba(246,229,243,.88);border-color:#e8cee5; }
+.wish-icon { color:#ba7da7; }
+.wish-card h2 { color:#765978; }
+.wish-card p { color:#9b8197; }
+.letter-section { width:min(100%,800px); }
+.letter-card { border-radius:8px 12px 9px 7px; }
+.page-footer { color:#a0839c; }
+.page-footer span:last-child { color:#ba78a7; }
+
+@media(max-width:680px) {
+  .memory-section { padding:25px 11px 19px;border-radius:8px; }
+  .memory-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 13px;padding:17px 9px 14px; }
+  .memory-card { padding:8px 8px 10px; }
+  .memory-card-offset { margin-top:13px; }
+  .memory-card:nth-child(5n+2) { margin-top:17px; }
+  .memory-card::before { width:59px;left:calc(50% - 29px);height:18px;top:-8px; }
+  .memory-card::after { right:-9px;font-size:18px; }
+  .memory-scrap-caption span { font-size:6px;letter-spacing:.1em; }
+  .memory-scrap-caption em { font-size:14px; }
+  .section-heading::before { left:1%; }
+  .section-heading::after { right:1%; }
+}
+@media(max-width:390px) {
+  .memory-grid { gap:17px 9px;padding:15px 7px 12px; }
+  .memory-card { padding:6px 6px 8px; }
+  .memory-scrap-caption { gap:3px; }
+  .memory-scrap-caption span { font-size:5px; }
+  .memory-scrap-caption em { font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .memory-card,.memory-photo { transition:none !important; }
+  .memory-card:hover { transform:rotate(0deg); }
+}
