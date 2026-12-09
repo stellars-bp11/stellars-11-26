@@ -2362,6 +2362,26 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
     radial-gradient(circle at 45% 70%,var(--mini-color,#f4a8c9) 0 2px,transparent 2.5px),
     radial-gradient(circle at 70% 38%,#f4d58d 0 2px,transparent 2.5px);
 }
+.garden-mini-bloom.plant-rose { width:24px;height:35px; }
+.garden-mini-bloom.plant-rose::after {
+  left:2px;top:0;width:20px;height:20px;
+  background:
+    radial-gradient(circle at 50% 50%,#ffe8e8 0 2.1px,transparent 2.7px),
+    radial-gradient(circle at 50% 20%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
+    radial-gradient(circle at 78% 40%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
+    radial-gradient(circle at 67% 75%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
+    radial-gradient(circle at 32% 75%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
+    radial-gradient(circle at 22% 40%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
+    radial-gradient(circle at 50% 51%,var(--rose-center,#c95070) 0 2.8px,transparent 3.3px);
+  filter:drop-shadow(0 1px 1px rgba(124,73,93,.16));
+}
+.garden-mini-bloom.tulip-red { --mini-color:#df6477; }
+.garden-mini-bloom.tulip-purple { --mini-color:#9b78c4; }
+.garden-mini-bloom.tulip-pink { --mini-color:#ef91b5; }
+.garden-mini-bloom.rose-pink { --mini-color:#ed92ad;--rose-center:#c85b7d; }
+.garden-mini-bloom.rose-red { --mini-color:#d96a78;--rose-center:#a93f61; }
+.garden-mini-bloom.rose-purple { --mini-color:#b18acb;--rose-center:#855b9f; }
+.garden-mini-bloom.rose-lilac { --mini-color:#c7a4dc;--rose-center:#936fb0; }
 
 .garden-grass {
   position:absolute;bottom:43px;left:var(--grass-left);width:23px;height:25px;
@@ -2380,6 +2400,11 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
 .garden-grass.grass-c { --grass-left:42%; }
 .garden-grass.grass-d { --grass-left:69%;bottom:40px; }
 .garden-grass.grass-e { --grass-left:91%; }
+.garden-grass.grass-f { --grass-left:13%;bottom:48px; }
+.garden-grass.grass-g { --grass-left:34%;bottom:42px; }
+.garden-grass.grass-h { --grass-left:55%;bottom:46px; }
+.garden-grass.grass-i { --grass-left:78%;bottom:39px; }
+.garden-grass.grass-j { --grass-left:97%;bottom:51px; }
 .mini-a { --mini-left:5%;--mini-bottom:58px;--mini-color:#f4a8c9; }
 .mini-b { --mini-left:18%;--mini-bottom:45px;--mini-color:#f5d58d; }
 .mini-c { --mini-left:34%;--mini-bottom:52px;--mini-color:#c7a9e2; }
@@ -2400,6 +2425,22 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
 .mini-r { --mini-left:49%;--mini-bottom:54px;--mini-color:#c5a6df; }
 .mini-s { --mini-left:77%;--mini-bottom:108px;--mini-color:#f5d58d; }
 .mini-t { --mini-left:94%;--mini-bottom:70px;--mini-color:#f2c1d7; }
+.mini-u { --mini-left:11%;--mini-bottom:67px; }
+.mini-v { --mini-left:25%;--mini-bottom:54px; }
+.mini-w { --mini-left:41%;--mini-bottom:61px; }
+.mini-x { --mini-left:57%;--mini-bottom:67px; }
+.mini-y { --mini-left:75%;--mini-bottom:59px; }
+.mini-z { --mini-left:89%;--mini-bottom:77px; }
+.mini-aa { --mini-left:35%;--mini-bottom:43px;--mini-color:#f2c76f; }
+.mini-ab { --mini-left:6%;--mini-bottom:92px; }
+.mini-ac { --mini-left:67%;--mini-bottom:96px; }
+.mini-ad { --mini-left:18%;--mini-bottom:80px;--mini-color:#c4a2d9; }
+.mini-ae { --mini-left:94%;--mini-bottom:105px;--mini-color:#b99bd9; }
+.mini-af { --mini-left:48%;--mini-bottom:95px; }
+.mini-ag { --mini-left:82%;--mini-bottom:84px;--mini-color:#f1b4c9; }
+.mini-ah { --mini-left:29%;--mini-bottom:107px; }
+.mini-ai { --mini-left:61%;--mini-bottom:52px; }
+.mini-aj { --mini-left:3%;--mini-bottom:50px; }
 .garden-world.is-growing-stage-1 .garden-mini-bloom[data-stage="1"],
 .garden-world.is-growing-stage-2 .garden-mini-bloom[data-stage="2"],
 .garden-world.is-growing-stage-3 .garden-mini-bloom[data-stage="3"],
@@ -2430,6 +2471,40 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
 .flower-three { left:46%;--flower-height:127px;--petal-color:#c4a5df; }
 .flower-four { left:65%;--flower-height:160px;--petal-color:#f5a9b5; }
 .flower-five { left:82%;--flower-height:116px;--petal-color:#f4d68e; }
+.garden-flower.flower-tulip { --petal-color:transparent; }
+.garden-flower.flower-tulip .flower-petal,
+.garden-flower.flower-tulip .flower-center { display:none; }
+.garden-flower.flower-tulip .flower-head::before {
+  content:"";position:absolute;left:6px;top:5px;width:24px;height:25px;
+  border-radius:40% 40% 52% 52%;
+  background:linear-gradient(90deg,var(--tulip-shadow),var(--tulip-fill) 42%,var(--tulip-light) 54%,var(--tulip-fill) 68%,var(--tulip-shadow));
+  clip-path:polygon(0 0,28% 22%,50% 0,72% 22%,100% 0,88% 100%,12% 100%);
+  box-shadow:inset 0 -2px 2px rgba(110,55,92,.12);
+}
+.garden-flower.flower-tulip .flower-head::after {
+  content:"";position:absolute;left:17px;top:10px;width:3px;height:12px;
+  border-radius:50%;background:rgba(255,255,255,.42);
+}
+.garden-flower.tulip-red { --tulip-shadow:#bd4962;--tulip-fill:#e66c80;--tulip-light:#ffc0c9; }
+.garden-flower.tulip-purple { --tulip-shadow:#795b9f;--tulip-fill:#a78acb;--tulip-light:#e2d0f0; }
+.garden-flower.flower-rose .flower-petal {
+  width:17px;height:18px;left:9px;top:1px;
+  border-radius:78% 78% 56% 56%;
+  background:linear-gradient(145deg,#ffd4df,var(--petal-color) 58%,#c95a79);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.38),0 1px 2px rgba(138,67,91,.12);
+}
+.garden-flower.flower-rose .flower-head::before {
+  content:"";position:absolute;z-index:1;left:10px;top:9px;width:16px;height:15px;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fff0f2 0 2px,var(--petal-color) 3px 6px,#bd506e 7px 100%);
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.42);
+}
+.garden-flower.flower-rose .flower-center {
+  z-index:3;left:15px;top:15px;width:6px;height:6px;
+  background:#f8d1a0;box-shadow:0 0 0 2px rgba(255,222,224,.25);
+}
+.garden-flower.rose-red { --petal-color:#df7187; }
+.garden-flower.rose-pink { --petal-color:#ef9bb5; }
 .flower-stem {
   position:absolute;left:24px;top:27px;bottom:0;width:4px;border-radius:8px;
   background:linear-gradient(90deg,#769c72,#a9c99b);transform:rotate(-2deg);
