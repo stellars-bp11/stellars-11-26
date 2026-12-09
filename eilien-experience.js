@@ -678,6 +678,7 @@
     const flower = gardenFlowers[gardenBloomCount];
     flower?.classList.add("is-bloomed");
     gardenBloomCount += 1;
+    gardenWorld?.classList.add("is-growing-stage-" + gardenBloomCount);
 
     if (gardenProgressText) {
       gardenProgressText.textContent = gardenBloomCount + " / " + gardenFlowers.length + " flowers blooming";
@@ -698,7 +699,7 @@
       gardenWaterButton.disabled = true;
       gardenWaterButton.textContent = "A garden full of blooms ✿";
       bloomGarden.classList.add("is-fully-bloomed");
-      gardenWorld?.classList.add("is-sakura-sky");
+      gardenWorld?.classList.add("is-growing-garden", "is-sakura-sky");
       document.body.classList.add("is-sakura-garden");
       if (themeColorMeta) themeColorMeta.setAttribute("content", "#eaf4ff");
       if (gardenStatus) gardenStatus.textContent = "A little sakura tree is waking up... let's give it a moment. 🌸";
@@ -726,7 +727,7 @@
   gardenReplayButton?.addEventListener("click", () => {
     gardenBloomCount = 0;
     gardenFlowers.forEach(flower => flower.classList.remove("is-bloomed"));
-    gardenWorld?.classList.remove("is-night", "is-sakura-sky");
+    gardenWorld?.classList.remove("is-night", "is-sakura-sky", "is-growing-garden", "is-growing-stage-1", "is-growing-stage-2", "is-growing-stage-3", "is-growing-stage-4", "is-growing-stage-5");
     bloomGarden?.classList.remove("is-fully-bloomed");
     document.body.classList.remove("is-sakura-garden");
     if (themeColorMeta) themeColorMeta.setAttribute("content", "#ffeaf3");
