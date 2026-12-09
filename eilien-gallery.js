@@ -3,117 +3,192 @@
 
   const gallery = document.getElementById("memoryGallery");
   const footnote = document.getElementById("memoryFootnote");
-  if (!gallery) return;
+  const bookSpread = document.getElementById("memoryBookSpread");
+  const leftPage = document.getElementById("memoryPageLeft");
+  const rightPage = document.getElementById("memoryPageRight");
+  const leftContent = document.getElementById("memoryPageLeftContent");
+  const rightContent = document.getElementById("memoryPageRightContent");
+  const previousButton = document.getElementById("memoryPreviousButton");
+  const nextButton = document.getElementById("memoryNextButton");
+  const pageCounter = document.getElementById("memoryPageCounter");
+  if (!gallery || !leftPage || !rightPage || !leftContent || !rightContent) return;
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const manifestUrl = new URL("assets/eilien/gallery.json", document.baseURI);
+  const annotationTexts = [
+    "little sunshine ✧",
+    "one sweet moment ♡",
+    "a day to keep",
+    "tiny happiness",
+    "look at this ✿",
+    "for the memory box",
+    "this made me smile",
+    "a lovely little detail"
+  ];
 
-  function makePhotoCard(photo, index) {
-    const declaredOrientation = ["portrait", "landscape"].includes(photo.orientation)
-      ? photo.orientation
-      : null;
-    const figure = document.createElement("figure");
-    figure.className = "memory-card" +
-      (index % 3 === 1 ? " memory-card-offset" : "");
+  let photos = [];
+  let currentIndex = 0;
+  let isTurning = false;
+
+  function buildPhotoPage(photo, index, side) {
+    const page = document.createElement("div");
+    page.className = "memory-page-paper memory-paper-" + side;
+
+    const pageHeading = document.createElement("div");
+    pageHeading.className = "memory-page-heading";
+    const pageLabel = document.createElement("span");
+    pageLabel.textContent = "A LITTLE MEMORY";
+    const pageFlower = document.createElement("span");
+    pageFlower.textContent = side === "left" ? "✿" : "✧";
+    pageFlower.setAttribute("aria-hidden", "true");
+    pageHeading.append(pageLabel, pageFlower);
 
     const frame = document.createElement("div");
-    frame.className = "memory-photo-frame";
+    frame.className = "memory-book-photo-frame";
+    frame.classList.add(index % 3 === 1 ? "is-portrait" : "is-landscape");
 
     const image = document.createElement("img");
-    image.className = "memory-photo";
+    image.className = "memory-book-photo";
     image.src = new URL("assets/eilien/" + encodeURIComponent(photo.file), document.baseURI).href;
-    image.alt = photo.alt || "A scrapbook memory";
-    image.loading = "lazy";
+    image.alt = photo.alt || "A scrapbook memory " + (index + 1);
+    image.loading = "eager";
     image.decoding = "async";
 
-    function setOrientation(orientation) {
-      figure.classList.remove("memory-card-portrait", "memory-card-landscape");
-      frame.classList.remove("memory-photo-frame-portrait", "memory-photo-frame-landscape");
-      figure.classList.add("memory-card-" + orientation);
-      frame.classList.add("memory-photo-frame-" + orientation);
+    function fitPhoto() {
+      if (!image.naturalWidth || !image.naturalHeight) return;
+      frame.classList.toggle("is-portrait", image.naturalHeight > image.naturalWidth);
+      frame.classList.toggle("is-landscape", image.naturalWidth >= image.naturalHeight);
     }
-
-    setOrientation(declaredOrientation || "landscape");
-    if (!declaredOrientation) {
-      image.addEventListener("load", () => {
-        if (image.naturalWidth && image.naturalHeight) {
-          setOrientation(image.naturalHeight > image.naturalWidth ? "portrait" : "landscape");
-        }
-      }, { once: true });
-    }
-
+    image.addEventListener("load", fitPhoto, { once: true });
+    if (image.complete) fitPhoto();
     frame.append(image);
-    figure.dataset.memoryNumber = String(index + 1).padStart(2, "0");
-    figure.classList.add(
-      "memory-card-angle-" + ((index % 6) + 1),
-      "memory-note-angle-" + ((index % 4) + 1)
-    );
 
-    if (index % 4 === 0) {
-      figure.classList.add("memory-card-has-clip");
-      const paperclip = document.createElement("span");
-      paperclip.className = "memory-paperclip";
-      paperclip.setAttribute("aria-hidden", "true");
-      figure.append(paperclip);
-    }
-
-    const annotationTexts = [
-      "little sunshine ✧",
-      "one sweet moment ♡",
-      "a day to keep",
-      "tiny happiness",
-      "look at this ✿",
-      "for the memory box",
-      "this made me smile",
-      "a lovely little detail"
-    ];
     const annotation = document.createElement("p");
-    annotation.className = "memory-handwritten-note";
+    annotation.className = "memory-page-handwriting";
     annotation.textContent = annotationTexts[index % annotationTexts.length];
 
-    const caption = document.createElement("figcaption");
-    caption.className = "memory-scrap-caption";
+    const pageFooter = document.createElement("div");
+    pageFooter.className = "memory-page-bottomline";
+    const number = document.createElement("span");
+    number.textContent = "NO. " + String(index + 1).padStart(2, "0");
+    const note = document.createElement("em");
+    note.textContent = "kept close ♡";
+    pageFooter.append(number, note);
 
-    const memoryNumber = document.createElement("span");
-    memoryNumber.textContent = "MEMORY " + String(index + 1).padStart(2, "0");
-
-    const memoryNote = document.createElement("em");
-    memoryNote.textContent = "kept close ✿";
-
-    caption.append(memoryNumber, memoryNote);
-    figure.append(frame, annotation, caption);
-    return figure;
+    page.append(pageHeading, frame, annotation, pageFooter);
+    return page;
   }
 
-  async function renderGallery() {
+  function updatePageControls() {
+    const total = photos.length;
+    const first = total ? currentIndex + 1 : 0;
+    const last = Math.min(currentIndex + 2, total);
+    if (pageCounter) {
+      pageCounter.textContent = total
+        ? "MEMORIES " + String(first).padStart(2, "0") + "–" + String(last).padStart(2, "0") + " OF " + String(total).padStart(2, "0")
+        : "NO MEMORIES YET";
+    }
+    if (previousButton) previousButton.disabled = isTurning || currentIndex <= 0;
+    if (nextButton) nextButton.disabled = isTurning || currentIndex + 2 >= total;
+  }
+
+  function renderSpread() {
+    leftContent.replaceChildren();
+    rightContent.replaceChildren();
+
+    if (photos[currentIndex]) {
+      leftContent.append(buildPhotoPage(photos[currentIndex], currentIndex, "left"));
+    } else {
+      leftContent.innerHTML = '<div class="memory-book-empty">✿<span>A little space for a memory.</span></div>';
+    }
+
+    if (photos[currentIndex + 1]) {
+      rightContent.append(buildPhotoPage(photos[currentIndex + 1], currentIndex + 1, "right"));
+    } else {
+      rightContent.innerHTML = '<div class="memory-book-empty">✧<span>More lovely moments soon.</span></div>';
+    }
+
+    updatePageControls();
+  }
+
+  function turnPage(direction) {
+    if (isTurning || !photos.length) return;
+    const nextIndex = direction === "next" ? currentIndex + 2 : currentIndex - 2;
+    if (nextIndex < 0 || nextIndex >= photos.length) return;
+
+    isTurning = true;
+    updatePageControls();
+
+    const turningPage = direction === "next" ? rightPage : leftPage;
+    turningPage.classList.add(direction === "next" ? "is-turning-next" : "is-turning-prev");
+
+    window.setTimeout(() => {
+      currentIndex = nextIndex;
+      turningPage.classList.add("is-resetting");
+      renderSpread();
+      void turningPage.offsetWidth;
+      turningPage.classList.remove("is-turning-next", "is-turning-prev");
+      void turningPage.offsetWidth;
+      turningPage.classList.remove("is-resetting");
+      isTurning = false;
+      updatePageControls();
+    }, reducedMotion ? 0 : 720);
+  }
+
+  previousButton?.addEventListener("click", () => turnPage("previous"));
+  nextButton?.addEventListener("click", () => turnPage("next"));
+
+  bookSpread?.addEventListener("keydown", event => {
+    if (event.target.closest("button")) return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      turnPage("next");
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      turnPage("previous");
+    }
+  });
+
+  // Swipe across the open book to turn a spread. Sticker drags are handled separately.
+  let swipeStartX = null;
+  bookSpread?.addEventListener("pointerdown", event => {
+    if (event.target.closest(".memory-draggable,button")) return;
+    swipeStartX = event.clientX;
+  });
+  bookSpread?.addEventListener("pointerup", event => {
+    if (swipeStartX === null) return;
+    const distance = event.clientX - swipeStartX;
+    swipeStartX = null;
+    if (Math.abs(distance) > 55) turnPage(distance < 0 ? "next" : "previous");
+  });
+  bookSpread?.addEventListener("pointercancel", () => { swipeStartX = null; });
+
+  async function loadPhotos() {
     try {
       const response = await fetch(manifestUrl, { cache: "no-store" });
       if (!response.ok) throw new Error("Gallery manifest returned " + response.status);
-      const photos = await response.json();
-      if (!Array.isArray(photos)) throw new Error("Gallery manifest must be an array.");
+      const manifest = await response.json();
+      if (!Array.isArray(manifest)) throw new Error("Gallery manifest must be an array.");
+      photos = manifest.filter(photo => photo && typeof photo.file === "string" && photo.file.trim());
 
-      const fragment = document.createDocumentFragment();
-      photos.forEach((photo, index) => {
-        if (!photo || typeof photo.file !== "string" || !photo.file.trim()) return;
-        fragment.append(makePhotoCard(photo, index));
-      });
-
-      gallery.replaceChildren(fragment);
       if (footnote) {
-        const total = gallery.children.length;
-        footnote.textContent = total
-          ? total + (total === 1 ? " little memory, saved in one place" : " little memories, saved in one place")
+        footnote.textContent = photos.length
+          ? photos.length + (photos.length === 1 ? " little memory, saved in this book" : " little memories, saved in this book")
           : "the scrapbook is waiting for its first little memory";
       }
+      renderSpread();
     } catch (error) {
-      console.error("Eilien photo gallery could not be loaded:", error);
-      gallery.innerHTML = '<p class="memory-loading">The photos are taking a little break. Please refresh this page.</p>';
-      if (footnote) footnote.textContent = "a little scrapbook shelf";
+      console.error("Eilien photo book could not be loaded:", error);
+      leftContent.innerHTML = '<p class="memory-loading">The photos are taking a little break. Please refresh this page.</p>';
+      rightContent.replaceChildren();
+      if (footnote) footnote.textContent = "a little scrapbook book";
+      updatePageControls();
     }
   }
 
-  renderGallery();
+  loadPhotos();
 
-  // Scrapbook decorations can be dragged around the open book with mouse or touch.
+  // Scrapbook decorations can be dragged around the two-page book with mouse or touch.
   const stickerSheet = document.getElementById("memoryStickerSheet");
   const stickerReaction = document.getElementById("memoryStickerReaction");
   const stickerReset = document.getElementById("memoryStickerReset");
