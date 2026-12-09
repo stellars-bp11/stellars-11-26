@@ -764,9 +764,24 @@
   const childhoodArchive = $("childhoodArchive");
   const childhoodPolaroids = Array.from(document.querySelectorAll(".childhood-photo"));
   const childhoodLetter = $("childhoodLetter");
+  const childhoodPhotoLightbox = $("childhoodPhotoLightbox");
+  const childhoodPhotoLightboxContent = $("childhoodPhotoLightboxContent");
+  const childhoodPhotoLightboxTitle = $("childhoodPhotoLightboxTitle");
+  const childhoodPhotoClose = $("childhoodPhotoClose");
+  const childhoodLetterCopy = $("childhoodLetterCopy");
+  const childhoodLetterTypingStatus = $("childhoodLetterTypingStatus");
+  const skipChildhoodLetterTyping = $("skipChildhoodLetterTyping");
   let openedMemories = new Set();
+  let activeChildhoodPhoto = null;
+  let childhoodLetterTypingStarted = false;
+  let childhoodLetterTypingFinished = false;
+  let childhoodLetterTypingTimer = null;
+  let childhoodLetterParagraphs = [];
+  let childhoodLetterParagraphIndex = 0;
+  let childhoodLetterCharacterIndex = 0;
 
   function beginChildhoodChapter() {
+    document.body.classList.add("is-childhood-transition");
     const centerPieces = [
       bloomGarden?.querySelector(".garden-kicker"),
       $("gardenTitle"),
@@ -803,20 +818,112 @@
     }, reducedMotion ? 0 : 1150);
   });
 
+  function finishChildhoodLetterTyping() {
+    if (childhoodLetterTypingTimer !== null) {
+      window.clearTimeout(childhoodLetterTypingTimer);
+      childhoodLetterTypingTimer = null;
+    }
+    childhoodLetterParagraphs.forEach(item => { item.element.textContent = item.text; });
+    childhoodLetterTypingFinished = true;
+    childhoodLetterCopy?.classList.remove("is-typing");
+    childhoodLetterCopy?.classList.add("is-finished");
+    if (childhoodLetterTypingStatus) {
+      childhoodLetterTypingStatus.hidden = false;
+      childhoodLetterTypingStatus.textContent = "A little note, written just for you. ✿";
+    }
+    if (skipChildhoodLetterTyping) skipChildhoodLetterTyping.hidden = true;
+  }
+
+  function typeChildhoodLetterCharacter() {
+    if (childhoodLetterParagraphIndex >= childhoodLetterParagraphs.length) {
+      finishChildhoodLetterTyping();
+      return;
+    }
+    const current = childhoodLetterParagraphs[childhoodLetterParagraphIndex];
+    if (childhoodLetterCharacterIndex >= current.text.length) {
+      childhoodLetterParagraphIndex += 1;
+      childhoodLetterCharacterIndex = 0;
+      childhoodLetterTypingTimer = window.setTimeout(typeChildhoodLetterCharacter, 240);
+      return;
+    }
+    current.element.textContent += current.text.charAt(childhoodLetterCharacterIndex);
+    childhoodLetterCharacterIndex += 1;
+    childhoodLetterTypingTimer = window.setTimeout(typeChildhoodLetterCharacter, 19);
+  }
+
+  function startChildhoodLetterTyping() {
+    if (childhoodLetterTypingStarted || childhoodLetterTypingFinished || !childhoodLetterCopy) return;
+    childhoodLetterTypingStarted = true;
+    childhoodLetterParagraphs = Array.from(childhoodLetterCopy.querySelectorAll("p")).map(element => ({
+      element,
+      text: element.textContent
+    }));
+    if (childhoodLetterTypingStatus) {
+      childhoodLetterTypingStatus.hidden = false;
+      childhoodLetterTypingStatus.textContent = "Writing a little note...";
+    }
+    if (reducedMotion) {
+      finishChildhoodLetterTyping();
+      return;
+    }
+    childhoodLetterParagraphs.forEach(item => { item.element.textContent = ""; });
+    childhoodLetterCopy.classList.add("is-typing");
+    if (skipChildhoodLetterTyping) skipChildhoodLetterTyping.hidden = false;
+    typeChildhoodLetterCharacter();
+  }
+
+  function revealChildhoodLetter() {
+    if (!childhoodLetter || !childhoodLetter.hidden) return;
+    childhoodLetter.hidden = false;
+    childhoodLetter.classList.add("is-revealed");
+    burstParticles(childhoodLetter, 20);
+    scrollToElement(childhoodLetter);
+    startChildhoodLetterTyping();
+  }
+
+  function closeChildhoodPhoto() {
+    if (!childhoodPhotoLightbox || childhoodPhotoLightbox.hidden) return;
+    childhoodPhotoLightbox.classList.remove("is-visible");
+    window.setTimeout(() => {
+      childhoodPhotoLightbox.hidden = true;
+      if (activeChildhoodPhoto) activeChildhoodPhoto.focus({ preventScroll: true });
+      activeChildhoodPhoto = null;
+      if (openedMemories.size === childhoodPolaroids.length) revealChildhoodLetter();
+    }, reducedMotion ? 0 : 240);
+  }
+
+  childhoodPhotoClose?.addEventListener("click", closeChildhoodPhoto);
+  childhoodPhotoLightbox?.addEventListener("click", event => {
+    if (event.target === childhoodPhotoLightbox) closeChildhoodPhoto();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeChildhoodPhoto();
+  });
+  skipChildhoodLetterTyping?.addEventListener("click", finishChildhoodLetterTyping);
+
   childhoodPolaroids.forEach(photo => {
     photo.addEventListener("click", () => {
       const memory = photo.dataset.memory;
-      if (!memory || openedMemories.has(memory)) return;
-      openedMemories.add(memory);
-      photo.classList.add("is-open");
+      if (!memory) return;
+      if (!openedMemories.has(memory)) openedMemories.add(memory);
+      photo.classList.add("is-open", "is-opening");
       photo.setAttribute("aria-pressed", "true");
-      burstParticles(photo, 10);
-      if (openedMemories.size === childhoodPolaroids.length && childhoodLetter) {
-        childhoodLetter.hidden = false;
-        childhoodLetter.classList.add("is-revealed");
-        burstParticles(childhoodLetter, 18);
-        scrollToElement(childhoodLetter);
+      window.setTimeout(() => photo.classList.remove("is-opening"), 780);
+      burstParticles(photo, 14);
+
+      activeChildhoodPhoto = photo;
+      const photoImage = photo.querySelector(".childhood-photo-image");
+      if (childhoodPhotoLightboxContent) {
+        childhoodPhotoLightboxContent.replaceChildren(photoImage ? photoImage.cloneNode(true) : document.createTextNode("✿"));
       }
+      if (childhoodPhotoLightboxTitle) {
+        childhoodPhotoLightboxTitle.textContent = "Little memory " + String(memory).padStart(2, "0");
+      }
+      if (childhoodPhotoLightbox) {
+        childhoodPhotoLightbox.hidden = false;
+        requestAnimationFrame(() => childhoodPhotoLightbox.classList.add("is-visible"));
+      }
+      childhoodPhotoClose?.focus({ preventScroll: true });
     });
   });
 
