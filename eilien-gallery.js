@@ -43,7 +43,32 @@
 
     frame.append(image);
     figure.dataset.memoryNumber = String(index + 1).padStart(2, "0");
-    figure.classList.add("memory-card-angle-" + ((index % 6) + 1));
+    figure.classList.add(
+      "memory-card-angle-" + ((index % 6) + 1),
+      "memory-note-angle-" + ((index % 4) + 1)
+    );
+
+    if (index % 4 === 0) {
+      figure.classList.add("memory-card-has-clip");
+      const paperclip = document.createElement("span");
+      paperclip.className = "memory-paperclip";
+      paperclip.setAttribute("aria-hidden", "true");
+      figure.append(paperclip);
+    }
+
+    const annotationTexts = [
+      "little sunshine ✧",
+      "one sweet moment ♡",
+      "a day to keep",
+      "tiny happiness",
+      "look at this ✿",
+      "for the memory box",
+      "this made me smile",
+      "a lovely little detail"
+    ];
+    const annotation = document.createElement("p");
+    annotation.className = "memory-handwritten-note";
+    annotation.textContent = annotationTexts[index % annotationTexts.length];
 
     const caption = document.createElement("figcaption");
     caption.className = "memory-scrap-caption";
@@ -55,7 +80,7 @@
     memoryNote.textContent = "kept close ✿";
 
     caption.append(memoryNumber, memoryNote);
-    figure.append(frame, caption);
+    figure.append(frame, annotation, caption);
     return figure;
   }
 
@@ -87,4 +112,27 @@
   }
 
   renderGallery();
+
+  // Tiny scrapbook stickers pop and leave a little handwritten reaction when tapped.
+  const stickerReaction = document.getElementById("memoryStickerReaction");
+  let stickerReactionTimer = null;
+  document.querySelectorAll(".memory-sticker").forEach(sticker => {
+    sticker.addEventListener("click", () => {
+      sticker.classList.remove("is-popped");
+      void sticker.offsetWidth;
+      sticker.classList.add("is-popped");
+
+      if (stickerReaction) {
+        stickerReaction.textContent = sticker.dataset.reaction || "A little sticker for this page. ✿";
+        stickerReaction.hidden = false;
+      }
+
+      if (stickerReactionTimer !== null) window.clearTimeout(stickerReactionTimer);
+      stickerReactionTimer = window.setTimeout(() => {
+        if (stickerReaction) stickerReaction.hidden = true;
+        sticker.classList.remove("is-popped");
+        stickerReactionTimer = null;
+      }, 2300);
+    });
+  });
 })();
