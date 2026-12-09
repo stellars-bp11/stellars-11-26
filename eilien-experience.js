@@ -5,8 +5,13 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const giftCheckStep = $("giftCheckStep");
+  const giftUnboxingStep = $("giftUnboxingStep");
   const giftGame = $("giftGame");
   const giftHeldYesButton = $("giftHeldYesButton");
+  const giftBoxArt = $("giftBoxArt");
+  const giftUntieButton = $("giftUntieButton");
+  const giftOpenBoxButton = $("giftOpenBoxButton");
+  const giftUnboxingStatus = $("giftUnboxingStatus");
   const giftHeldNoButton = $("giftHeldNoButton");
   const giftCheckFeedback = $("giftCheckFeedback");
 
@@ -265,14 +270,59 @@
     burstParticles(giftHeldYesButton, 16);
     window.setTimeout(() => {
       giftCheckStep.hidden = true;
-      giftGame.hidden = false;
-      giftGame.classList.add("is-entering");
-      scrollToElement(giftGame);
-      window.setTimeout(() => {
-        giftGame.classList.remove("is-entering");
-        scrollToElement(bagQuiz);
-      }, reducedMotion ? 0 : 260);
+      if (giftUnboxingStep) {
+        giftUnboxingStep.hidden = false;
+        giftUnboxingStep.classList.add("is-entering");
+        scrollToElement(giftUnboxingStep);
+        giftUntieButton?.focus({ preventScroll: true });
+        window.setTimeout(() => giftUnboxingStep.classList.remove("is-entering"), reducedMotion ? 0 : 700);
+      }
     }, reducedMotion ? 0 : 180);
+  });
+
+  giftUntieButton?.addEventListener("click", () => {
+    if (giftUntieButton.disabled) return;
+    giftUntieButton.disabled = true;
+    giftBoxArt?.classList.add("is-untied");
+    if (giftUnboxingStatus) giftUnboxingStatus.textContent = "The ribbon is off! Now for the little surprise inside... 🎀";
+    burstParticles(giftBoxArt, 18);
+    window.setTimeout(() => {
+      if (giftOpenBoxButton) {
+        giftOpenBoxButton.hidden = false;
+        giftOpenBoxButton.classList.add("is-entering");
+        giftOpenBoxButton.focus({ preventScroll: true });
+        window.setTimeout(() => giftOpenBoxButton.classList.remove("is-entering"), reducedMotion ? 0 : 650);
+      }
+    }, reducedMotion ? 0 : 650);
+  });
+
+  giftOpenBoxButton?.addEventListener("click", () => {
+    if (giftOpenBoxButton.disabled) return;
+    giftOpenBoxButton.disabled = true;
+    giftBoxArt?.classList.add("is-open");
+    if (giftUnboxingStatus) giftUnboxingStatus.textContent = "THERE THEY ARE! Three little surprises, just for you. ✨";
+    burstParticles(giftBoxArt, 34);
+    window.setTimeout(() => {
+      if (giftUnboxingStep) {
+        giftUnboxingStep.classList.add("is-leaving");
+      }
+      window.setTimeout(() => {
+        if (giftUnboxingStep) {
+          giftUnboxingStep.hidden = true;
+          giftUnboxingStep.classList.remove("is-leaving");
+        }
+        if (giftGame) {
+          giftGame.hidden = false;
+          giftGame.classList.add("is-entering");
+          scrollToElement(giftGame);
+          window.setTimeout(() => {
+            giftGame.classList.remove("is-entering");
+            scrollToElement(bagQuiz);
+            bagQuiz?.querySelector("button")?.focus({ preventScroll: true });
+          }, reducedMotion ? 0 : 260);
+        }
+      }, reducedMotion ? 0 : 190);
+    }, reducedMotion ? 0 : 1250);
   });
 
   giftHeldNoButton?.addEventListener("click", () => {
