@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  const gallery = document.getElementById("memoryGallery");
   const footnote = document.getElementById("memoryFootnote");
   const bookSpread = document.getElementById("memoryBookSpread");
   const leftPage = document.getElementById("memoryPageLeft");
@@ -11,7 +10,7 @@
   const previousButton = document.getElementById("memoryPreviousButton");
   const nextButton = document.getElementById("memoryNextButton");
   const pageCounter = document.getElementById("memoryPageCounter");
-  if (!gallery || !leftPage || !rightPage || !leftContent || !rightContent) return;
+  if (!leftPage || !rightPage || !leftContent || !rightContent) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const manifestUrl = new URL("assets/eilien/gallery.json", document.baseURI);
