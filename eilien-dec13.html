@@ -1365,19 +1365,37 @@
           <h2 id="memoryTitle">Little moments</h2>
           <p>Some lovely memories deserve their own little frame.</p>
         </div>
-        <div class="memory-sticker-sheet" role="group" aria-label="Little scrapbook stickers">
-          <button class="memory-sticker sticker-camera" type="button" data-reaction="A tiny camera for all the moments worth keeping. 📷" aria-label="Camera sticker">📷</button>
-          <button class="memory-sticker sticker-bloom" type="button" data-reaction="A little flower for a lovely little memory. 🌷" aria-label="Flower sticker">🌷</button>
-          <button class="memory-sticker sticker-bow" type="button" data-reaction="A bow to make this page extra special. 🎀" aria-label="Ribbon sticker">🎀</button>
-          <button class="memory-sticker sticker-teddy" type="button" data-reaction="A tiny bear says: keep the good memories close. 🧸" aria-label="Teddy bear sticker">🧸</button>
-          <button class="memory-sticker sticker-star" type="button" data-reaction="A little sparkle for a moment that shines. ✨" aria-label="Sparkle sticker">✦</button>
-          <button class="memory-sticker sticker-heart" type="button" data-reaction="A small heart for a page made with care. 💗" aria-label="Heart sticker">♥</button>
+        <div class="memory-book-shell">
+          <div class="memory-book-topline">
+            <span>✿ LITTLE MOMENTS · VOL. 01</span>
+            <span class="memory-book-hint">drag the little things around ✦</span>
+          </div>
+          <div class="memory-book-spread" id="memoryBookSpread">
+            <span class="memory-book-center-fold" aria-hidden="true"></span>
+            <div class="memory-sticker-sheet" id="memoryStickerSheet" role="group" aria-label="Draggable scrapbook decorations">
+              <button class="memory-sticker memory-draggable sticker-camera" type="button" data-reaction="A tiny camera for all the moments worth keeping. 📷" aria-label="Drag camera sticker">📷</button>
+              <button class="memory-sticker memory-draggable sticker-bloom" type="button" data-reaction="A little flower for a lovely little memory. 🌷" aria-label="Drag flower sticker">🌷</button>
+              <button class="memory-sticker memory-draggable sticker-bow" type="button" data-reaction="A bow to make this page extra special. 🎀" aria-label="Drag ribbon sticker">🎀</button>
+              <button class="memory-sticker memory-draggable sticker-teddy" type="button" data-reaction="A tiny bear says: keep the good memories close. 🧸" aria-label="Drag teddy bear sticker">🧸</button>
+              <button class="memory-sticker memory-draggable sticker-star" type="button" data-reaction="A little sparkle for a moment that shines. ✨" aria-label="Drag sparkle sticker">✦</button>
+              <button class="memory-sticker memory-draggable sticker-heart" type="button" data-reaction="A small heart for a page made with care. 💗" aria-label="Drag heart sticker">♥</button>
+              <button class="memory-sticker memory-draggable sticker-washi-pink" type="button" data-reaction="A strip of pink washi tape. Stick it wherever you like. 🎀" aria-label="Drag pink washi tape"><span aria-hidden="true"></span></button>
+              <button class="memory-sticker memory-draggable sticker-washi-lilac" type="button" data-reaction="A lilac tape for a little extra color. 💜" aria-label="Drag lilac washi tape"><span aria-hidden="true"></span></button>
+              <button class="memory-sticker memory-draggable sticker-paperclip" type="button" data-reaction="A tiny paper clip to keep this memory in place. 📎" aria-label="Drag paper clip">⌁</button>
+              <button class="memory-sticker memory-draggable sticker-flower-doodle" type="button" data-reaction="A little flower doodle, just because. ✿" aria-label="Drag flower doodle">✿</button>
+              <button class="memory-sticker memory-draggable sticker-mini-note" type="button" data-reaction="A tiny note: keep this one close. ♡" aria-label="Drag mini note">♡</button>
+              <button class="memory-sticker memory-draggable sticker-camera-flash" type="button" data-reaction="Click! Another little moment worth keeping. ✧" aria-label="Drag sparkle doodle">✧</button>
+            </div>
+            <p class="memory-sticker-reaction" id="memoryStickerReaction" role="status" aria-live="polite" hidden></p>
+            <div class="memory-grid" id="memoryGallery" aria-live="polite">
+              <p class="memory-loading">Gathering little moments…</p>
+            </div>
+          </div>
+          <div class="memory-book-footer">
+            <p class="memory-footnote" id="memoryFootnote">a growing collection of little memories</p>
+            <button class="memory-reset-button" id="memoryStickerReset" type="button">Reset decorations ↺</button>
+          </div>
         </div>
-        <p class="memory-sticker-reaction" id="memoryStickerReaction" role="status" aria-live="polite" hidden></p>
-        <div class="memory-grid" id="memoryGallery" aria-live="polite">
-          <p class="memory-loading">Gathering little moments…</p>
-        </div>
-        <p class="memory-footnote" id="memoryFootnote">a growing collection of little memories</p>
       </section>
 
       <section class="wish-section" aria-label="A few little wishes">
