@@ -404,7 +404,7 @@
     const frame = $("birthdayMusicFrame");
     if (!dock || !toggle || !volume || !frame) return;
 
-    const videoId = "ErmgY5GX_wI";
+    const videoId = "iygXgP2nOF4";
     let isPlaying = false;
     let hasStarted = false;
 
