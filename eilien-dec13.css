@@ -3935,3 +3935,185 @@ body {
   .memory-book-spread {transform:none;}
   .memory-book-spread .memory-sticker {transition:none!important;}
 }
+
+
+/* One photo on each page, with tactile page-turning transitions. */
+.memory-book-spread {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:0;min-height:560px;padding:16px 17px 17px;
+  overflow:hidden;touch-action:pan-y;
+  background:
+    linear-gradient(90deg,
+      #fffafd 0%,#fffafd 49.25%,
+      #dfc5d8 49.6%,#c9a9c0 50%,#dfc5d8 50.4%,
+      #fffafd 50.75%,#fffafd 100%);
+}
+.memory-book-center-fold {z-index:5;pointer-events:none;}
+.memory-book-page {
+  position:relative;z-index:2;min-width:0;min-height:525px;
+  padding:22px clamp(13px,2.6vw,30px) 20px;
+  background-color:#fffafd;
+  background-image:
+    linear-gradient(rgba(194,164,201,.105) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(194,164,201,.105) 1px,transparent 1px);
+  background-size:23px 23px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -2px 8px rgba(179,139,171,.08);
+  backface-visibility:hidden;transform-style:preserve-3d;
+  transition:transform .72s cubic-bezier(.2,.72,.16,1);
+}
+.memory-page-left {
+  border-radius:8px 0 0 8px;
+  border-right:1px solid rgba(185,145,177,.18);
+  transform-origin:right center;
+  box-shadow:inset -9px 0 13px -13px rgba(111,75,111,.45),inset 0 1px 0 #fff;
+}
+.memory-page-right {
+  border-radius:0 8px 8px 0;
+  border-left:1px solid rgba(255,255,255,.85);
+  transform-origin:left center;
+  box-shadow:inset 9px 0 13px -13px rgba(111,75,111,.3),inset 0 1px 0 #fff;
+}
+.memory-page-left.is-turning-prev {transform:rotateY(168deg);z-index:10;}
+.memory-page-right.is-turning-next {transform:rotateY(-168deg);z-index:10;}
+.memory-book-page.is-resetting {transition:none!important;}
+.memory-page-content {position:relative;display:flex;align-items:stretch;justify-content:center;width:100%;height:100%;min-height:475px;}
+.memory-page-paper {
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  width:100%;min-height:475px;padding:5px 3px 2px;
+}
+.memory-page-paper::before {
+  content:"";position:absolute;top:-9px;left:calc(50% - 31px);
+  width:62px;height:18px;border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,215,235,.78);box-shadow:0 2px 4px rgba(155,104,146,.08);
+  transform:rotate(-3deg);
+}
+.memory-paper-right::before {background:rgba(226,213,245,.78);transform:rotate(3deg);}
+.memory-page-heading {
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;margin:3px 0 15px;color:#b07fa7;
+  font:800 8px/1.2 'DM Sans',sans-serif;letter-spacing:.18em;
+}
+.memory-page-heading span:last-child {font-size:17px;color:#cc91b7;}
+.memory-book-photo-frame {
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  width:min(100%,330px);aspect-ratio:4 / 3;padding:7px;
+  border:1px solid #ecdeeb;background:#fff;
+  box-shadow:0 7px 17px rgba(114,79,112,.13),inset 0 0 0 1px rgba(255,255,255,.95);
+  transform:rotate(-1.25deg);
+}
+.memory-paper-right .memory-book-photo-frame {transform:rotate(1.25deg);}
+.memory-book-photo-frame.is-portrait {width:min(78%,255px);aspect-ratio:3 / 4;}
+.memory-book-photo {display:block;width:100%;height:100%;object-fit:cover;object-position:center;}
+.memory-page-handwriting {
+  position:relative;max-width:92%;margin:16px auto 12px;padding:0 7px 4px;
+  color:#946d94;text-align:center;font:600 clamp(17px,2.1vw,22px)/1.2 'Caveat',cursive;
+}
+.memory-page-handwriting::after {
+  content:"";position:absolute;bottom:0;left:12%;right:12%;border-bottom:1px dashed rgba(203,129,177,.45);
+}
+.memory-page-bottomline {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;margin-top:auto;padding-top:12px;border-top:1px solid rgba(191,160,190,.2);
+}
+.memory-page-bottomline span {
+  color:#b08ba7;font:800 7px 'DM Sans',sans-serif;letter-spacing:.17em;
+}
+.memory-page-bottomline em {color:#977b99;font:600 15px 'Caveat',cursive;}
+.memory-book-empty {
+  display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:13px;
+  color:#d19abd;font-size:30px;
+}
+.memory-book-empty span {color:#a58aa3;font:600 17px 'Caveat',cursive;}
+.memory-book-navigation {
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  margin:14px auto 0;
+}
+.memory-page-button {
+  min-width:110px;padding:10px 16px;border:1px solid #e2bfd7;border-radius:999px;
+  color:#98698f;background:linear-gradient(145deg,#fffaff,#f9e8f3);
+  box-shadow:0 4px 10px rgba(144,92,137,.09);
+  font:700 10px 'DM Sans',sans-serif;cursor:pointer;
+  transition:transform .2s ease,opacity .2s ease,box-shadow .2s ease;
+}
+.memory-page-button:hover:not(:disabled) {transform:translateY(-2px);box-shadow:0 7px 15px rgba(144,92,137,.14);}
+.memory-page-button:disabled {opacity:.38;cursor:default;box-shadow:none;}
+.memory-page-counter {min-width:150px;color:#aa82a0;text-align:center;font:800 8px 'DM Sans',sans-serif;letter-spacing:.13em;}
+.memory-book-footer {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 7px 0;}
+.memory-book-footer .memory-footnote {margin:0;text-align:left;}
+.memory-book-spread .memory-sticker-sheet {position:absolute;z-index:8;inset:0;pointer-events:none;}
+.memory-book-spread .memory-sticker {
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  cursor:grab;pointer-events:auto;
+}
+.memory-book-spread .memory-sticker.is-dragging {
+  z-index:20;cursor:grabbing;transform:rotate(0deg) scale(1.08);
+  box-shadow:0 12px 24px rgba(112,75,111,.24);transition:none!important;
+}
+.memory-book-spread .sticker-camera {top:14px;left:14px;}
+.memory-book-spread .sticker-bloom {top:15px;right:14px;}
+.memory-book-spread .sticker-bow {top:68%;left:12px;}
+.memory-book-spread .sticker-teddy {top:69%;right:14px;}
+.memory-book-spread .sticker-star {top:83%;left:30px;bottom:auto;}
+.memory-book-spread .sticker-heart {top:83%;right:28px;bottom:auto;}
+.memory-book-spread .sticker-washi-pink,.memory-book-spread .sticker-washi-lilac {
+  width:78px;height:21px;border:1px solid rgba(255,255,255,.68);border-radius:2px;
+}
+.memory-book-spread .sticker-washi-pink {top:13%;left:calc(50% - 94px);background:rgba(246,188,215,.82);}
+.memory-book-spread .sticker-washi-lilac {top:78%;left:calc(50% + 15px);background:rgba(207,187,231,.85);}
+.memory-book-spread .sticker-washi-pink span,.memory-book-spread .sticker-washi-lilac span {
+  display:block;width:100%;height:100%;background:repeating-linear-gradient(135deg,rgba(255,255,255,.25) 0 4px,transparent 4px 8px);
+}
+.memory-book-spread .sticker-paperclip {
+  top:40%;left:calc(50% - 17px);width:32px;height:50px;
+  border:0;background:transparent;color:#a67cad;font-size:39px;box-shadow:none;transform:rotate(12deg);
+}
+.memory-book-spread .sticker-flower-doodle {
+  top:48%;left:calc(50% + 12px);border:0;background:transparent;color:#d985ae;box-shadow:none;font-size:31px;
+}
+.memory-book-spread .sticker-mini-note {
+  top:25%;left:calc(50% - 28px);width:52px;height:42px;border:1px solid #e6c6db;
+  border-radius:4px 9px 5px 4px;color:#b676a7;background:linear-gradient(145deg,#fff9fc,#f8e4f1);
+  font:600 28px 'Caveat',cursive;transform:rotate(-7deg);
+}
+.memory-book-spread .sticker-camera-flash {
+  top:57%;right:calc(50% - 128px);width:34px;height:34px;border:0;background:transparent;
+  color:#c79550;box-shadow:none;font-size:27px;
+}
+.memory-book-spread .memory-sticker-reaction {
+  position:absolute;z-index:12;bottom:9px;left:50%;width:fit-content;max-width:76%;
+  margin:0;padding:7px 13px;transform:translateX(-50%);
+}
+@media(max-width:760px) {
+  .memory-book-spread {min-height:430px;padding:11px 9px 12px;}
+  .memory-book-page {min-height:405px;padding:17px 9px 15px;}
+  .memory-page-content,.memory-page-paper {min-height:370px;}
+  .memory-page-heading {font-size:6px;letter-spacing:.1em;margin-bottom:11px;}
+  .memory-book-photo-frame {padding:4px;}
+  .memory-book-photo-frame.is-portrait {width:84%;}
+  .memory-page-handwriting {font-size:16px;margin:13px auto 9px;}
+  .memory-book-navigation {gap:8px;}
+  .memory-page-button {min-width:89px;padding:9px 10px;font-size:9px;}
+  .memory-page-counter {min-width:110px;font-size:7px;}
+  .memory-book-spread .sticker-camera {top:7px;left:6px;}
+  .memory-book-spread .sticker-bloom {top:7px;right:6px;}
+  .memory-book-spread .sticker-washi-pink {left:calc(50% - 78px);width:60px;height:16px;}
+  .memory-book-spread .sticker-washi-lilac {left:calc(50% + 12px);width:60px;height:16px;}
+  .memory-book-spread .sticker-paperclip {top:40%;left:calc(50% - 15px);}
+  .memory-book-spread .sticker-mini-note {left:calc(50% - 23px);width:43px;height:34px;font-size:24px;}
+  .memory-book-footer {align-items:flex-start;flex-wrap:wrap;}
+}
+@media(max-width:420px) {
+  .memory-book-spread {min-height:370px;padding:8px 6px;}
+  .memory-book-page {min-height:348px;padding:15px 6px 12px;}
+  .memory-page-content,.memory-page-paper {min-height:320px;}
+  .memory-book-photo-frame.is-portrait {width:92%;}
+  .memory-page-handwriting {font-size:14px;}
+  .memory-page-button {min-width:75px;padding:8px 7px;font-size:8px;}
+  .memory-page-counter {min-width:95px;font-size:6px;}
+  .memory-book-spread .memory-sticker {width:29px;height:29px;font-size:16px;}
+  .memory-book-spread .sticker-washi-pink,.memory-book-spread .sticker-washi-lilac {width:46px;height:14px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .memory-book-page {transition:none!important;transform:none!important;}
+  .memory-page-button {transition:none!important;}
+}
