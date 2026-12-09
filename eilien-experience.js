@@ -392,7 +392,7 @@
   });
 
 
-  // Official 88rising YouTube embed for NIKI's "La La Lost You".
+  // Official 88rising YouTube embed for NIKI's "Take A Chance With Me".
   // Browsers require a user gesture before sound can autoplay.
   function setupAmbientPlayer() {
     const dock = $("ambientPlayer");
@@ -435,9 +435,9 @@
       isPlaying = true;
       dock.classList.add("is-playing");
       toggle.setAttribute("aria-pressed", "true");
-      toggle.setAttribute("aria-label", "Jeda La La Lost You");
+      toggle.setAttribute("aria-label", "Jeda Take A Chance With Me");
       toggleIcon.textContent = "Ⅱ";
-      setStatus("playing · La La Lost You");
+      setStatus("playing · Take A Chance With Me");
       window.setTimeout(() => sendPlayerCommand("setVolume", [Number(volume.value)]), 900);
     }
 
@@ -446,9 +446,9 @@
       isPlaying = false;
       dock.classList.remove("is-playing");
       toggle.setAttribute("aria-pressed", "false");
-      toggle.setAttribute("aria-label", "Putar La La Lost You");
+      toggle.setAttribute("aria-label", "Putar Take A Chance With Me");
       toggleIcon.textContent = "▶";
-      setStatus("paused · La La Lost You");
+      setStatus("paused · Take A Chance With Me");
     }
 
     function resumeSong() {
@@ -456,9 +456,9 @@
       isPlaying = true;
       dock.classList.add("is-playing");
       toggle.setAttribute("aria-pressed", "true");
-      toggle.setAttribute("aria-label", "Jeda La La Lost You");
+      toggle.setAttribute("aria-label", "Jeda Take A Chance With Me");
       toggleIcon.textContent = "Ⅱ";
-      setStatus("playing · La La Lost You");
+      setStatus("playing · Take A Chance With Me");
     }
 
     // Start on the first real interaction anywhere, without turning the player off
