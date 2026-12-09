@@ -42,8 +42,20 @@
     }
 
     frame.append(image);
+    figure.dataset.memoryNumber = String(index + 1).padStart(2, "0");
+    figure.classList.add("memory-card-angle-" + ((index % 6) + 1));
 
-    figure.append(frame);
+    const caption = document.createElement("figcaption");
+    caption.className = "memory-scrap-caption";
+
+    const memoryNumber = document.createElement("span");
+    memoryNumber.textContent = "MEMORY " + String(index + 1).padStart(2, "0");
+
+    const memoryNote = document.createElement("em");
+    memoryNote.textContent = "kept close ✿";
+
+    caption.append(memoryNumber, memoryNote);
+    figure.append(frame, caption);
     return figure;
   }
 
