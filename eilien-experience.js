@@ -718,6 +718,7 @@
     if (!gardenNoteCard || !gardenNoteCard.hidden) return;
     gardenNoteCard.hidden = false;
     gardenNoteCard.classList.add("is-open");
+    if (constellationOpenButton) constellationOpenButton.hidden = false;
     gardenNoteTrigger.hidden = true;
     gardenNoteTrigger.setAttribute("aria-expanded", "true");
     burstParticles(gardenNoteCard, 18);
@@ -771,6 +772,23 @@
 
   gardenReplayButton?.addEventListener("click", () => {
     gardenBloomCount = 0;
+    if (constellationOpenButton) {
+      constellationOpenButton.hidden = true;
+      constellationOpenButton.disabled = false;
+      constellationOpenButton.setAttribute("aria-expanded", "false");
+      constellationOpenButton.textContent = "LOOK UP FOR A SECOND? ✦";
+    }
+    if (littleConstellation) {
+      littleConstellation.hidden = true;
+      littleConstellation.classList.remove("is-revealed");
+    }
+    constellationSeen.clear();
+    constellationStars.forEach(star => {
+      star.classList.remove("is-active");
+      star.setAttribute("aria-pressed", "false");
+    });
+    if (constellationMessage) constellationMessage.hidden = true;
+    if (constellationComplete) constellationComplete.hidden = true;
     gardenFlowers.forEach(flower => flower.classList.remove("is-bloomed"));
     gardenWorld?.classList.remove("is-night", "is-sakura-sky", "is-growing-garden", "is-growing-stage-1", "is-growing-stage-2", "is-growing-stage-3", "is-growing-stage-4", "is-growing-stage-5");
     bloomGarden?.classList.remove("is-fully-bloomed");
