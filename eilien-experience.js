@@ -216,9 +216,10 @@
   birthdayChallengeStep?.querySelectorAll("[data-rating]").forEach(button => {
     button.addEventListener("click", () => {
       const rating = Number(button.dataset.rating);
+      const currentPanel = challengeQuestionPanels[currentChallengeIndex];
       const message = rating < 10
-        ? "Hmm... jawaban ini perlu direvisi deh. Kamu itu 10/10, no debate. WKWKWK. 💗"
-        : "Nah, itu baru jawaban yang benar. 10/10 confirmed! ✨";
+        ? currentPanel?.dataset.lowMessage || "Hmm... jawaban ini perlu direvisi deh. Kamu itu 10/10, no debate. 💗"
+        : currentPanel?.dataset.highMessage || "Nah, itu baru jawaban yang benar. 10/10 confirmed! ✨";
       answerChallenge(button, message);
     });
   });
