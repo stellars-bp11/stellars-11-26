@@ -650,6 +650,7 @@
   const gardenStatus = $("gardenStatus");
   const gardenCompleteMessage = $("gardenCompleteMessage");
   const gardenWorld = document.querySelector(".garden-world");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const gardenNoteTrigger = $("gardenNoteTrigger");
   const gardenNoteCard = $("gardenNoteCard");
   const gardenReplayButton = $("gardenReplayButton");
@@ -698,6 +699,9 @@
       gardenWaterButton.textContent = "A garden full of blooms ✿";
       bloomGarden.classList.add("is-fully-bloomed");
       gardenWorld?.classList.add("is-night");
+      document.body.classList.add("is-starry-garden");
+      if (themeColorMeta) themeColorMeta.setAttribute("content", "#0b1029");
+      if (gardenStatus) gardenStatus.textContent = "Look up... even the whole sky is here to celebrate you. ✨";
       if (gardenNoteTrigger) gardenNoteTrigger.hidden = false;
       burstParticles(bloomGarden, 34);
       window.setTimeout(() => gardenNoteTrigger?.focus({ preventScroll: true }), reducedMotion ? 0 : 700);
@@ -721,6 +725,8 @@
     gardenFlowers.forEach(flower => flower.classList.remove("is-bloomed"));
     gardenWorld?.classList.remove("is-night");
     bloomGarden?.classList.remove("is-fully-bloomed");
+    document.body.classList.remove("is-starry-garden");
+    if (themeColorMeta) themeColorMeta.setAttribute("content", "#ffeaf3");
     gardenNoteCard?.classList.remove("is-open");
     if (gardenNoteCard) gardenNoteCard.hidden = true;
     if (gardenNoteTrigger) {
