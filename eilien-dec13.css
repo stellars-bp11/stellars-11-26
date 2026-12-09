@@ -2762,6 +2762,100 @@ body.is-sakura-garden .garden-world.is-sakura-sky .garden-cloud { background:rgb
   .sakura-blossom { opacity:1;transform:scale(1);animation:none!important; }
   .sakura-falling-petal { display:none; }
 }
+
+
+/* Two additional full-size trees grow behind the sakura branches. */
+.sakura-tree-art {
+  position:absolute;z-index:0;bottom:-62px;
+  width:min(34vw,460px);height:min(78vh,700px);min-height:450px;
+  opacity:0;pointer-events:none;transform-origin:50% 100%;
+}
+.sakura-tree-art svg { display:block;width:100%;height:100%;overflow:visible; }
+.sakura-tree-oak { left:-88px; }
+.sakura-tree-jacaranda { right:-88px;transform:scaleX(-1); }
+.sakura-tree-wood-line {
+  fill:none;stroke:#94746d;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;
+}
+.tree-trunk { stroke-width:18; }
+.tree-branch { stroke-width:9.5; }
+.tree-twig { stroke-width:5.5; }
+body.is-sakura-garden .sakura-tree-oak {
+  animation:treeBodyRise 1.15s ease .08s forwards;
+}
+body.is-sakura-garden .sakura-tree-jacaranda {
+  animation:treeBodyRiseMirror 1.15s ease .26s forwards;
+}
+@keyframes treeBodyRise {
+  from { opacity:0;transform:translateY(28px) scaleY(.9); }
+  to { opacity:1;transform:translateY(0) scaleY(1); }
+}
+@keyframes treeBodyRiseMirror {
+  from { opacity:0;transform:scaleX(-1) translateY(28px) scaleY(.9); }
+  to { opacity:1;transform:scaleX(-1) translateY(0) scaleY(1); }
+}
+body.is-sakura-garden .tree-trunk {
+  animation:treeBranchGrow 3.7s cubic-bezier(.32,.05,.22,1) .18s forwards;
+}
+body.is-sakura-garden .tree-branch-one { animation:treeBranchGrow 2.25s ease 1.45s forwards; }
+body.is-sakura-garden .tree-branch-two { animation:treeBranchGrow 2.3s ease 1.65s forwards; }
+body.is-sakura-garden .tree-branch-three { animation:treeBranchGrow 2.2s ease 1.9s forwards; }
+body.is-sakura-garden .tree-branch-four { animation:treeBranchGrow 2.25s ease 2.12s forwards; }
+body.is-sakura-garden .tree-branch-five { animation:treeBranchGrow 2.1s ease 2.3s forwards; }
+body.is-sakura-garden .tree-branch-six { animation:treeBranchGrow 2s ease 2.52s forwards; }
+body.is-sakura-garden .tree-twig-one { animation:treeBranchGrow 1.25s ease 2.55s forwards; }
+body.is-sakura-garden .tree-twig-two { animation:treeBranchGrow 1.25s ease 2.75s forwards; }
+body.is-sakura-garden .tree-twig-three { animation:treeBranchGrow 1.25s ease 2.95s forwards; }
+body.is-sakura-garden .tree-twig-four { animation:treeBranchGrow 1.25s ease 3.15s forwards; }
+body.is-sakura-garden .tree-twig-five { animation:treeBranchGrow 1.2s ease 3.32s forwards; }
+body.is-sakura-garden .tree-twig-six { animation:treeBranchGrow 1.2s ease 3.48s forwards; }
+@keyframes treeBranchGrow { to { stroke-dashoffset:0; } }
+.tree-leaf-cluster,.tree-flower-cluster {
+  opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.06);
+}
+.tree-leaf { stroke:rgba(255,255,255,.42);stroke-width:1.4; }
+.sakura-tree-oak .tree-leaf { fill:#a9cc9d; }
+.sakura-tree-oak .tree-leaf:nth-child(2n) { fill:#b9d7a7; }
+.sakura-tree-oak .tree-leaf:nth-child(3n) { fill:#90bb8a; }
+.sakura-tree-jacaranda .tree-leaf { fill:#b6d3a4; }
+.sakura-tree-jacaranda .tree-leaf:nth-child(2n) { fill:#c6dcae; }
+.sakura-tree-jacaranda .tree-leaf:nth-child(3n) { fill:#a1c593; }
+body.is-sakura-garden .tree-leaf-cluster {
+  animation:treeCanopyOpen .9s cubic-bezier(.18,.82,.25,1.16) var(--tree-delay,3.8s) both;
+}
+@keyframes treeCanopyOpen {
+  0% { opacity:0;transform:scale(.06) translateY(10px); }
+  72% { opacity:1;transform:scale(1.12) translateY(-2px); }
+  100% { opacity:1;transform:scale(1) translateY(0); }
+}
+.tree-blossom-petal { fill:#fff2d9;stroke:rgba(255,255,255,.85);stroke-width:1; }
+.tree-blossom-center { fill:#edc878;stroke:#fff0bd;stroke-width:1; }
+.sakura-tree-jacaranda .tree-blossom-petal { fill:#b99ad9;stroke:#f0e2fb; }
+.sakura-tree-jacaranda .tree-blossom-center { fill:#ffe4a3;stroke:#fff4ce; }
+.sakura-tree-oak .tree-blossom-petal { fill:#f4d7e2;stroke:#fff0f5; }
+.sakura-tree-oak .tree-blossom-center { fill:#f4d18b;stroke:#fff4c9; }
+body.is-sakura-garden .tree-flower-cluster {
+  animation:treeCanopyOpen .82s cubic-bezier(.18,.82,.25,1.16) var(--tree-delay,5s) both;
+}
+@media(max-width:700px) {
+  .sakura-tree-art { width:48vw;height:min(69vh,500px);min-height:370px;bottom:-40px; }
+  .sakura-tree-oak { left:-96px; }
+  .sakura-tree-jacaranda { right:-96px; }
+  .tree-trunk { stroke-width:15; }
+  .tree-branch { stroke-width:8; }
+}
+@media(max-width:420px) {
+  .sakura-tree-art { width:54vw;height:min(63vh,430px);min-height:330px;bottom:-30px; }
+  .sakura-tree-oak { left:-105px; }
+  .sakura-tree-jacaranda { right:-105px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sakura-tree-art { opacity:1;animation:none!important; }
+  .sakura-tree-jacaranda { transform:scaleX(-1); }
+  .sakura-tree-wood-line { stroke-dashoffset:0;animation:none!important; }
+  .tree-leaf-cluster,.tree-flower-cluster { opacity:1;transform:none;animation:none!important; }
+}
+
 /* Make every action that advances the experience easy to spot. */
 .flow-button:not(.flow-button-secondary),
 .letter-finish-button:not(:disabled),
