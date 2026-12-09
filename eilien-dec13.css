@@ -2466,8 +2466,16 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
 @media(prefers-reduced-motion:reduce) {
   .bloom-garden.is-revealed,.garden-spark,.garden-flower.is-bloomed,.garden-complete-message { animation:none !important; }
   .flower-head,.flower-petal,.flower-center,.garden-water-button { transition:none !important; }
-  .garden-mini-bloom { opacity:1;transform:none; }
-  .garden-grass { opacity:1;transform:none; }
+  .garden-world.is-growing-stage-1 .garden-mini-bloom[data-stage="1"],
+  .garden-world.is-growing-stage-2 .garden-mini-bloom[data-stage="2"],
+  .garden-world.is-growing-stage-3 .garden-mini-bloom[data-stage="3"],
+  .garden-world.is-growing-stage-4 .garden-mini-bloom[data-stage="4"],
+  .garden-world.is-growing-stage-5 .garden-mini-bloom[data-stage="5"] { opacity:1;transform:none; }
+  .garden-world.is-growing-stage-1 .garden-grass[data-stage="1"],
+  .garden-world.is-growing-stage-2 .garden-grass[data-stage="2"],
+  .garden-world.is-growing-stage-3 .garden-grass[data-stage="3"],
+  .garden-world.is-growing-stage-4 .garden-grass[data-stage="4"],
+  .garden-world.is-growing-stage-5 .garden-grass[data-stage="5"] { opacity:1;transform:none; }
   .garden-world.is-growing-garden .garden-flower,.garden-world.is-growing-garden .garden-mini-bloom { animation:none!important; }
 }
 
