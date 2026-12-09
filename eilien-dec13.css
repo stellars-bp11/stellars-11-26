@@ -3782,3 +3782,156 @@ body {
   .memory-sticker.is-popped { animation:none !important; }
   .memory-sticker-reaction { animation:none !important; }
 }
+
+
+/* Open scrapbook book: two paper pages, a soft fold and freely draggable decorations. */
+.memory-book-shell {
+  width:min(100%,980px);margin:0 auto;perspective:1300px;
+}
+.memory-book-topline {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 auto 11px;padding:0 8px;color:#ad7da1;
+  font:800 8px/1.3 'DM Sans',sans-serif;letter-spacing:.16em;
+}
+.memory-book-hint {
+  color:#a98ba6;font:600 14px/1.2 'Caveat',cursive;letter-spacing:.02em;
+}
+.memory-book-spread {
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:470px;padding:36px 28px 27px;
+  border:1px solid #eccfdf;border-radius:13px 16px 13px 16px;
+  background:
+    linear-gradient(90deg,
+      rgba(255,255,255,.98) 0%,
+      rgba(255,251,253,.98) 48.9%,
+      rgba(230,196,219,.75) 49.65%,
+      rgba(206,171,198,.48) 50%,
+      rgba(255,250,253,.98) 51.1%,
+      rgba(255,255,255,.98) 100%);
+  box-shadow:
+    0 20px 42px rgba(157,102,144,.17),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -8px 0 rgba(215,174,203,.12);
+  transform:rotateX(.4deg);
+}
+.memory-book-spread::before,.memory-book-spread::after {
+  content:"";position:absolute;z-index:0;pointer-events:none;
+}
+.memory-book-spread::before {
+  top:0;bottom:0;left:50%;width:22px;
+  background:linear-gradient(90deg,rgba(142,96,132,.02),rgba(161,111,150,.12),rgba(255,255,255,.18),rgba(142,96,132,.02));
+  transform:translateX(-50%);
+}
+.memory-book-spread::after {
+  left:18px;right:18px;bottom:9px;height:5px;border-radius:50%;
+  background:linear-gradient(90deg,transparent,rgba(184,141,174,.2) 12%,rgba(184,141,174,.2) 88%,transparent);
+  filter:blur(2px);
+}
+.memory-book-center-fold {
+  position:absolute;z-index:1;top:0;bottom:0;left:50%;width:1px;
+  background:rgba(180,137,169,.21);pointer-events:none;
+}
+.memory-book-spread .memory-grid {
+  position:relative;z-index:2;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px 17px;padding:14px 8px 18px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+.memory-book-spread .memory-card { z-index:2; }
+.memory-book-spread .memory-loading { min-height:200px; }
+
+.memory-book-spread .memory-sticker-sheet {
+  position:absolute;z-index:6;inset:0;pointer-events:none;
+}
+.memory-book-spread .memory-sticker {
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  cursor:grab;pointer-events:auto;
+}
+.memory-book-spread .memory-sticker.is-dragging {
+  z-index:20;cursor:grabbing;transform:rotate(0deg) scale(1.08);
+  box-shadow:0 12px 24px rgba(112,75,111,.24);
+  transition:none!important;
+}
+.memory-book-spread .sticker-camera { top:15px;left:18px; }
+.memory-book-spread .sticker-bloom { top:120px;right:13px; }
+.memory-book-spread .sticker-bow { top:54%;left:12px; }
+.memory-book-spread .sticker-teddy { top:72%;right:15px; }
+.memory-book-spread .sticker-star { top:78%;left:30px;bottom:auto; }
+.memory-book-spread .sticker-heart { top:22px;right:18px;bottom:auto; }
+.memory-book-spread .sticker-washi-pink,
+.memory-book-spread .sticker-washi-lilac {
+  width:82px;height:23px;border:1px solid rgba(255,255,255,.65);
+  border-radius:2px;box-shadow:0 4px 7px rgba(132,85,127,.12);
+}
+.memory-book-spread .sticker-washi-pink { top:45%;left:calc(50% - 100px);background:rgba(245,186,214,.79); }
+.memory-book-spread .sticker-washi-lilac { top:67%;left:calc(50% + 18px);background:rgba(205,184,231,.83); }
+.memory-book-spread .sticker-washi-pink span,
+.memory-book-spread .sticker-washi-lilac span {
+  display:block;width:100%;height:100%;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.25) 0 4px,transparent 4px 8px);
+}
+.memory-book-spread .sticker-paperclip {
+  top:11%;left:calc(50% - 17px);width:32px;height:50px;
+  border:0;background:transparent;color:#a67cad;font-size:39px;
+  box-shadow:none;transform:rotate(12deg);
+}
+.memory-book-spread .sticker-flower-doodle {
+  top:30%;left:calc(50% + 12px);border:0;background:transparent;
+  color:#d985ae;box-shadow:none;font-size:31px;transform:rotate(-12deg);
+}
+.memory-book-spread .sticker-mini-note {
+  top:86%;left:calc(50% - 35px);width:57px;height:43px;
+  border:1px solid #e6c6db;border-radius:4px 9px 5px 4px;
+  color:#b676a7;background:linear-gradient(145deg,#fff9fc,#f8e4f1);
+  font:600 28px 'Caveat',cursive;transform:rotate(-7deg);
+}
+.memory-book-spread .sticker-camera-flash {
+  top:89%;right:calc(50% - 125px);width:34px;height:34px;
+  border:0;background:transparent;color:#c79550;box-shadow:none;font-size:27px;
+}
+.memory-book-spread .memory-sticker-reaction {
+  position:sticky;z-index:8;bottom:10px;width:fit-content;max-width:75%;
+  margin:0 auto 5px;
+}
+.memory-book-footer {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 7px 0;
+}
+.memory-book-footer .memory-footnote {margin:0;text-align:left;}
+.memory-reset-button {
+  padding:7px 12px;border:1px dashed #d8a9ca;border-radius:999px;
+  color:#9d7198;background:rgba(255,249,253,.82);
+  font:600 14px 'Caveat',cursive;cursor:pointer;
+}
+.memory-reset-button.is-reset-pop {animation:memoryReactionIn .42s ease both;}
+@media(max-width:760px) {
+  .memory-book-spread {min-height:0;padding:29px 13px 24px;border-radius:10px;}
+  .memory-book-spread .memory-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px;padding:15px 5px 20px;}
+  .memory-book-spread .memory-card {padding:8px 8px 10px;}
+  .memory-book-spread .sticker-camera {top:10px;left:7px;}
+  .memory-book-spread .sticker-bloom {top:95px;right:5px;}
+  .memory-book-spread .sticker-bow {top:51%;left:5px;}
+  .memory-book-spread .sticker-teddy {top:79%;right:6px;}
+  .memory-book-spread .sticker-star {top:87%;left:18px;}
+  .memory-book-spread .sticker-heart {top:12px;right:7px;}
+  .memory-book-spread .sticker-washi-pink {top:42%;left:calc(50% - 75px);width:62px;height:18px;}
+  .memory-book-spread .sticker-washi-lilac {top:70%;left:calc(50% + 12px);width:62px;height:18px;}
+  .memory-book-spread .sticker-paperclip {top:10%;left:calc(50% - 16px);}
+  .memory-book-spread .sticker-flower-doodle {top:28%;left:calc(50% + 5px);}
+  .memory-book-spread .sticker-mini-note {top:92%;left:calc(50% - 25px);width:45px;height:34px;}
+  .memory-book-spread .sticker-camera-flash {top:93%;right:calc(50% - 100px);}
+  .memory-book-footer {align-items:flex-start;flex-wrap:wrap;padding-top:9px;}
+}
+@media(max-width:420px) {
+  .memory-book-topline {font-size:7px;letter-spacing:.1em;}
+  .memory-book-hint {font-size:12px;}
+  .memory-book-spread .memory-grid {gap:17px 9px;padding-left:2px;padding-right:2px;}
+  .memory-book-spread .memory-card {padding:6px 6px 8px;}
+  .memory-book-spread .memory-sticker {width:30px;height:30px;font-size:16px;}
+  .memory-book-spread .sticker-washi-pink,.memory-book-spread .sticker-washi-lilac {width:51px;height:15px;}
+  .memory-book-footer .memory-footnote {max-width:52%;font-size:13px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .memory-book-spread {transform:none;}
+  .memory-book-spread .memory-sticker {transition:none!important;}
+}
