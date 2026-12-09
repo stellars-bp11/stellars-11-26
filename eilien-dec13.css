@@ -4363,3 +4363,258 @@ body.is-childhood-gallery .childhood-letter .childhood-letter-signoff {
   body.is-childhood-gallery .childhood-photo,
   body.is-childhood-gallery .childhood-photo-image { transition:none!important; }
 }
+
+
+/* The garden becomes a full-screen world before the childhood door arrives. */
+body.is-childhood-transition #postCreditScene {
+  position:fixed;inset:0;z-index:10000;
+  width:100vw;max-width:none;height:100vh;height:100dvh;
+  margin:0;padding:0;overflow-x:hidden;overflow-y:auto;
+  border:0;border-radius:0;color:#776d88;
+  background:transparent;box-shadow:none;backdrop-filter:none;
+  text-align:center;isolation:isolate;
+  animation:none!important;
+  scrollbar-width:none;
+}
+body.is-childhood-transition #postCreditScene::-webkit-scrollbar { display:none; }
+body.is-childhood-transition #postCreditScene > .post-credit-kicker,
+body.is-childhood-transition #postCreditScene > h3,
+body.is-childhood-transition #postCreditScene > p,
+body.is-childhood-transition #postCreditScene > .garden-open-button { display:none!important; }
+body.is-childhood-transition #bloomGarden {
+  position:static;display:block;width:100%;max-width:none;min-height:100svh;
+  margin:0;padding:0 0 70px;overflow:visible;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  text-align:center;isolation:visible;animation:none!important;
+}
+body.is-childhood-transition #bloomGarden > .garden-kicker,
+body.is-childhood-transition #bloomGarden > h3,
+body.is-childhood-transition #bloomGarden > .garden-subtitle,
+body.is-childhood-transition #bloomGarden > .garden-progress-row,
+body.is-childhood-transition #bloomGarden > .garden-status,
+body.is-childhood-transition #bloomGarden > .garden-water-button,
+body.is-childhood-transition #bloomGarden > .garden-complete-message { display:none!important; }
+body.is-childhood-transition .garden-world {
+  position:fixed;inset:0;z-index:0;
+  width:100vw;max-width:none;height:100vh;height:100dvh;min-height:0;
+  margin:0;border:0;border-radius:0;overflow:hidden;
+  background:transparent;box-shadow:none;pointer-events:none;
+}
+body.is-childhood-transition .garden-hill {
+  left:-12%;right:-12%;bottom:-8vh;height:32vh;
+  border-radius:52% 48% 0 0;
+}
+body.is-childhood-transition .garden-flower { bottom:13vh; }
+body.is-childhood-transition .garden-meadow-growth { transform:translateY(-8vh); }
+body.is-childhood-transition .garden-path { bottom:13vh; }
+body.is-childhood-transition .childhood-door-scene {
+  position:fixed;inset:0;z-index:5;
+  display:grid;place-items:center;
+  width:100%;min-height:100svh;margin:0;padding:24px;
+  background:transparent;text-align:center;pointer-events:none;
+}
+body.is-childhood-transition .childhood-door-scene.is-arriving {
+  animation:childhoodDoorArrive .95s cubic-bezier(.18,.8,.2,1) both;
+}
+body.is-childhood-transition .childhood-door {
+  pointer-events:auto;margin:0 auto;padding:0;
+  border:0;background:transparent;box-shadow:none;
+  animation:childhoodDoorFloat 4s ease-in-out 1s infinite;
+}
+body.is-childhood-transition .childhood-door .door-frame {
+  width:clamp(126px,15vw,178px);height:clamp(188px,22vw,245px);
+  box-shadow:0 0 0 10px rgba(255,255,255,.32),0 24px 60px rgba(89,76,117,.19);
+}
+body.is-childhood-transition .door-action {
+  color:#776d91;text-shadow:0 1px 12px rgba(255,255,255,.85);
+  font-size:10px;
+}
+body.is-childhood-transition .childhood-archive {
+  position:relative;z-index:4;
+  display:block;width:min(100%,1240px);min-height:100svh;
+  margin:0 auto;padding:clamp(62px,10vh,110px) clamp(18px,3vw,48px) 76px;
+  background:transparent;border:0;border-radius:0;box-shadow:none;text-align:center;
+}
+body.is-childhood-transition .childhood-archive.is-revealed {
+  animation:childhoodArchiveArrive 1s cubic-bezier(.18,.8,.2,1) both;
+}
+body.is-childhood-transition .childhood-polaroids {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:clamp(20px,3vw,40px);width:100%;max-width:1180px;margin:0 auto;
+}
+body.is-childhood-transition .childhood-photo {
+  grid-column:span 2;display:block;position:relative;min-width:0;width:100%;
+  margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;box-shadow:none;color:inherit;cursor:pointer;
+  opacity:0;transform:translateY(42px) rotate(var(--photo-tilt,0deg)) scale(.9);
+  animation:childhoodPhotoEnter .85s cubic-bezier(.18,.8,.2,1) var(--photo-delay,0s) forwards;
+  transition:filter .28s ease,transform .28s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+body.is-childhood-transition .childhood-photo:nth-child(1) { --photo-delay:.08s;--photo-tilt:-2deg; }
+body.is-childhood-transition .childhood-photo:nth-child(2) { --photo-delay:.2s;--photo-tilt:1.5deg; }
+body.is-childhood-transition .childhood-photo:nth-child(3) { --photo-delay:.32s;--photo-tilt:-1deg; }
+body.is-childhood-transition .childhood-photo:nth-child(4) { --photo-delay:.45s;--photo-tilt:1.8deg;grid-column:2 / span 2; }
+body.is-childhood-transition .childhood-photo:nth-child(5) { --photo-delay:.58s;--photo-tilt:-1.5deg;grid-column:4 / span 2; }
+body.is-childhood-transition .childhood-photo-image {
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  width:100%;aspect-ratio:4 / 5;border:0;border-radius:5px;
+  background:
+    radial-gradient(circle at 72% 18%,rgba(255,255,255,.55),transparent 24%),
+    linear-gradient(145deg,#f5dbe9 0%,#e8e0f1 52%,#d7e6d4 100%);
+  box-shadow:0 16px 42px rgba(77,70,103,.16);
+  transform:translateZ(0);
+  transition:transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .42s ease,filter .42s ease;
+}
+body.is-childhood-transition .photo-placeholder-art {
+  color:rgba(255,255,255,.88);font-size:clamp(52px,7vw,88px);
+  text-shadow:0 5px 24px rgba(140,103,143,.24);
+}
+body.is-childhood-transition .photo-placeholder-label {
+  position:absolute;bottom:18px;left:0;right:0;
+  color:rgba(111,91,122,.74);font:800 9px 'DM Sans',sans-serif;letter-spacing:.2em;
+}
+body.is-childhood-transition .childhood-photo:hover {
+  z-index:2;filter:drop-shadow(0 18px 24px rgba(81,66,110,.14));
+  transform:translateY(-8px) rotate(0deg) scale(1.025);
+}
+body.is-childhood-transition .childhood-photo:active { transform:scale(.97); }
+body.is-childhood-transition .childhood-photo.is-open .childhood-photo-image {
+  box-shadow:0 18px 48px rgba(89,66,120,.24),0 0 0 3px rgba(255,255,255,.7);
+}
+body.is-childhood-transition .childhood-photo.is-opening .childhood-photo-image {
+  animation:childhoodPhotoTap .7s cubic-bezier(.2,.8,.2,1);
+}
+body.is-childhood-transition .childhood-letter {
+  position:relative;z-index:4;
+  display:block;width:min(calc(100% - 40px),760px);max-width:none;
+  margin:42px auto 110px;padding:22px 12px 18px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  color:#766b83;text-align:left;
+  animation:childhoodLetterArrive .9s cubic-bezier(.18,.8,.2,1) both;
+}
+body.is-childhood-transition .childhood-letter .letter-kicker {
+  margin:0 0 10px;color:#bc8aaa;text-align:center;
+  font-size:9px;letter-spacing:.22em;
+}
+body.is-childhood-transition .childhood-letter h4 {
+  margin:0 0 24px;color:#806884;text-align:center;
+  font:italic 600 clamp(31px,4.3vw,43px)/1.2 'Playfair Display',Georgia,serif;
+}
+body.is-childhood-transition .childhood-letter-copy {
+  max-width:630px;margin:0 auto;
+  color:#71667f;font:500 clamp(22px,2.8vw,29px)/1.52 'Caveat',cursive;
+  text-align:left;
+}
+body.is-childhood-transition .childhood-letter-copy p { min-height:1.35em;margin:0 0 16px; }
+body.is-childhood-transition .childhood-letter-copy.is-typing::after {
+  content:"▍";display:inline-block;margin-left:3px;color:#b777a5;
+  animation:childhoodCaret .8s steps(2,end) infinite;
+}
+body.is-childhood-transition .childhood-letter-copy.is-finished::after { content:none; }
+body.is-childhood-transition .childhood-letter-copy .childhood-letter-signoff {
+  margin-top:24px;color:#a8759a;font-style:italic;text-align:center;
+}
+body.is-childhood-transition .childhood-letter-typing-status {
+  margin:15px 0 0;color:#a98aa8;text-align:center;
+  font:italic 14px 'Playfair Display',Georgia,serif;
+}
+body.is-childhood-transition .childhood-letter-skip {
+  display:block;margin:10px auto 0;padding:6px 10px;
+  border:0;background:transparent;color:#aa7c9e;
+  font:600 11px 'DM Sans',sans-serif;text-decoration:underline;
+  text-underline-offset:4px;cursor:pointer;
+}
+body.is-childhood-transition .childhood-photo-lightbox {
+  position:fixed;inset:0;z-index:11000;
+  display:grid;place-content:center;justify-items:center;gap:16px;
+  padding:42px 22px 28px;background:rgba(35,35,57,.72);
+  backdrop-filter:blur(14px);opacity:0;
+  transition:opacity .24s ease;
+}
+body.is-childhood-transition .childhood-photo-lightbox.is-visible { opacity:1; }
+body.is-childhood-transition .childhood-photo-close {
+  position:absolute;top:22px;right:24px;display:grid;place-items:center;
+  width:42px;height:42px;border:1px solid rgba(255,255,255,.55);
+  border-radius:50%;color:#fff;background:rgba(255,255,255,.14);
+  font:300 29px/1 'DM Sans',sans-serif;cursor:pointer;
+}
+body.is-childhood-transition .childhood-photo-lightbox-content {
+  display:grid;place-items:center;max-width:min(78vw,670px);max-height:74vh;
+}
+body.is-childhood-transition .childhood-photo-lightbox-content .childhood-photo-image {
+  width:auto;max-width:min(78vw,670px);height:auto;max-height:74vh;
+  aspect-ratio:auto;min-width:min(52vw,380px);min-height:260px;
+  box-shadow:0 25px 70px rgba(0,0,0,.28);
+}
+body.is-childhood-transition .childhood-photo-lightbox-content img {
+  display:block;max-width:min(78vw,670px);max-height:74vh;object-fit:contain;
+}
+body.is-childhood-transition .childhood-photo-lightbox > p {
+  margin:0;color:#fff8fc;font:italic 18px 'Playfair Display',Georgia,serif;
+  letter-spacing:.04em;
+}
+@keyframes childhoodDoorArrive {
+  from { opacity:0;transform:translateY(16px) scale(.94); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+@keyframes childhoodDoorFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-7px); }
+}
+@keyframes childhoodArchiveArrive {
+  from { opacity:0;transform:translateY(24px); }
+  to { opacity:1;transform:translateY(0); }
+}
+@keyframes childhoodPhotoEnter {
+  0% { opacity:0;transform:translateY(42px) rotate(var(--photo-tilt)) scale(.9); }
+  70% { opacity:1;transform:translateY(-5px) rotate(0) scale(1.025); }
+  100% { opacity:1;transform:translateY(0) rotate(var(--photo-tilt)) scale(1); }
+}
+@keyframes childhoodPhotoTap {
+  0%,100% { transform:scale(1) rotate(0); }
+  40% { transform:scale(1.065) rotate(-1deg); }
+  72% { transform:scale(.985) rotate(1deg); }
+}
+@keyframes childhoodLetterArrive {
+  from { opacity:0;transform:translateY(24px); }
+  to { opacity:1;transform:translateY(0); }
+}
+@keyframes childhoodCaret {
+  0%,45% { opacity:1; }
+  46%,100% { opacity:0; }
+}
+@media(max-width:760px) {
+  body.is-childhood-transition .garden-world { height:100dvh; }
+  body.is-childhood-transition .childhood-polaroids {
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;
+  }
+  body.is-childhood-transition .childhood-photo,
+  body.is-childhood-transition .childhood-photo:nth-child(4),
+  body.is-childhood-transition .childhood-photo:nth-child(5) { grid-column:auto; }
+  body.is-childhood-transition .childhood-photo:nth-child(5) {
+    grid-column:1 / -1;width:calc(50% - 8px);justify-self:center;
+  }
+}
+@media(max-width:460px) {
+  body.is-childhood-transition .childhood-polaroids { grid-template-columns:1fr;gap:22px; }
+  body.is-childhood-transition .childhood-photo,
+  body.is-childhood-transition .childhood-photo:nth-child(5) {
+    grid-column:1;width:min(100%,350px);justify-self:center;
+  }
+  body.is-childhood-transition .childhood-photo-lightbox-content .childhood-photo-image {
+    min-width:0;max-width:84vw;min-height:0;
+  }
+  body.is-childhood-transition .childhood-letter-copy { font-size:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.is-childhood-transition .childhood-photo,
+  body.is-childhood-transition .childhood-photo-image,
+  body.is-childhood-transition .childhood-photo-lightbox { transition:none!important; }
+  body.is-childhood-transition .childhood-door,
+  body.is-childhood-transition .childhood-door-scene.is-arriving,
+  body.is-childhood-transition .childhood-photo,
+  body.is-childhood-transition .childhood-archive.is-revealed,
+  body.is-childhood-transition .childhood-letter { animation:none!important;opacity:1;transform:none; }
+  body.is-childhood-transition .childhood-letter-copy.is-typing::after { animation:none; }
+}
