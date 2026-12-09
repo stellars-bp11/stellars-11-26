@@ -113,26 +113,104 @@
 
   renderGallery();
 
-  // Tiny scrapbook stickers pop and leave a little handwritten reaction when tapped.
+  // Scrapbook decorations can be dragged around the open book with mouse or touch.
+  const stickerSheet = document.getElementById("memoryStickerSheet");
   const stickerReaction = document.getElementById("memoryStickerReaction");
+  const stickerReset = document.getElementById("memoryStickerReset");
   let stickerReactionTimer = null;
+
+  function showStickerReaction(sticker) {
+    if (!stickerReaction) return;
+    stickerReaction.textContent = sticker.dataset.reaction || "A little sticker for this page. ✿";
+    stickerReaction.hidden = false;
+    if (stickerReactionTimer !== null) window.clearTimeout(stickerReactionTimer);
+    stickerReactionTimer = window.setTimeout(() => {
+      stickerReaction.hidden = true;
+      stickerReactionTimer = null;
+    }, 2300);
+  }
+
   document.querySelectorAll(".memory-sticker").forEach(sticker => {
     sticker.addEventListener("click", () => {
+      if (sticker.dataset.dragged === "true") {
+        delete sticker.dataset.dragged;
+        return;
+      }
       sticker.classList.remove("is-popped");
       void sticker.offsetWidth;
       sticker.classList.add("is-popped");
-
-      if (stickerReaction) {
-        stickerReaction.textContent = sticker.dataset.reaction || "A little sticker for this page. ✿";
-        stickerReaction.hidden = false;
-      }
-
-      if (stickerReactionTimer !== null) window.clearTimeout(stickerReactionTimer);
-      stickerReactionTimer = window.setTimeout(() => {
-        if (stickerReaction) stickerReaction.hidden = true;
-        sticker.classList.remove("is-popped");
-        stickerReactionTimer = null;
-      }, 2300);
+      showStickerReaction(sticker);
     });
+  });
+
+  const draggableDecorations = Array.from(document.querySelectorAll(".memory-draggable"));
+  draggableDecorations.forEach(item => {
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+    let moved = false;
+
+    item.addEventListener("pointerdown", event => {
+      if (!stickerSheet || (event.pointerType === "mouse" && event.button !== 0)) return;
+      const itemRect = item.getBoundingClientRect();
+      const sheetRect = stickerSheet.getBoundingClientRect();
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      startLeft = itemRect.left - sheetRect.left;
+      startTop = itemRect.top - sheetRect.top;
+      moved = false;
+      item.style.left = startLeft + "px";
+      item.style.top = startTop + "px";
+      item.style.right = "auto";
+      item.style.bottom = "auto";
+      item.classList.add("is-dragging");
+      item.setPointerCapture(pointerId);
+    });
+
+    item.addEventListener("pointermove", event => {
+      if (pointerId !== event.pointerId) return;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+      const maxLeft = Math.max(0, stickerSheet.clientWidth - item.offsetWidth);
+      const maxTop = Math.max(0, stickerSheet.clientHeight - item.offsetHeight);
+      item.style.left = Math.min(maxLeft, Math.max(0, startLeft + dx)) + "px";
+      item.style.top = Math.min(maxTop, Math.max(0, startTop + dy)) + "px";
+      if (moved) event.preventDefault();
+    });
+
+    function finishDrag(event) {
+      if (pointerId !== event.pointerId) return;
+      if (moved) item.dataset.dragged = "true";
+      item.classList.remove("is-dragging");
+      pointerId = null;
+      moved = false;
+    }
+    item.addEventListener("pointerup", finishDrag);
+    item.addEventListener("pointercancel", finishDrag);
+    item.addEventListener("lostpointercapture", event => {
+      if (pointerId === event.pointerId) {
+        pointerId = null;
+        item.classList.remove("is-dragging");
+      }
+    });
+  });
+
+  stickerReset?.addEventListener("click", () => {
+    draggableDecorations.forEach(item => {
+      ["left","top","right","bottom"].forEach(property => item.style.removeProperty(property));
+      item.classList.remove("is-dragging","is-popped");
+      delete item.dataset.dragged;
+    });
+    if (stickerReaction) stickerReaction.hidden = true;
+    if (stickerReactionTimer !== null) window.clearTimeout(stickerReactionTimer);
+    stickerReactionTimer = null;
+    stickerReset.classList.remove("is-reset-pop");
+    void stickerReset.offsetWidth;
+    stickerReset.classList.add("is-reset-pop");
+    window.setTimeout(() => stickerReset.classList.remove("is-reset-pop"), 500);
   });
 })();
