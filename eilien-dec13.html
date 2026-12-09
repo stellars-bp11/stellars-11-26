@@ -13,6 +13,7 @@
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
   <div class="floating-stickers" aria-hidden="true">
@@ -73,6 +74,24 @@
     </section>
 
     <section class="surprise-view" id="surpriseView" aria-labelledby="pageTitle" hidden>
+      <aside class="ambient-player" id="ambientPlayer" aria-label="Pemutar ambient original">
+        <div class="ambient-player-heading">
+          <span class="ambient-player-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="ambient-player-copy">
+            <strong>AMBIENT CORNER</strong>
+            <small id="ambientPlayerStatus">paused · original ambience</small>
+          </span>
+        </div>
+        <button class="ambient-toggle" id="ambientToggleButton" type="button" aria-label="Putar musik ambient" aria-pressed="false">
+          <span id="ambientToggleIcon" aria-hidden="true">▶</span>
+        </button>
+        <label class="ambient-volume">
+          <span>VOL</span>
+          <input id="ambientVolume" type="range" min="0" max="100" value="32" aria-label="Volume musik ambient">
+          <output id="ambientVolumeValue" for="ambientVolume">32%</output>
+        </label>
+      </aside>
+
       <section class="hero-card">
         <div class="hero-tape hero-tape-left" aria-hidden="true"></div>
         <div class="hero-tape hero-tape-right" aria-hidden="true"></div>
@@ -269,14 +288,18 @@
               <span class="full-letter-flower" aria-hidden="true">✿</span>
               <h2 id="fullLetterTitle">Happy Birthday, Eilien!</h2>
               <div class="full-letter-divider"><span>✧</span></div>
-              <div class="handwritten-letter">
+              <div class="handwritten-letter" id="handwrittenLetter" aria-live="off">
                 <p>May the year ahead surprise you in the best ways. I hope you get to try things you've been curious about, meet opportunities that help you grow, and make memories you'll be glad to look back on.</p>
                 <p>May God keep guiding your steps, give you wisdom for every new season, and shape you into the person you're meant to become. Here's to another year of learning, becoming, and collecting stories worth telling.</p>
                 <p>Have the loveliest birthday, Eilien. Enjoy every bit of it. ✿</p>
               </div>
+              <div class="letter-typing-tools">
+                <span class="letter-typing-status" id="letterTypingStatus" role="status" aria-live="polite">The letter is waiting to be opened. ✿</span>
+                <button class="letter-skip-button" id="skipLetterTyping" type="button" hidden>Lewati animasi →</button>
+              </div>
               <p class="full-letter-signoff">With warm wishes,<br><span>Jasper</span></p>
               <span class="full-letter-bottom-flower" aria-hidden="true">✿</span>
-              <button class="letter-finish-button" id="letterDoneButton" type="button">UDAH DIBACA! SEKARANG SURAT FISIK TIME <span>↓</span></button>
+              <button class="letter-finish-button" id="letterDoneButton" type="button" disabled>UDAH DIBACA! SEKARANG SURAT FISIK TIME <span>↓</span></button>
             </div>
           </article>
         </section>
@@ -307,6 +330,16 @@
           <p class="scrapbook-quote-label">A THOUGHT I NEVER SAID</p>
           <blockquote>“i was in love with the thought that we were in love with each other”</blockquote>
         </aside>
+        <button class="post-credit-trigger" id="postCreditTrigger" type="button" aria-expanded="false" aria-controls="postCreditScene">
+          EH, BENTAR... MASIH ADA SATU LAGI ✦
+        </button>
+        <section class="post-credit-scene" id="postCreditScene" aria-labelledby="postCreditTitle" hidden>
+          <p class="post-credit-kicker">✦ POST-CREDIT SCENE ✦</p>
+          <h3 id="postCreditTitle">HAHA, KETAHUAN BELUM SELESAI!</h3>
+          <p>Kalau kamu sampai di sini, berarti semua misi dan suratnya sudah selesai. Makasih sudah meluangkan waktu buat buka halaman kecil ini.</p>
+          <p>Semoga barang-barang kecil tadi bisa ikut nemenin cerita baik kamu berikutnya. Tasnya dipakai, si kecil jangan sampai hilang, dan suratnya jangan dibuang, ya. WKWKWK.</p>
+          <p class="post-credit-signoff">Okay, now it's actually over. Promise. ✿</p>
+        </section>
       </section>
     </section>
 
