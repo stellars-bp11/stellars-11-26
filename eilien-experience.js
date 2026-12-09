@@ -461,9 +461,16 @@
       setStatus("playing · La La Lost You");
     }
 
-    // Start on the first real interaction anywhere in the birthday experience.
-    document.addEventListener("pointerdown", startSong, { once: true });
-    document.addEventListener("keydown", startSong, { once: true });
+    // Start on the first real interaction anywhere, without turning the player off
+    // when the first interaction is the player's own play button.
+    function startOnFirstInteraction(event) {
+      if (event && toggle.contains(event.target)) return;
+      startSong();
+      document.removeEventListener("pointerdown", startOnFirstInteraction);
+      document.removeEventListener("keydown", startOnFirstInteraction);
+    }
+    document.addEventListener("pointerdown", startOnFirstInteraction);
+    document.addEventListener("keydown", startOnFirstInteraction);
 
     toggle.addEventListener("click", () => {
       if (!hasStarted) {
