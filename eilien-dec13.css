@@ -2856,6 +2856,11 @@ body.is-sakura-garden .tree-flower-cluster {
   .tree-leaf-cluster,.tree-flower-cluster { opacity:1;transform:none;animation:none!important; }
 }
 
+
+/* Keep the original sakura branches and ground flowers in front of the new trees. */
+.sakura-branch-art { z-index:1; }
+.sakura-meadow-bed { z-index:2; }
+
 /* Make every action that advances the experience easy to spot. */
 .flow-button:not(.flow-button-secondary),
 .letter-finish-button:not(:disabled),
