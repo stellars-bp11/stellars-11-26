@@ -131,7 +131,7 @@
       turningPage.classList.remove("is-resetting");
       isTurning = false;
       updatePageControls();
-    }, reducedMotion ? 0 : 720);
+    }, reducedMotion ? 0 : 980);
   }
 
   previousButton?.addEventListener("click", () => turnPage("previous"));
