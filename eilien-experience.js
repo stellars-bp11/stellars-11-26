@@ -781,6 +781,9 @@
   let childhoodLetterCharacterIndex = 0;
 
   function beginChildhoodChapter() {
+    if (postCreditScene && postCreditScene.parentElement !== document.body) {
+      document.body.appendChild(postCreditScene);
+    }
     document.body.classList.add("is-childhood-transition");
     const centerPieces = [
       bloomGarden?.querySelector(".garden-kicker"),
@@ -920,6 +923,9 @@
         childhoodPhotoLightboxTitle.textContent = "Little memory " + String(memory).padStart(2, "0");
       }
       if (childhoodPhotoLightbox) {
+        if (childhoodPhotoLightbox.parentElement !== document.body) {
+          document.body.appendChild(childhoodPhotoLightbox);
+        }
         childhoodPhotoLightbox.hidden = false;
         requestAnimationFrame(() => childhoodPhotoLightbox.classList.add("is-visible"));
       }
