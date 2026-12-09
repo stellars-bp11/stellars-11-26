@@ -702,7 +702,6 @@
   const gardenCompleteMessage = $("gardenCompleteMessage");
   const gardenWorld = document.querySelector(".garden-world");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  const gardenReplayButton = $("gardenReplayButton");
   const gardenFlowers = Array.from(document.querySelectorAll(".garden-flower"));
   let gardenBloomCount = 0;
 
@@ -763,13 +762,8 @@
   const childhoodDoorScene = $("childhoodDoorScene");
   const childhoodDoor = $("childhoodDoor");
   const childhoodArchive = $("childhoodArchive");
-  const childhoodPolaroids = Array.from(document.querySelectorAll(".childhood-polaroid"));
-  const archiveProgress = $("archiveProgress");
-  const archiveAfterword = $("archiveAfterword");
-  const archiveLetterTrigger = $("archiveLetterTrigger");
+  const childhoodPolaroids = Array.from(document.querySelectorAll(".childhood-photo"));
   const childhoodLetter = $("childhoodLetter");
-  const letterContinueButton = $("letterContinueButton");
-  const keepBloomingFinale = $("keepBloomingFinale");
   let openedMemories = new Set();
 
   function beginChildhoodChapter() {
@@ -797,6 +791,7 @@
   childhoodDoor?.addEventListener("click", () => {
     if (childhoodDoor.classList.contains("is-opening")) return;
     childhoodDoor.classList.add("is-opening");
+    document.body.classList.add("is-childhood-gallery");
     burstParticles(childhoodDoor, 22);
     window.setTimeout(() => {
       if (childhoodDoorScene) childhoodDoorScene.hidden = true;
@@ -808,85 +803,23 @@
     }, reducedMotion ? 0 : 1150);
   });
 
-  childhoodPolaroids.forEach(card => {
-    card.addEventListener("click", () => {
-      const memory = card.dataset.memory;
+  childhoodPolaroids.forEach(photo => {
+    photo.addEventListener("click", () => {
+      const memory = photo.dataset.memory;
       if (!memory || openedMemories.has(memory)) return;
       openedMemories.add(memory);
-      card.classList.add("is-open");
-      card.setAttribute("aria-pressed", "true");
-      const tap = card.querySelector(".polaroid-tap");
-      if (tap) tap.textContent = "MEMORY OPENED ✦";
-      if (archiveProgress) archiveProgress.textContent = openedMemories.size + " / 5 memories opened";
-      burstParticles(card, 9);
-      if (openedMemories.size === childhoodPolaroids.length) {
-        if (archiveAfterword) archiveAfterword.hidden = false;
-        if (archiveLetterTrigger) archiveLetterTrigger.hidden = false;
-        scrollToElement(archiveLetterTrigger);
+      photo.classList.add("is-open");
+      photo.setAttribute("aria-pressed", "true");
+      burstParticles(photo, 10);
+      if (openedMemories.size === childhoodPolaroids.length && childhoodLetter) {
+        childhoodLetter.hidden = false;
+        childhoodLetter.classList.add("is-revealed");
+        burstParticles(childhoodLetter, 18);
+        scrollToElement(childhoodLetter);
       }
     });
   });
 
-  archiveLetterTrigger?.addEventListener("click", () => {
-    if (!childhoodLetter || !childhoodLetter.hidden) return;
-    childhoodLetter.hidden = false;
-    childhoodLetter.classList.add("is-revealed");
-    archiveLetterTrigger.hidden = true;
-    burstParticles(childhoodLetter, 20);
-    scrollToElement(childhoodLetter);
-  });
-
-  letterContinueButton?.addEventListener("click", () => {
-    if (!keepBloomingFinale || !keepBloomingFinale.hidden) return;
-    keepBloomingFinale.hidden = false;
-    keepBloomingFinale.classList.add("is-revealed");
-    burstParticles(keepBloomingFinale, 24);
-    scrollToElement(keepBloomingFinale);
-  });
-
-    gardenReplayButton?.addEventListener("click", () => {
-    gardenBloomCount = 0;
-    openedMemories.clear();
-    childhoodDoor?.classList.remove("is-opening");
-    if (childhoodDoorScene) { childhoodDoorScene.hidden = true; childhoodDoorScene.classList.remove("is-arriving"); }
-    if (childhoodArchive) { childhoodArchive.hidden = true; childhoodArchive.classList.remove("is-revealed"); }
-    childhoodPolaroids.forEach(card => {
-      card.classList.remove("is-open");
-      card.setAttribute("aria-pressed", "false");
-      const tap = card.querySelector(".polaroid-tap");
-      if (tap) tap.textContent = "TAP TO REVEAL";
-    });
-    if (archiveProgress) archiveProgress.textContent = "0 / 5 memories opened";
-    if (archiveAfterword) archiveAfterword.hidden = true;
-    if (archiveLetterTrigger) archiveLetterTrigger.hidden = true;
-    if (childhoodLetter) { childhoodLetter.hidden = true; childhoodLetter.classList.remove("is-revealed"); }
-    if (keepBloomingFinale) { keepBloomingFinale.hidden = true; keepBloomingFinale.classList.remove("is-revealed"); }
-    gardenFlowers.forEach(flower => flower.classList.remove("is-bloomed"));
-    gardenWorld?.classList.remove("is-night", "is-sakura-sky", "is-growing-garden", "is-growing-stage-1", "is-growing-stage-2", "is-growing-stage-3", "is-growing-stage-4", "is-growing-stage-5");
-    bloomGarden?.classList.remove("is-fully-bloomed");
-    document.body.classList.remove("is-sakura-garden");
-    if (themeColorMeta) themeColorMeta.setAttribute("content", "#ffeaf3");
-    const centerPieces = [
-      bloomGarden?.querySelector(".garden-kicker"),
-      $("bloomGardenTitle"),
-      bloomGarden?.querySelector(".garden-subtitle"),
-      $("gardenProgressText")?.parentElement,
-      gardenStatus,
-      gardenWaterButton,
-      gardenCompleteMessage
-    ].filter(Boolean);
-    centerPieces.forEach(piece => { piece.hidden = false; piece.classList.remove("garden-center-fade"); });
-    if (gardenCompleteMessage) gardenCompleteMessage.hidden = true;
-    if (gardenProgressText) gardenProgressText.textContent = "0 / " + gardenFlowers.length + " flowers blooming";
-    if (gardenStatus) gardenStatus.textContent = "The little buds are waiting for a bit of sunshine and water. ✨";
-    if (gardenWaterButton) {
-      gardenWaterButton.disabled = false;
-      gardenWaterButton.textContent = "💧 Water the garden";
-      gardenWaterButton.classList.remove("is-watering");
-    }
-    scrollToElement(gardenWorld || bloomGarden);
-    gardenWaterButton?.focus({ preventScroll: true });
-  });
     // A restrained cursor glow follows the pointer on devices with a precise pointer.
   const cursorGlow = $("cursorGlow");
   if (cursorGlow && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
