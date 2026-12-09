@@ -561,6 +561,62 @@
     scrollToElement(postCreditScene);
   });
 
+  // The little garden blooms one flower at a time as it is watered.
+  const gardenOpenButton = $("gardenOpenButton");
+  const bloomGarden = $("bloomGarden");
+  const gardenWaterButton = $("gardenWaterButton");
+  const gardenProgressText = $("gardenProgressText");
+  const gardenStatus = $("gardenStatus");
+  const gardenCompleteMessage = $("gardenCompleteMessage");
+  const gardenFlowers = Array.from(document.querySelectorAll(".garden-flower"));
+  let gardenBloomCount = 0;
+
+  gardenOpenButton?.addEventListener("click", () => {
+    if (!bloomGarden || !bloomGarden.hidden) return;
+    bloomGarden.hidden = false;
+    bloomGarden.classList.add("is-revealed");
+    gardenOpenButton.disabled = true;
+    gardenOpenButton.setAttribute("aria-expanded", "true");
+    gardenOpenButton.textContent = "THE LITTLE GARDEN IS YOURS ✿";
+    burstParticles(bloomGarden, 20);
+    scrollToElement(bloomGarden);
+    gardenWaterButton?.focus({ preventScroll: true });
+  });
+
+  gardenWaterButton?.addEventListener("click", () => {
+    if (gardenBloomCount >= gardenFlowers.length) return;
+    gardenWaterButton.classList.remove("is-watering");
+    void gardenWaterButton.offsetWidth;
+    gardenWaterButton.classList.add("is-watering");
+
+    const flower = gardenFlowers[gardenBloomCount];
+    flower?.classList.add("is-bloomed");
+    gardenBloomCount += 1;
+
+    if (gardenProgressText) {
+      gardenProgressText.textContent = gardenBloomCount + " / " + gardenFlowers.length + " flowers blooming";
+    }
+
+    if (gardenBloomCount < gardenFlowers.length) {
+      const gardenNotes = [
+        "One little flower found its courage to bloom. ✿",
+        "A little more color, a little more joy. 🌷",
+        "Look! The garden is slowly waking up. ✨",
+        "Almost there. Every flower has its own time. 🌼"
+      ];
+      if (gardenStatus) gardenStatus.textContent = gardenNotes[gardenBloomCount - 1];
+      burstParticles(bloomGarden, 7);
+    } else {
+      if (gardenStatus) gardenStatus.textContent = "You did it. The whole garden is blooming!";
+      if (gardenCompleteMessage) gardenCompleteMessage.hidden = false;
+      gardenWaterButton.disabled = true;
+      gardenWaterButton.textContent = "A garden full of blooms ✿";
+      bloomGarden.classList.add("is-fully-bloomed");
+      burstParticles(bloomGarden, 34);
+      gardenCompleteMessage?.focus?.({ preventScroll: true });
+    }
+  });
+
   // A restrained cursor glow follows the pointer on devices with a precise pointer.
   const cursorGlow = $("cursorGlow");
   if (cursorGlow && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
