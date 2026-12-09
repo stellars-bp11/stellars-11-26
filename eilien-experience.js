@@ -725,6 +725,50 @@
     gardenReplayButton?.focus({ preventScroll: true });
   });
 
+  // Three-star appreciation constellation at the end of the garden.
+  const constellationOpenButton = $("constellationOpenButton");
+  const littleConstellation = $("littleConstellation");
+  const constellationStars = Array.from(document.querySelectorAll(".constellation-star"));
+  const constellationMessage = $("constellationMessage");
+  const constellationMessageTitle = $("constellationMessageTitle");
+  const constellationMessageText = $("constellationMessageText");
+  const constellationComplete = $("constellationComplete");
+  const constellationSeen = new Set();
+
+  constellationOpenButton?.addEventListener("click", () => {
+    if (!littleConstellation || !littleConstellation.hidden) return;
+    littleConstellation.hidden = false;
+    littleConstellation.classList.add("is-revealed");
+    constellationOpenButton.disabled = true;
+    constellationOpenButton.setAttribute("aria-expanded", "true");
+    constellationOpenButton.textContent = "THREE LITTLE STARS, JUST FOR YOU ✦";
+    burstParticles(littleConstellation, 18);
+    scrollToElement(littleConstellation);
+    constellationStars[0]?.focus({ preventScroll: true });
+  });
+
+  constellationStars.forEach(star => {
+    star.addEventListener("click", () => {
+      constellationStars.forEach(item => {
+        item.classList.toggle("is-active", item === star);
+        item.setAttribute("aria-pressed", String(item === star));
+      });
+      if (constellationMessageTitle) constellationMessageTitle.textContent = star.dataset.title || "A little thing";
+      if (constellationMessageText) constellationMessageText.textContent = star.dataset.message || "";
+      if (constellationMessage) {
+        constellationMessage.hidden = false;
+        constellationMessage.classList.remove("is-entering");
+        void constellationMessage.offsetWidth;
+        constellationMessage.classList.add("is-entering");
+      }
+      constellationSeen.add(star);
+      if (constellationComplete && constellationSeen.size === constellationStars.length) {
+        constellationComplete.hidden = false;
+      }
+      burstParticles(star, 10);
+    });
+  });
+
   gardenReplayButton?.addEventListener("click", () => {
     gardenBloomCount = 0;
     gardenFlowers.forEach(flower => flower.classList.remove("is-bloomed"));
