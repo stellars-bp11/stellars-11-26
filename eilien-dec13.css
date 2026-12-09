@@ -4247,3 +4247,119 @@ body {
   .door-panel,.door-glow,.garden-center-fade,.childhood-polaroid { transition:none!important; }
   .finale-flower { animation:none!important; }
 }
+
+
+/* Open garden ending: no central panels, just the garden, five large photos, and the letter. */
+body.is-childhood-gallery .bloom-garden {
+  width:100%;max-width:none;margin:0;padding:0 0 54px;
+  overflow:visible;isolation:auto;border:0;border-radius:0;
+  background:transparent;box-shadow:none;text-align:center;
+}
+body.is-childhood-gallery .bloom-garden::before,
+body.is-childhood-gallery .bloom-garden::after { content:none; }
+body.is-childhood-gallery .garden-world {
+  width:100vw;max-width:none;height:clamp(330px,42vw,520px);
+  margin:0 calc(50% - 50vw);border-radius:0;box-shadow:none;
+}
+body.is-childhood-gallery .childhood-door-scene {
+  width:100%;margin:0;padding:36px 12px 42px;
+  background:transparent;text-align:center;
+}
+body.is-childhood-gallery .childhood-door {
+  margin:0 auto;padding:0;background:transparent;border:0;box-shadow:none;
+}
+body.is-childhood-gallery .childhood-door:hover .door-frame { transform:translateY(-4px); }
+body.is-childhood-gallery .childhood-archive {
+  position:relative;z-index:2;width:min(100%,1180px);
+  margin:-34px auto 0;padding:0 clamp(12px,3vw,34px);
+  background:transparent;border:0;border-radius:0;box-shadow:none;text-align:center;
+}
+body.is-childhood-gallery .childhood-polaroids {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:clamp(18px,3vw,38px);width:100%;margin:0 auto;
+}
+body.is-childhood-gallery .childhood-photo {
+  grid-column:span 2;display:block;min-width:0;width:100%;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;
+  box-shadow:none;color:inherit;cursor:pointer;
+  transform:translateY(0);transition:transform .35s ease,filter .35s ease;
+}
+body.is-childhood-gallery .childhood-photo:nth-child(4) { grid-column:2 / span 2; }
+body.is-childhood-gallery .childhood-photo:nth-child(5) { grid-column:4 / span 2; }
+body.is-childhood-gallery .childhood-photo-image {
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  width:100%;aspect-ratio:4 / 5;border:0;border-radius:2px;
+  background:
+    radial-gradient(circle at 72% 18%,rgba(255,255,255,.45),transparent 23%),
+    linear-gradient(145deg,#f5dbe9 0%,#e8e0f1 52%,#d7e6d4 100%);
+  box-shadow:0 16px 35px rgba(92,79,112,.12);
+  transition:transform .4s ease,box-shadow .4s ease;
+}
+body.is-childhood-gallery .photo-placeholder-art {
+  color:rgba(255,255,255,.84);font-size:clamp(42px,6vw,76px);
+  text-shadow:0 5px 20px rgba(140,103,143,.2);
+}
+body.is-childhood-gallery .photo-placeholder-label {
+  position:absolute;bottom:16px;left:0;right:0;
+  color:rgba(111,91,122,.72);font:800 9px 'DM Sans',sans-serif;letter-spacing:.2em;
+}
+body.is-childhood-gallery .childhood-photo:hover { transform:translateY(-7px); }
+body.is-childhood-gallery .childhood-photo:hover .childhood-photo-image,
+body.is-childhood-gallery .childhood-photo.is-open .childhood-photo-image {
+  box-shadow:0 22px 45px rgba(92,79,112,.2);
+}
+body.is-childhood-gallery .childhood-photo.is-open .childhood-photo-image {
+  outline:3px solid rgba(255,255,255,.82);outline-offset:5px;
+}
+body.is-childhood-gallery .childhood-letter {
+  position:relative;z-index:2;width:min(100% - 36px,760px);max-width:none;
+  margin:76px auto 10px;padding:20px 12px 12px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  color:#75667f;text-align:center;
+}
+body.is-childhood-gallery .childhood-letter::before {
+  content:"✿  ·  ─────────  ✉  ─────────  ·  ✿";
+  display:block;margin:0 0 22px;color:#bd91b5;
+  font-size:13px;letter-spacing:.16em;
+}
+body.is-childhood-gallery .childhood-letter .letter-kicker {
+  margin:0 0 9px;color:#b889ad;font-size:9px;
+}
+body.is-childhood-gallery .childhood-letter h4 {
+  margin:0 0 22px;color:#806884;
+  font:italic 600 clamp(28px,4vw,40px)/1.2 'Playfair Display',Georgia,serif;
+}
+body.is-childhood-gallery .childhood-letter-copy {
+  max-width:610px;margin:0 auto;
+}
+body.is-childhood-gallery .childhood-letter p:not(.letter-kicker) {
+  margin:14px 0;color:#796f83;font-size:13px;line-height:2;
+}
+body.is-childhood-gallery .childhood-letter .childhood-letter-signoff {
+  margin-top:26px;color:#ad789f;font:italic 18px 'Playfair Display',Georgia,serif;
+}
+@media(max-width:760px) {
+  body.is-childhood-gallery .garden-world { height:330px; }
+  body.is-childhood-gallery .childhood-polaroids {
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px;
+  }
+  body.is-childhood-gallery .childhood-photo,
+  body.is-childhood-gallery .childhood-photo:nth-child(4),
+  body.is-childhood-gallery .childhood-photo:nth-child(5) { grid-column:auto; }
+  body.is-childhood-gallery .childhood-photo:nth-child(5) {
+    grid-column:1 / -1;width:calc(50% - 8px);justify-self:center;
+  }
+  body.is-childhood-gallery .childhood-letter { margin-top:56px; }
+}
+@media(max-width:460px) {
+  body.is-childhood-gallery .garden-world { height:290px; }
+  body.is-childhood-gallery .childhood-polaroids { grid-template-columns:1fr;gap:22px; }
+  body.is-childhood-gallery .childhood-photo,
+  body.is-childhood-gallery .childhood-photo:nth-child(5) {
+    grid-column:1;width:min(100%,350px);justify-self:center;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.is-childhood-gallery .childhood-photo,
+  body.is-childhood-gallery .childhood-photo-image { transition:none!important; }
+}
