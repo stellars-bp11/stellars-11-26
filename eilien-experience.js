@@ -702,154 +702,122 @@
   const gardenCompleteMessage = $("gardenCompleteMessage");
   const gardenWorld = document.querySelector(".garden-world");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  const gardenNoteTrigger = $("gardenNoteTrigger");
-  const gardenNoteCard = $("gardenNoteCard");
-  const gardenReplayButton = $("gardenReplayButton");
-  const gardenFlowers = Array.from(document.querySelectorAll(".garden-flower"));
-  let gardenBloomCount = 0;
+  const childhoodDoorScene = $("childhoodDoorScene");
+  const childhoodDoor = $("childhoodDoor");
+  const childhoodArchive = $("childhoodArchive");
+  const childhoodPolaroids = Array.from(document.querySelectorAll(".childhood-polaroid"));
+  const archiveProgress = $("archiveProgress");
+  const archiveAfterword = $("archiveAfterword");
+  const archiveLetterTrigger = $("archiveLetterTrigger");
+  const childhoodLetter = $("childhoodLetter");
+  const letterContinueButton = $("letterContinueButton");
+  const keepBloomingFinale = $("keepBloomingFinale");
+  let openedMemories = new Set();
 
-  gardenOpenButton?.addEventListener("click", () => {
-    if (!bloomGarden || !bloomGarden.hidden) return;
-    bloomGarden.hidden = false;
-    bloomGarden.classList.add("is-revealed");
-    gardenOpenButton.disabled = true;
-    gardenOpenButton.setAttribute("aria-expanded", "true");
-    gardenOpenButton.textContent = "THE LITTLE GARDEN IS YOURS ✿";
-    burstParticles(bloomGarden, 20);
-    scrollToElement(bloomGarden);
-    gardenWaterButton?.focus({ preventScroll: true });
-  });
-
-  gardenWaterButton?.addEventListener("click", () => {
-    if (gardenBloomCount >= gardenFlowers.length) return;
-    gardenWaterButton.classList.remove("is-watering");
-    void gardenWaterButton.offsetWidth;
-    gardenWaterButton.classList.add("is-watering");
-
-    const flower = gardenFlowers[gardenBloomCount];
-    flower?.classList.add("is-bloomed");
-    gardenBloomCount += 1;
-    gardenWorld?.classList.add("is-growing-stage-" + gardenBloomCount);
-
-    if (gardenProgressText) {
-      gardenProgressText.textContent = gardenBloomCount + " / " + gardenFlowers.length + " flowers blooming";
-    }
-
-    if (gardenBloomCount < gardenFlowers.length) {
-      const gardenNotes = [
-        "One little flower found its courage to bloom. ✿",
-        "A little more color, a little more joy. 🌷",
-        "Look! The garden is slowly waking up. ✨",
-        "Almost there. Every flower has its own time. 🌼"
-      ];
-      if (gardenStatus) gardenStatus.textContent = gardenNotes[gardenBloomCount - 1];
-      burstParticles(bloomGarden, 7);
-    } else {
-      if (gardenStatus) gardenStatus.textContent = "You did it. The whole garden is blooming!";
-      if (gardenCompleteMessage) gardenCompleteMessage.hidden = false;
-      gardenWaterButton.disabled = true;
-      gardenWaterButton.textContent = "A garden full of blooms ✿";
-      bloomGarden.classList.add("is-fully-bloomed");
-      gardenWorld?.classList.add("is-growing-garden", "is-sakura-sky");
-      document.body.classList.add("is-sakura-garden");
-      if (themeColorMeta) themeColorMeta.setAttribute("content", "#eaf4ff");
-      if (gardenStatus) gardenStatus.textContent = "A little sakura tree is waking up... let's give it a moment. 🌸";
-      burstParticles(bloomGarden, 34);
-      window.setTimeout(() => {
-        if (gardenStatus) gardenStatus.textContent = "There it is. A whole tree full of little blossoms, just like a new chapter. ✿";
-        if (gardenNoteTrigger) gardenNoteTrigger.hidden = false;
-        gardenNoteTrigger?.focus({ preventScroll: true });
-      }, reducedMotion ? 0 : 8000);
-    }
-  });
-
-  
-  gardenNoteTrigger?.addEventListener("click", () => {
-    if (!gardenNoteCard || !gardenNoteCard.hidden) return;
-    gardenNoteCard.hidden = false;
-    gardenNoteCard.classList.add("is-open");
-    if (constellationOpenButton) constellationOpenButton.hidden = false;
-    gardenNoteTrigger.hidden = true;
-    gardenNoteTrigger.setAttribute("aria-expanded", "true");
-    burstParticles(gardenNoteCard, 18);
-    scrollToElement(gardenNoteCard);
-    gardenReplayButton?.focus({ preventScroll: true });
-  });
-
-  // Three-star appreciation constellation at the end of the garden.
-  const constellationOpenButton = $("constellationOpenButton");
-  const littleConstellation = $("littleConstellation");
-  const constellationStars = Array.from(document.querySelectorAll(".constellation-star"));
-  const constellationMessage = $("constellationMessage");
-  const constellationMessageTitle = $("constellationMessageTitle");
-  const constellationMessageText = $("constellationMessageText");
-  const constellationComplete = $("constellationComplete");
-  const constellationSeen = new Set();
-
-  constellationOpenButton?.addEventListener("click", () => {
-    if (!littleConstellation || !littleConstellation.hidden) return;
-    littleConstellation.hidden = false;
-    littleConstellation.classList.add("is-revealed");
-    constellationOpenButton.disabled = true;
-    constellationOpenButton.setAttribute("aria-expanded", "true");
-    constellationOpenButton.textContent = "THREE LITTLE STARS, JUST FOR YOU ✦";
-    burstParticles(littleConstellation, 18);
-    scrollToElement(littleConstellation);
-    constellationStars[0]?.focus({ preventScroll: true });
-  });
-
-  constellationStars.forEach(star => {
-    star.addEventListener("click", () => {
-      constellationStars.forEach(item => {
-        item.classList.toggle("is-active", item === star);
-        item.setAttribute("aria-pressed", String(item === star));
-      });
-      if (constellationMessageTitle) constellationMessageTitle.textContent = star.dataset.title || "A little thing";
-      if (constellationMessageText) constellationMessageText.textContent = star.dataset.message || "";
-      if (constellationMessage) {
-        constellationMessage.hidden = false;
-        constellationMessage.classList.remove("is-entering");
-        void constellationMessage.offsetWidth;
-        constellationMessage.classList.add("is-entering");
+  function beginChildhoodChapter() {
+    const centerPieces = [
+      bloomGarden?.querySelector(".garden-kicker"),
+      $("gardenTitle"),
+      $("bloomGardenTitle"),
+      bloomGarden?.querySelector(".garden-subtitle"),
+      $("gardenProgressText")?.parentElement,
+      gardenStatus,
+      gardenWaterButton,
+      gardenCompleteMessage
+    ].filter(Boolean);
+    centerPieces.forEach(piece => piece.classList.add("garden-center-fade"));
+    window.setTimeout(() => {
+      centerPieces.forEach(piece => { piece.hidden = true; });
+      if (childhoodDoorScene) {
+        childhoodDoorScene.hidden = false;
+        childhoodDoorScene.classList.add("is-arriving");
+        scrollToElement(childhoodDoorScene);
       }
-      constellationSeen.add(star);
-      if (constellationComplete && constellationSeen.size === constellationStars.length) {
-        constellationComplete.hidden = false;
+    }, reducedMotion ? 0 : 1250);
+  }
+
+  childhoodDoor?.addEventListener("click", () => {
+    if (childhoodDoor.classList.contains("is-opening")) return;
+    childhoodDoor.classList.add("is-opening");
+    burstParticles(childhoodDoor, 22);
+    window.setTimeout(() => {
+      if (childhoodDoorScene) childhoodDoorScene.hidden = true;
+      if (childhoodArchive) {
+        childhoodArchive.hidden = false;
+        childhoodArchive.classList.add("is-revealed");
+        scrollToElement(childhoodArchive);
       }
-      burstParticles(star, 10);
+    }, reducedMotion ? 0 : 1150);
+  });
+
+  childhoodPolaroids.forEach(card => {
+    card.addEventListener("click", () => {
+      const memory = card.dataset.memory;
+      if (!memory || openedMemories.has(memory)) return;
+      openedMemories.add(memory);
+      card.classList.add("is-open");
+      card.setAttribute("aria-pressed", "true");
+      const tap = card.querySelector(".polaroid-tap");
+      if (tap) tap.textContent = "MEMORY OPENED ✦";
+      if (archiveProgress) archiveProgress.textContent = openedMemories.size + " / 5 memories opened";
+      burstParticles(card, 9);
+      if (openedMemories.size === childhoodPolaroids.length) {
+        if (archiveAfterword) archiveAfterword.hidden = false;
+        if (archiveLetterTrigger) archiveLetterTrigger.hidden = false;
+        scrollToElement(archiveLetterTrigger);
+      }
     });
   });
 
-  gardenReplayButton?.addEventListener("click", () => {
+  archiveLetterTrigger?.addEventListener("click", () => {
+    if (!childhoodLetter || !childhoodLetter.hidden) return;
+    childhoodLetter.hidden = false;
+    childhoodLetter.classList.add("is-revealed");
+    archiveLetterTrigger.hidden = true;
+    burstParticles(childhoodLetter, 20);
+    scrollToElement(childhoodLetter);
+  });
+
+  letterContinueButton?.addEventListener("click", () => {
+    if (!keepBloomingFinale || !keepBloomingFinale.hidden) return;
+    keepBloomingFinale.hidden = false;
+    keepBloomingFinale.classList.add("is-revealed");
+    burstParticles(keepBloomingFinale, 24);
+    scrollToElement(keepBloomingFinale);
+  });
+
+    gardenReplayButton?.addEventListener("click", () => {
     gardenBloomCount = 0;
-    if (constellationOpenButton) {
-      constellationOpenButton.hidden = true;
-      constellationOpenButton.disabled = false;
-      constellationOpenButton.setAttribute("aria-expanded", "false");
-      constellationOpenButton.textContent = "LOOK UP FOR A SECOND? ✦";
-    }
-    if (littleConstellation) {
-      littleConstellation.hidden = true;
-      littleConstellation.classList.remove("is-revealed");
-    }
-    constellationSeen.clear();
-    constellationStars.forEach(star => {
-      star.classList.remove("is-active");
-      star.setAttribute("aria-pressed", "false");
+    openedMemories.clear();
+    childhoodDoor?.classList.remove("is-opening");
+    if (childhoodDoorScene) { childhoodDoorScene.hidden = true; childhoodDoorScene.classList.remove("is-arriving"); }
+    if (childhoodArchive) { childhoodArchive.hidden = true; childhoodArchive.classList.remove("is-revealed"); }
+    childhoodPolaroids.forEach(card => {
+      card.classList.remove("is-open");
+      card.setAttribute("aria-pressed", "false");
+      const tap = card.querySelector(".polaroid-tap");
+      if (tap) tap.textContent = "TAP TO REVEAL";
     });
-    if (constellationMessage) constellationMessage.hidden = true;
-    if (constellationComplete) constellationComplete.hidden = true;
+    if (archiveProgress) archiveProgress.textContent = "0 / 5 memories opened";
+    if (archiveAfterword) archiveAfterword.hidden = true;
+    if (archiveLetterTrigger) archiveLetterTrigger.hidden = true;
+    if (childhoodLetter) { childhoodLetter.hidden = true; childhoodLetter.classList.remove("is-revealed"); }
+    if (keepBloomingFinale) { keepBloomingFinale.hidden = true; keepBloomingFinale.classList.remove("is-revealed"); }
     gardenFlowers.forEach(flower => flower.classList.remove("is-bloomed"));
     gardenWorld?.classList.remove("is-night", "is-sakura-sky", "is-growing-garden", "is-growing-stage-1", "is-growing-stage-2", "is-growing-stage-3", "is-growing-stage-4", "is-growing-stage-5");
     bloomGarden?.classList.remove("is-fully-bloomed");
     document.body.classList.remove("is-sakura-garden");
     if (themeColorMeta) themeColorMeta.setAttribute("content", "#ffeaf3");
-    gardenNoteCard?.classList.remove("is-open");
-    if (gardenNoteCard) gardenNoteCard.hidden = true;
-    if (gardenNoteTrigger) {
-      gardenNoteTrigger.hidden = true;
-      gardenNoteTrigger.setAttribute("aria-expanded", "false");
-    }
+    const centerPieces = [
+      bloomGarden?.querySelector(".garden-kicker"),
+      $("bloomGardenTitle"),
+      bloomGarden?.querySelector(".garden-subtitle"),
+      $("gardenProgressText")?.parentElement,
+      gardenStatus,
+      gardenWaterButton,
+      gardenCompleteMessage
+    ].filter(Boolean);
+    centerPieces.forEach(piece => { piece.hidden = false; piece.classList.remove("garden-center-fade"); });
     if (gardenCompleteMessage) gardenCompleteMessage.hidden = true;
     if (gardenProgressText) gardenProgressText.textContent = "0 / " + gardenFlowers.length + " flowers blooming";
     if (gardenStatus) gardenStatus.textContent = "The little buds are waiting for a bit of sunshine and water. ✨";
@@ -861,7 +829,6 @@
     scrollToElement(gardenWorld || bloomGarden);
     gardenWaterButton?.focus({ preventScroll: true });
   });
-
     // A restrained cursor glow follows the pointer on devices with a precise pointer.
   const cursorGlow = $("cursorGlow");
   if (cursorGlow && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
