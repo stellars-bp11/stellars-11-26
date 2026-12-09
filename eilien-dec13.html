@@ -1823,6 +1823,36 @@
               <p class="garden-note-signoff">Happy birthday. Keep growing, keep shining. ✿</p>
               <button class="garden-replay-button" id="gardenReplayButton" type="button">Let the garden bloom again ↻</button>
             </article>
+            <button class="constellation-open-button" id="constellationOpenButton" type="button" aria-expanded="false" aria-controls="littleConstellation">
+              LOOK UP FOR A SECOND? ✦
+            </button>
+            <section class="little-constellation" id="littleConstellation" aria-labelledby="constellationTitle" hidden>
+              <p class="constellation-kicker">✦ THREE LITTLE THINGS ✦</p>
+              <h4 id="constellationTitle">A Constellation of Little Things</h4>
+              <p class="constellation-intro">Some things about a person deserve their own little place among the stars. Tap each one. ✨</p>
+              <div class="constellation-sky" role="group" aria-label="Three stars with little appreciation notes">
+                <span class="constellation-line constellation-line-one" aria-hidden="true"></span>
+                <span class="constellation-line constellation-line-two" aria-hidden="true"></span>
+                <button class="constellation-star constellation-star-one" type="button" data-title="Your smile" data-message="Your smile has a way of making ordinary moments feel a little brighter. I hope you never run out of reasons to share it. ☀️" aria-pressed="false">
+                  <span class="constellation-star-glyph" aria-hidden="true">✦</span>
+                  <span class="constellation-star-label">YOUR SMILE</span>
+                </button>
+                <button class="constellation-star constellation-star-two" type="button" data-title="Your presence" data-message="You don't always have to do anything special. Sometimes, just having you around makes a moment feel warmer. It's a lovely kind of presence to have. 🌷" aria-pressed="false">
+                  <span class="constellation-star-glyph" aria-hidden="true">✧</span>
+                  <span class="constellation-star-label">YOUR PRESENCE</span>
+                </button>
+                <button class="constellation-star constellation-star-three" type="button" data-title="Your voice" data-message="There's something comforting about the tone of your voice — the way you speak, the little expressions, and how your words stay with people. It's one of those small things that makes you, you. 🤍" aria-pressed="false">
+                  <span class="constellation-star-glyph" aria-hidden="true">✦</span>
+                  <span class="constellation-star-label">YOUR VOICE</span>
+                </button>
+              </div>
+              <article class="constellation-message" id="constellationMessage" aria-live="polite" hidden>
+                <p class="constellation-message-kicker">A LITTLE NOTE FOR YOU</p>
+                <h5 id="constellationMessageTitle"></h5>
+                <p id="constellationMessageText"></p>
+              </article>
+              <p class="constellation-complete" id="constellationComplete" hidden>Three little things. And so many more reasons to appreciate you. Happy birthday, Eilien. ✨</p>
+            </section>
           </section>
         </section>
       </section>
