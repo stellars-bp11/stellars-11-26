@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="eilien-dec13.css">
   <script src="eilien-dec13.js" defer></script>
   <script src="eilien-gallery.js" defer></script>
-  <script src="eilien-experience.js?v=20261210-3" defer></script>
+  <script src="eilien-experience.js?v=20261210-4" defer></script>
 </head>
 <body>
   <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
@@ -1923,15 +1923,22 @@
                 </button>
               </div>
             </section>
+            <div class="childhood-photo-lightbox" id="childhoodPhotoLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="childhoodPhotoLightboxTitle">
+              <button class="childhood-photo-close" id="childhoodPhotoClose" type="button" aria-label="Close photo">×</button>
+              <div class="childhood-photo-lightbox-content" id="childhoodPhotoLightboxContent"></div>
+              <p id="childhoodPhotoLightboxTitle">A little memory</p>
+            </div>
             <article class="childhood-letter" id="childhoodLetter" hidden aria-labelledby="childhoodLetterTitle">
               <p class="letter-kicker">✉ A LITTLE LETTER ✉</p>
               <h4 id="childhoodLetterTitle">To Little Elin</h4>
-              <div class="childhood-letter-copy">
+              <div class="childhood-letter-copy" id="childhoodLetterCopy">
                 <p>Dear little Elin,</p>
                 <p>You probably didn't know how many beautiful things were waiting ahead of you. There would be new places, unexpected memories, little victories, and people who would be grateful to know you.</p>
                 <p>I hope the little girl in these pictures would be proud of the person you've become. And I hope you never lose the kindness, curiosity, and little spark that make you who you are.</p>
                 <p class="childhood-letter-signoff">With warm wishes, for every version of you. 🤍</p>
               </div>
+              <p class="childhood-letter-typing-status" id="childhoodLetterTypingStatus" aria-live="polite" hidden>Writing a little note...</p>
+              <button class="childhood-letter-skip" id="skipChildhoodLetterTyping" type="button" hidden>skip typing ↗</button>
             </article>
           </section>
         </section>
