@@ -702,6 +702,64 @@
   const gardenCompleteMessage = $("gardenCompleteMessage");
   const gardenWorld = document.querySelector(".garden-world");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const gardenReplayButton = $("gardenReplayButton");
+  const gardenFlowers = Array.from(document.querySelectorAll(".garden-flower"));
+  let gardenBloomCount = 0;
+
+  gardenOpenButton?.addEventListener("click", () => {
+    if (!bloomGarden || !bloomGarden.hidden) return;
+    bloomGarden.hidden = false;
+    bloomGarden.classList.add("is-revealed");
+    gardenOpenButton.disabled = true;
+    gardenOpenButton.setAttribute("aria-expanded", "true");
+    gardenOpenButton.textContent = "THE LITTLE GARDEN IS YOURS ✿";
+    burstParticles(bloomGarden, 20);
+    scrollToElement(bloomGarden);
+    gardenWaterButton?.focus({ preventScroll: true });
+  });
+
+  gardenWaterButton?.addEventListener("click", () => {
+    if (gardenBloomCount >= gardenFlowers.length) return;
+    gardenWaterButton.classList.remove("is-watering");
+    void gardenWaterButton.offsetWidth;
+    gardenWaterButton.classList.add("is-watering");
+
+    const flower = gardenFlowers[gardenBloomCount];
+    flower?.classList.add("is-bloomed");
+    gardenBloomCount += 1;
+    gardenWorld?.classList.add("is-growing-stage-" + gardenBloomCount);
+
+    if (gardenProgressText) {
+      gardenProgressText.textContent = gardenBloomCount + " / " + gardenFlowers.length + " flowers blooming";
+    }
+
+    if (gardenBloomCount < gardenFlowers.length) {
+      const gardenNotes = [
+        "One little flower found its courage to bloom. ✿",
+        "A little more color, a little more joy. 🌷",
+        "Look! The garden is slowly waking up. ✨",
+        "Almost there. Every flower has its own time. 🌼"
+      ];
+      if (gardenStatus) gardenStatus.textContent = gardenNotes[gardenBloomCount - 1];
+      burstParticles(bloomGarden, 7);
+    } else {
+      if (gardenStatus) gardenStatus.textContent = "You did it. The whole garden is blooming!";
+      if (gardenCompleteMessage) gardenCompleteMessage.hidden = false;
+      gardenWaterButton.disabled = true;
+      gardenWaterButton.textContent = "A garden full of blooms ✿";
+      bloomGarden?.classList.add("is-fully-bloomed");
+      gardenWorld?.classList.add("is-growing-garden", "is-sakura-sky");
+      document.body.classList.add("is-sakura-garden");
+      if (themeColorMeta) themeColorMeta.setAttribute("content", "#eaf4ff");
+      if (gardenStatus) gardenStatus.textContent = "A little sakura tree is waking up... let's give it a moment. 🌸";
+      burstParticles(bloomGarden, 34);
+      window.setTimeout(() => {
+        if (gardenStatus) gardenStatus.textContent = "There it is. A whole tree full of little blossoms, just like a new chapter. ✿";
+        beginChildhoodChapter();
+      }, reducedMotion ? 0 : 8000);
+    }
+  });
+
   const childhoodDoorScene = $("childhoodDoorScene");
   const childhoodDoor = $("childhoodDoor");
   const childhoodArchive = $("childhoodArchive");
