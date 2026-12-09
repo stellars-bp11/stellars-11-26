@@ -252,6 +252,9 @@
       modal.classList.add("is-open");
       closeButton?.focus();
     });
+    // Start the typewriter when the digital letter is opened; otherwise
+    // its finish button stays disabled forever.
+    startLetterTyping();
   }
 
   function closeLetter() {
