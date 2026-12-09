@@ -3959,11 +3959,22 @@ body {
     linear-gradient(90deg,rgba(194,164,201,.105) 1px,transparent 1px);
   background-size:23px 23px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -2px 8px rgba(179,139,171,.08);
-  backface-visibility:hidden;transform-style:preserve-3d;
+  backface-visibility:visible;transform-style:preserve-3d;
   will-change:transform,box-shadow;
   transition:
     transform .98s cubic-bezier(.45,.05,.2,1),
     box-shadow .98s cubic-bezier(.45,.05,.2,1);
+}
+.memory-book-page::before {
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  border:1px solid rgba(204,174,197,.3);border-radius:inherit;
+  background-color:#fffafd;
+  background-image:
+    linear-gradient(rgba(194,164,201,.105) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(194,164,201,.105) 1px,transparent 1px);
+  background-size:23px 23px;
+  backface-visibility:hidden;transform:rotateY(180deg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -2px 8px rgba(179,139,171,.08);
 }
 .memory-book-page::after {
   content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
