@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="eilien-dec13.css">
   <script src="eilien-dec13.js" defer></script>
   <script src="eilien-gallery.js" defer></script>
-  <script src="eilien-experience.js" defer></script>
+  <script src="eilien-experience.js?v=20261210-2" defer></script>
 </head>
 <body>
   <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
@@ -1819,7 +1819,7 @@
           <p>Kalau kamu sampai di sini, berarti semua misi dan suratnya sudah selesai. Makasih sudah meluangkan waktu buat buka halaman kecil ini.</p>
           <p>Semoga barang-barang kecil tadi bisa ikut nemenin cerita baik kamu berikutnya. Tasnya dipakai, si kecil jangan sampai hilang, dan suratnya jangan dibuang, ya. WKWKWK.</p>
           <p class="post-credit-signoff">Okay, now it's actually over. Promise. ✿</p>
-          <button class="garden-open-button" id="gardenOpenButton" type="button" aria-expanded="false" aria-controls="bloomGarden">
+          <button class="garden-open-button" id="gardenOpenButton" type="button" aria-expanded="false" aria-controls="bloomGarden" onclick="const garden=document.getElementById('bloomGarden');if(garden){garden.hidden=false;garden.classList.add('is-revealed');this.disabled=true;this.setAttribute('aria-expanded','true');this.textContent='THE LITTLE GARDEN IS YOURS ✿';garden.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('gardenWaterButton')?.focus({preventScroll:true});}">
             ONE LAST LITTLE WALK? ✿ <span aria-hidden="true">→</span>
           </button>
           <section class="bloom-garden" id="bloomGarden" aria-labelledby="bloomGardenTitle" hidden>
