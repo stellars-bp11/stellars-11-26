@@ -1370,8 +1370,19 @@
             <span>✿ LITTLE MOMENTS · VOL. 01</span>
             <span class="memory-book-hint">drag the little things around ✦</span>
           </div>
-          <div class="memory-book-spread" id="memoryBookSpread">
+          <div class="memory-book-spread" id="memoryBookSpread" tabindex="0" aria-label="Open scrapbook. Use the arrow keys or page buttons to turn pages.">
             <span class="memory-book-center-fold" aria-hidden="true"></span>
+            <article class="memory-book-page memory-page-left" id="memoryPageLeft" aria-label="Left scrapbook page">
+              <div class="memory-page-content" id="memoryPageLeftContent">
+                <p class="memory-loading">Gathering the first memory…</p>
+              </div>
+            </article>
+            <article class="memory-book-page memory-page-right" id="memoryPageRight" aria-label="Right scrapbook page">
+              <div class="memory-page-content" id="memoryPageRightContent">
+                <p class="memory-loading">Getting the next memory…</p>
+              </div>
+            </article>
+
             <div class="memory-sticker-sheet" id="memoryStickerSheet" role="group" aria-label="Draggable scrapbook decorations">
               <button class="memory-sticker memory-draggable sticker-camera" type="button" data-reaction="A tiny camera for all the moments worth keeping. 📷" aria-label="Drag camera sticker">📷</button>
               <button class="memory-sticker memory-draggable sticker-bloom" type="button" data-reaction="A little flower for a lovely little memory. 🌷" aria-label="Drag flower sticker">🌷</button>
@@ -1387,10 +1398,12 @@
               <button class="memory-sticker memory-draggable sticker-camera-flash" type="button" data-reaction="Click! Another little moment worth keeping. ✧" aria-label="Drag sparkle doodle">✧</button>
             </div>
             <p class="memory-sticker-reaction" id="memoryStickerReaction" role="status" aria-live="polite" hidden></p>
-            <div class="memory-grid" id="memoryGallery" aria-live="polite">
-              <p class="memory-loading">Gathering little moments…</p>
-            </div>
           </div>
+          <nav class="memory-book-navigation" aria-label="Scrapbook pages">
+            <button class="memory-page-button" id="memoryPreviousButton" type="button" disabled>← Previous</button>
+            <span class="memory-page-counter" id="memoryPageCounter" aria-live="polite">MEMORIES 01–02 OF 22</span>
+            <button class="memory-page-button" id="memoryNextButton" type="button">Next page →</button>
+          </nav>
           <div class="memory-book-footer">
             <p class="memory-footnote" id="memoryFootnote">a growing collection of little memories</p>
             <button class="memory-reset-button" id="memoryStickerReset" type="button">Reset decorations ↺</button>
