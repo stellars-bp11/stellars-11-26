@@ -74,22 +74,23 @@
     </section>
 
     <section class="surprise-view" id="surpriseView" aria-labelledby="pageTitle" hidden>
-      <aside class="ambient-player" id="ambientPlayer" aria-label="Pemutar ambient original">
+      <aside class="ambient-player" id="ambientPlayer" aria-label="Pemutar lagu La La Lost You oleh NIKI">
         <div class="ambient-player-heading">
           <span class="ambient-player-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="ambient-player-copy">
-            <strong>AMBIENT CORNER</strong>
-            <small id="ambientPlayerStatus">paused · sweet ambient</small>
+            <strong>NOW PLAYING · NIKI</strong>
+            <small id="ambientPlayerStatus">La La Lost You · tap anywhere to start</small>
           </span>
         </div>
-        <button class="ambient-toggle" id="ambientToggleButton" type="button" aria-label="Putar musik ambient" aria-pressed="false">
+        <button class="ambient-toggle" id="ambientToggleButton" type="button" aria-label="Putar La La Lost You" aria-pressed="false">
           <span id="ambientToggleIcon" aria-hidden="true">▶</span>
         </button>
         <label class="ambient-volume">
           <span>VOL</span>
-          <input id="ambientVolume" type="range" min="0" max="100" value="32" aria-label="Volume musik ambient">
-          <output id="ambientVolumeValue" for="ambientVolume">32%</output>
+          <input id="ambientVolume" type="range" min="0" max="100" value="45" aria-label="Volume lagu">
+          <output id="ambientVolumeValue" for="ambientVolume">45%</output>
         </label>
+        <iframe id="birthdayMusicFrame" title="NIKI - La La Lost You" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0" tabindex="-1"></iframe>
       </aside>
 
       <section class="hero-card">
