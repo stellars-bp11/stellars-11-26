@@ -2243,3 +2243,112 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
   .bloom-garden.is-revealed,.garden-spark,.garden-flower.is-bloomed,.garden-complete-message { animation:none !important; }
   .flower-head,.flower-petal,.flower-center,.garden-water-button { transition:none !important; }
 }
+
+
+/* Garden epilogue: a butterfly, twilight fireflies, and a keepsake note. */
+.garden-path {
+  position:absolute;z-index:1;left:50%;bottom:0;width:158px;height:43px;
+  transform:translateX(-50%);pointer-events:none;
+}
+.garden-path i {
+  position:absolute;width:17px;height:10px;border-radius:50%;
+  background:linear-gradient(180deg,rgba(245,237,224,.82),rgba(205,191,169,.62));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.65),0 2px 3px rgba(100,126,91,.12);
+}
+.garden-path i:nth-child(1) { left:13px;bottom:5px;transform:rotate(-15deg); }
+.garden-path i:nth-child(2) { left:48px;bottom:19px;transform:rotate(13deg); }
+.garden-path i:nth-child(3) { left:79px;bottom:4px;transform:rotate(-8deg); }
+.garden-path i:nth-child(4) { left:111px;bottom:20px;transform:rotate(12deg); }
+.garden-path i:nth-child(5) { right:2px;bottom:3px;transform:rotate(-12deg); }
+.garden-butterfly {
+  position:absolute;z-index:4;top:112px;left:8%;width:27px;height:23px;
+  opacity:.9;animation:gardenButterfly 8s ease-in-out infinite;
+}
+.butterfly-wing {
+  position:absolute;top:2px;width:13px;height:17px;border-radius:90% 90% 55% 55%;
+  background:linear-gradient(145deg,#fff2fa,#d9b5e8 75%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 2px 5px rgba(137,99,150,.12);
+  transform-origin:100% 90%;animation:butterflyFlutter .32s ease-in-out infinite alternate;
+}
+.butterfly-wing.wing-left { left:1px;transform:rotate(-24deg); }
+.butterfly-wing.wing-right { right:1px;transform-origin:0 90%;transform:rotate(24deg);animation-delay:-.16s; }
+.butterfly-body { position:absolute;left:12px;top:6px;width:3px;height:15px;border-radius:5px;background:#94749b; }
+.garden-firefly {
+  position:absolute;z-index:4;width:6px;height:6px;border-radius:50%;
+  background:#fff6c4;box-shadow:0 0 7px 3px rgba(255,242,164,.75),0 0 17px 5px rgba(255,229,153,.42);
+  opacity:0;transition:opacity .8s ease;
+}
+.firefly-one { top:36%;left:19%; }.firefly-two { top:57%;left:38%; }
+.firefly-three { top:27%;right:21%; }.firefly-four { top:49%;right:12%; }
+.garden-world.is-night {
+  background:linear-gradient(180deg,#8d84b3 0%,#c5a3c5 59%,#d8c5d6 100%);
+  transition:background 1.5s ease;
+}
+.garden-world.is-night .garden-sun {
+  background:radial-gradient(circle at 36% 30%,#fffef2,#e9e3ff 74%);
+  box-shadow:0 0 0 10px rgba(237,230,255,.16),0 0 30px rgba(236,226,255,.62);
+  transition:background 1.3s ease,box-shadow 1.3s ease;
+}
+.garden-world.is-night .garden-cloud { background:rgba(247,236,255,.75); }
+.garden-world.is-night .garden-firefly { opacity:1;animation:gardenFirefly 2.3s ease-in-out infinite alternate; }
+.garden-world.is-night .firefly-two { animation-delay:-.7s; }
+.garden-world.is-night .firefly-three { animation-delay:-1.3s; }
+.garden-world.is-night .firefly-four { animation-delay:-1.8s; }
+.garden-world.is-night .garden-butterfly { animation-duration:5s; }
+.garden-note-trigger {
+  display:block;margin:19px auto 0;padding:12px 18px;
+  border:1px solid rgba(190,145,178,.5);border-radius:999px;
+  color:#895f80;background:linear-gradient(135deg,#fffafd,#f5e5f1);
+  box-shadow:0 6px 16px rgba(170,126,159,.12);
+  font:800 9px 'DM Sans',sans-serif;letter-spacing:.11em;cursor:pointer;
+  animation:gardenMessageIn .7s ease both;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.garden-note-trigger:hover { transform:translateY(-2px);box-shadow:0 9px 19px rgba(170,126,159,.18); }
+.garden-note-card {
+  position:relative;max-width:470px;margin:22px auto 0;padding:27px clamp(17px,4vw,32px) 24px;
+  border:1px solid #f0dce9;border-radius:19px;
+  background:linear-gradient(145deg,#fffefa,#fff7fc 75%,#f7eff8);
+  box-shadow:0 12px 28px rgba(156,119,147,.13);
+  color:#8b7485;text-align:left;
+}
+.garden-note-card::before {
+  content:"";position:absolute;left:17px;right:17px;top:11px;height:1px;
+  background:linear-gradient(90deg,transparent,#eedce9,transparent);
+}
+.garden-note-card.is-open { animation:gardenNoteOpen .75s cubic-bezier(.2,.8,.2,1) both; }
+.garden-note-kicker { margin:0 0 10px;color:#bd8dab;text-align:center;font-size:8px;font-weight:800;letter-spacing:.18em; }
+.garden-note-card h4 {
+  margin:0 0 18px;color:#8c6888;text-align:center;
+  font:600 clamp(22px,4vw,28px)/1.2 'Playfair Display',Georgia,serif;
+}
+.garden-note-card p:not(.garden-note-kicker) { margin:11px 0;color:#8c7b8b;font-size:11px;line-height:1.85; }
+.garden-note-card .garden-note-signoff {
+  margin-top:17px!important;color:#ad789f!important;text-align:center;
+  font:italic 17px 'Playfair Display',Georgia,serif!important;
+}
+.garden-replay-button {
+  display:block;margin:20px auto 0;padding:10px 16px;
+  border:1px solid #e8d6e5;border-radius:999px;color:#956e8d;
+  background:#fff9fd;font:700 9px 'DM Sans',sans-serif;cursor:pointer;
+  transition:background .2s ease,transform .2s ease;
+}
+.garden-replay-button:hover { background:#f9edf6;transform:translateY(-2px); }
+@keyframes gardenButterfly {
+  0%,100% { transform:translate(0,0) rotate(-5deg); }
+  25% { transform:translate(38px,-14px) rotate(8deg); }
+  50% { transform:translate(90px,7px) rotate(-3deg); }
+  75% { transform:translate(48px,19px) rotate(7deg); }
+}
+@keyframes butterflyFlutter { from{transform:rotate(-22deg) scaleX(.88)}to{transform:rotate(24deg) scaleX(.7)} }
+@keyframes gardenFirefly { from{opacity:.28;transform:translateY(3px) scale(.75)}to{opacity:1;transform:translateY(-8px) scale(1.14)} }
+@keyframes gardenNoteOpen { from{opacity:0;transform:translateY(15px) scale(.96);clip-path:inset(0 0 48% 0)}to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0)} }
+@media(max-width:520px) {
+  .garden-path { transform:translateX(-50%) scale(.82);transform-origin:bottom center; }
+  .garden-butterfly { top:104px;left:6%; }
+  .garden-note-card { padding:25px 17px 22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .garden-butterfly,.garden-firefly,.garden-note-card.is-open,.garden-note-trigger { animation:none!important; }
+  .garden-world.is-night,.garden-world.is-night .garden-sun { transition:none!important; }
+}
