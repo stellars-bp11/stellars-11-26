@@ -2316,6 +2316,53 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
     radial-gradient(circle at 32% 73%,var(--mini-color,#f4a8c9) 0 4px,transparent 4.5px),
     radial-gradient(circle at 21% 38%,var(--mini-color,#f4a8c9) 0 4px,transparent 4.5px);
 }
+/* A mixed cottage-garden palette: daisies, tulips, lavender, leafy sprouts and shrubs. */
+.garden-mini-bloom.plant-tulip::before {
+  left:10px;width:3px;height:18px;
+}
+.garden-mini-bloom.plant-tulip::after {
+  left:3px;top:3px;width:17px;height:15px;border-radius:45% 45% 55% 55%;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fff0f5 0 2px,transparent 2.5px),
+    linear-gradient(90deg,var(--mini-color,#ef9fbd),#fff0f4 48%,var(--mini-color,#ef9fbd));
+  clip-path:polygon(0 0,28% 24%,50% 0,72% 24%,100% 0,88% 100%,12% 100%);
+}
+.garden-mini-bloom.plant-lavender { width:18px;height:39px; }
+.garden-mini-bloom.plant-lavender::before {
+  left:8px;height:27px;width:2px;
+}
+.garden-mini-bloom.plant-lavender::after {
+  left:4px;top:0;width:12px;height:24px;
+  background:
+    radial-gradient(ellipse at 50% 10%,#d9b9ed 0 3px,transparent 3.5px),
+    radial-gradient(ellipse at 25% 30%,var(--mini-color,#b99bd9) 0 3px,transparent 3.5px),
+    radial-gradient(ellipse at 75% 48%,var(--mini-color,#b99bd9) 0 3px,transparent 3.5px),
+    radial-gradient(ellipse at 25% 66%,var(--mini-color,#b99bd9) 0 3px,transparent 3.5px),
+    radial-gradient(ellipse at 65% 83%,var(--mini-color,#b99bd9) 0 3px,transparent 3.5px);
+}
+.garden-mini-bloom.plant-leafy::before {
+  left:10px;width:2px;height:19px;
+}
+.garden-mini-bloom.plant-leafy::after {
+  left:0;top:7px;width:22px;height:16px;
+  background:
+    radial-gradient(ellipse at 25% 70%,#9fc79a 0 5px,transparent 5.5px),
+    radial-gradient(ellipse at 75% 70%,#b6d5a5 0 5px,transparent 5.5px);
+  transform:rotate(-8deg);
+}
+.garden-mini-bloom.plant-bush { width:34px;height:28px; }
+.garden-mini-bloom.plant-bush::before { display:none; }
+.garden-mini-bloom.plant-bush::after {
+  left:0;top:2px;width:34px;height:25px;
+  background:
+    radial-gradient(circle at 17% 72%,#a7c995 0 7px,transparent 7.5px),
+    radial-gradient(circle at 43% 38%,#b8d5a4 0 9px,transparent 9.5px),
+    radial-gradient(circle at 69% 63%,#98bf91 0 8px,transparent 8.5px),
+    radial-gradient(circle at 88% 78%,#b8d5a4 0 6px,transparent 6.5px),
+    radial-gradient(circle at 45% 70%,var(--mini-color,#f4a8c9) 0 2px,transparent 2.5px),
+    radial-gradient(circle at 70% 38%,#f4d58d 0 2px,transparent 2.5px);
+}
+
 .garden-grass {
   position:absolute;bottom:43px;left:var(--grass-left);width:23px;height:25px;
   opacity:0;transform:scaleY(.08);transform-origin:50% 100%;
