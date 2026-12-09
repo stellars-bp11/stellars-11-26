@@ -10,6 +10,14 @@
   const giftHeldNoButton = $("giftHeldNoButton");
   const giftCheckFeedback = $("giftCheckFeedback");
 
+  const birthdayChallengeStep = $("birthdayChallengeStep");
+  const challengeQuestionPanels = Array.from(birthdayChallengeStep?.querySelectorAll(".challenge-question") || []);
+  const challengeProgressLabel = $("challengeProgressLabel");
+  const challengeProgressFill = $("challengeProgressFill");
+  const challengeFeedback = $("challengeFeedback");
+  const challengeNextButton = $("challengeNextButton");
+  let currentChallengeIndex = 0;
+
   const bagQuiz = $("bagQuiz");
   const plushQuiz = $("plushQuiz");
   const letterUnlockStep = $("letterUnlockStep");
@@ -176,6 +184,79 @@
       if (button === selectedButton) button.classList.add("is-correct");
     });
   }
+
+  function updateChallengeProgress() {
+    const total = challengeQuestionPanels.length || 3;
+    const current = currentChallengeIndex + 1;
+    if (challengeProgressLabel) {
+      challengeProgressLabel.textContent = `QUESTION ${String(current).padStart(2, "0")} OF ${total}`;
+    }
+    if (challengeProgressFill) challengeProgressFill.style.width = `${(current / total) * 100}%`;
+    const progress = birthdayChallengeStep?.querySelector(".challenge-progress-track");
+    if (progress) progress.setAttribute("aria-valuenow", String(current));
+  }
+
+  function answerChallenge(button, message) {
+    const currentPanel = challengeQuestionPanels[currentChallengeIndex];
+    if (!currentPanel || !challengeNextButton || !challengeFeedback || !button || button.disabled) return;
+    currentPanel.querySelectorAll(".challenge-option").forEach(option => {
+      option.disabled = true;
+      if (option === button) option.classList.add("is-selected");
+    });
+    challengeFeedback.textContent = message;
+    challengeNextButton.hidden = false;
+    challengeNextButton.innerHTML = currentChallengeIndex === challengeQuestionPanels.length - 1
+      ? 'Let’s open your gifts <span>→</span>'
+      : 'Next question <span>→</span>';
+    challengeNextButton.classList.add("is-entering");
+    window.setTimeout(() => challengeNextButton.classList.remove("is-entering"), 650);
+    burstParticles(button, 12);
+  }
+
+  birthdayChallengeStep?.querySelectorAll("[data-rating]").forEach(button => {
+    button.addEventListener("click", () => {
+      const rating = Number(button.dataset.rating);
+      const message = rating < 10
+        ? "Hmm... jawaban ini perlu direvisi deh. Kamu itu 10/10, no debate. WKWKWK. 💗"
+        : "Nah, itu baru jawaban yang benar. 10/10 confirmed! ✨";
+      answerChallenge(button, message);
+    });
+  });
+
+  birthdayChallengeStep?.querySelectorAll("[data-response]").forEach(button => {
+    button.addEventListener("click", () => answerChallenge(button, button.dataset.response || "Noted! ✿"));
+  });
+
+  challengeNextButton?.addEventListener("click", () => {
+    if (!birthdayChallengeStep || !challengeQuestionPanels.length) return;
+    if (currentChallengeIndex < challengeQuestionPanels.length - 1) {
+      challengeQuestionPanels[currentChallengeIndex].hidden = true;
+      currentChallengeIndex += 1;
+      challengeQuestionPanels[currentChallengeIndex].hidden = false;
+      challengeFeedback.textContent = "";
+      challengeNextButton.hidden = true;
+      updateChallengeProgress();
+      scrollToElement(birthdayChallengeStep);
+      challengeQuestionPanels[currentChallengeIndex].querySelector("button")?.focus({ preventScroll: true });
+      return;
+    }
+
+    challengeNextButton.disabled = true;
+    birthdayChallengeStep.classList.add("is-leaving");
+    window.setTimeout(() => {
+      birthdayChallengeStep.hidden = true;
+      birthdayChallengeStep.classList.remove("is-leaving");
+      if (giftCheckStep) {
+        giftCheckStep.hidden = false;
+        giftCheckStep.classList.add("is-entering");
+        scrollToElement(giftCheckStep);
+        giftHeldYesButton?.focus({ preventScroll: true });
+        window.setTimeout(() => giftCheckStep.classList.remove("is-entering"), reducedMotion ? 0 : 700);
+      }
+    }, reducedMotion ? 0 : 220);
+  });
+
+  updateChallengeProgress();
 
   giftHeldYesButton?.addEventListener("click", () => {
     giftHeldYesButton.disabled = true;
