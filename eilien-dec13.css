@@ -3137,3 +3137,98 @@ body.is-sakura-garden .sakura-meadow-flower .meadow-head {
     opacity:1;animation:none!important;transform:none;
   }
 }
+
+
+/* Three-star appreciation constellation, tucked after the blooming garden. */
+.constellation-open-button {
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:fit-content;max-width:100%;margin:18px auto 0;padding:13px 20px;
+  border:1px solid rgba(187,151,206,.42);border-radius:999px;
+  color:#fdf5ff;background:linear-gradient(120deg,#8c72a9,#745e96);
+  box-shadow:0 8px 18px rgba(107,83,143,.18);
+  font:800 9px 'DM Sans',sans-serif;letter-spacing:.12em;cursor:pointer;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.constellation-open-button:hover { transform:translateY(-3px);filter:brightness(1.07);box-shadow:0 12px 24px rgba(107,83,143,.24); }
+.constellation-open-button:disabled { opacity:.82;cursor:default;transform:none; }
+.little-constellation {
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(100%,620px);margin:22px auto 2px;padding:27px clamp(15px,4vw,32px) 25px;
+  border:1px solid rgba(226,207,242,.72);border-radius:27px;
+  color:#fff8ff;text-align:center;
+  background:
+    radial-gradient(circle at 16% 20%,rgba(222,181,236,.18),transparent 27%),
+    radial-gradient(circle at 83% 70%,rgba(233,173,207,.16),transparent 28%),
+    linear-gradient(145deg,#292642 0%,#393052 48%,#514165 100%);
+  box-shadow:0 18px 42px rgba(72,53,91,.2);
+}
+.little-constellation::before,.little-constellation::after {
+  content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+  background:rgba(255,255,255,.5);filter:blur(.2px);
+}
+.little-constellation::before { width:4px;height:4px;top:16%;left:13%;box-shadow:74px 31px 0 rgba(255,255,255,.5),180px -4px 0 rgba(255,226,248,.7),310px 42px 0 rgba(255,255,255,.55),420px 7px 0 rgba(255,226,248,.75),510px 58px 0 rgba(255,255,255,.55); }
+.little-constellation::after { width:3px;height:3px;top:62%;left:9%;box-shadow:100px 20px 0 rgba(255,255,255,.45),225px -42px 0 rgba(255,226,248,.6),350px 24px 0 rgba(255,255,255,.45),465px -30px 0 rgba(255,226,248,.6); }
+.little-constellation.is-revealed { animation:gardenReveal .8s cubic-bezier(.2,.8,.2,1) both; }
+.constellation-kicker { margin:0 0 8px;color:#e8c9f2;font-size:8px;font-weight:800;letter-spacing:.2em; }
+.little-constellation h4 { margin:0;color:#fff7ff;font:600 clamp(23px,4.6vw,31px)/1.2 'Playfair Display',Georgia,serif; }
+.constellation-intro { max-width:390px;margin:10px auto 0;color:#e4d8ed;font-size:11px;line-height:1.7; }
+.constellation-sky {
+  position:relative;display:flex;align-items:center;justify-content:space-around;gap:8px;
+  width:min(100%,480px);min-height:142px;margin:16px auto 3px;padding:8px 0;
+}
+.constellation-line {
+  position:absolute;z-index:0;top:47px;left:23%;width:54%;height:1px;
+  background:linear-gradient(90deg,rgba(239,205,255,.12),rgba(245,215,255,.76),rgba(239,205,255,.12));
+  transform-origin:left center;pointer-events:none;
+}
+.constellation-line-one { transform:rotate(9deg); }
+.constellation-line-two { top:48px;transform:rotate(-9deg); }
+.constellation-star {
+  position:relative;z-index:1;display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  min-width:0;min-height:120px;padding:8px 3px;border:0;border-radius:18px;
+  color:#f8eaff;background:transparent;cursor:pointer;
+  transition:transform .24s ease,background .24s ease;
+}
+.constellation-star:hover { transform:translateY(-4px);background:rgba(255,255,255,.055); }
+.constellation-star-glyph {
+  display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+  color:#ffe9ad;font-size:35px;line-height:1;
+  text-shadow:0 0 9px rgba(255,229,170,.78),0 0 24px rgba(240,191,255,.55);
+  transition:transform .28s ease,text-shadow .28s ease;
+}
+.constellation-star-two .constellation-star-glyph { color:#f5d3ff;font-size:39px; }
+.constellation-star.is-active .constellation-star-glyph {
+  transform:scale(1.2) rotate(10deg);
+  text-shadow:0 0 12px rgba(255,235,177,.95),0 0 32px rgba(244,202,255,.9);
+}
+.constellation-star-label {
+  color:#f7e9ff;font-size:8px;font-weight:800;letter-spacing:.13em;line-height:1.5;
+}
+.constellation-message {
+  width:min(100%,440px);margin:8px auto 0;padding:16px 18px 17px;
+  border:1px solid rgba(242,222,250,.22);border-radius:18px;
+  background:rgba(255,248,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.constellation-message.is-entering { animation:gardenMessageIn .45s ease both; }
+.constellation-message-kicker { margin:0 0 7px;color:#e6c3ed;font-size:7px;font-weight:800;letter-spacing:.18em; }
+.little-constellation .constellation-message h5 {
+  margin:0 0 6px;color:#fff4ff;font:600 19px 'Playfair Display',Georgia,serif;
+}
+.constellation-message > p:last-child { margin:0;color:#f1e7f2;font-size:11px;line-height:1.8; }
+.constellation-complete {
+  max-width:390px;margin:15px auto 0;color:#f6dff1;
+  font:italic 15px/1.65 'Playfair Display',Georgia,serif;
+  animation:gardenMessageIn .7s ease both;
+}
+@media(max-width:520px) {
+  .little-constellation { padding:23px 12px 21px;border-radius:22px; }
+  .constellation-sky { min-height:126px;gap:2px; }
+  .constellation-star { min-height:112px; }
+  .constellation-star-glyph { width:42px;height:42px;font-size:31px; }
+  .constellation-star-label { font-size:7px;letter-spacing:.1em; }
+  .constellation-message { padding:14px 13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .constellation-open-button,.constellation-star { transition:none !important; }
+  .little-constellation.is-revealed,.constellation-message.is-entering,.constellation-complete { animation:none !important; }
+}
