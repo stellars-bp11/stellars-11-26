@@ -568,6 +568,10 @@
   const gardenProgressText = $("gardenProgressText");
   const gardenStatus = $("gardenStatus");
   const gardenCompleteMessage = $("gardenCompleteMessage");
+  const gardenWorld = document.querySelector(".garden-world");
+  const gardenNoteTrigger = $("gardenNoteTrigger");
+  const gardenNoteCard = $("gardenNoteCard");
+  const gardenReplayButton = $("gardenReplayButton");
   const gardenFlowers = Array.from(document.querySelectorAll(".garden-flower"));
   let gardenBloomCount = 0;
 
@@ -612,12 +616,49 @@
       gardenWaterButton.disabled = true;
       gardenWaterButton.textContent = "A garden full of blooms ✿";
       bloomGarden.classList.add("is-fully-bloomed");
+      gardenWorld?.classList.add("is-night");
+      if (gardenNoteTrigger) gardenNoteTrigger.hidden = false;
       burstParticles(bloomGarden, 34);
-      gardenCompleteMessage?.focus?.({ preventScroll: true });
+      window.setTimeout(() => gardenNoteTrigger?.focus({ preventScroll: true }), reducedMotion ? 0 : 700);
     }
   });
 
-  // A restrained cursor glow follows the pointer on devices with a precise pointer.
+  
+  gardenNoteTrigger?.addEventListener("click", () => {
+    if (!gardenNoteCard || !gardenNoteCard.hidden) return;
+    gardenNoteCard.hidden = false;
+    gardenNoteCard.classList.add("is-open");
+    gardenNoteTrigger.hidden = true;
+    gardenNoteTrigger.setAttribute("aria-expanded", "true");
+    burstParticles(gardenNoteCard, 18);
+    scrollToElement(gardenNoteCard);
+    gardenReplayButton?.focus({ preventScroll: true });
+  });
+
+  gardenReplayButton?.addEventListener("click", () => {
+    gardenBloomCount = 0;
+    gardenFlowers.forEach(flower => flower.classList.remove("is-bloomed"));
+    gardenWorld?.classList.remove("is-night");
+    bloomGarden?.classList.remove("is-fully-bloomed");
+    gardenNoteCard?.classList.remove("is-open");
+    if (gardenNoteCard) gardenNoteCard.hidden = true;
+    if (gardenNoteTrigger) {
+      gardenNoteTrigger.hidden = true;
+      gardenNoteTrigger.setAttribute("aria-expanded", "false");
+    }
+    if (gardenCompleteMessage) gardenCompleteMessage.hidden = true;
+    if (gardenProgressText) gardenProgressText.textContent = "0 / " + gardenFlowers.length + " flowers blooming";
+    if (gardenStatus) gardenStatus.textContent = "The little buds are waiting for a bit of sunshine and water. ✨";
+    if (gardenWaterButton) {
+      gardenWaterButton.disabled = false;
+      gardenWaterButton.textContent = "💧 Water the garden";
+      gardenWaterButton.classList.remove("is-watering");
+    }
+    scrollToElement(gardenWorld || bloomGarden);
+    gardenWaterButton?.focus({ preventScroll: true });
+  });
+
+    // A restrained cursor glow follows the pointer on devices with a precise pointer.
   const cursorGlow = $("cursorGlow");
   if (cursorGlow && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
     let cursorFrame = 0;
