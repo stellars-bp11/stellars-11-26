@@ -354,7 +354,7 @@
   });
 
 
-  // A soft original ambient loop made with Web Audio; it starts only after a tap.
+  // A sweet, dreamy ambient loop made with Web Audio; it starts only after a tap.
   function setupAmbientPlayer() {
     const dock = $("ambientPlayer");
     const toggle = $("ambientToggleButton");
@@ -365,18 +365,30 @@
     if (!dock || !toggle || !volume) return;
 
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    // Dmaj9 -> Aadd9 -> Bm7 -> Gmaj9: warm, gentle and quietly hopeful.
     const chordProgression = [
-      [261.63, 329.63, 392.00, 493.88], // Cmaj7
-      [220.00, 261.63, 329.63, 392.00], // Am7
-      [174.61, 220.00, 261.63, 329.63], // Fmaj7
-      [196.00, 246.94, 293.66, 392.00]  // G6
+      [146.83, 185.00, 220.00, 277.18, 329.63],
+      [110.00, 164.81, 220.00, 246.94, 277.18],
+      [123.47, 185.00, 220.00, 293.66, 369.99],
+      [98.00, 146.83, 220.00, 246.94, 369.99]
+    ];
+    // A small, slow-moving melody in the same key, played like a soft felt-piano bell.
+    const melodyNotes = [
+      493.88, 587.33, 659.25, 587.33,
+      440.00, 493.88, 554.37, 493.88,
+      440.00, 587.33, 659.25, 739.99,
+      659.25, 587.33, 493.88, 440.00
     ];
 
     let context = null;
     let masterGain = null;
+    let padFilter = null;
+    let pluckFilter = null;
     let voices = [];
     let chordIndex = 0;
+    let melodyIndex = 0;
     let chordTimer = null;
+    let melodyTimer = null;
     let suspendTimer = null;
     let isPlaying = false;
 
@@ -392,8 +404,42 @@
       if (!context) return;
       const frequencies = chordProgression[index];
       voices.forEach((voice, voiceIndex) => {
-        voice.frequency.setTargetAtTime(frequencies[voiceIndex], context.currentTime, 2.2);
+        voice.frequency.setTargetAtTime(frequencies[voiceIndex], context.currentTime, 2.8);
       });
+    }
+
+    function playSoftNote(frequency) {
+      if (!context || !isPlaying) return;
+      const now = context.currentTime;
+      const envelope = context.createGain();
+      envelope.gain.setValueAtTime(0.0001, now);
+      envelope.gain.linearRampToValueAtTime(0.045, now + 0.055);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
+      envelope.connect(pluckFilter);
+
+      const fundamental = context.createOscillator();
+      fundamental.type = "sine";
+      fundamental.frequency.setValueAtTime(frequency, now);
+      fundamental.connect(envelope);
+      fundamental.start(now);
+      fundamental.stop(now + 2.4);
+      fundamental.onended = () => fundamental.disconnect();
+
+      // A very quiet upper harmonic adds a soft, rounded music-box shimmer.
+      const overtoneGain = context.createGain();
+      overtoneGain.gain.value = 0.12;
+      overtoneGain.connect(envelope);
+      const overtone = context.createOscillator();
+      overtone.type = "sine";
+      overtone.frequency.setValueAtTime(frequency * 2, now);
+      overtone.connect(overtoneGain);
+      overtone.start(now);
+      overtone.stop(now + 1.35);
+      overtone.onended = () => {
+        overtone.disconnect();
+        overtoneGain.disconnect();
+        envelope.disconnect();
+      };
     }
 
     function createAudioGraph() {
@@ -405,34 +451,41 @@
       }
 
       context = new AudioContextClass();
-      const filter = context.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 1120;
-      filter.Q.value = 0.45;
-
       masterGain = context.createGain();
       masterGain.gain.value = 0;
-      filter.connect(masterGain);
       masterGain.connect(context.destination);
 
+      padFilter = context.createBiquadFilter();
+      padFilter.type = "lowpass";
+      padFilter.frequency.value = 980;
+      padFilter.Q.value = 0.38;
+      padFilter.connect(masterGain);
+
+      pluckFilter = context.createBiquadFilter();
+      pluckFilter.type = "lowpass";
+      pluckFilter.frequency.value = 2100;
+      pluckFilter.Q.value = 0.32;
+      pluckFilter.connect(masterGain);
+
+      // Slow breathing in the pad brightness keeps the bed from feeling static.
       const slowWave = context.createOscillator();
       const slowWaveDepth = context.createGain();
       slowWave.type = "sine";
-      slowWave.frequency.value = 0.075;
-      slowWaveDepth.gain.value = 145;
+      slowWave.frequency.value = 0.045;
+      slowWaveDepth.gain.value = 170;
       slowWave.connect(slowWaveDepth);
-      slowWaveDepth.connect(filter.frequency);
+      slowWaveDepth.connect(padFilter.frequency);
       slowWave.start();
 
       chordProgression[0].forEach((frequency, index) => {
         const oscillator = context.createOscillator();
         const voiceGain = context.createGain();
-        oscillator.type = "sine";
+        oscillator.type = index === 0 ? "triangle" : "sine";
         oscillator.frequency.value = frequency;
         oscillator.detune.value = index % 2 === 0 ? -2 : 2;
-        voiceGain.gain.value = index === 0 ? 0.17 : 0.12;
+        voiceGain.gain.value = index === 0 ? 0.105 : 0.068;
         oscillator.connect(voiceGain);
-        voiceGain.connect(filter);
+        voiceGain.connect(padFilter);
         oscillator.start();
         voices.push(oscillator);
       });
@@ -447,18 +500,26 @@
       }
       await context.resume();
       isPlaying = true;
-      masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.22, context.currentTime, 0.8);
+      masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.28, context.currentTime, 1.15);
       if (chordTimer === null) {
         chordTimer = window.setInterval(() => {
           chordIndex = (chordIndex + 1) % chordProgression.length;
           setChord(chordIndex);
-        }, 8200);
+        }, 8500);
+      }
+      if (melodyTimer === null) {
+        playSoftNote(melodyNotes[melodyIndex]);
+        melodyIndex = (melodyIndex + 1) % melodyNotes.length;
+        melodyTimer = window.setInterval(() => {
+          playSoftNote(melodyNotes[melodyIndex]);
+          melodyIndex = (melodyIndex + 1) % melodyNotes.length;
+        }, 1850);
       }
       dock.classList.add("is-playing");
       toggle.setAttribute("aria-pressed", "true");
       toggle.setAttribute("aria-label", "Jeda musik ambient");
       toggleIcon.textContent = "Ⅱ";
-      setStatus("playing · original ambient loop");
+      setStatus("playing · sweet ambient");
     }
 
     function pauseAmbient() {
@@ -467,13 +528,17 @@
         window.clearInterval(chordTimer);
         chordTimer = null;
       }
+      if (melodyTimer !== null) {
+        window.clearInterval(melodyTimer);
+        melodyTimer = null;
+      }
       if (context && masterGain) {
-        masterGain.gain.setTargetAtTime(0, context.currentTime, 0.45);
+        masterGain.gain.setTargetAtTime(0, context.currentTime, 0.55);
         if (suspendTimer !== null) window.clearTimeout(suspendTimer);
         suspendTimer = window.setTimeout(() => {
           if (!isPlaying && context && context.state === "running") context.suspend();
           suspendTimer = null;
-        }, 900);
+        }, 1100);
       }
       dock.classList.remove("is-playing");
       toggle.setAttribute("aria-pressed", "false");
@@ -500,13 +565,12 @@
     volume.addEventListener("input", () => {
       updateVolumeLabel();
       if (isPlaying && context && masterGain) {
-        masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.22, context.currentTime, 0.18);
+        masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.28, context.currentTime, 0.2);
       }
     });
 
     updateVolumeLabel();
   }
-
   // Type the digital letter once; reduced-motion users receive the complete text immediately.
   const handwrittenLetter = $("handwrittenLetter");
   const skipLetterTyping = $("skipLetterTyping");
