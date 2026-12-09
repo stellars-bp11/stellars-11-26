@@ -707,7 +707,7 @@
         if (gardenStatus) gardenStatus.textContent = "There it is. A whole tree full of little blossoms, just like a new chapter. ✿";
         if (gardenNoteTrigger) gardenNoteTrigger.hidden = false;
         gardenNoteTrigger?.focus({ preventScroll: true });
-      }, reducedMotion ? 0 : 6800);
+      }, reducedMotion ? 0 : 8000);
     }
   });
 
