@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="eilien-dec13.css">
   <script src="eilien-dec13.js" defer></script>
   <script src="eilien-gallery.js" defer></script>
-  <script src="eilien-experience.js?v=20261210-2" defer></script>
+  <script src="eilien-experience.js?v=20261210-3" defer></script>
 </head>
 <body>
   <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
@@ -1895,10 +1895,7 @@
             <p class="garden-status" id="gardenStatus" role="status" aria-live="polite">The little buds are waiting for a bit of sunshine and water. ✨</p>
             <button class="garden-water-button" id="gardenWaterButton" type="button">💧 Water the garden</button>
             <p class="garden-complete-message" id="gardenCompleteMessage" hidden>Look at that. Everything blooms in its own time. Keep growing, Eilien. ✿</p>
-            <section class="childhood-door-scene" id="childhoodDoorScene" hidden aria-labelledby="childhoodDoorTitle">
-              <p class="door-kicker">✧ A LITTLE SECRET IS WAITING ✧</p>
-              <h4 id="childhoodDoorTitle">Somewhere in this garden...</h4>
-              <p class="door-intro">There is a little story that began long before today.</p>
+            <section class="childhood-door-scene" id="childhoodDoorScene" hidden aria-label="A little door to childhood memories">
               <button class="childhood-door" id="childhoodDoor" type="button" aria-label="Open the little memory garden door">
                 <span class="door-frame">
                   <span class="door-panel"><span class="door-knob"></span><span class="door-window">✿</span></span>
@@ -1907,58 +1904,35 @@
                 <span class="door-action">OPEN THE LITTLE DOOR <span aria-hidden="true">→</span></span>
               </button>
             </section>
-            <section class="childhood-archive" id="childhoodArchive" hidden aria-labelledby="childhoodTitle">
-              <p class="archive-kicker">✿ THE CHILDHOOD GARDEN ✿</p>
-              <h4 id="childhoodTitle">Before the World Knew You</h4>
-              <p class="archive-intro">Five little windows into the story of a girl who would grow into someone wonderful. Tap each Polaroid to open a memory.</p>
+            <section class="childhood-archive" id="childhoodArchive" hidden aria-label="Five childhood photographs">
               <div class="childhood-polaroids" role="group" aria-label="Five childhood photo memories">
-                <button class="childhood-polaroid" type="button" data-memory="1" aria-pressed="false">
-                  <span class="polaroid-photo"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">YOUR LITTLE MEMORY 01</span></span>
-                  <span class="polaroid-caption">A little beginning</span>
-                  <span class="polaroid-tap">TAP TO REVEAL</span>
+                <button class="childhood-photo" type="button" data-memory="1" aria-pressed="false" aria-label="Open childhood photo 1">
+                  <span class="childhood-photo-image"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">PHOTO 01</span></span>
                 </button>
-                <button class="childhood-polaroid" type="button" data-memory="2" aria-pressed="false">
-                  <span class="polaroid-photo"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">YOUR LITTLE MEMORY 02</span></span>
-                  <span class="polaroid-caption">Tiny moments</span>
-                  <span class="polaroid-tap">TAP TO REVEAL</span>
+                <button class="childhood-photo" type="button" data-memory="2" aria-pressed="false" aria-label="Open childhood photo 2">
+                  <span class="childhood-photo-image"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">PHOTO 02</span></span>
                 </button>
-                <button class="childhood-polaroid" type="button" data-memory="3" aria-pressed="false">
-                  <span class="polaroid-photo"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">YOUR LITTLE MEMORY 03</span></span>
-                  <span class="polaroid-caption">A growing story</span>
-                  <span class="polaroid-tap">TAP TO REVEAL</span>
+                <button class="childhood-photo" type="button" data-memory="3" aria-pressed="false" aria-label="Open childhood photo 3">
+                  <span class="childhood-photo-image"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">PHOTO 03</span></span>
                 </button>
-                <button class="childhood-polaroid" type="button" data-memory="4" aria-pressed="false">
-                  <span class="polaroid-photo"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">YOUR LITTLE MEMORY 04</span></span>
-                  <span class="polaroid-caption">Little by little</span>
-                  <span class="polaroid-tap">TAP TO REVEAL</span>
+                <button class="childhood-photo" type="button" data-memory="4" aria-pressed="false" aria-label="Open childhood photo 4">
+                  <span class="childhood-photo-image"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">PHOTO 04</span></span>
                 </button>
-                <button class="childhood-polaroid" type="button" data-memory="5" aria-pressed="false">
-                  <span class="polaroid-photo"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">YOUR LITTLE MEMORY 05</span></span>
-                  <span class="polaroid-caption">The sweetest chapter</span>
-                  <span class="polaroid-tap">TAP TO REVEAL</span>
+                <button class="childhood-photo" type="button" data-memory="5" aria-pressed="false" aria-label="Open childhood photo 5">
+                  <span class="childhood-photo-image"><span class="photo-placeholder-art" aria-hidden="true">✿</span><span class="photo-placeholder-label">PHOTO 05</span></span>
                 </button>
               </div>
-              <p class="archive-progress" id="archiveProgress" aria-live="polite">0 / 5 memories opened</p>
-              <p class="archive-afterword" id="archiveAfterword" hidden>Look at that little girl. She had no idea how many beautiful chapters were waiting for her. 🤍</p>
-              <button class="archive-letter-trigger" id="archiveLetterTrigger" type="button" hidden>THERE'S A LETTER FOR YOU ✉</button>
             </section>
             <article class="childhood-letter" id="childhoodLetter" hidden aria-labelledby="childhoodLetterTitle">
-              <p class="letter-kicker">✉ A LETTER THROUGH TIME ✉</p>
-              <h4 id="childhoodLetterTitle">A Letter for Little Elin</h4>
-              <p>Dear little Elin,</p>
-              <p>You probably didn't know how many beautiful things were waiting ahead of you. There would be new places, unexpected memories, little victories, and people who would be grateful to know you.</p>
-              <p>I hope the little girl in these pictures would be proud of the person you've become. And I hope you never lose the kindness, curiosity, and little spark that make you who you are.</p>
-              <p class="childhood-letter-signoff">With warm wishes, for every version of you. 🤍</p>
-              <button class="letter-continue-button" id="letterContinueButton" type="button">KEEP THE STORY GROWING →</button>
+              <p class="letter-kicker">✉ A LITTLE LETTER ✉</p>
+              <h4 id="childhoodLetterTitle">To Little Elin</h4>
+              <div class="childhood-letter-copy">
+                <p>Dear little Elin,</p>
+                <p>You probably didn't know how many beautiful things were waiting ahead of you. There would be new places, unexpected memories, little victories, and people who would be grateful to know you.</p>
+                <p>I hope the little girl in these pictures would be proud of the person you've become. And I hope you never lose the kindness, curiosity, and little spark that make you who you are.</p>
+                <p class="childhood-letter-signoff">With warm wishes, for every version of you. 🤍</p>
+              </div>
             </article>
-            <section class="keep-blooming-finale" id="keepBloomingFinale" hidden aria-labelledby="keepBloomingTitle">
-              <div class="finale-flower" aria-hidden="true">✿</div>
-              <p class="finale-kicker">✧ AND THE STORY CONTINUES ✧</p>
-              <h4 id="keepBloomingTitle">Keep Blooming, Eilien.</h4>
-              <p>From the little girl in these pictures to the person you are today — every version of you deserves to be celebrated.</p>
-              <p class="finale-signoff">May life keep giving you reasons to grow, to laugh, and to bloom in your own beautiful way. 🌷</p>
-              <button class="garden-replay-button" id="gardenReplayButton" type="button">Let the garden bloom again ↻</button>
-            </section>
           </section>
         </section>
       </section>
