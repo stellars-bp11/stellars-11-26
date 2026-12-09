@@ -4618,3 +4618,94 @@ body.is-childhood-transition .childhood-photo-lightbox > p {
   body.is-childhood-transition .childhood-letter { animation:none!important;opacity:1;transform:none; }
   body.is-childhood-transition .childhood-letter-copy.is-typing::after { animation:none; }
 }
+
+
+/* Viewport-level garden scene: detach from the narrow scrapbook column in JS. */
+body.is-childhood-transition > #postCreditScene {
+  position:fixed;inset:0;z-index:10000;
+  display:block;width:100vw;max-width:none;
+  height:100vh;height:100dvh;min-height:0;
+  margin:0;padding:0;overflow-x:hidden;overflow-y:auto;
+  border:0;border-radius:0;background:transparent;
+  box-shadow:none;backdrop-filter:none;
+}
+body.is-childhood-transition > #postCreditScene > #bloomGarden {
+  display:block;position:relative;width:100%;max-width:none;
+  min-height:100vh;min-height:100dvh;
+  margin:0;padding:0 0 64px;overflow:visible;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+body.is-childhood-transition > #postCreditScene > #bloomGarden > .garden-world {
+  position:fixed;inset:0;z-index:0;
+  width:100vw;max-width:none;height:100vh;height:100dvh;min-height:0;
+  margin:0;border:0;border-radius:0;overflow:hidden;
+}
+/* Keep the five photos prominent but not oversized. */
+body.is-childhood-transition .childhood-archive {
+  width:100%;max-width:1120px;margin:0 auto;
+  padding:clamp(54px,8vh,88px) 22px 58px;
+}
+body.is-childhood-transition .childhood-polaroids {
+  width:100%;max-width:1030px;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:clamp(16px,2vw,26px);
+}
+body.is-childhood-transition .childhood-photo,
+body.is-childhood-transition .childhood-photo:nth-child(4),
+body.is-childhood-transition .childhood-photo:nth-child(5) {
+  width:min(100%,250px);max-width:250px;justify-self:center;
+}
+body.is-childhood-transition .childhood-photo-image {
+  width:100%;aspect-ratio:4 / 5;height:auto;
+}
+/* Photo preview is a medium portrait, centered in a true viewport overlay. */
+body.is-childhood-transition > #childhoodPhotoLightbox {
+  position:fixed;inset:0;z-index:11990;
+  width:100vw;height:100vh;height:100dvh;
+  display:grid;place-content:center;justify-items:center;
+  padding:32px 18px;background:rgba(42,40,63,.68);
+  backdrop-filter:blur(12px);
+}
+body.is-childhood-transition > #childhoodPhotoLightbox[hidden] { display:none!important; }
+body.is-childhood-transition > #childhoodPhotoLightbox .childhood-photo-lightbox-content {
+  display:grid;place-items:center;
+  width:min(84vw,330px);max-width:330px;
+  max-height:min(62vh,470px);
+}
+body.is-childhood-transition > #childhoodPhotoLightbox .childhood-photo-lightbox-content .childhood-photo-image {
+  display:grid;place-items:center;
+  width:100%;min-width:0;max-width:330px;
+  height:auto;min-height:0;max-height:min(62vh,470px);
+  aspect-ratio:4 / 5;overflow:hidden;
+}
+body.is-childhood-transition > #childhoodPhotoLightbox .childhood-photo-lightbox-content img {
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain;
+}
+body.is-childhood-transition > #childhoodPhotoLightbox > p {
+  margin:2px 0 0;color:#fff8fc;
+  font:italic 17px 'Playfair Display',Georgia,serif;
+}
+body.is-childhood-transition > #childhoodPhotoLightbox .childhood-photo-close {
+  position:fixed;top:22px;right:24px;z-index:2;
+}
+@media(max-width:760px) {
+  body.is-childhood-transition .childhood-archive { padding:40px 17px 48px; }
+  body.is-childhood-transition .childhood-photo,
+  body.is-childhood-transition .childhood-photo:nth-child(4),
+  body.is-childhood-transition .childhood-photo:nth-child(5) {
+    width:min(100%,230px);max-width:230px;
+  }
+  body.is-childhood-transition > #childhoodPhotoLightbox .childhood-photo-lightbox-content {
+    width:min(78vw,300px);max-width:300px;
+  }
+}
+@media(max-width:460px) {
+  body.is-childhood-transition .childhood-photo,
+  body.is-childhood-transition .childhood-photo:nth-child(5) {
+    width:min(100%,280px);max-width:280px;
+  }
+  body.is-childhood-transition > #childhoodPhotoLightbox .childhood-photo-lightbox-content {
+    width:min(78vw,280px);max-width:280px;
+  }
+}
