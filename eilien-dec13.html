@@ -12,9 +12,48 @@
   <script src="eilien-experience.js" defer></script>
 </head>
 <body>
-  <div class="starry-overlay" id="starryOverlay" aria-hidden="true">
-    <span class="starry-shooting-star starry-shooting-star-one"></span>
-    <span class="starry-shooting-star starry-shooting-star-two"></span>
+  <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
+    <div class="sakura-sky-haze"></div>
+    <svg class="sakura-tree-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+      <g class="sakura-tree-branches" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="tree-growth tree-trunk" pathLength="1" d="M1460 1040 C1370 900 1325 800 1370 700 C1410 610 1310 555 1225 485 C1140 415 1145 315 1180 170" />
+        <path class="tree-growth tree-branch branch-one" pathLength="1" d="M1288 555 C1160 495 1045 420 930 310 C875 255 842 183 830 96" />
+        <path class="tree-growth tree-branch branch-two" pathLength="1" d="M1195 455 C1080 445 965 475 850 435 C760 402 700 330 662 245" />
+        <path class="tree-growth tree-branch branch-three" pathLength="1" d="M1170 335 C1080 265 1035 180 1018 75" />
+        <path class="tree-growth tree-branch branch-four" pathLength="1" d="M1370 700 C1455 625 1510 555 1585 475" />
+        <path class="tree-growth tree-branch branch-five" pathLength="1" d="M1370 700 C1290 635 1245 560 1238 490 C1230 418 1268 345 1328 280" />
+        <path class="tree-growth tree-branch branch-six" pathLength="1" d="M1400 625 C1480 595 1535 570 1600 545" />
+        <path class="tree-growth tree-branch branch-seven" pathLength="1" d="M930 310 C850 300 795 263 752 205" />
+        <path class="tree-growth tree-branch branch-eight" pathLength="1" d="M850 435 C782 455 720 446 655 415" />
+        <path class="tree-growth tree-twig twig-one" pathLength="1" d="M1018 385 C965 335 950 280 958 222" />
+        <path class="tree-growth tree-twig twig-two" pathLength="1" d="M1090 455 C1045 398 1010 370 960 354" />
+        <path class="tree-growth tree-twig twig-three" pathLength="1" d="M1328 280 C1390 245 1425 198 1440 145" />
+        <path class="tree-growth tree-twig twig-four" pathLength="1" d="M1238 490 C1188 455 1150 440 1100 438" />
+      </g>
+      <g class="sakura-blossoms">
+        <g transform="translate(830 96)"><g class="sakura-cluster bloom-a"><ellipse cx="0" cy="-8" rx="5.5" ry="8"/><ellipse cx="7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(288 -7.6 -2.5)"/><circle r="3.3" class="sakura-center"/></g></g>
+        <g transform="translate(662 245)"><g class="sakura-cluster bloom-b"><ellipse cx="0" cy="-8" rx="6" ry="8"/><ellipse cx="7.6" cy="-2.5" rx="6" ry="8" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="6" ry="8" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="6" ry="8" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="6" ry="8" transform="rotate(288 -7.6 -2.5)"/><circle r="3.3" class="sakura-center"/></g></g>
+        <g transform="translate(1018 75)"><g class="sakura-cluster bloom-c"><ellipse cx="0" cy="-8" rx="5.5" ry="8"/><ellipse cx="7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(288 -7.6 -2.5)"/><circle r="3.3" class="sakura-center"/></g></g>
+        <g transform="translate(752 205)"><g class="sakura-cluster bloom-d"><ellipse cx="0" cy="-8" rx="5.5" ry="8"/><ellipse cx="7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(288 -7.6 -2.5)"/><circle r="3.3" class="sakura-center"/></g></g>
+        <g transform="translate(958 222)"><g class="sakura-cluster bloom-e"><ellipse cx="0" cy="-8" rx="5.5" ry="8"/><ellipse cx="7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(288 -7.6 -2.5)"/><circle r="3.3" class="sakura-center"/></g></g>
+        <g transform="translate(1440 145)"><g class="sakura-cluster bloom-f"><ellipse cx="0" cy="-8" rx="6" ry="8"/><ellipse cx="7.6" cy="-2.5" rx="6" ry="8" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="6" ry="8" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="6" ry="8" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="6" ry="8" transform="rotate(288 -7.6 -2.5)"/><circle r="3.3" class="sakura-center"/></g></g>
+        <g transform="translate(1585 475)"><g class="sakura-cluster bloom-g"><ellipse cx="0" cy="-8" rx="5.5" ry="8"/><ellipse cx="7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(288 -7.6 -2.5)"/><circle r="3.3" class="sakura-center"/></g></g>
+        <g transform="translate(655 415)"><g class="sakura-cluster bloom-h"><ellipse cx="0" cy="-8" rx="5.5" ry="8"/><ellipse cx="7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(288 -7.6 -2.5)"/><circle r="3.3" class="sakura-center"/></g></g>
+        <g transform="translate(1100 438)"><g class="sakura-cluster bloom-i"><ellipse cx="0" cy="-8" rx="5.5" ry="8"/><ellipse cx="7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(72 7.6 -2.5)"/><ellipse cx="4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(144 4.7 6.5)"/><ellipse cx="-4.7" cy="6.5" rx="5.5" ry="8" transform="rotate(216 -4.7 6.5)"/><ellipse cx="-7.6" cy="-2.5" rx="5.5" ry="8" transform="rotate(288 -7.6 -2.5)"/><circle r="3.3" class="sakura-center"/></g></g>
+      </g>
+    </svg>
+    <span class="sakura-falling-petal petal-one">✿</span>
+    <span class="sakura-falling-petal petal-two">✿</span>
+    <span class="sakura-falling-petal petal-three">✿</span>
+    <span class="sakura-falling-petal petal-four">✿</span>
+    <span class="sakura-falling-petal petal-five">✿</span>
+    <span class="sakura-falling-petal petal-six">✿</span>
+    <span class="sakura-falling-petal petal-seven">✿</span>
+    <span class="sakura-falling-petal petal-eight">✿</span>
+    <span class="sakura-falling-petal petal-nine">✿</span>
+    <span class="sakura-falling-petal petal-ten">✿</span>
+    <span class="sakura-falling-petal petal-eleven">✿</span>
+    <span class="sakura-falling-petal petal-twelve">✿</span>
   </div>
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
