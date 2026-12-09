@@ -3798,6 +3798,7 @@ body {
 }
 .memory-book-spread {
   position:relative;isolation:isolate;overflow:hidden;
+  perspective:1800px;perspective-origin:50% 48%;
   min-height:470px;padding:36px 28px 27px;
   border:1px solid #eccfdf;border-radius:13px 16px 13px 16px;
   background:
@@ -3959,7 +3960,14 @@ body {
   background-size:23px 23px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -2px 8px rgba(179,139,171,.08);
   backface-visibility:hidden;transform-style:preserve-3d;
-  transition:transform .72s cubic-bezier(.2,.72,.16,1);
+  will-change:transform,box-shadow;
+  transition:
+    transform .98s cubic-bezier(.45,.05,.2,1),
+    box-shadow .98s cubic-bezier(.45,.05,.2,1);
+}
+.memory-book-page::after {
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  opacity:0;transition:opacity .98s cubic-bezier(.45,.05,.2,1);
 }
 .memory-page-left {
   border-radius:8px 0 0 8px;
@@ -3973,8 +3981,22 @@ body {
   transform-origin:left center;
   box-shadow:inset 9px 0 13px -13px rgba(111,75,111,.3),inset 0 1px 0 #fff;
 }
-.memory-page-left.is-turning-prev {transform:rotateY(168deg);z-index:10;}
-.memory-page-right.is-turning-next {transform:rotateY(-168deg);z-index:10;}
+.memory-page-left::after {
+  background:linear-gradient(90deg,rgba(104,66,99,.02) 42%,rgba(107,68,101,.13) 76%,rgba(73,46,72,.24) 100%);
+}
+.memory-page-right::after {
+  background:linear-gradient(270deg,rgba(104,66,99,.02) 42%,rgba(107,68,101,.13) 76%,rgba(73,46,72,.24) 100%);
+}
+.memory-page-left.is-turning-prev {
+  transform:rotateY(176deg) scaleX(.985);z-index:10;
+  box-shadow:inset -16px 0 22px -10px rgba(74,45,72,.32),0 8px 24px rgba(93,57,88,.16);
+}
+.memory-page-right.is-turning-next {
+  transform:rotateY(-176deg) scaleX(.985);z-index:10;
+  box-shadow:inset 16px 0 22px -10px rgba(74,45,72,.32),0 8px 24px rgba(93,57,88,.16);
+}
+.memory-page-left.is-turning-prev::after,
+.memory-page-right.is-turning-next::after {opacity:1;}
 .memory-book-page.is-resetting {transition:none!important;}
 .memory-page-content {position:relative;display:flex;align-items:stretch;justify-content:center;width:100%;height:100%;min-height:475px;}
 .memory-page-paper {
