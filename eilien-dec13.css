@@ -4150,3 +4150,100 @@ body {
   .memory-book-page {transition:none!important;transform:none!important;}
   .memory-page-button {transition:none!important;}
 }
+
+
+/* Childhood memory chapter: the garden quietly opens into a little storybook. */
+.childhood-door-scene,.childhood-archive,.childhood-letter,.keep-blooming-finale {
+  width:min(100%,720px);margin:24px auto 6px;text-align:center;
+}
+.childhood-door-scene { padding:24px 12px 30px; }
+.childhood-door-scene.is-arriving { animation:gardenReveal .9s ease both; }
+.door-kicker,.archive-kicker,.letter-kicker,.finale-kicker {
+  margin:0 0 9px;color:#bd8dab;font-size:8px;font-weight:800;letter-spacing:.2em;
+}
+.childhood-door-scene h4,.childhood-archive h4,.childhood-letter h4,.keep-blooming-finale h4 {
+  margin:0;color:#8c6888;font:600 clamp(24px,5vw,34px)/1.2 'Playfair Display',Georgia,serif;
+}
+.door-intro,.archive-intro { max-width:440px;margin:10px auto 0;color:#927e91;font-size:11px;line-height:1.8; }
+.childhood-door {
+  display:flex;flex-direction:column;align-items:center;gap:15px;margin:22px auto 0;padding:0;
+  border:0;background:transparent;color:#956c91;cursor:pointer;
+}
+.door-frame {
+  position:relative;display:grid;place-items:center;width:118px;height:174px;padding:8px;
+  border:5px solid #e9c6d9;border-bottom:0;border-radius:62px 62px 0 0;
+  background:linear-gradient(180deg,#fff6fc,#f3dce9);box-shadow:0 0 0 7px rgba(255,255,255,.55),0 16px 32px rgba(143,102,136,.16);
+  perspective:500px;
+}
+.door-panel {
+  position:absolute;inset:7px 7px 0;border:2px solid #d8a9c5;border-radius:54px 54px 0 0;
+  background:linear-gradient(145deg,#e8bfd5,#c991b4 80%);transform-origin:left center;
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.2);transition:transform 1.15s cubic-bezier(.2,.75,.2,1);
+}
+.door-panel::before,.door-panel::after {
+  content:"";position:absolute;left:13px;right:13px;height:34px;border:1px solid rgba(255,255,255,.45);border-radius:24px 24px 8px 8px;
+}
+.door-panel::before { top:30px; }.door-panel::after { top:78px;border-radius:8px; }
+.door-knob { position:absolute;right:12px;top:93px;width:7px;height:7px;border-radius:50%;background:#ffe6a8;box-shadow:0 0 9px #fff0bc; }
+.door-window { position:absolute;top:43px;left:0;right:0;color:#fff0fa;font-size:18px; }
+.door-glow { position:absolute;inset:15px 13px 0;background:radial-gradient(ellipse at 50% 65%,rgba(255,248,213,.95),rgba(255,232,195,.28) 48%,transparent 72%);opacity:0;transition:opacity .8s ease;pointer-events:none; }
+.childhood-door.is-opening .door-panel { transform:rotateY(-108deg); }
+.childhood-door.is-opening .door-glow { opacity:1; }
+.door-action { font:800 9px 'DM Sans',sans-serif;letter-spacing:.13em; }
+.childhood-door:hover .door-frame { transform:translateY(-3px); }
+.childhood-door .door-frame { transition:transform .25s ease; }
+.childhood-archive.is-revealed,.childhood-letter.is-revealed,.keep-blooming-finale.is-revealed { animation:gardenReveal .9s cubic-bezier(.2,.8,.2,1) both; }
+.childhood-polaroids {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:24px auto 0;
+}
+.childhood-polaroid {
+  min-width:0;padding:8px 8px 11px;border:1px solid #f0e3eb;border-radius:4px;
+  background:#fffdfd;box-shadow:0 7px 17px rgba(132,99,122,.12);
+  color:#957b90;cursor:pointer;transform:rotate(var(--tilt,0deg));
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.childhood-polaroid:nth-child(1){--tilt:-3deg}.childhood-polaroid:nth-child(2){--tilt:2deg}.childhood-polaroid:nth-child(3){--tilt:-1deg}.childhood-polaroid:nth-child(4){--tilt:3deg}.childhood-polaroid:nth-child(5){--tilt:-2deg}
+.childhood-polaroid:hover,.childhood-polaroid.is-open { transform:translateY(-6px) rotate(0) scale(1.035);box-shadow:0 13px 24px rgba(132,99,122,.19);border-color:#e4bfd5; }
+.polaroid-photo {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  aspect-ratio:4/5;overflow:hidden;background:linear-gradient(145deg,#f9e8f1,#f1e7f7 55%,#f8eddf);
+}
+.photo-placeholder-art { color:#c58eaf;font-size:29px; }
+.photo-placeholder-label { color:#a989a0;font-size:6px;font-weight:800;letter-spacing:.11em; }
+.polaroid-caption { display:block;min-height:29px;padding-top:9px;font:italic 10px 'Playfair Display',Georgia,serif; }
+.polaroid-tap { display:block;color:#c08eae;font-size:6px;font-weight:800;letter-spacing:.12em; }
+.childhood-polaroid.is-open .polaroid-tap { color:#8c6888; }
+.archive-progress { margin:18px 0 0;color:#a987a0;font-size:9px;font-weight:800;letter-spacing:.1em; }
+.archive-afterword { max-width:440px;margin:14px auto 0;color:#987e92;font:italic 15px/1.7 'Playfair Display',Georgia,serif; }
+.archive-letter-trigger,.letter-continue-button {
+  display:block;margin:19px auto 0;padding:12px 19px;border:1px solid #e8cddd;border-radius:999px;
+  color:#946c8c;background:linear-gradient(135deg,#fffafd,#f7e9f2);
+  box-shadow:0 7px 17px rgba(170,126,159,.12);font:800 9px 'DM Sans',sans-serif;letter-spacing:.1em;cursor:pointer;
+}
+.childhood-letter {
+  max-width:500px;padding:28px clamp(18px,4vw,34px);border:1px solid #f0dce9;border-radius:20px;
+  background:linear-gradient(145deg,#fffefa,#fff7fc 75%,#f7eff8);box-shadow:0 14px 30px rgba(156,119,147,.14);text-align:left;
+}
+.childhood-letter h4 { text-align:center;margin-bottom:19px; }
+.childhood-letter p:not(.letter-kicker) { color:#8c7b8b;font-size:11px;line-height:1.9;margin:12px 0; }
+.childhood-letter .letter-kicker { text-align:center; }
+.childhood-letter-signoff { text-align:center;color:#ad789f!important;font:italic 15px 'Playfair Display',Georgia,serif!important; }
+.keep-blooming-finale {
+  max-width:530px;padding:30px 22px 27px;border:1px solid #f0dce9;border-radius:24px;
+  background:radial-gradient(circle at 50% 0%,#fff 0,transparent 45%),linear-gradient(145deg,#fffafd,#f8edf7);
+  box-shadow:0 14px 30px rgba(156,119,147,.12);
+}
+.finale-flower { margin:0 auto 12px;color:#d48eb6;font-size:42px;animation:finaleFlowerTurn 8s linear infinite; }
+.keep-blooming-finale h4 { margin-bottom:12px; }
+.keep-blooming-finale > p:not(.finale-kicker) { max-width:420px;margin:10px auto;color:#927e91;font-size:11px;line-height:1.9; }
+.keep-blooming-finale .finale-signoff { color:#ad789f;font:italic 15px/1.7 'Playfair Display',Georgia,serif; }
+.garden-center-fade { opacity:0!important;transform:translateY(-9px);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none; }
+@keyframes finaleFlowerTurn { to { transform:rotate(360deg); } }
+@media(max-width:650px) {
+  .childhood-polaroids { grid-template-columns:repeat(2,minmax(0,1fr));max-width:410px;gap:13px; }
+  .childhood-polaroid:last-child { grid-column:1/-1;width:calc(50% - 7px);justify-self:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .door-panel,.door-glow,.garden-center-fade,.childhood-polaroid { transition:none!important; }
+  .finale-flower { animation:none!important; }
+}
