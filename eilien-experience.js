@@ -37,6 +37,12 @@
   const closeButton = $("closeFullLetterButton");
   const letterDoneButton = $("letterDoneButton");
   const finalMascotStep = $("finalMascotStep");
+  const makeWishScene = $("makeWishScene");
+  const wishBlowButton = $("wishBlowButton");
+  const wishContinueButton = $("wishContinueButton");
+  const wishFlame = $("wishFlame");
+  const wishInstruction = $("wishInstruction");
+  const wishAfterMessage = $("wishAfterMessage");
   const finalReturnButton = $("finalReturnButton");
 
   let collectedCount = 0;
@@ -291,19 +297,48 @@
         physicalLetterStep.classList.remove("is-leaving");
       }, reducedMotion ? 0 : 200);
     }
-    if (finalMascotStep && !finalStageShown) {
-      finalStageShown = true;
-      window.setTimeout(() => {
-        finalMascotStep.hidden = false;
-        finalMascotStep.classList.add("is-entering");
-        scrollToElement(finalMascotStep);
-        burstParticles(finalMascotStep, 26);
-        window.setTimeout(() => {
-          finalMascotStep.classList.remove("is-entering");
-          finalReturnButton?.focus({ preventScroll: true });
-        }, reducedMotion ? 0 : 850);
-      }, reducedMotion ? 0 : 220);
+    if (makeWishScene && !finalStageShown) {
+      makeWishScene.hidden = false;
+      makeWishScene.classList.add("is-entering");
+      scrollToElement(makeWishScene);
+      burstParticles(makeWishScene, 22);
+      window.setTimeout(() => makeWishScene.classList.remove("is-entering"), reducedMotion ? 0 : 850);
+      wishBlowButton?.focus({ preventScroll: true });
     }
+  });
+
+  wishBlowButton?.addEventListener("click", () => {
+    if (wishBlowButton.disabled) return;
+    wishBlowButton.disabled = true;
+    wishBlowButton.classList.add("is-blown");
+    if (wishFlame) wishFlame.classList.add("is-extinguished");
+    if (wishInstruction) wishInstruction.textContent = "A little wish, sent out into the universe…";
+    window.setTimeout(() => {
+      if (wishAfterMessage) wishAfterMessage.hidden = false;
+      if (wishContinueButton) wishContinueButton.hidden = false;
+      burstParticles(makeWishScene, 38);
+      wishContinueButton?.focus({ preventScroll: true });
+    }, reducedMotion ? 0 : 900);
+  });
+
+  wishContinueButton?.addEventListener("click", () => {
+    if (!finalMascotStep || finalStageShown) return;
+    finalStageShown = true;
+    makeWishScene?.classList.add("is-leaving");
+    window.setTimeout(() => {
+      if (makeWishScene) {
+        makeWishScene.hidden = true;
+        makeWishScene.classList.remove("is-leaving");
+      }
+      finalMascotStep.hidden = false;
+      finalMascotStep.classList.add("is-entering");
+      scrollToElement(finalMascotStep);
+      burstParticles(finalMascotStep, 26);
+      window.setTimeout(() => {
+        finalMascotStep.classList.remove("is-entering");
+        finalReturnButton?.focus({ preventScroll: true });
+      }, reducedMotion ? 0 : 850);
+    }, reducedMotion ? 0 : 220);
   });
 
   finalReturnButton?.addEventListener("click", () => {
