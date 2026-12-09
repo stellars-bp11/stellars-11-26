@@ -2296,6 +2296,83 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
   content:"";position:absolute;left:17%;top:28px;width:66%;height:30px;border-radius:50%;
   background:rgba(239,248,222,.18);filter:blur(8px);
 }
+/* A whole meadow grows in five generous waves, not just the five hero flowers. */
+.garden-meadow-growth { position:absolute;z-index:2;inset:0;pointer-events:none; }
+.garden-mini-bloom {
+  position:absolute;bottom:var(--mini-bottom,49px);left:var(--mini-left);width:22px;height:34px;
+  opacity:0;transform:translateY(14px) scale(.08);transform-origin:50% 100%;
+}
+.garden-mini-bloom::before {
+  content:"";position:absolute;left:10px;bottom:0;width:2px;height:17px;border-radius:4px;
+  background:linear-gradient(180deg,#a6c99a,#719b78);
+}
+.garden-mini-bloom::after {
+  content:"";position:absolute;left:1px;top:0;width:20px;height:20px;
+  background:
+    radial-gradient(circle at 50% 50%,#f4d57e 0 2.3px,transparent 2.8px),
+    radial-gradient(circle at 50% 17%,var(--mini-color,#f4a8c9) 0 4px,transparent 4.5px),
+    radial-gradient(circle at 79% 38%,var(--mini-color,#f4a8c9) 0 4px,transparent 4.5px),
+    radial-gradient(circle at 68% 73%,var(--mini-color,#f4a8c9) 0 4px,transparent 4.5px),
+    radial-gradient(circle at 32% 73%,var(--mini-color,#f4a8c9) 0 4px,transparent 4.5px),
+    radial-gradient(circle at 21% 38%,var(--mini-color,#f4a8c9) 0 4px,transparent 4.5px);
+}
+.garden-grass {
+  position:absolute;bottom:43px;left:var(--grass-left);width:23px;height:25px;
+  opacity:0;transform:scaleY(.08);transform-origin:50% 100%;
+}
+.garden-grass i {
+  position:absolute;bottom:0;left:10px;width:4px;height:var(--blade-height,18px);
+  border-radius:100% 0 100% 0;background:linear-gradient(180deg,#c5dda9,#7ca67e);
+  transform:rotate(var(--blade-angle,0deg));transform-origin:50% 100%;
+}
+.garden-grass i:nth-child(1) { --blade-height:16px;--blade-angle:-32deg; }
+.garden-grass i:nth-child(2) { --blade-height:22px;--blade-angle:0deg; }
+.garden-grass i:nth-child(3) { --blade-height:14px;--blade-angle:34deg; }
+.garden-grass.grass-a { --grass-left:4%; }
+.garden-grass.grass-b { --grass-left:22%;bottom:38px; }
+.garden-grass.grass-c { --grass-left:42%; }
+.garden-grass.grass-d { --grass-left:69%;bottom:40px; }
+.garden-grass.grass-e { --grass-left:91%; }
+.mini-a { --mini-left:5%;--mini-bottom:58px;--mini-color:#f4a8c9; }
+.mini-b { --mini-left:18%;--mini-bottom:45px;--mini-color:#f5d58d; }
+.mini-c { --mini-left:34%;--mini-bottom:52px;--mini-color:#c7a9e2; }
+.mini-d { --mini-left:91%;--mini-bottom:57px;--mini-color:#f4a8b8; }
+.mini-e { --mini-left:13%;--mini-bottom:83px;--mini-color:#c5a6df; }
+.mini-f { --mini-left:31%;--mini-bottom:48px;--mini-color:#f4c5d8; }
+.mini-g { --mini-left:58%;--mini-bottom:49px;--mini-color:#f4d58d; }
+.mini-h { --mini-left:88%;--mini-bottom:86px;--mini-color:#d1b1e7; }
+.mini-i { --mini-left:2%;--mini-bottom:104px;--mini-color:#f2c1d7; }
+.mini-j { --mini-left:24%;--mini-bottom:72px;--mini-color:#f5d58d; }
+.mini-k { --mini-left:73%;--mini-bottom:65px;--mini-color:#c5a6df; }
+.mini-l { --mini-left:96%;--mini-bottom:112px;--mini-color:#f4a8c9; }
+.mini-m { --mini-left:8%;--mini-bottom:44px;--mini-color:#d1b1e7; }
+.mini-n { --mini-left:38%;--mini-bottom:91px;--mini-color:#f4a8b8; }
+.mini-o { --mini-left:61%;--mini-bottom:82px;--mini-color:#f5d58d; }
+.mini-p { --mini-left:84%;--mini-bottom:47px;--mini-color:#f2c1d7; }
+.mini-q { --mini-left:17%;--mini-bottom:111px;--mini-color:#f4a8c9; }
+.mini-r { --mini-left:49%;--mini-bottom:54px;--mini-color:#c5a6df; }
+.mini-s { --mini-left:77%;--mini-bottom:108px;--mini-color:#f5d58d; }
+.mini-t { --mini-left:94%;--mini-bottom:70px;--mini-color:#f2c1d7; }
+.garden-world.is-growing-stage-1 .garden-mini-bloom[data-stage="1"],
+.garden-world.is-growing-stage-2 .garden-mini-bloom[data-stage="2"],
+.garden-world.is-growing-stage-3 .garden-mini-bloom[data-stage="3"],
+.garden-world.is-growing-stage-4 .garden-mini-bloom[data-stage="4"],
+.garden-world.is-growing-stage-5 .garden-mini-bloom[data-stage="5"] {
+  animation:gardenMeadowBloom .82s cubic-bezier(.18,.8,.25,1.2) var(--grow-delay,0s) both;
+}
+.garden-world.is-growing-stage-1 .garden-grass[data-stage="1"],
+.garden-world.is-growing-stage-2 .garden-grass[data-stage="2"],
+.garden-world.is-growing-stage-3 .garden-grass[data-stage="3"],
+.garden-world.is-growing-stage-4 .garden-grass[data-stage="4"],
+.garden-world.is-growing-stage-5 .garden-grass[data-stage="5"] {
+  animation:gardenGrassGrow .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.garden-mini-bloom:nth-of-type(4n+1) { --grow-delay:.04s; }
+.garden-mini-bloom:nth-of-type(4n+2) { --grow-delay:.16s; }
+.garden-mini-bloom:nth-of-type(4n+3) { --grow-delay:.28s; }
+.garden-mini-bloom:nth-of-type(4n) { --grow-delay:.4s; }
+.garden-world.is-growing-garden .garden-flower { animation:gardenWholeMeadowSway 3.2s ease-in-out infinite alternate; }
+.garden-world.is-growing-garden .garden-mini-bloom { animation:gardenWholeMeadowSway 3.8s ease-in-out infinite alternate; }
 .garden-flower {
   position:absolute;z-index:2;bottom:57px;width:52px;
   height:var(--flower-height,128px);transform-origin:50% 100%;
@@ -2370,6 +2447,13 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
 @keyframes gardenReveal { from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)} }
 @keyframes gardenSparkle { from{opacity:.45;transform:translateY(3px) scale(.86)}to{opacity:1;transform:translateY(-3px) scale(1.12)} }
 @keyframes gardenFlowerPop { 0%{transform:scale(.75) rotate(-5deg)}65%{transform:scale(1.12) rotate(3deg)}100%{transform:scale(1) rotate(0)} }
+@keyframes gardenMeadowBloom {
+  0%{opacity:0;transform:translateY(14px) scale(.08)}
+  72%{opacity:1;transform:translateY(-3px) scale(1.12)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes gardenGrassGrow { from{opacity:0;transform:scaleY(.08)}to{opacity:1;transform:scaleY(1)} }
+@keyframes gardenWholeMeadowSway { from{translate:0 0}to{translate:0 -2px} }
 @keyframes gardenMessageIn { from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)} }
 @media(max-width:520px) {
   .bloom-garden { padding:23px 12px 25px;border-radius:22px; }
@@ -2382,6 +2466,9 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
 @media(prefers-reduced-motion:reduce) {
   .bloom-garden.is-revealed,.garden-spark,.garden-flower.is-bloomed,.garden-complete-message { animation:none !important; }
   .flower-head,.flower-petal,.flower-center,.garden-water-button { transition:none !important; }
+  .garden-mini-bloom { opacity:1;transform:none; }
+  .garden-grass { opacity:1;transform:none; }
+  .garden-world.is-growing-garden .garden-flower,.garden-world.is-growing-garden .garden-mini-bloom { animation:none!important; }
 }
 
 
