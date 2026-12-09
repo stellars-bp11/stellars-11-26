@@ -3232,3 +3232,191 @@ body.is-sakura-garden .sakura-meadow-flower .meadow-head {
   .constellation-open-button,.constellation-star { transition:none !important; }
   .little-constellation.is-revealed,.constellation-message.is-entering,.constellation-complete { animation:none !important; }
 }
+
+
+/* Big pastel gift box unboxing scene — flat 2D shapes with satin-like ribbon. */
+.gift-unboxing-step {
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(100%,820px);margin:0 auto;padding:clamp(24px,4vw,38px);
+  border:1px solid #edc9dc;border-radius:26px;
+  background:
+    radial-gradient(circle at 14% 8%,rgba(255,255,255,.94),transparent 24%),
+    linear-gradient(145deg,#ffe7f1 0%,#fff5fa 54%,#f0e8fa 100%);
+  box-shadow:0 18px 48px rgba(139,75,125,.13);text-align:center;
+}
+.gift-unboxing-step[hidden] { display:none !important; }
+.gift-unboxing-step .letter-step-title {
+  margin:0 0 9px;color:#70496c;
+  font:500 clamp(27px,4vw,36px) 'Playfair Display',Georgia,serif;
+}
+.gift-unboxing-step .flow-instruction {
+  max-width:470px;margin:0 auto;color:#8d6d89;font-size:12px;line-height:1.7;
+}
+.gift-box-stage {
+  position:relative;display:grid;place-items:center;
+  width:min(100%,490px);height:300px;margin:6px auto 0;
+}
+.gift-box-glow {
+  position:absolute;left:50%;top:42%;width:270px;height:210px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,255,255,.94),rgba(245,211,235,.34) 47%,transparent 72%);
+  transform:translate(-50%,-50%);opacity:.82;filter:blur(3px);
+  transition:opacity .65s ease,transform .8s ease;
+}
+.gift-box-art {
+  position:relative;width:min(100%,380px);height:270px;
+  filter:drop-shadow(0 13px 12px rgba(127,77,121,.13));
+}
+.gift-box-shadow {
+  position:absolute;z-index:0;left:15%;right:15%;bottom:13px;height:28px;border-radius:50%;
+  background:rgba(127,83,122,.16);filter:blur(5px);
+}
+.gift-box-inner {
+  position:absolute;z-index:1;left:19%;right:19%;bottom:57px;height:106px;
+  border:2px solid #d58bb5;border-bottom:0;border-radius:12px 12px 4px 4px;
+  background:linear-gradient(180deg,#ae78ad 0%,#90699f 100%);
+  opacity:0;transform:translateY(12px) scaleY(.8);transform-origin:bottom;
+  transition:opacity .55s ease .25s,transform .7s cubic-bezier(.2,.8,.2,1) .22s;
+}
+.gift-box-base {
+  position:absolute;z-index:3;left:18%;right:18%;bottom:25px;height:132px;overflow:hidden;
+  border:2px solid #d98ab7;border-radius:8px 8px 17px 17px;
+  background:linear-gradient(135deg,#ffc4df 0%,#f3a8cf 48%,#e997c4 100%);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -8px 0 rgba(197,105,160,.09);
+}
+.gift-box-base::before,.gift-box-base::after {
+  content:"";position:absolute;top:0;bottom:0;width:12px;background:rgba(255,255,255,.15);
+}
+.gift-box-base::before { left:10px; }
+.gift-box-base::after { right:10px; }
+.gift-box-base-ribbon {
+  position:absolute;top:0;bottom:0;left:calc(50% - 18px);width:36px;
+  background:linear-gradient(90deg,#b18acb,#ddc4ea 42%,#c6a5dc 72%,#a985c0);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.42),inset -1px 0 0 rgba(91,56,125,.13);
+  transition:opacity .35s ease,transform .55s ease;
+}
+.gift-box-base-shine {
+  position:absolute;left:13%;top:17px;width:58px;height:4px;border-radius:99px;
+  background:rgba(255,255,255,.33);transform:rotate(-18deg);
+}
+.gift-box-lid {
+  position:absolute;z-index:5;left:14%;bottom:153px;width:72%;height:49px;
+  border:2px solid #d17eac;border-radius:12px 12px 7px 7px;
+  background:linear-gradient(135deg,#ffd4e8 0%,#f7b5d8 48%,#eaa0ca 100%);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.62),0 5px 0 rgba(192,111,161,.12);
+  transform-origin:14% 92%;
+  transition:transform .95s cubic-bezier(.2,.82,.18,1),opacity .65s ease;
+}
+.gift-box-lid-ribbon {
+  position:absolute;left:calc(50% - 18px);top:0;bottom:0;width:36px;
+  background:linear-gradient(90deg,#b18acb,#e4d0ee 44%,#c3a1d8 73%,#a985c0);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.45),inset -1px 0 0 rgba(91,56,125,.12);
+  transition:opacity .3s ease,transform .4s ease;
+}
+.gift-box-lid-shine {
+  position:absolute;left:17px;top:9px;width:52px;height:4px;border-radius:99px;
+  background:rgba(255,255,255,.42);transform:rotate(-14deg);
+}
+.gift-box-bow {
+  position:absolute;z-index:7;left:50%;bottom:190px;width:134px;height:72px;
+  transform:translateX(-50%);transition:opacity .35s ease,transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.gift-bow-loop {
+  position:absolute;top:5px;width:59px;height:42px;border:8px solid #b28ac8;
+  background:linear-gradient(135deg,#e4d1ef,#bea0d5 70%);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.6),0 3px 3px rgba(113,75,130,.12);
+}
+.bow-loop-left { left:8px;border-radius:85% 18% 75% 28%;transform:rotate(23deg); }
+.bow-loop-right { right:8px;border-radius:18% 85% 28% 75%;transform:rotate(-23deg); }
+.gift-bow-knot {
+  position:absolute;left:calc(50% - 12px);top:22px;width:24px;height:22px;border-radius:9px;
+  border:2px solid #a77cbe;background:linear-gradient(135deg,#e7d4f0,#b996d1);
+  box-shadow:0 2px 3px rgba(91,56,125,.18);
+}
+.gift-bow-tail {
+  position:absolute;top:37px;width:20px;height:34px;
+  border:2px solid #a77cbe;background:linear-gradient(90deg,#c4a0dc,#e4d1ef,#b28ac8);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+}
+.bow-tail-left { left:42px;transform:rotate(13deg); }
+.bow-tail-right { right:42px;transform:rotate(-13deg); }
+.gift-box-tag {
+  position:absolute;z-index:8;right:10%;bottom:92px;padding:7px 10px;
+  border:1px solid #d9b7d7;border-radius:5px 5px 8px 5px;
+  color:#926a90;background:#fff5fb;box-shadow:0 4px 8px rgba(133,81,126,.12);
+  font:italic 12px 'Playfair Display',Georgia,serif;transform:rotate(7deg);
+  transition:opacity .35s ease,transform .4s ease;
+}
+.gift-box-spark {
+  position:absolute;z-index:8;color:#c08eb9;text-shadow:0 2px 8px rgba(191,134,180,.3);
+  animation:giftBoxSpark 2.1s ease-in-out infinite alternate;
+}
+.gift-box-spark-one { top:38px;left:12%;font-size:23px; }
+.gift-box-spark-two { top:75px;right:11%;font-size:19px;animation-delay:-.8s; }
+.gift-box-spark-three { bottom:25px;right:19%;font-size:17px;animation-delay:-1.2s; }
+@keyframes giftBoxSpark { from{opacity:.5;transform:translateY(2px) scale(.9)}to{opacity:1;transform:translateY(-4px) scale(1.08)} }
+.gift-box-mini-present {
+  position:absolute;z-index:4;bottom:94px;width:54px;height:48px;
+  border:2px solid #d39ac1;border-radius:5px 5px 7px 7px;
+  background:linear-gradient(145deg,#fff0f7,#f5c7e1);
+  opacity:0;transform:translateY(28px) scale(.5);transform-origin:bottom;
+}
+.gift-box-mini-present::before {
+  content:"";position:absolute;left:calc(50% - 5px);top:-2px;bottom:0;width:10px;
+  background:linear-gradient(90deg,#b99bd1,#e5d4f0,#b99bd1);
+}
+.gift-box-mini-present::after {
+  content:"";position:absolute;left:calc(50% - 12px);top:-12px;width:24px;height:13px;
+  border:3px solid #b99bd1;border-radius:50% 50% 40% 40%;
+}
+.gift-box-mini-present i {
+  position:absolute;z-index:1;left:calc(50% - 2px);top:-2px;width:4px;height:9px;
+  border-radius:4px;background:#f7deec;
+}
+.mini-present-one { left:25%; }
+.mini-present-two { left:calc(50% - 27px);bottom:112px;transform:translateY(28px) scale(.5) rotate(-7deg); }
+.mini-present-three { right:25%; }
+.gift-box-art.is-untied .gift-box-bow {
+  opacity:0;transform:translate(-50%,-26px) rotate(18deg) scale(.62);
+}
+.gift-box-art.is-untied .gift-box-lid-ribbon,
+.gift-box-art.is-untied .gift-box-base-ribbon {
+  opacity:0;transform:scaleY(.15);
+}
+.gift-box-art.is-open .gift-box-lid {
+  transform:translate(-27px,-73px) rotate(-24deg);
+}
+.gift-box-art.is-open .gift-box-tag {
+  opacity:0;transform:translate(20px,20px) rotate(25deg);
+}
+.gift-box-art.is-open .gift-box-inner {
+  opacity:1;transform:translateY(0) scaleY(1);
+}
+.gift-box-art.is-open .gift-box-glow { opacity:1;transform:translate(-50%,-54%) scale(1.25); }
+.gift-box-art.is-open .gift-box-mini-present {
+  opacity:1;transform:translateY(-41px) scale(1);
+  transition:opacity .45s ease .22s,transform .7s cubic-bezier(.2,.8,.2,1) .22s;
+}
+.gift-box-art.is-open .mini-present-two { transform:translateY(-55px) scale(1) rotate(-7deg); }
+.gift-box-art.is-open .gift-box-spark { animation-duration:.75s; }
+.gift-unboxing-status {
+  min-height:24px;margin:0 auto 13px;color:#946d91;font-size:12px;font-weight:700;line-height:1.65;
+}
+.gift-unboxing-actions { display:flex;justify-content:center;flex-wrap:wrap;gap:10px; }
+.gift-unboxing-actions .flow-button { min-width:190px; }
+.gift-unboxing-step .flow-button[hidden] { display:none !important; }
+@media(max-width:620px) {
+  .gift-unboxing-step { padding:22px 14px;border-radius:22px; }
+  .gift-box-stage { height:270px;margin-top:10px; }
+  .gift-box-art { height:250px; }
+  .gift-box-base { bottom:22px;height:118px; }
+  .gift-box-lid { bottom:137px;height:45px; }
+  .gift-box-bow { bottom:169px;transform:translateX(-50%) scale(.88); }
+  .gift-box-tag { bottom:80px; }
+  .gift-box-mini-present { bottom:83px; }
+  .mini-present-two { bottom:99px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gift-box-bow,.gift-box-lid,.gift-box-tag,.gift-box-base-ribbon,.gift-box-lid-ribbon,
+  .gift-box-inner,.gift-box-mini-present,.gift-box-glow { transition:none !important; }
+  .gift-box-spark { animation:none !important; }
+}
