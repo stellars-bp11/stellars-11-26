@@ -2548,7 +2548,9 @@ body.is-sakura-garden .sakura-tree-art {
   stroke-dasharray:1;
   stroke-dashoffset:1;
   fill:none;
-  animation:sakuraBranchGrow 5.8s cubic-bezier(.35,.03,.25,1) forwards;
+}
+body.is-sakura-garden .tree-growth {
+  animation:sakuraBranchGrow 4.8s cubic-bezier(.35,.03,.25,1) forwards;
 }
 .tree-trunk { stroke-width:24; animation-delay:.25s; }
 .tree-branch { stroke-width:11; }
@@ -2572,6 +2574,8 @@ body.is-sakura-garden .sakura-tree-art {
   transform:scale(.06);
   transform-box:fill-box;
   transform-origin:center;
+}
+body.is-sakura-garden .sakura-cluster {
   animation:sakuraBlossomOpen .9s cubic-bezier(.2,.8,.25,1.25) forwards;
 }
 .bloom-a { animation-delay:5.1s; }
