@@ -2362,26 +2362,7 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
     radial-gradient(circle at 45% 70%,var(--mini-color,#f4a8c9) 0 2px,transparent 2.5px),
     radial-gradient(circle at 70% 38%,#f4d58d 0 2px,transparent 2.5px);
 }
-.garden-mini-bloom.plant-rose { width:24px;height:35px; }
-.garden-mini-bloom.plant-rose::after {
-  left:2px;top:0;width:20px;height:20px;
-  background:
-    radial-gradient(circle at 50% 50%,#ffe8e8 0 2.1px,transparent 2.7px),
-    radial-gradient(circle at 50% 20%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
-    radial-gradient(circle at 78% 40%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
-    radial-gradient(circle at 67% 75%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
-    radial-gradient(circle at 32% 75%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
-    radial-gradient(circle at 22% 40%,var(--mini-color,#e77f9c) 0 5px,transparent 5.5px),
-    radial-gradient(circle at 50% 51%,var(--rose-center,#c95070) 0 2.8px,transparent 3.3px);
-  filter:drop-shadow(0 1px 1px rgba(124,73,93,.16));
-}
-.garden-mini-bloom.tulip-red { --mini-color:#df6477; }
-.garden-mini-bloom.tulip-purple { --mini-color:#9b78c4; }
-.garden-mini-bloom.tulip-pink { --mini-color:#ef91b5; }
-.garden-mini-bloom.rose-pink { --mini-color:#ed92ad;--rose-center:#c85b7d; }
-.garden-mini-bloom.rose-red { --mini-color:#d96a78;--rose-center:#a93f61; }
-.garden-mini-bloom.rose-purple { --mini-color:#b18acb;--rose-center:#855b9f; }
-.garden-mini-bloom.rose-lilac { --mini-color:#c7a4dc;--rose-center:#936fb0; }
+
 
 .garden-grass {
   position:absolute;bottom:43px;left:var(--grass-left);width:23px;height:25px;
@@ -2400,11 +2381,7 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
 .garden-grass.grass-c { --grass-left:42%; }
 .garden-grass.grass-d { --grass-left:69%;bottom:40px; }
 .garden-grass.grass-e { --grass-left:91%; }
-.garden-grass.grass-f { --grass-left:13%;bottom:48px; }
-.garden-grass.grass-g { --grass-left:34%;bottom:42px; }
-.garden-grass.grass-h { --grass-left:55%;bottom:46px; }
-.garden-grass.grass-i { --grass-left:78%;bottom:39px; }
-.garden-grass.grass-j { --grass-left:97%;bottom:51px; }
+
 .mini-a { --mini-left:5%;--mini-bottom:58px;--mini-color:#f4a8c9; }
 .mini-b { --mini-left:18%;--mini-bottom:45px;--mini-color:#f5d58d; }
 .mini-c { --mini-left:34%;--mini-bottom:52px;--mini-color:#c7a9e2; }
@@ -2425,22 +2402,7 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
 .mini-r { --mini-left:49%;--mini-bottom:54px;--mini-color:#c5a6df; }
 .mini-s { --mini-left:77%;--mini-bottom:108px;--mini-color:#f5d58d; }
 .mini-t { --mini-left:94%;--mini-bottom:70px;--mini-color:#f2c1d7; }
-.mini-u { --mini-left:11%;--mini-bottom:67px; }
-.mini-v { --mini-left:25%;--mini-bottom:54px; }
-.mini-w { --mini-left:41%;--mini-bottom:61px; }
-.mini-x { --mini-left:57%;--mini-bottom:67px; }
-.mini-y { --mini-left:75%;--mini-bottom:59px; }
-.mini-z { --mini-left:89%;--mini-bottom:77px; }
-.mini-aa { --mini-left:35%;--mini-bottom:43px;--mini-color:#f2c76f; }
-.mini-ab { --mini-left:6%;--mini-bottom:92px; }
-.mini-ac { --mini-left:67%;--mini-bottom:96px; }
-.mini-ad { --mini-left:18%;--mini-bottom:80px;--mini-color:#c4a2d9; }
-.mini-ae { --mini-left:94%;--mini-bottom:105px;--mini-color:#b99bd9; }
-.mini-af { --mini-left:48%;--mini-bottom:95px; }
-.mini-ag { --mini-left:82%;--mini-bottom:84px;--mini-color:#f1b4c9; }
-.mini-ah { --mini-left:29%;--mini-bottom:107px; }
-.mini-ai { --mini-left:61%;--mini-bottom:52px; }
-.mini-aj { --mini-left:3%;--mini-bottom:50px; }
+
 .garden-world.is-growing-stage-1 .garden-mini-bloom[data-stage="1"],
 .garden-world.is-growing-stage-2 .garden-mini-bloom[data-stage="2"],
 .garden-world.is-growing-stage-3 .garden-mini-bloom[data-stage="3"],
@@ -2471,40 +2433,7 @@ button:active:not(:disabled), a.note-button:active { transform: scale(.96); }
 .flower-three { left:46%;--flower-height:127px;--petal-color:#c4a5df; }
 .flower-four { left:65%;--flower-height:160px;--petal-color:#f5a9b5; }
 .flower-five { left:82%;--flower-height:116px;--petal-color:#f4d68e; }
-.garden-flower.flower-tulip { --petal-color:transparent; }
-.garden-flower.flower-tulip .flower-petal,
-.garden-flower.flower-tulip .flower-center { display:none; }
-.garden-flower.flower-tulip .flower-head::before {
-  content:"";position:absolute;left:6px;top:5px;width:24px;height:25px;
-  border-radius:40% 40% 52% 52%;
-  background:linear-gradient(90deg,var(--tulip-shadow),var(--tulip-fill) 42%,var(--tulip-light) 54%,var(--tulip-fill) 68%,var(--tulip-shadow));
-  clip-path:polygon(0 0,28% 22%,50% 0,72% 22%,100% 0,88% 100%,12% 100%);
-  box-shadow:inset 0 -2px 2px rgba(110,55,92,.12);
-}
-.garden-flower.flower-tulip .flower-head::after {
-  content:"";position:absolute;left:17px;top:10px;width:3px;height:12px;
-  border-radius:50%;background:rgba(255,255,255,.42);
-}
-.garden-flower.tulip-red { --tulip-shadow:#bd4962;--tulip-fill:#e66c80;--tulip-light:#ffc0c9; }
-.garden-flower.tulip-purple { --tulip-shadow:#795b9f;--tulip-fill:#a78acb;--tulip-light:#e2d0f0; }
-.garden-flower.flower-rose .flower-petal {
-  width:17px;height:18px;left:9px;top:1px;
-  border-radius:78% 78% 56% 56%;
-  background:linear-gradient(145deg,#ffd4df,var(--petal-color) 58%,#c95a79);
-  box-shadow:inset 0 2px 3px rgba(255,255,255,.38),0 1px 2px rgba(138,67,91,.12);
-}
-.garden-flower.flower-rose .flower-head::before {
-  content:"";position:absolute;z-index:1;left:10px;top:9px;width:16px;height:15px;
-  border-radius:50%;
-  background:radial-gradient(circle at 40% 35%,#fff0f2 0 2px,var(--petal-color) 3px 6px,#bd506e 7px 100%);
-  box-shadow:inset 0 1px 3px rgba(255,255,255,.42);
-}
-.garden-flower.flower-rose .flower-center {
-  z-index:3;left:15px;top:15px;width:6px;height:6px;
-  background:#f8d1a0;box-shadow:0 0 0 2px rgba(255,222,224,.25);
-}
-.garden-flower.rose-red { --petal-color:#df7187; }
-.garden-flower.rose-pink { --petal-color:#ef9bb5; }
+
 .flower-stem {
   position:absolute;left:24px;top:27px;bottom:0;width:4px;border-radius:8px;
   background:linear-gradient(90deg,#769c72,#a9c99b);transform:rotate(-2deg);
@@ -2931,5 +2860,181 @@ body.is-sakura-garden .garden-note-trigger {
   .letter-finish-button:not(:disabled),
   .post-credit-trigger,.garden-open-button,.garden-note-trigger,.garden-water-button {
     transition:none!important;
+  }
+}
+
+
+/* A cottage-garden border grows in sync with the full-page sakura reveal. */
+.sakura-meadow-bed {
+  position:absolute;z-index:2;bottom:-4px;width:min(31vw,420px);height:196px;
+  pointer-events:none;opacity:0;transform-origin:50% 100%;
+}
+.sakura-meadow-left { left:-18px;transform:translateY(34px) scaleY(.72); }
+.sakura-meadow-right { right:-18px;transform:scaleX(-1) translateY(34px) scaleY(.72); }
+.sakura-meadow-bed::before {
+  content:"";position:absolute;left:-9%;right:-7%;bottom:-31px;height:99px;
+  border-radius:54% 54% 0 0;
+  background:linear-gradient(180deg,rgba(179,207,171,.6),rgba(142,183,145,.78));
+  box-shadow:inset 0 8px 0 rgba(245,255,237,.25);
+}
+body.is-sakura-garden .sakura-meadow-left {
+  animation:sakuraMeadowBedRise 1.45s cubic-bezier(.2,.75,.2,1) 1.35s forwards;
+}
+body.is-sakura-garden .sakura-meadow-right {
+  animation:sakuraMeadowBedRiseMirror 1.45s cubic-bezier(.2,.75,.2,1) 1.6s forwards;
+}
+@keyframes sakuraMeadowBedRise {
+  from { opacity:0;transform:translateY(34px) scaleY(.72); }
+  to { opacity:1;transform:translateY(0) scaleY(1); }
+}
+@keyframes sakuraMeadowBedRiseMirror {
+  from { opacity:0;transform:scaleX(-1) translateY(34px) scaleY(.72); }
+  to { opacity:1;transform:scaleX(-1) translateY(0) scaleY(1); }
+}
+.sakura-meadow-grass {
+  position:absolute;z-index:3;left:var(--grass-x);bottom:var(--grass-y,16px);
+  width:34px;height:var(--grass-size,37px);opacity:0;transform:scaleY(.06);
+  transform-origin:50% 100%;
+}
+.sakura-meadow-grass i {
+  position:absolute;bottom:0;left:15px;width:5px;height:var(--blade-h,25px);
+  border-radius:100% 0 100% 0;
+  background:linear-gradient(180deg,#c9dfa9 0%,#8db78d 78%);
+  transform:rotate(var(--blade-angle,0deg));transform-origin:50% 100%;
+}
+.sakura-meadow-grass i:nth-child(1) { --blade-h:22px;--blade-angle:-36deg;left:8px; }
+.sakura-meadow-grass i:nth-child(2) { --blade-h:32px;--blade-angle:-5deg;left:15px; }
+.sakura-meadow-grass i:nth-child(3) { --blade-h:25px;--blade-angle:31deg;left:21px; }
+.grass-one { --grass-x:2%;--grass-y:12px; }
+.grass-two { --grass-x:45%;--grass-y:12px;--grass-size:29px; }
+.grass-three { --grass-x:88%;--grass-y:13px;--grass-size:40px; }
+body.is-sakura-garden .sakura-meadow-grass {
+  animation:sakuraGrassSprout .82s cubic-bezier(.2,.8,.2,1) var(--meadow-delay,2.25s) both;
+}
+@keyframes sakuraGrassSprout {
+  0% { opacity:0;transform:scaleY(.06); }
+  75% { opacity:1;transform:scaleY(1.12); }
+  100% { opacity:1;transform:scaleY(1); }
+}
+.sakura-meadow-shrub {
+  position:absolute;z-index:4;left:var(--shrub-x);bottom:11px;width:76px;height:48px;
+  opacity:0;transform:translateY(12px) scale(.18);transform-origin:50% 100%;
+}
+.sakura-meadow-shrub i {
+  position:absolute;bottom:0;width:var(--shrub-size,29px);height:var(--shrub-size,29px);
+  border-radius:50%;background:var(--shrub-green,#a8ca9c);
+  box-shadow:inset -3px -3px 0 rgba(83,135,98,.1),inset 2px 2px 0 rgba(255,255,255,.27);
+}
+.sakura-meadow-shrub i:nth-child(1) { left:0;bottom:1px;--shrub-size:28px; }
+.sakura-meadow-shrub i:nth-child(2) { left:15px;bottom:12px;--shrub-size:34px;--shrub-green:#b8d5a8; }
+.sakura-meadow-shrub i:nth-child(3) { left:37px;bottom:5px;--shrub-size:33px;--shrub-green:#9fc493; }
+.sakura-meadow-shrub i:nth-child(4) { left:53px;bottom:0;--shrub-size:22px;--shrub-green:#b6d4a6; }
+.sakura-meadow-shrub i:nth-child(5) { left:24px;bottom:0;--shrub-size:26px;--shrub-green:#8fb98a; }
+.sakura-meadow-shrub::after {
+  content:"";position:absolute;z-index:2;left:18px;top:10px;width:48px;height:22px;
+  background:
+    radial-gradient(circle at 14% 72%,#f7d6e5 0 2.5px,transparent 3px),
+    radial-gradient(circle at 43% 28%,#fff0c7 0 2.5px,transparent 3px),
+    radial-gradient(circle at 75% 68%,#e9c4ef 0 2.5px,transparent 3px);
+}
+.shrub-one { --shrub-x:5%; }
+.shrub-two { --shrub-x:66%;bottom:15px;transform:scale(.82);transform-origin:bottom left; }
+body.is-sakura-garden .sakura-meadow-shrub {
+  animation:sakuraShrubSprout 1s cubic-bezier(.2,.8,.2,1) var(--meadow-delay,2.65s) both;
+}
+@keyframes sakuraShrubSprout {
+  0% { opacity:0;transform:translateY(13px) scale(.16); }
+  72% { opacity:1;transform:translateY(-2px) scale(1.06); }
+  100% { opacity:1;transform:translateY(0) scale(1); }
+}
+.sakura-meadow-flower {
+  position:absolute;z-index:5;left:var(--flower-x);bottom:var(--flower-y,17px);
+  width:34px;height:var(--flower-height,96px);opacity:0;
+  transform:translateY(15px) scale(.08);transform-origin:50% 100%;
+}
+.meadow-stem {
+  position:absolute;left:50%;bottom:0;width:4px;height:calc(100% - 22px);
+  border-radius:8px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#779e79,#b1d1a0);
+}
+.meadow-leaf {
+  position:absolute;z-index:1;bottom:var(--leaf-y,33%);width:22px;height:11px;
+  border-radius:100% 0 100% 0;background:linear-gradient(135deg,#c4dca8,#82ad7e);
+}
+.meadow-leaf.leaf-left { left:0;transform:rotate(17deg); }
+.meadow-leaf.leaf-right { right:-1px;transform:scaleX(-1) rotate(17deg); }
+.meadow-head {
+  position:absolute;z-index:2;left:50%;top:0;width:27px;height:25px;
+  transform:translateX(-50%);transform-origin:50% 90%;
+  filter:drop-shadow(0 2px 2px rgba(113,86,111,.12));
+}
+.sakura-meadow-flower.meadow-tulip .meadow-head {
+  border-radius:42% 42% 48% 48%;
+  background:linear-gradient(90deg,var(--flower-shadow),var(--flower-color) 38%,var(--flower-light) 54%,var(--flower-color) 70%,var(--flower-shadow));
+  clip-path:polygon(0 0,27% 22%,50% 0,73% 22%,100% 0,87% 100%,13% 100%);
+}
+.sakura-meadow-flower.meadow-rose .meadow-head {
+  background:
+    radial-gradient(circle at 50% 52%,var(--rose-core,#b95775) 0 12%,transparent 14%),
+    radial-gradient(circle at 50% 17%,var(--flower-color) 0 23%,transparent 25%),
+    radial-gradient(circle at 81% 39%,var(--flower-color) 0 23%,transparent 25%),
+    radial-gradient(circle at 69% 78%,var(--flower-color) 0 23%,transparent 25%),
+    radial-gradient(circle at 31% 78%,var(--flower-color) 0 23%,transparent 25%),
+    radial-gradient(circle at 19% 39%,var(--flower-color) 0 23%,transparent 25%);
+}
+.sakura-meadow-flower.meadow-daisy .meadow-head {
+  background:
+    radial-gradient(circle at 50% 50%,#f2c66f 0 17%,transparent 19%),
+    radial-gradient(circle at 50% 12%,#fff6e4 0 19%,transparent 21%),
+    radial-gradient(circle at 84% 39%,#fff6e4 0 19%,transparent 21%),
+    radial-gradient(circle at 70% 83%,#fff6e4 0 19%,transparent 21%),
+    radial-gradient(circle at 30% 83%,#fff6e4 0 19%,transparent 21%),
+    radial-gradient(circle at 16% 39%,#fff6e4 0 19%,transparent 21%);
+}
+.tulip-red { --flower-shadow:#bd5265;--flower-color:#df6c80;--flower-light:#ffd0d4; }
+.tulip-purple { --flower-shadow:#795c9e;--flower-color:#a88acb;--flower-light:#e8d9f2; }
+.tulip-pink { --flower-shadow:#c7658b;--flower-color:#ef9bbb;--flower-light:#ffe0eb; }
+.rose-pink { --flower-color:#ee9ab1;--rose-core:#c75d7c; }
+.rose-purple { --flower-color:#b99ad4;--rose-core:#875da7; }
+.bloom-one { --flower-x:16%;--flower-height:103px;--flower-y:17px;--meadow-delay:3.12s; }
+.bloom-two { --flower-x:37%;--flower-height:125px;--flower-y:18px;--meadow-delay:3.45s; }
+.bloom-three { --flower-x:54%;--flower-height:91px;--flower-y:19px;--meadow-delay:3.75s; }
+.bloom-four { --flower-x:72%;--flower-height:111px;--flower-y:17px;--meadow-delay:4.02s; }
+.bloom-five { --flower-x:84%;--flower-height:88px;--flower-y:18px;--meadow-delay:4.27s; }
+.bloom-six { --flower-x:28%;--flower-height:76px;--flower-y:12px;--meadow-delay:4.48s; }
+body.is-sakura-garden .sakura-meadow-flower {
+  animation:sakuraMeadowFlowerPop .92s cubic-bezier(.18,.8,.25,1.2) var(--meadow-delay,3.2s) both;
+}
+body.is-sakura-garden .sakura-meadow-flower .meadow-head {
+  animation:sakuraMeadowFlowerSway 4.2s ease-in-out 5.4s infinite alternate;
+}
+@keyframes sakuraMeadowFlowerPop {
+  0% { opacity:0;transform:translateY(16px) scale(.08); }
+  72% { opacity:1;transform:translateY(-3px) scale(1.12); }
+  100% { opacity:1;transform:translateY(0) scale(1); }
+}
+@keyframes sakuraMeadowFlowerSway {
+  from { transform:translateX(-50%) rotate(-3deg); }
+  to { transform:translateX(-50%) rotate(3deg); }
+}
+@media(max-width:700px) {
+  .sakura-meadow-bed { width:49vw;height:151px;bottom:-4px; }
+  .sakura-meadow-left { left:-26px; }
+  .sakura-meadow-right { right:-26px; }
+  .sakura-meadow-shrub { scale:.82;transform-origin:bottom left; }
+  .sakura-meadow-flower { scale:.78;transform-origin:50% 100%; }
+}
+@media(max-width:420px) {
+  .sakura-meadow-bed { width:54vw;height:137px; }
+  .sakura-meadow-flower { scale:.68; }
+  .sakura-meadow-grass { scale:.82; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sakura-meadow-bed {
+    opacity:1;animation:none!important;transform:translateY(0) scaleY(1);
+  }
+  .sakura-meadow-right { transform:scaleX(-1); }
+  .sakura-meadow-grass,.sakura-meadow-shrub,.sakura-meadow-flower {
+    opacity:1;animation:none!important;transform:none;
   }
 }
