@@ -904,32 +904,46 @@
   });
   skipChildhoodLetterTyping?.addEventListener("click", finishChildhoodLetterTyping);
 
+  function openChildhoodPhotoPreview(photo, memory) {
+    activeChildhoodPhoto = photo;
+    const photoImage = photo.querySelector(".childhood-photo-image");
+    if (childhoodPhotoLightboxContent) {
+      childhoodPhotoLightboxContent.replaceChildren(photoImage ? photoImage.cloneNode(true) : document.createTextNode("✿"));
+    }
+    if (childhoodPhotoLightboxTitle) {
+      childhoodPhotoLightboxTitle.textContent = "Little memory " + String(memory).padStart(2, "0");
+    }
+    if (childhoodPhotoLightbox) {
+      if (childhoodPhotoLightbox.parentElement !== document.body) {
+        document.body.appendChild(childhoodPhotoLightbox);
+      }
+      childhoodPhotoLightbox.hidden = false;
+      requestAnimationFrame(() => childhoodPhotoLightbox.classList.add("is-visible"));
+    }
+    childhoodPhotoClose?.focus({ preventScroll: true });
+  }
+
   childhoodPolaroids.forEach(photo => {
     photo.addEventListener("click", () => {
       const memory = photo.dataset.memory;
       if (!memory) return;
-      if (!openedMemories.has(memory)) openedMemories.add(memory);
-      photo.classList.add("is-open", "is-opening");
-      photo.setAttribute("aria-pressed", "true");
-      window.setTimeout(() => photo.classList.remove("is-opening"), 780);
-      burstParticles(photo, 14);
 
-      activeChildhoodPhoto = photo;
-      const photoImage = photo.querySelector(".childhood-photo-image");
-      if (childhoodPhotoLightboxContent) {
-        childhoodPhotoLightboxContent.replaceChildren(photoImage ? photoImage.cloneNode(true) : document.createTextNode("✿"));
-      }
-      if (childhoodPhotoLightboxTitle) {
-        childhoodPhotoLightboxTitle.textContent = "Little memory " + String(memory).padStart(2, "0");
-      }
-      if (childhoodPhotoLightbox) {
-        if (childhoodPhotoLightbox.parentElement !== document.body) {
-          document.body.appendChild(childhoodPhotoLightbox);
+      // First click turns the card over. A later click opens the revealed photo.
+      if (!openedMemories.has(memory)) {
+        openedMemories.add(memory);
+        photo.classList.add("is-open", "is-opening");
+        photo.setAttribute("aria-pressed", "true");
+        photo.setAttribute("aria-label", "View childhood photo " + memory);
+        window.setTimeout(() => photo.classList.remove("is-opening"), 900);
+        burstParticles(photo, 18);
+
+        if (openedMemories.size === childhoodPolaroids.length) {
+          window.setTimeout(revealChildhoodLetter, reducedMotion ? 0 : 1050);
         }
-        childhoodPhotoLightbox.hidden = false;
-        requestAnimationFrame(() => childhoodPhotoLightbox.classList.add("is-visible"));
+        return;
       }
-      childhoodPhotoClose?.focus({ preventScroll: true });
+
+      openChildhoodPhotoPreview(photo, memory);
     });
   });
 
