@@ -372,6 +372,50 @@
           <p>Kalau kamu sampai di sini, berarti semua misi dan suratnya sudah selesai. Makasih sudah meluangkan waktu buat buka halaman kecil ini.</p>
           <p>Semoga barang-barang kecil tadi bisa ikut nemenin cerita baik kamu berikutnya. Tasnya dipakai, si kecil jangan sampai hilang, dan suratnya jangan dibuang, ya. WKWKWK.</p>
           <p class="post-credit-signoff">Okay, now it's actually over. Promise. ✿</p>
+          <button class="garden-open-button" id="gardenOpenButton" type="button" aria-expanded="false" aria-controls="bloomGarden">
+            ONE LAST LITTLE WALK? ✿ <span aria-hidden="true">→</span>
+          </button>
+          <section class="bloom-garden" id="bloomGarden" aria-labelledby="bloomGardenTitle" hidden>
+            <p class="garden-kicker">✿ A TINY PLACE JUST FOR YOU ✿</p>
+            <h3 id="bloomGardenTitle">A Little Place to Bloom</h3>
+            <p class="garden-subtitle">Some things bloom in their own time. Let's give this little garden some love.</p>
+            <div class="garden-world" aria-label="Ilustrasi taman pastel dengan lima bunga yang masih kuncup">
+              <span class="garden-sun" aria-hidden="true"></span>
+              <span class="garden-cloud garden-cloud-one" aria-hidden="true"></span>
+              <span class="garden-cloud garden-cloud-two" aria-hidden="true"></span>
+              <span class="garden-spark garden-spark-one" aria-hidden="true">✦</span>
+              <span class="garden-spark garden-spark-two" aria-hidden="true">✧</span>
+              <span class="garden-spark garden-spark-three" aria-hidden="true">✿</span>
+              <div class="garden-hill" aria-hidden="true"></div>
+              <div class="garden-flower flower-one" aria-hidden="true">
+                <span class="flower-stem"></span><span class="flower-leaf leaf-left"></span><span class="flower-leaf leaf-right"></span>
+                <span class="flower-head"><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-center"></i></span>
+              </div>
+              <div class="garden-flower flower-two" aria-hidden="true">
+                <span class="flower-stem"></span><span class="flower-leaf leaf-left"></span><span class="flower-leaf leaf-right"></span>
+                <span class="flower-head"><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-center"></i></span>
+              </div>
+              <div class="garden-flower flower-three" aria-hidden="true">
+                <span class="flower-stem"></span><span class="flower-leaf leaf-left"></span><span class="flower-leaf leaf-right"></span>
+                <span class="flower-head"><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-center"></i></span>
+              </div>
+              <div class="garden-flower flower-four" aria-hidden="true">
+                <span class="flower-stem"></span><span class="flower-leaf leaf-left"></span><span class="flower-leaf leaf-right"></span>
+                <span class="flower-head"><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-center"></i></span>
+              </div>
+              <div class="garden-flower flower-five" aria-hidden="true">
+                <span class="flower-stem"></span><span class="flower-leaf leaf-left"></span><span class="flower-leaf leaf-right"></span>
+                <span class="flower-head"><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-center"></i></span>
+              </div>
+            </div>
+            <div class="garden-progress-row">
+              <span id="gardenProgressText">0 / 5 flowers blooming</span>
+              <span class="garden-progress-stars" aria-hidden="true">✿ ✿ ✿ ✿ ✿</span>
+            </div>
+            <p class="garden-status" id="gardenStatus" role="status" aria-live="polite">The little buds are waiting for a bit of sunshine and water. ✨</p>
+            <button class="garden-water-button" id="gardenWaterButton" type="button">💧 Water the garden</button>
+            <p class="garden-complete-message" id="gardenCompleteMessage" hidden>Look at that. Everything blooms in its own time. Keep growing, Eilien. ✿</p>
+          </section>
         </section>
       </section>
     </section>
