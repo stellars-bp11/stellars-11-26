@@ -170,7 +170,62 @@
         </div>
 
         <div class="birthday-flow" id="birthdayFlow">
-          <section class="gift-check-step" id="giftCheckStep" aria-labelledby="giftCheckTitle">
+          <section class="birthday-challenge" id="birthdayChallengeStep" aria-labelledby="birthdayChallengeTitle">
+            <p class="flow-kicker">A LITTLE CHALLENGE · BEFORE THE GIFTS</p>
+            <h3 class="letter-step-title" id="birthdayChallengeTitle">Three tiny questions first!</h3>
+            <p class="flow-instruction">Selesaikan tiga pertanyaan kecil ini dulu. Gampang kok... kayaknya. WKWKWK</p>
+
+            <div class="challenge-progress">
+              <span id="challengeProgressLabel">QUESTION 1 OF 3</span>
+              <div class="challenge-progress-track" role="progressbar" aria-label="Challenge progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+                <span id="challengeProgressFill"></span>
+              </div>
+            </div>
+
+            <div class="challenge-question" id="challengeQuestionOne" aria-labelledby="challengeQuestionOneTitle">
+              <p class="challenge-question-number">QUESTION 01</p>
+              <h4 id="challengeQuestionOneTitle">What would you rate yourself today?</h4>
+              <p class="challenge-question-hint">Be honest... but choose wisely. 😌</p>
+              <div class="challenge-rating-grid" role="group" aria-label="Rate yourself from 1 to 10">
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="1">1</button>
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="2">2</button>
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="3">3</button>
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="4">4</button>
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="5">5</button>
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="6">6</button>
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="7">7</button>
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="8">8</button>
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="9">9</button>
+                <button class="challenge-option challenge-rating-button" type="button" data-rating="10">10 ✨</button>
+              </div>
+            </div>
+
+            <div class="challenge-question" id="challengeQuestionTwo" aria-labelledby="challengeQuestionTwoTitle" hidden>
+              <p class="challenge-question-number">QUESTION 02</p>
+              <h4 id="challengeQuestionTwoTitle">How excited are you for today's little surprises?</h4>
+              <p class="challenge-question-hint">No pressure, but the gifts are getting impatient. 👀</p>
+              <div class="challenge-choice-grid" role="group" aria-label="Choose how excited you are">
+                <button class="challenge-option challenge-choice-button" type="button" data-response="A little curious? I bet that curiosity is about to grow. WKWK">A little curious 👀</button>
+                <button class="challenge-option challenge-choice-button" type="button" data-response="As you should! There's a little collection waiting for you. ✨">Pretty excited!! 🎀</button>
+                <button class="challenge-option challenge-choice-button" type="button" data-response="THAT'S THE ENERGY! The presents are almost calling your name. 😭">I'M SO READY, LET'S GOOO</button>
+              </div>
+            </div>
+
+            <div class="challenge-question" id="challengeQuestionThree" aria-labelledby="challengeQuestionThreeTitle" hidden>
+              <p class="challenge-question-number">QUESTION 03</p>
+              <h4 id="challengeQuestionThreeTitle">One little promise for today?</h4>
+              <p class="challenge-question-hint">You only have to choose one. ✿</p>
+              <div class="challenge-choice-grid" role="group" aria-label="Choose your birthday promise">
+                <button class="challenge-option challenge-choice-button" type="button" data-response="Promise accepted. Today, just enjoy every little thing. ✿">I promise to enjoy every little surprise 💗</button>
+                <button class="challenge-option challenge-choice-button" type="button" data-response="That's more than enough. No pressure—just let yourself enjoy the day. ✿">I'll try my best, one moment at a time</button>
+              </div>
+            </div>
+
+            <p class="challenge-feedback" id="challengeFeedback" role="status" aria-live="polite"></p>
+            <button class="flow-button flow-button-primary challenge-next-button" id="challengeNextButton" type="button" hidden>Next question <span>→</span></button>
+          </section>
+
+          <section class="gift-check-step" id="giftCheckStep" aria-labelledby="giftCheckTitle" hidden>
             <p class="flow-kicker">01 · QUICK CHECK</p>
             <h3 class="letter-step-title" id="giftCheckTitle">Eitsss, tunggu dulu!</h3>
             <p class="flow-instruction">Sebelum mulai, coba pegang dulu semua hadiah fisiknya, ya. Udah di tangan semua belum nih?</p>
