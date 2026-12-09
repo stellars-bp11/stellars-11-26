@@ -392,7 +392,8 @@
   });
 
 
-  // A sweet, dreamy ambient loop made with Web Audio; it starts only after a tap.
+  // Official 88rising YouTube embed for NIKI's "La La Lost You".
+  // Browsers require a user gesture before sound can autoplay.
   function setupAmbientPlayer() {
     const dock = $("ambientPlayer");
     const toggle = $("ambientToggleButton");
@@ -400,213 +401,81 @@
     const status = $("ambientPlayerStatus");
     const volume = $("ambientVolume");
     const volumeValue = $("ambientVolumeValue");
-    if (!dock || !toggle || !volume) return;
+    const frame = $("birthdayMusicFrame");
+    if (!dock || !toggle || !volume || !frame) return;
 
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    // Dmaj9 -> Aadd9 -> Bm7 -> Gmaj9: warm, gentle and quietly hopeful.
-    const chordProgression = [
-      [146.83, 185.00, 220.00, 277.18, 329.63],
-      [110.00, 164.81, 220.00, 246.94, 277.18],
-      [123.47, 185.00, 220.00, 293.66, 369.99],
-      [98.00, 146.83, 220.00, 246.94, 369.99]
-    ];
-    // A small, slow-moving melody in the same key, played like a soft felt-piano bell.
-    const melodyNotes = [
-      493.88, 587.33, 659.25, 587.33,
-      440.00, 493.88, 554.37, 493.88,
-      440.00, 587.33, 659.25, 739.99,
-      659.25, 587.33, 493.88, 440.00
-    ];
-
-    let context = null;
-    let masterGain = null;
-    let padFilter = null;
-    let pluckFilter = null;
-    let voices = [];
-    let chordIndex = 0;
-    let melodyIndex = 0;
-    let chordTimer = null;
-    let melodyTimer = null;
-    let suspendTimer = null;
+    const videoId = "ErmgY5GX_wI";
     let isPlaying = false;
-
-    function updateVolumeLabel() {
-      if (volumeValue) volumeValue.textContent = volume.value + "%";
-    }
+    let hasStarted = false;
 
     function setStatus(message) {
       if (status) status.textContent = message;
     }
 
-    function setChord(index) {
-      if (!context) return;
-      const frequencies = chordProgression[index];
-      voices.forEach((voice, voiceIndex) => {
-        voice.frequency.setTargetAtTime(frequencies[voiceIndex], context.currentTime, 2.8);
-      });
+    function sendPlayerCommand(func, args = []) {
+      if (!frame.contentWindow || !hasStarted) return;
+      frame.contentWindow.postMessage(JSON.stringify({
+        event: "command",
+        func,
+        args
+      }), "https://www.youtube-nocookie.com");
     }
 
-    function playSoftNote(frequency) {
-      if (!context || !isPlaying) return;
-      const now = context.currentTime;
-      const envelope = context.createGain();
-      envelope.gain.setValueAtTime(0.0001, now);
-      envelope.gain.linearRampToValueAtTime(0.045, now + 0.055);
-      envelope.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
-      envelope.connect(pluckFilter);
-
-      const fundamental = context.createOscillator();
-      fundamental.type = "sine";
-      fundamental.frequency.setValueAtTime(frequency, now);
-      fundamental.connect(envelope);
-      fundamental.start(now);
-      fundamental.stop(now + 2.4);
-      fundamental.onended = () => fundamental.disconnect();
-
-      // A very quiet upper harmonic adds a soft, rounded music-box shimmer.
-      const overtoneGain = context.createGain();
-      overtoneGain.gain.value = 0.12;
-      overtoneGain.connect(envelope);
-      const overtone = context.createOscillator();
-      overtone.type = "sine";
-      overtone.frequency.setValueAtTime(frequency * 2, now);
-      overtone.connect(overtoneGain);
-      overtone.start(now);
-      overtone.stop(now + 1.35);
-      overtone.onended = () => {
-        overtone.disconnect();
-        overtoneGain.disconnect();
-        envelope.disconnect();
-      };
+    function updateVolumeLabel() {
+      if (volumeValue) volumeValue.textContent = volume.value + "%";
+      if (hasStarted) sendPlayerCommand("setVolume", [Number(volume.value)]);
     }
 
-    function createAudioGraph() {
-      if (!AudioContextClass) {
-        setStatus("audio is not supported in this browser");
-        toggle.disabled = true;
-        volume.disabled = true;
-        return false;
-      }
-
-      context = new AudioContextClass();
-      masterGain = context.createGain();
-      masterGain.gain.value = 0;
-      masterGain.connect(context.destination);
-
-      padFilter = context.createBiquadFilter();
-      padFilter.type = "lowpass";
-      padFilter.frequency.value = 980;
-      padFilter.Q.value = 0.38;
-      padFilter.connect(masterGain);
-
-      pluckFilter = context.createBiquadFilter();
-      pluckFilter.type = "lowpass";
-      pluckFilter.frequency.value = 2100;
-      pluckFilter.Q.value = 0.32;
-      pluckFilter.connect(masterGain);
-
-      // Slow breathing in the pad brightness keeps the bed from feeling static.
-      const slowWave = context.createOscillator();
-      const slowWaveDepth = context.createGain();
-      slowWave.type = "sine";
-      slowWave.frequency.value = 0.045;
-      slowWaveDepth.gain.value = 170;
-      slowWave.connect(slowWaveDepth);
-      slowWaveDepth.connect(padFilter.frequency);
-      slowWave.start();
-
-      chordProgression[0].forEach((frequency, index) => {
-        const oscillator = context.createOscillator();
-        const voiceGain = context.createGain();
-        oscillator.type = index === 0 ? "triangle" : "sine";
-        oscillator.frequency.value = frequency;
-        oscillator.detune.value = index % 2 === 0 ? -2 : 2;
-        voiceGain.gain.value = index === 0 ? 0.105 : 0.068;
-        oscillator.connect(voiceGain);
-        voiceGain.connect(padFilter);
-        oscillator.start();
-        voices.push(oscillator);
-      });
-      return true;
-    }
-
-    async function playAmbient() {
-      if (!context && !createAudioGraph()) return;
-      if (suspendTimer !== null) {
-        window.clearTimeout(suspendTimer);
-        suspendTimer = null;
-      }
-      await context.resume();
+    function startSong() {
+      if (hasStarted) return;
+      hasStarted = true;
+      frame.src = "https://www.youtube-nocookie.com/embed/" + videoId +
+        "?autoplay=1&controls=0&disablekb=1&fs=0&loop=1&playlist=" + videoId +
+        "&playsinline=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(window.location.origin);
       isPlaying = true;
-      masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.28, context.currentTime, 1.15);
-      if (chordTimer === null) {
-        chordTimer = window.setInterval(() => {
-          chordIndex = (chordIndex + 1) % chordProgression.length;
-          setChord(chordIndex);
-        }, 8500);
-      }
-      if (melodyTimer === null) {
-        playSoftNote(melodyNotes[melodyIndex]);
-        melodyIndex = (melodyIndex + 1) % melodyNotes.length;
-        melodyTimer = window.setInterval(() => {
-          playSoftNote(melodyNotes[melodyIndex]);
-          melodyIndex = (melodyIndex + 1) % melodyNotes.length;
-        }, 1850);
-      }
       dock.classList.add("is-playing");
       toggle.setAttribute("aria-pressed", "true");
-      toggle.setAttribute("aria-label", "Jeda musik ambient");
+      toggle.setAttribute("aria-label", "Jeda La La Lost You");
       toggleIcon.textContent = "Ⅱ";
-      setStatus("playing · sweet ambient");
+      setStatus("playing · La La Lost You");
+      window.setTimeout(() => sendPlayerCommand("setVolume", [Number(volume.value)]), 900);
     }
 
-    function pauseAmbient() {
+    function pauseSong() {
+      sendPlayerCommand("pauseVideo");
       isPlaying = false;
-      if (chordTimer !== null) {
-        window.clearInterval(chordTimer);
-        chordTimer = null;
-      }
-      if (melodyTimer !== null) {
-        window.clearInterval(melodyTimer);
-        melodyTimer = null;
-      }
-      if (context && masterGain) {
-        masterGain.gain.setTargetAtTime(0, context.currentTime, 0.55);
-        if (suspendTimer !== null) window.clearTimeout(suspendTimer);
-        suspendTimer = window.setTimeout(() => {
-          if (!isPlaying && context && context.state === "running") context.suspend();
-          suspendTimer = null;
-        }, 1100);
-      }
       dock.classList.remove("is-playing");
       toggle.setAttribute("aria-pressed", "false");
-      toggle.setAttribute("aria-label", "Putar musik ambient");
+      toggle.setAttribute("aria-label", "Putar La La Lost You");
       toggleIcon.textContent = "▶";
-      setStatus("paused · tap to play");
+      setStatus("paused · La La Lost You");
     }
 
-    toggle.addEventListener("click", async () => {
-      if (isPlaying) {
-        pauseAmbient();
-        return;
-      }
-      try {
-        await playAmbient();
-      } catch (error) {
-        isPlaying = false;
-        setStatus("couldn't start audio · try again");
-        toggle.setAttribute("aria-pressed", "false");
-        toggleIcon.textContent = "▶";
+    function resumeSong() {
+      sendPlayerCommand("playVideo");
+      isPlaying = true;
+      dock.classList.add("is-playing");
+      toggle.setAttribute("aria-pressed", "true");
+      toggle.setAttribute("aria-label", "Jeda La La Lost You");
+      toggleIcon.textContent = "Ⅱ";
+      setStatus("playing · La La Lost You");
+    }
+
+    // Start on the first real interaction anywhere in the birthday experience.
+    document.addEventListener("pointerdown", startSong, { once: true });
+    document.addEventListener("keydown", startSong, { once: true });
+
+    toggle.addEventListener("click", () => {
+      if (!hasStarted) {
+        startSong();
+      } else if (isPlaying) {
+        pauseSong();
+      } else {
+        resumeSong();
       }
     });
 
-    volume.addEventListener("input", () => {
-      updateVolumeLabel();
-      if (isPlaying && context && masterGain) {
-        masterGain.gain.setTargetAtTime((Number(volume.value) / 100) * 0.28, context.currentTime, 0.2);
-      }
-    });
-
+    volume.addEventListener("input", updateVolumeLabel);
     updateVolumeLabel();
   }
   // Type the digital letter once; reduced-motion users receive the complete text immediately.
