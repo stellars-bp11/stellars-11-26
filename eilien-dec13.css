@@ -1385,7 +1385,7 @@ h1 em { color: #bd4d91; }
   .scrapbook-quote-bottom blockquote { font-size: 16px; }
 }
 
-/* A tiny three-question warm-up before the physical gifts. */
+/* Ten-question warm-up before the physical gifts. */
 .birthday-challenge {
   width: min(100%, 820px);
   margin: 0 auto;
@@ -1431,7 +1431,7 @@ h1 em { color: #bd4d91; }
 }
 .challenge-progress-track > span {
   display: block;
-  width: 33.333%;
+  width: 10%;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg,#ec8eb8,#aa69bb);
