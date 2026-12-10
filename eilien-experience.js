@@ -1062,7 +1062,7 @@
 
   function closeSecretEnvelopeNote() {
     if (!secretEnvelopeNote || secretEnvelopeNote.hidden) return;
-    secretEnvelopeNote.classList.remove("is-visible");
+    secretEnvelopeNote.classList.remove("is-visible", "is-photo-corner-note");
     secretEnvelopeNote.hidden = true;
     secretEnvelopeButton?.classList.remove("is-open");
     secretEnvelopeButton?.setAttribute("aria-expanded", "false");
@@ -1130,7 +1130,7 @@
     secretEnvelopeButton?.setAttribute("aria-expanded", "false");
     if (secretEnvelopeNote) {
       secretEnvelopeNote.hidden = true;
-      secretEnvelopeNote.classList.remove("is-visible");
+      secretEnvelopeNote.classList.remove("is-visible", "is-photo-corner-note");
     }
     resetWishJar(true);
     if (childhoodFinalWall) {
@@ -1187,6 +1187,11 @@
     if (!secretEnvelopeButton || !secretEnvelopeNote || secretEnvelopeButton.classList.contains("is-open")) return;
     secretEnvelopeButton.classList.add("is-open");
     secretEnvelopeButton.setAttribute("aria-expanded", "true");
+    // Render the note directly on the page layer so the bouncing envelope animation cannot affect its position.
+    if (secretEnvelopeNote.parentElement !== document.body) {
+      document.body.appendChild(secretEnvelopeNote);
+    }
+    secretEnvelopeNote.classList.add("is-photo-corner-note");
     secretEnvelopeNote.hidden = false;
     requestAnimationFrame(() => secretEnvelopeNote.classList.add("is-visible"));
     secretEnvelopeNoteClose?.focus({ preventScroll: true });
