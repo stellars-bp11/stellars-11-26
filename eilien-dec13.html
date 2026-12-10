@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="eilien-dec13.css?v=20261210-13">
   <script src="eilien-dec13.js" defer></script>
   <script src="eilien-gallery.js" defer></script>
-  <script src="eilien-experience.js?v=20261210-12" defer></script>
+  <script src="eilien-experience.js?v=20261210-13" defer></script>
 </head>
 <body>
   <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
@@ -2042,6 +2042,44 @@
               <p id="childhoodPhotoLightboxTitle">A little memory</p>
               <p class="childhood-photo-caption" id="childhoodPhotoCaption" aria-live="polite"></p>
             </div>
+            <section class="little-time-capsule" id="littleTimeCapsule" hidden aria-labelledby="littleTimeCapsuleTitle">
+              <div class="time-capsule-paper">
+                <p class="time-capsule-kicker">✦ A LITTLE MORE OF YOUR STORY ✦</p>
+                <h4 id="littleTimeCapsuleTitle">The Little Time Capsule</h4>
+                <p class="time-capsule-intro">Some moments may have passed, but the happiness they carried will always be part of your story.</p>
+                <div class="time-capsule-player" id="timeCapsulePlayer" aria-live="polite">
+                  <div class="time-capsule-player-placeholder"><span>✿</span><strong>Choose a little memory</strong><small>Your next surprise is waiting.</small></div>
+                </div>
+                <div class="time-capsule-grid" id="timeCapsuleGrid" aria-label="Five childhood videos">
+                  <button class="time-capsule-card" type="button" data-video="kMztBj8wjAo" data-memory="1" aria-pressed="false">
+                    <span class="time-capsule-thumb"><img src="https://i.ytimg.com/vi/kMztBj8wjAo/hqdefault.jpg" alt="" loading="lazy"><span class="time-capsule-play" aria-hidden="true">▶</span></span>
+                    <span class="time-capsule-card-copy"><strong>Memory No. 01</strong><small>Tap to watch</small></span>
+                  </button>
+                  <button class="time-capsule-card" type="button" data-video="QurXH4AwAWY" data-memory="2" aria-pressed="false">
+                    <span class="time-capsule-thumb"><img src="https://i.ytimg.com/vi/QurXH4AwAWY/hqdefault.jpg" alt="" loading="lazy"><span class="time-capsule-play" aria-hidden="true">▶</span></span>
+                    <span class="time-capsule-card-copy"><strong>Memory No. 02</strong><small>Tap to watch</small></span>
+                  </button>
+                  <button class="time-capsule-card" type="button" data-video="zhxJko8vvfs" data-memory="3" aria-pressed="false">
+                    <span class="time-capsule-thumb"><img src="https://i.ytimg.com/vi/zhxJko8vvfs/hqdefault.jpg" alt="" loading="lazy"><span class="time-capsule-play" aria-hidden="true">▶</span></span>
+                    <span class="time-capsule-card-copy"><strong>Memory No. 03</strong><small>Tap to watch</small></span>
+                  </button>
+                  <button class="time-capsule-card" type="button" data-video="-K17nn8VPsE" data-memory="4" aria-pressed="false">
+                    <span class="time-capsule-thumb"><img src="https://i.ytimg.com/vi/-K17nn8VPsE/hqdefault.jpg" alt="" loading="lazy"><span class="time-capsule-play" aria-hidden="true">▶</span></span>
+                    <span class="time-capsule-card-copy"><strong>Memory No. 04</strong><small>Tap to watch</small></span>
+                  </button>
+                  <button class="time-capsule-card" type="button" data-video="XMiuiwH5Jgs" data-memory="5" aria-pressed="false">
+                    <span class="time-capsule-thumb"><img src="https://i.ytimg.com/vi/XMiuiwH5Jgs/hqdefault.jpg" alt="" loading="lazy"><span class="time-capsule-play" aria-hidden="true">▶</span></span>
+                    <span class="time-capsule-card-copy"><strong>Memory No. 05</strong><small>Tap to watch</small></span>
+                  </button>
+                </div>
+                <div class="time-capsule-progress">
+                  <span id="timeCapsuleCount">0 / 5 LITTLE MEMORIES DISCOVERED</span>
+                  <span class="time-capsule-progress-track"><i id="timeCapsuleFill"></i></span>
+                </div>
+                <p class="time-capsule-afterword">Some moments may have passed, but the happiness they carried will always be part of your story. ✿</p>
+                <button class="time-capsule-continue" id="timeCapsuleContinue" type="button" disabled>Continue to your letter <span aria-hidden="true">↗</span></button>
+              </div>
+            </section>
             <article class="childhood-letter" id="childhoodLetter" hidden aria-labelledby="childhoodLetterTitle">
               <p class="letter-kicker">✉ A LITTLE LETTER ✉</p>
               <h4 id="childhoodLetterTitle">To Little Elin</h4>
