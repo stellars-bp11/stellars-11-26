@@ -6820,3 +6820,124 @@ body.is-childhood-gallery .childhood-photo.is-merging {
     transform:translateX(-50%) scale(1.2);
   }
 }
+
+
+/* Wish Jar refinement: let the paper finish becoming a star before the star begins its journey. */
+.wish-paper-card.is-folding {
+  animation:wishPaperToStar 1.34s cubic-bezier(.42,0,.24,1) forwards;
+  transform-origin:50% 50%;
+  overflow:hidden;
+}
+@keyframes wishPaperToStar {
+  0% {
+    opacity:1;
+    width:min(78vw,340px);
+    height:92px;
+    min-height:92px;
+    padding:18px 20px;
+    border-radius:9px 9px 13px 13px;
+    clip-path:polygon(0 0,33% 0,66% 0,100% 0,100% 33%,100% 66%,100% 100%,50% 100%,0 100%,0 50%);
+    transform:translateX(-50%) rotate(-1deg) scale(1);
+    filter:blur(0);
+  }
+  28% {
+    opacity:1;
+    transform:translateX(-50%) rotateX(24deg) rotateZ(2deg) scale(.84,.76);
+  }
+  62% {
+    opacity:1;
+    width:66px;
+    height:66px;
+    min-height:66px;
+    padding:0;
+    border-radius:50%;
+    clip-path:polygon(50% 0,61% 36%,98% 36%,68% 58%,79% 95%,50% 73%,21% 95%,32% 58%,2% 36%,39% 36%);
+    background:linear-gradient(145deg,#fff9df,#f1d7b6 56%,#d9cdfb);
+    transform:translateX(-50%) rotate(18deg) scale(.9);
+    filter:blur(0);
+  }
+  82% {
+    opacity:.8;
+    width:54px;
+    height:54px;
+    min-height:54px;
+    padding:0;
+    transform:translateX(-50%) rotate(30deg) scale(.66);
+    filter:blur(.25px);
+  }
+  100% {
+    opacity:0;
+    width:42px;
+    height:42px;
+    min-height:42px;
+    padding:0;
+    transform:translateX(-50%) rotate(36deg) scale(.42);
+    filter:blur(1.6px);
+  }
+}
+.wish-paper-card.is-folding p {
+  animation:wishInkFade .34s ease .12s forwards;
+}
+.wish-flight-star {
+  left:50%;
+  bottom:calc(19% + 10px);
+  font-size:clamp(38px,6.4vw,58px);
+  opacity:0;
+  transform:translate3d(-50%,0,0) scale(.34) rotate(-4deg);
+  transform-origin:50% 50%;
+  will-change:left,bottom,transform,opacity;
+  filter:drop-shadow(0 0 8px rgba(255,239,190,.9)) drop-shadow(0 0 24px rgba(221,205,255,.72));
+}
+.wish-flight-star.is-launching {
+  animation:wishStarJourney 4.35s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes wishStarJourney {
+  0% {
+    left:50%;
+    bottom:calc(19% + 10px);
+    opacity:0;
+    transform:translate3d(-50%,8px,0) scale(.34) rotate(-4deg);
+  }
+  9% {
+    opacity:1;
+    transform:translate3d(-50%,0,0) scale(.58) rotate(0deg);
+  }
+  30% {
+    left:51.5%;
+    bottom:36%;
+    opacity:1;
+    transform:translate3d(-50%,0,0) scale(.78) rotate(5deg);
+  }
+  54% {
+    left:52%;
+    bottom:55%;
+    opacity:1;
+    transform:translate3d(-50%,0,0) scale(.94) rotate(9deg);
+  }
+  78% {
+    left:49%;
+    bottom:74%;
+    opacity:1;
+    transform:translate3d(-50%,0,0) scale(1.02) rotate(13deg);
+  }
+  100% {
+    left:50.5%;
+    bottom:91%;
+    opacity:.98;
+    transform:translate3d(-50%,0,0) scale(1.08) rotate(17deg);
+  }
+}
+.wish-flight-star.is-launching::after {
+  left:50%;
+  top:64%;
+  width:2px;
+  height:clamp(105px,19vh,180px);
+  opacity:.58;
+  filter:blur(1.6px);
+  transform:translateX(-50%) rotate(180deg);
+  transform-origin:top center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wish-paper-card.is-folding {animation-duration:.01ms;}
+  .wish-flight-star.is-launching {animation-duration:.01ms;}
+}
