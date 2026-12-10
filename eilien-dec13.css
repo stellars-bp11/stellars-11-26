@@ -6595,7 +6595,7 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   background:radial-gradient(ellipse,rgba(101,123,185,.15),transparent 72%);
 }
 .wish-constellation {
-  fill:#f2e9d0;
+  fill:none;
   stroke:rgba(202,215,246,.36);
   stroke-width:1.05;
   stroke-linecap:round;
