@@ -6549,3 +6549,274 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   .wish-background-star {opacity:.7;transform:none;}
   .wish-shooting-star {display:none;}
 }
+
+
+/* Calm, cinematic wish sky: a restrained star field and fine constellation lines. */
+.wish-flight-overlay {
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(125,105,177,.24),transparent 42%),
+    radial-gradient(ellipse at 14% 32%,rgba(67,91,151,.19),transparent 34%),
+    radial-gradient(ellipse at 84% 24%,rgba(126,89,153,.17),transparent 36%),
+    linear-gradient(180deg,#10162f 0%,#18213d 46%,#282e51 74%,#343052 100%);
+}
+.wish-flight-sky::before {
+  opacity:.7;
+  filter:blur(40px);
+  animation:wishNebulaDrift 34s ease-in-out infinite alternate;
+}
+.wish-flight-sky::after {
+  opacity:.55;
+  background-image:
+    radial-gradient(1px 1px at 7% 16%,rgba(240,244,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 18% 44%,rgba(240,244,255,.7) 98%,transparent),
+    radial-gradient(1.2px 1.2px at 29% 9%,rgba(240,244,255,.8) 98%,transparent),
+    radial-gradient(1px 1px at 41% 31%,rgba(240,244,255,.65) 98%,transparent),
+    radial-gradient(1.2px 1.2px at 54% 13%,rgba(240,244,255,.86) 98%,transparent),
+    radial-gradient(1px 1px at 68% 37%,rgba(240,244,255,.7) 98%,transparent),
+    radial-gradient(1px 1px at 79% 12%,rgba(240,244,255,.9) 98%,transparent),
+    radial-gradient(1.2px 1.2px at 92% 28%,rgba(240,244,255,.75) 98%,transparent),
+    radial-gradient(1px 1px at 13% 78%,rgba(240,244,255,.75) 98%,transparent),
+    radial-gradient(1px 1px at 36% 87%,rgba(240,244,255,.68) 98%,transparent),
+    radial-gradient(1.2px 1.2px at 61% 77%,rgba(240,244,255,.8) 98%,transparent),
+    radial-gradient(1px 1px at 88% 83%,rgba(240,244,255,.72) 98%,transparent);
+}
+.wish-sky-nebula {
+  opacity:.22;
+  filter:blur(42px);
+  animation:wishNebulaDrift 38s ease-in-out infinite alternate;
+}
+.wish-sky-nebula.nebula-one {
+  background:radial-gradient(ellipse,rgba(91,117,180,.2),transparent 72%);
+}
+.wish-sky-nebula.nebula-two {
+  background:radial-gradient(ellipse,rgba(151,117,185,.17),transparent 72%);
+}
+.wish-sky-nebula.nebula-three {
+  background:radial-gradient(ellipse,rgba(101,123,185,.15),transparent 72%);
+}
+.wish-constellation {
+  fill:#f2e9d0;
+  stroke:rgba(202,215,246,.36);
+  stroke-width:1.05;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:none;
+  opacity:.5;
+  filter:drop-shadow(0 0 3px rgba(188,203,242,.3));
+  animation:wishConstellationBreathe 8s ease-in-out infinite;
+}
+.wish-constellation circle {
+  fill:#fff1ce;
+  filter:drop-shadow(0 0 3px rgba(255,235,190,.55));
+  animation:wishConstellationPulse 5.5s ease-in-out infinite;
+}
+.constellation-lyra {animation-delay:-2s;}
+.constellation-cygnus {animation-delay:-4s;}
+.wish-background-star {
+  display:block;
+  width:2px;
+  height:2px;
+  overflow:visible;
+  border-radius:50%;
+  color:transparent;
+  background:rgba(239,244,255,.88);
+  font-size:0;
+  line-height:0;
+  text-shadow:none;
+  box-shadow:0 0 5px 1px rgba(202,218,255,.38);
+  opacity:.52;
+  transform:none;
+  animation:wishQuietStar 6.5s ease-in-out var(--star-delay) infinite;
+}
+.wish-background-star::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:7px;
+  height:7px;
+  background:linear-gradient(90deg,transparent,rgba(227,235,255,.55),transparent),
+    linear-gradient(0deg,transparent,rgba(227,235,255,.55),transparent);
+  transform:translate(-50%,-50%);
+  opacity:.38;
+}
+@keyframes wishQuietStar {
+  0%,100% {opacity:.27;box-shadow:0 0 4px 1px rgba(202,218,255,.24);}
+  50% {opacity:.82;box-shadow:0 0 7px 2px rgba(226,233,255,.5);}
+}
+.wish-shooting-star.shooting-one {
+  left:12%;
+  top:30%;
+  animation:wishShootingStar 8s ease-in-out 2.2s infinite;
+}
+.wish-shooting-star.shooting-two {
+  right:12%;
+  top:59%;
+  animation:wishShootingStar 10s ease-in-out 6.1s infinite;
+}
+.wish-shooting-star::after {
+  width:clamp(42px,7vw,84px);
+  opacity:.58;
+  background:linear-gradient(90deg,transparent,rgba(211,224,255,.7));
+  transform:rotate(-24deg);
+}
+
+/* The paper folds down into the same point where the star begins its upward journey. */
+.wish-paper-card {
+  z-index:4;
+  transform:translateX(-50%) rotate(-1deg);
+  box-shadow:0 13px 38px rgba(0,0,0,.18),inset 0 0 0 4px rgba(255,255,255,.76);
+}
+.wish-paper-card.is-folding {
+  animation:wishPaperToStar 1.18s cubic-bezier(.34,.02,.72,.48) forwards;
+}
+@keyframes wishPaperToStar {
+  0% {
+    opacity:1;
+    width:min(78vw,340px);
+    min-height:92px;
+    padding:18px 20px;
+    border-radius:9px 9px 13px 13px;
+    clip-path:polygon(0 0,33% 0,66% 0,100% 0,100% 33%,100% 66%,100% 100%,50% 100%,0 100%,0 50%);
+    transform:translateX(-50%) rotate(-1deg) scale(1);
+    filter:blur(0);
+  }
+  30% {
+    opacity:1;
+    clip-path:polygon(0 0,33% 0,66% 0,100% 0,100% 33%,100% 66%,100% 100%,50% 100%,0 100%,0 50%);
+    transform:translateX(-50%) rotateX(38deg) rotateZ(3deg) scale(.78,.68);
+  }
+  72% {
+    opacity:.9;
+    width:58px;
+    min-height:58px;
+    padding:0;
+    border-radius:50%;
+    clip-path:polygon(50% 0,61% 36%,98% 36%,68% 58%,79% 95%,50% 73%,21% 95%,32% 58%,2% 36%,39% 36%);
+    background:linear-gradient(145deg,#fff8d8,#edc9a5 55%,#d5c3f6);
+    transform:translateX(-50%) rotate(35deg) scale(.78);
+    filter:blur(.2px);
+  }
+  100% {
+    opacity:0;
+    width:40px;
+    min-height:40px;
+    padding:0;
+    clip-path:polygon(50% 0,61% 36%,98% 36%,68% 58%,79% 95%,50% 73%,21% 95%,32% 58%,2% 36%,39% 36%);
+    transform:translateX(-50%) rotate(52deg) scale(.28);
+    filter:blur(3px);
+  }
+}
+.wish-paper-card.is-folding p {
+  animation:wishInkFade .42s ease .22s forwards;
+}
+@keyframes wishInkFade {
+  to {opacity:0;filter:blur(3px);}
+}
+.wish-flight-star {
+  z-index:6;
+  left:50%;
+  bottom:calc(19% + 12px);
+  color:#fff2c8;
+  font-size:clamp(48px,7vw,68px);
+  line-height:1;
+  opacity:0;
+  text-shadow:0 0 5px rgba(255,248,220,.9),0 0 16px rgba(255,223,163,.8),0 0 34px rgba(194,194,255,.48);
+  filter:drop-shadow(0 0 7px rgba(255,224,157,.7));
+}
+.wish-flight-star.is-launching {
+  animation:wishStarLift 3.35s cubic-bezier(.28,.08,.28,1) forwards;
+}
+@keyframes wishStarLift {
+  0% {
+    left:50%;
+    bottom:calc(19% + 12px);
+    opacity:0;
+    transform:translateX(-50%) translateY(10px) scale(.22) rotate(-12deg);
+  }
+  13% {
+    opacity:1;
+    transform:translateX(-50%) translateY(0) scale(.82) rotate(0);
+  }
+  38% {
+    left:52%;
+    bottom:42%;
+    opacity:1;
+    transform:translateX(-50%) translateY(0) scale(1.02) rotate(8deg);
+  }
+  68% {
+    left:49%;
+    bottom:67%;
+    opacity:1;
+    transform:translateX(-50%) translateY(0) scale(1.14) rotate(17deg);
+  }
+  100% {
+    left:50%;
+    bottom:89%;
+    opacity:1;
+    transform:translateX(-50%) translateY(0) scale(1.2) rotate(24deg);
+  }
+}
+.wish-flight-star::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:50%;
+  top:50%;
+  width:2.15em;
+  height:2.15em;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,244,205,.38),rgba(206,206,255,.12) 42%,transparent 72%);
+  transform:translate(-50%,-50%);
+  animation:wishStarAura 2.4s ease-in-out infinite;
+}
+.wish-flight-star.is-launching::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:70%;
+  width:3px;
+  height:clamp(110px,22vh,205px);
+  border-radius:99px;
+  background:linear-gradient(rgba(255,238,194,.72),rgba(220,215,255,.24),transparent);
+  filter:blur(2px);
+  transform:translateX(-50%);
+  transform-origin:top center;
+  opacity:.75;
+}
+.wish-flight-star .wish-flight-satellite {
+  color:#fff1c9;
+  text-shadow:0 0 7px rgba(255,241,201,.8);
+}
+.wish-flight-star .satellite-one {
+  right:-.35em;
+  top:-.08em;
+  font-size:.25em;
+}
+.wish-flight-star .satellite-two {
+  left:-.26em;
+  bottom:.05em;
+  font-size:.34em;
+}
+.wish-sky-ending {
+  top:52%;
+  z-index:8;
+}
+@media(max-width:460px) {
+  .wish-background-star::after {width:5px;height:5px;}
+  .wish-flight-star {bottom:calc(19% + 10px);}
+  .wish-flight-star.is-launching {animation-name:wishStarLift;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .wish-background-star {animation:none;opacity:.58;}
+  .wish-constellation {animation:none;opacity:.5;}
+  .wish-paper-card.is-folding {
+    opacity:0;
+    transform:translateX(-50%) scale(.08);
+  }
+  .wish-flight-star.is-launching {
+    bottom:85%;
+    opacity:1;
+    transform:translateX(-50%) scale(1.2);
+  }
+}
