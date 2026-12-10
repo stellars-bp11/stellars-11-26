@@ -845,6 +845,12 @@
       secretEnvelopeStage.hidden = true;
       secretEnvelopeStage.classList.remove("is-ready", "is-photo-corner");
     }
+    if (secretEnvelopeNote) {
+      secretEnvelopeNote.hidden = true;
+      secretEnvelopeNote.classList.remove("is-visible", "is-photo-corner-note");
+    }
+    secretEnvelopeButton?.classList.remove("is-open");
+    secretEnvelopeButton?.setAttribute("aria-expanded", "false");
 
     const stage = document.createElement("div");
     stage.className = "childhood-memory-merge-stage";
