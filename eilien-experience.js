@@ -768,6 +768,8 @@
   const childhoodCollectionFill = $("childhoodCollectionFill");
   const finalWallLetterButton = $("finalWallLetterButton");
   if (finalWallLetterButton) finalWallLetterButton.disabled = true;
+  const defaultFinalWallButtonMarkup = finalWallLetterButton?.innerHTML || "Read the little letter";
+  const replayChildhoodMemoriesButton = $("replayChildhoodMemoriesButton");
   const childhoodPolaroids = Array.from(document.querySelectorAll(".childhood-photo"));
   const childhoodLetter = $("childhoodLetter");
   const childhoodPhotoLightbox = $("childhoodPhotoLightbox");
@@ -787,6 +789,8 @@
   const skipChildhoodLetterTyping = $("skipChildhoodLetterTyping");
   let openedMemories = new Set();
   let finalWallStarted = false;
+  let finalWallButtonArmed = false;
+  let finalWallArmTimer = null;
   let activeChildhoodPhoto = null;
   let childhoodLetterTypingStarted = false;
   let childhoodLetterTypingFinished = false;
@@ -808,6 +812,18 @@
     }
   }
 
+  function resetFinalWallButtonArm() {
+    if (finalWallArmTimer !== null) {
+      window.clearTimeout(finalWallArmTimer);
+      finalWallArmTimer = null;
+    }
+    finalWallButtonArmed = false;
+    if (finalWallLetterButton) {
+      finalWallLetterButton.innerHTML = defaultFinalWallButtonMarkup;
+      finalWallLetterButton.removeAttribute("aria-label");
+    }
+  }
+
   function revealChildhoodFinalWall() {
     if (!childhoodFinalWall || finalWallStarted || openedMemories.size !== childhoodPolaroids.length) return;
     finalWallStarted = true;
@@ -822,8 +838,9 @@
     childhoodPolaroids.forEach((photo, index) => {
       const rect = photo.getBoundingClientRect();
       const clone = photo.cloneNode(true);
-      clone.classList.remove("is-opening");
+      clone.classList.remove("childhood-photo", "is-open", "is-opening", "is-merging");
       clone.classList.add("memory-flight-card");
+      clone.style.boxSizing = "border-box";
       clone.disabled = true;
       clone.removeAttribute("aria-label");
       clone.removeAttribute("aria-pressed");
@@ -842,10 +859,10 @@
     const targetWidth = Math.min(164, Math.max(112, window.innerWidth * 0.22));
     const targetHeight = targetWidth * 1.28;
     const centerX = window.innerWidth / 2;
-    const centerY = Math.min(window.innerHeight * 0.43, window.innerHeight - targetHeight / 2 - 42);
-    const xOffsets = [-24, -12, 0, 12, 24];
-    const yOffsets = [10, -7, 0, 8, -10];
-    const rotations = [-11, -5, 0, 6, 12];
+    const centerY = window.innerHeight * 0.5;
+    const xOffsets = [-18, -9, 0, 9, 18];
+    const yOffsets = [8, -6, 2, -5, 7];
+    const rotations = [-10, -5, 0, 5, 10];
 
     requestAnimationFrame(() => {
       flightCards.forEach((card, index) => {
@@ -854,7 +871,7 @@
         card.style.width = targetWidth + "px";
         card.style.height = targetHeight + "px";
         card.style.transform = "rotate(" + rotations[index] + "deg) scale(.96)";
-        card.style.transitionDelay = (index * 75) + "ms";
+        card.style.transitionDelay = (index * 60) + "ms";
       });
     });
 
@@ -1010,6 +1027,59 @@
     startChildhoodLetterTyping();
   }
 
+  function replayChildhoodMemories() {
+    if (childhoodLetterTypingTimer !== null) {
+      window.clearTimeout(childhoodLetterTypingTimer);
+      childhoodLetterTypingTimer = null;
+    }
+
+    childhoodLetterParagraphs.forEach(item => { item.element.textContent = item.text; });
+    childhoodLetterParagraphs = [];
+    childhoodLetterParagraphIndex = 0;
+    childhoodLetterCharacterIndex = 0;
+    childhoodLetterTypingStarted = false;
+    childhoodLetterTypingFinished = false;
+    childhoodLetterCopy?.classList.remove("is-typing", "is-finished");
+    if (childhoodLetterTypingStatus) {
+      childhoodLetterTypingStatus.hidden = true;
+      childhoodLetterTypingStatus.textContent = "Writing a little note...";
+    }
+    if (skipChildhoodLetterTyping) skipChildhoodLetterTyping.hidden = true;
+
+    if (childhoodLetter) {
+      childhoodLetter.hidden = true;
+      childhoodLetter.classList.remove("is-revealed");
+    }
+    if (childhoodFinalWall) {
+      childhoodFinalWall.hidden = true;
+      childhoodFinalWall.classList.remove("is-revealed", "is-leaving");
+    }
+    resetFinalWallButtonArm();
+    if (finalWallLetterButton) finalWallLetterButton.disabled = true;
+
+    document.querySelectorAll(".childhood-memory-merge-stage").forEach(stage => stage.remove());
+    document.body.classList.remove("is-final-wall-open");
+
+    if (childhoodPhotoLightbox) {
+      childhoodPhotoLightbox.classList.remove("is-visible");
+      childhoodPhotoLightbox.hidden = true;
+    }
+    childhoodPhotoLightboxContent?.replaceChildren();
+    activeChildhoodPhoto = null;
+
+    openedMemories.clear();
+    finalWallStarted = false;
+    childhoodPolaroids.forEach((photo, index) => {
+      photo.classList.remove("is-open", "is-opening", "is-merging");
+      photo.setAttribute("aria-pressed", "false");
+      photo.setAttribute("aria-label", "Turn over childhood photo " + (index + 1));
+    });
+    updateChildhoodCollectionProgress();
+
+    scrollToElement(childhoodArchive);
+    window.setTimeout(() => childhoodPolaroids[0]?.focus({ preventScroll: true }), reducedMotion ? 0 : 450);
+  }
+
   function closeChildhoodPhoto() {
     if (!childhoodPhotoLightbox || childhoodPhotoLightbox.hidden) return;
     childhoodPhotoLightbox.classList.remove("is-visible");
@@ -1030,7 +1100,19 @@
   });
   skipChildhoodLetterTyping?.addEventListener("click", finishChildhoodLetterTyping);
   finalWallLetterButton?.addEventListener("click", () => {
-    if (!childhoodFinalWall || childhoodFinalWall.hidden) return;
+    if (!childhoodFinalWall || childhoodFinalWall.hidden || finalWallLetterButton.disabled) return;
+
+    // First click arms the action; a second deliberate click opens the letter.
+    if (!finalWallButtonArmed) {
+      finalWallButtonArmed = true;
+      finalWallLetterButton.textContent = "Tap again to open the letter";
+      finalWallLetterButton.setAttribute("aria-label", "Tap again to open the little letter");
+      finalWallArmTimer = window.setTimeout(resetFinalWallButtonArm, 3500);
+      return;
+    }
+
+    resetFinalWallButtonArm();
+    finalWallLetterButton.disabled = true;
     childhoodFinalWall.classList.add("is-leaving");
     window.setTimeout(() => {
       childhoodFinalWall.hidden = true;
@@ -1038,6 +1120,8 @@
       revealChildhoodLetter();
     }, reducedMotion ? 0 : 420);
   });
+
+  replayChildhoodMemoriesButton?.addEventListener("click", replayChildhoodMemories);
 
   function openChildhoodPhotoPreview(photo, memory) {
     activeChildhoodPhoto = photo;
