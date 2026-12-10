@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#ffeaf3">
   <meta name="description" content="A tiny scrapbook corner made for Eilien.">
   <title>For Eilien ✿</title>
-  <link rel="stylesheet" href="eilien-dec13.css?v=20261210-8">
+  <link rel="stylesheet" href="eilien-dec13.css?v=20261210-9">
   <script src="eilien-dec13.js" defer></script>
   <script src="eilien-gallery.js" defer></script>
-  <script src="eilien-experience.js?v=20261210-8" defer></script>
+  <script src="eilien-experience.js?v=20261210-9" defer></script>
 </head>
 <body>
   <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
@@ -2071,6 +2071,45 @@
                   <p class="secret-envelope-setup">cuman pengen ngomong:</p>
                   <h5>busung busung</h5>
                   <p class="secret-envelope-whisper">aku &quot;beep&quot; kamu</p>
+                </div>
+              </section>
+              <section class="wish-jar-stage" id="wishJarStage" hidden aria-labelledby="wishJarTitle">
+                <p class="wish-jar-kicker">✦ A LITTLE WISH FOR YOURSELF ✦</p>
+                <h5 id="wishJarTitle">A Little Wish Jar</h5>
+                <p class="wish-jar-intro">Before you go, leave one little wish for the year ahead.</p>
+                <div class="wish-jar-illustration" aria-hidden="true">
+                  <span class="wish-jar-orbit wish-jar-orbit-one">✧</span>
+                  <span class="wish-jar-orbit wish-jar-orbit-two">✦</span>
+                  <div class="wish-jar-lid"></div>
+                  <div class="wish-jar-glass">
+                    <span class="wish-jar-star star-one">✦</span>
+                    <span class="wish-jar-star star-two">✧</span>
+                    <span class="wish-jar-star star-three">✦</span>
+                    <span class="wish-jar-star star-four">✧</span>
+                    <span class="wish-jar-label">WISHES</span>
+                  </div>
+                  <span class="wish-jar-ribbon"></span>
+                </div>
+                <form class="wish-jar-form" id="wishJarForm">
+                  <label for="wishJarInput">What do you wish for?</label>
+                  <textarea id="wishJarInput" name="wish" maxlength="180" rows="3" required placeholder="A little wish for the year ahead..."></textarea>
+                  <button class="wish-jar-send" type="submit">Send my wish to the stars <span aria-hidden="true">✦</span></button>
+                  <p class="wish-jar-privacy">Your wish stays in this browser. It isn't sent or saved anywhere.</p>
+                </form>
+                <div class="wish-flight-overlay" id="wishFlightOverlay" hidden aria-live="polite">
+                  <div class="wish-flight-sky">
+                    <span class="wish-sky-speck speck-one">✧</span>
+                    <span class="wish-sky-speck speck-two">✦</span>
+                    <span class="wish-sky-speck speck-three">·</span>
+                    <span class="wish-sky-speck speck-four">✧</span>
+                    <div class="wish-paper-card" id="wishPaperCard"><p id="wishPaperText"></p></div>
+                    <span class="wish-flight-star" id="wishFlightStar" aria-hidden="true">✦</span>
+                    <div class="wish-sky-ending" id="wishSkyEnding" hidden>
+                      <p>Some wishes deserve</p>
+                      <strong>their own little universe.</strong>
+                      <button class="wish-again-button" id="wishAgainButton" type="button">Make another wish</button>
+                    </div>
+                  </div>
                 </div>
               </section>
               <button class="childhood-letter-replay" id="replayChildhoodMemoriesButton" type="button">
