@@ -767,6 +767,14 @@
   const childhoodPhotoLightbox = $("childhoodPhotoLightbox");
   const childhoodPhotoLightboxContent = $("childhoodPhotoLightboxContent");
   const childhoodPhotoLightboxTitle = $("childhoodPhotoLightboxTitle");
+  const childhoodPhotoCaption = $("childhoodPhotoCaption");
+  const childhoodPhotoCaptions = {
+    "1": "Look at you... such a tiny little sunshine. ☀️",
+    "2": "A little face, a whole world of wonder. ✨",
+    "3": "Tiny Eilien, big main-character energy. ♡",
+    "4": "Too cute for just one scrapbook page. 🌷",
+    "5": "And look at you now... still carrying that little spark. 🤍"
+  };
   const childhoodPhotoClose = $("childhoodPhotoClose");
   const childhoodLetterCopy = $("childhoodLetterCopy");
   const childhoodLetterTypingStatus = $("childhoodLetterTypingStatus");
@@ -912,6 +920,9 @@
     }
     if (childhoodPhotoLightboxTitle) {
       childhoodPhotoLightboxTitle.textContent = "Little memory " + String(memory).padStart(2, "0");
+    }
+    if (childhoodPhotoCaption) {
+      childhoodPhotoCaption.textContent = childhoodPhotoCaptions[String(memory)] || "A little memory, kept close. ✿";
     }
     if (childhoodPhotoLightbox) {
       if (childhoodPhotoLightbox.parentElement !== document.body) {
