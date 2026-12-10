@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#ffeaf3">
   <meta name="description" content="A tiny scrapbook corner made for Eilien.">
   <title>For Eilien ✿</title>
-  <link rel="stylesheet" href="eilien-dec13.css?v=20261210-9">
+  <link rel="stylesheet" href="eilien-dec13.css?v=20261210-10">
   <script src="eilien-dec13.js" defer></script>
   <script src="eilien-gallery.js" defer></script>
-  <script src="eilien-experience.js?v=20261210-9" defer></script>
+  <script src="eilien-experience.js?v=20261210-10" defer></script>
 </head>
 <body>
   <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
@@ -2026,6 +2026,27 @@
                 <span id="childhoodCollectionFill"></span>
               </div>
             </div>
+            <section class="secret-envelope-stage" id="secretEnvelopeStage" hidden aria-label="A little secret envelope">
+                            <p class="secret-envelope-kicker">✦ P.S. ONE LAST LITTLE THING ✦</p>
+                            <button class="secret-envelope-button" id="secretEnvelopeButton" type="button" aria-expanded="false" aria-controls="secretEnvelopeNote">
+                              <span class="secret-envelope-art" aria-hidden="true">
+                                <span class="secret-envelope-paper"></span>
+                                <span class="secret-envelope-back"></span>
+                                <span class="secret-envelope-front"></span>
+                                <span class="secret-envelope-flap"></span>
+                                <span class="secret-envelope-seal">✿</span>
+                              </span>
+                              <span class="secret-envelope-label">One Last Little Thing...</span>
+                              <span class="secret-envelope-hint">Tap to open ✨</span>
+                            </button>
+                            <div class="secret-envelope-note" id="secretEnvelopeNote" hidden>
+                              <button class="secret-envelope-note-close" id="secretEnvelopeNoteClose" type="button" aria-label="Close secret note">×</button>
+                              <p class="secret-envelope-opening">ehhh.... kamu nemu amplop ini ya...</p>
+                              <p class="secret-envelope-setup">cuman pengen ngomong:</p>
+                              <h5>busung busung</h5>
+                              <p class="secret-envelope-whisper">aku &quot;beep&quot; kamu</p>
+                            </div>
+                          </section>
             <section class="childhood-final-wall" id="childhoodFinalWall" hidden aria-labelledby="childhoodFinalWallTitle">
               <p class="final-wall-kicker">✦ FIVE LITTLE MEMORIES · ONE LITTLE STORY ✦</p>
               <h4 id="childhoodFinalWallTitle">A little life, a thousand little moments.</h4>
@@ -2053,26 +2074,7 @@
               </div>
               <p class="childhood-letter-typing-status" id="childhoodLetterTypingStatus" aria-live="polite" hidden>Writing a little note...</p>
               <button class="childhood-letter-skip" id="skipChildhoodLetterTyping" type="button" hidden>skip typing ↗</button>
-              <section class="secret-envelope-stage" id="secretEnvelopeStage" hidden aria-label="A little secret envelope">
-                <p class="secret-envelope-kicker">✦ P.S. ONE LAST LITTLE THING ✦</p>
-                <button class="secret-envelope-button" id="secretEnvelopeButton" type="button" aria-expanded="false" aria-controls="secretEnvelopeNote">
-                  <span class="secret-envelope-art" aria-hidden="true">
-                    <span class="secret-envelope-paper"></span>
-                    <span class="secret-envelope-back"></span>
-                    <span class="secret-envelope-front"></span>
-                    <span class="secret-envelope-flap"></span>
-                    <span class="secret-envelope-seal">✿</span>
-                  </span>
-                  <span class="secret-envelope-label">One Last Little Thing...</span>
-                  <span class="secret-envelope-hint">Tap to open ✨</span>
-                </button>
-                <div class="secret-envelope-note" id="secretEnvelopeNote" hidden>
-                  <p class="secret-envelope-opening">ehhh.... kamu nemu amplop ini ya...</p>
-                  <p class="secret-envelope-setup">cuman pengen ngomong:</p>
-                  <h5>busung busung</h5>
-                  <p class="secret-envelope-whisper">aku &quot;beep&quot; kamu</p>
-                </div>
-              </section>
+              
               <section class="wish-jar-stage" id="wishJarStage" hidden aria-labelledby="wishJarTitle">
                 <p class="wish-jar-kicker">✦ A LITTLE WISH FOR YOURSELF ✦</p>
                 <h5 id="wishJarTitle">A Little Wish Jar</h5>
@@ -2097,13 +2099,67 @@
                   <p class="wish-jar-privacy">Your wish stays in this browser. It isn't sent or saved anywhere.</p>
                 </form>
                 <div class="wish-flight-overlay" id="wishFlightOverlay" hidden aria-live="polite">
-                  <div class="wish-flight-sky">
+<div class="wish-flight-sky">
+                    <span class="wish-sky-nebula nebula-one" aria-hidden="true"></span>
+                    <span class="wish-sky-nebula nebula-two" aria-hidden="true"></span>
+                    <span class="wish-sky-nebula nebula-three" aria-hidden="true"></span>
+                    <svg class="wish-constellation-map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                      <g class="wish-constellation constellation-ursa">
+                        <path d="M118 205 L205 144 L280 190 L354 151 L421 221 L348 271 L280 190 L264 326"/>
+                        <circle cx="118" cy="205" r="4"/><circle cx="205" cy="144" r="4"/><circle cx="280" cy="190" r="5"/><circle cx="354" cy="151" r="4"/><circle cx="421" cy="221" r="5"/><circle cx="348" cy="271" r="3"/><circle cx="264" cy="326" r="3"/>
+                      </g>
+                      <g class="wish-constellation constellation-cassiopeia">
+                        <path d="M925 190 L1006 129 L1087 201 L1168 125 L1250 190"/>
+                        <circle cx="925" cy="190" r="4"/><circle cx="1006" cy="129" r="5"/><circle cx="1087" cy="201" r="4"/><circle cx="1168" cy="125" r="5"/><circle cx="1250" cy="190" r="4"/>
+                      </g>
+                      <g class="wish-constellation constellation-orion">
+                        <path d="M558 555 L636 603 L716 553 L780 638 L715 728 L636 603 L610 781"/>
+                        <path d="M636 603 L681 664 L715 728"/>
+                        <circle cx="558" cy="555" r="4"/><circle cx="636" cy="603" r="5"/><circle cx="716" cy="553" r="4"/><circle cx="780" cy="638" r="5"/><circle cx="715" cy="728" r="4"/><circle cx="610" cy="781" r="3"/><circle cx="681" cy="664" r="3"/>
+                      </g>
+                      <g class="wish-constellation constellation-southern">
+                        <path d="M1025 560 L1100 500 L1188 560 L1135 650 L1025 560"/>
+                        <circle cx="1025" cy="560" r="4"/><circle cx="1100" cy="500" r="3"/><circle cx="1188" cy="560" r="5"/><circle cx="1135" cy="650" r="4"/>
+                      </g>
+                    </svg>
+                    <span class="wish-background-star" style="--star-x:7%;--star-y:12%;--star-size:12px;--star-delay:.1s">✦</span>
+                    <span class="wish-background-star" style="--star-x:14%;--star-y:38%;--star-size:21px;--star-delay:.7s">·</span>
+                    <span class="wish-background-star" style="--star-x:22%;--star-y:16%;--star-size:15px;--star-delay:1.1s">✧</span>
+                    <span class="wish-background-star" style="--star-x:28%;--star-y:29%;--star-size:12px;--star-delay:.4s">·</span>
+                    <span class="wish-background-star" style="--star-x:35%;--star-y:9%;--star-size:10px;--star-delay:1.5s">✦</span>
+                    <span class="wish-background-star" style="--star-x:42%;--star-y:22%;--star-size:18px;--star-delay:.8s">✧</span>
+                    <span class="wish-background-star" style="--star-x:48%;--star-y:11%;--star-size:23px;--star-delay:.2s">·</span>
+                    <span class="wish-background-star" style="--star-x:56%;--star-y:18%;--star-size:11px;--star-delay:1.3s">✦</span>
+                    <span class="wish-background-star" style="--star-x:63%;--star-y:8%;--star-size:17px;--star-delay:.6s">·</span>
+                    <span class="wish-background-star" style="--star-x:70%;--star-y:25%;--star-size:13px;--star-delay:1.7s">✧</span>
+                    <span class="wish-background-star" style="--star-x:78%;--star-y:12%;--star-size:19px;--star-delay:.3s">✦</span>
+                    <span class="wish-background-star" style="--star-x:87%;--star-y:17%;--star-size:12px;--star-delay:1s">·</span>
+                    <span class="wish-background-star" style="--star-x:93%;--star-y:34%;--star-size:17px;--star-delay:.5s">✧</span>
+                    <span class="wish-background-star" style="--star-x:8%;--star-y:53%;--star-size:16px;--star-delay:1.4s">·</span>
+                    <span class="wish-background-star" style="--star-x:17%;--star-y:68%;--star-size:13px;--star-delay:.9s">✦</span>
+                    <span class="wish-background-star" style="--star-x:25%;--star-y:48%;--star-size:12px;--star-delay:.2s">·</span>
+                    <span class="wish-background-star" style="--star-x:34%;--star-y:73%;--star-size:18px;--star-delay:1.6s">✧</span>
+                    <span class="wish-background-star" style="--star-x:43%;--star-y:61%;--star-size:12px;--star-delay:.6s">·</span>
+                    <span class="wish-background-star" style="--star-x:53%;--star-y:77%;--star-size:14px;--star-delay:1.2s">✦</span>
+                    <span class="wish-background-star" style="--star-x:61%;--star-y:51%;--star-size:18px;--star-delay:.5s">·</span>
+                    <span class="wish-background-star" style="--star-x:70%;--star-y:78%;--star-size:12px;--star-delay:1.8s">✧</span>
+                    <span class="wish-background-star" style="--star-x:79%;--star-y:59%;--star-size:20px;--star-delay:.3s">·</span>
+                    <span class="wish-background-star" style="--star-x:89%;--star-y:72%;--star-size:13px;--star-delay:1.1s">✦</span>
+                    <span class="wish-background-star" style="--star-x:96%;--star-y:55%;--star-size:16px;--star-delay:.7s">·</span>
+                    <span class="wish-background-star" style="--star-x:12%;--star-y:88%;--star-size:12px;--star-delay:1.9s">✧</span>
+                    <span class="wish-background-star" style="--star-x:31%;--star-y:91%;--star-size:19px;--star-delay:.4s">·</span>
+                    <span class="wish-background-star" style="--star-x:47%;--star-y:88%;--star-size:11px;--star-delay:1s">✦</span>
+                    <span class="wish-background-star" style="--star-x:66%;--star-y:94%;--star-size:15px;--star-delay:.2s">·</span>
+                    <span class="wish-background-star" style="--star-x:83%;--star-y:89%;--star-size:17px;--star-delay:1.5s">✧</span>
+                    <span class="wish-background-star" style="--star-x:92%;--star-y:94%;--star-size:11px;--star-delay:.8s">·</span>
+                    <span class="wish-shooting-star shooting-one" aria-hidden="true"></span>
+                    <span class="wish-shooting-star shooting-two" aria-hidden="true"></span>
                     <span class="wish-sky-speck speck-one">✧</span>
                     <span class="wish-sky-speck speck-two">✦</span>
                     <span class="wish-sky-speck speck-three">·</span>
                     <span class="wish-sky-speck speck-four">✧</span>
                     <div class="wish-paper-card" id="wishPaperCard"><p id="wishPaperText"></p></div>
-                    <span class="wish-flight-star" id="wishFlightStar" aria-hidden="true">✦</span>
+                    <span class="wish-flight-star" id="wishFlightStar" aria-hidden="true">✦<i class="wish-flight-satellite satellite-one">✧</i><i class="wish-flight-satellite satellite-two">·</i></span>
                     <div class="wish-sky-ending" id="wishSkyEnding" hidden>
                       <p>Some wishes deserve</p>
                       <strong>their own little universe.</strong>
