@@ -6978,3 +6978,27 @@ body.is-childhood-gallery .childhood-photo.is-merging {
 .time-capsule-continue:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:700px){.time-capsule-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.time-capsule-card:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center}.time-capsule-paper{padding:22px 14px}.time-capsule-player{border-width:4px;border-radius:12px}.time-capsule-card-copy strong{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.little-time-capsule.is-revealed{animation:none}.time-capsule-card,.time-capsule-continue{transition:none}}
+
+
+/* One Last Page — a quiet, paper-like birthday finale after the wish reaches the stars. */
+.one-last-page[hidden]{display:none!important}
+.one-last-page{width:min(calc(100% - 34px),820px);margin:34px auto 54px;position:relative;z-index:5;scroll-margin-top:24px}
+.one-last-page.is-revealed{animation:oneLastPageArrive 1s cubic-bezier(.18,.82,.22,1) both}
+@keyframes oneLastPageArrive{0%{opacity:0;transform:translateY(28px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.one-last-page-paper{position:relative;overflow:hidden;padding:clamp(38px,7vw,76px) 22px clamp(30px,5vw,52px);border:1px solid #edd9e6;border-radius:25px;background:radial-gradient(circle at 12% 12%,rgba(244,213,230,.5),transparent 27%),radial-gradient(circle at 88% 86%,rgba(221,216,242,.48),transparent 30%),linear-gradient(145deg,#fffefa,#fff7fb 58%,#fbf8ff);box-shadow:0 22px 60px rgba(124,91,126,.13),inset 0 0 0 7px rgba(255,255,255,.62);text-align:center}
+.one-last-page-paper:before{content:"";position:absolute;inset:16px;border:1px dashed rgba(199,164,190,.38);border-radius:15px;pointer-events:none}
+.one-last-page-stamp{position:absolute;top:31px;right:clamp(28px,7vw,66px);display:grid;place-items:center;width:43px;height:43px;border:1px solid #e9c8dc;border-radius:50%;color:#d59dbd;background:rgba(255,255,255,.65);font-size:22px;transform:rotate(12deg)}
+.one-last-page-kicker{margin:0 0 15px;color:#b18ba9;font:800 9px 'DM Sans',sans-serif;letter-spacing:.22em}
+.one-last-page-paper h4{margin:0;color:#795d78;font:clamp(31px,5.6vw,48px)/1.2 'DM Serif Display',Georgia,serif;font-weight:400}
+.one-last-page-divider{display:flex;align-items:center;justify-content:center;gap:12px;width:min(190px,55%);margin:24px auto;color:#c99dbb}
+.one-last-page-divider i{display:block;flex:1;height:1px;background:linear-gradient(90deg,transparent,#dfbfd3,transparent)}
+.one-last-page-message{margin:0;color:#998398;font:italic clamp(14px,2vw,16px)/1.95 Georgia,serif}
+.one-last-page-birthday{margin:25px 0 0;color:#9a7094;font:clamp(21px,4vw,27px) 'DM Serif Display',Georgia,serif}
+.one-last-page-birthday span{color:#d99fbd}
+.one-last-page-home{display:flex;width:fit-content;margin:28px auto 0;text-decoration:none}
+.one-last-page-footnote{margin:22px 0 0;color:#b49daf;font:9px 'DM Sans',sans-serif;letter-spacing:.12em}
+.wish-last-page-button{display:block;margin:14px auto 0;padding:10px 17px;border:1px solid rgba(255,255,255,.52);border-radius:99px;background:rgba(255,255,255,.14);color:#fff9ff;font:800 9px 'DM Sans',sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.wish-last-page-button:hover{transform:translateY(-2px);background:rgba(255,255,255,.24)}
+.wish-last-page-button:focus-visible,.one-last-page-home:focus-visible{outline:3px solid #d7a6cf;outline-offset:4px}
+@media(max-width:460px){.one-last-page{width:calc(100% - 28px);margin:24px auto 38px}.one-last-page-paper{padding:66px 20px 36px}.one-last-page-stamp{top:24px;right:27px}.one-last-page-paper:before{inset:11px}.one-last-page-message{font-size:14px}.one-last-page-home{width:min(100%,280px);justify-content:center;box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.one-last-page.is-revealed{animation:none}.wish-last-page-button{transition:none}}
