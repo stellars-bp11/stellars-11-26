@@ -1230,14 +1230,14 @@
     }, reducedMotion ? 0 : 1050));
     wishJarTimers.push(window.setTimeout(() => {
       wishFlightStar.classList.add("is-launching");
-    }, reducedMotion ? 0 : 1650));
+    }, reducedMotion ? 0 : 2490));
     wishJarTimers.push(window.setTimeout(() => {
       if (wishSkyEnding) {
         wishSkyEnding.hidden = false;
         requestAnimationFrame(() => wishSkyEnding.classList.add("is-visible"));
       }
       wishAgainButton?.focus({ preventScroll: true });
-    }, reducedMotion ? 250 : 5200));
+    }, reducedMotion ? 250 : 7100));
   });
 
   wishAgainButton?.addEventListener("click", () => {
