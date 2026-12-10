@@ -4886,3 +4886,52 @@ body.is-childhood-transition > #childhoodPhotoLightbox .childhood-memory-image {
 @media(prefers-reduced-motion:reduce) {
   body.is-childhood-transition .childhood-photo-inner { transition-duration:.01ms!important; }
 }
+
+
+
+/* A different little note appears with each revealed childhood photograph. */
+body.is-childhood-transition .childhood-photo-whisper {
+  position:absolute;right:0;bottom:0;left:0;z-index:2;
+  display:block;padding:34px 9px 11px;
+  color:#fff9fc;
+  background:linear-gradient(transparent,rgba(67,48,72,.78));
+  font:italic 10px/1.45 'Playfair Display',Georgia,serif;
+  letter-spacing:.015em;text-align:center;
+  opacity:0;transform:translateY(7px);
+  transition:opacity .34s ease,transform .34s ease;
+  pointer-events:none;
+}
+body.is-childhood-transition .childhood-photo.is-open .childhood-photo-whisper {
+  opacity:1;transform:translateY(0);transition-delay:.22s;
+}
+body.is-childhood-transition #childhoodPhotoLightboxTitle {
+  margin:0;color:rgba(255,248,252,.72);
+  font:800 8px 'DM Sans',sans-serif;
+  letter-spacing:.2em;text-transform:uppercase;
+}
+body.is-childhood-transition .childhood-photo-lightbox > .childhood-photo-caption {
+  max-width:min(86vw,640px);margin:-7px 0 0;
+  color:#fff7fc;
+  font:italic clamp(19px,3vw,25px)/1.45 'Playfair Display',Georgia,serif;
+  letter-spacing:.015em;text-align:center;
+  text-shadow:0 3px 20px rgba(35,24,44,.35);
+  animation:childhoodCaptionEnter .45s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes childhoodCaptionEnter {
+  from {opacity:0;transform:translateY(10px);}
+  to {opacity:1;transform:translateY(0);}
+}
+@media(max-width:760px) {
+  body.is-childhood-transition .childhood-photo-whisper {
+    padding:28px 6px 8px;font-size:9px;
+  }
+  body.is-childhood-transition .childhood-photo-lightbox > .childhood-photo-caption {
+    max-width:90vw;font-size:18px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.is-childhood-transition .childhood-photo-whisper,
+  body.is-childhood-transition .childhood-photo-lightbox > .childhood-photo-caption {
+    transition:none;animation:none;
+  }
+}
