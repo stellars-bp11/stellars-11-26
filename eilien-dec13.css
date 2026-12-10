@@ -6172,3 +6172,21 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   .wish-paper-card.is-folding,.wish-flight-star.is-launching,
   .wish-sky-ending.is-visible {animation:none;opacity:1;transform:translateX(-50%);filter:none;}
 }
+
+
+/* Reduced-motion fallback for the wish becoming a star without animated movement. */
+@media(prefers-reduced-motion:reduce) {
+  .wish-paper-card.is-folding {
+    opacity:0;
+    transform:translateX(-50%) scale(.08);
+  }
+  .wish-flight-star.is-launching {
+    bottom:80%;
+    opacity:1;
+    transform:translateX(-50%) scale(1.5);
+  }
+  .wish-sky-ending.is-visible {
+    opacity:1;
+    transform:none;
+  }
+}
