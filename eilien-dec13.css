@@ -5500,3 +5500,19 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   transform:none;
   box-shadow:0 10px 25px rgba(154,108,151,.24);
 }
+
+/* Final childhood letter: clear route back to the main STELLARS website. */
+.childhood-letter-home {
+  display:flex;
+  width:fit-content;
+  margin:24px auto 0;
+  text-decoration:none;
+}
+.childhood-letter-home span {
+  color:#fff4fb;
+  font-size:16px;
+}
+.childhood-letter-home:focus-visible {
+  outline:3px solid #d7a6cf;
+  outline-offset:4px;
+}
