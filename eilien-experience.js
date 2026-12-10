@@ -772,6 +772,9 @@
   const replayChildhoodMemoriesButton = $("replayChildhoodMemoriesButton");
   const childhoodPolaroids = Array.from(document.querySelectorAll(".childhood-photo"));
   const childhoodLetter = $("childhoodLetter");
+  const secretEnvelopeStage = $("secretEnvelopeStage");
+  const secretEnvelopeButton = $("secretEnvelopeButton");
+  const secretEnvelopeNote = $("secretEnvelopeNote");
   const childhoodPhotoLightbox = $("childhoodPhotoLightbox");
   const childhoodPhotoLightboxContent = $("childhoodPhotoLightboxContent");
   const childhoodPhotoLightboxTitle = $("childhoodPhotoLightboxTitle");
@@ -978,6 +981,10 @@
       childhoodLetterTypingStatus.textContent = "A little note, written just for you. ✿";
     }
     if (skipChildhoodLetterTyping) skipChildhoodLetterTyping.hidden = true;
+    if (secretEnvelopeStage) {
+      secretEnvelopeStage.hidden = false;
+      requestAnimationFrame(() => secretEnvelopeStage.classList.add("is-ready"));
+    }
   }
 
   function typeChildhoodLetterCharacter() {
@@ -1050,6 +1057,16 @@
       childhoodLetter.hidden = true;
       childhoodLetter.classList.remove("is-revealed");
     }
+    if (secretEnvelopeStage) {
+      secretEnvelopeStage.hidden = true;
+      secretEnvelopeStage.classList.remove("is-ready");
+    }
+    secretEnvelopeButton?.classList.remove("is-open");
+    secretEnvelopeButton?.setAttribute("aria-expanded", "false");
+    if (secretEnvelopeNote) {
+      secretEnvelopeNote.hidden = true;
+      secretEnvelopeNote.classList.remove("is-visible");
+    }
     if (childhoodFinalWall) {
       childhoodFinalWall.hidden = true;
       childhoodFinalWall.classList.remove("is-revealed", "is-leaving");
@@ -1099,6 +1116,14 @@
     if (event.key === "Escape") closeChildhoodPhoto();
   });
   skipChildhoodLetterTyping?.addEventListener("click", finishChildhoodLetterTyping);
+  secretEnvelopeButton?.addEventListener("click", () => {
+    if (!secretEnvelopeButton || !secretEnvelopeNote || secretEnvelopeButton.classList.contains("is-open")) return;
+    secretEnvelopeButton.classList.add("is-open");
+    secretEnvelopeButton.setAttribute("aria-expanded", "true");
+    secretEnvelopeNote.hidden = false;
+    requestAnimationFrame(() => secretEnvelopeNote.classList.add("is-visible"));
+    scrollToElement(secretEnvelopeNote);
+  });
   finalWallLetterButton?.addEventListener("click", () => {
     if (!childhoodFinalWall || childhoodFinalWall.hidden || finalWallLetterButton.disabled) return;
 
