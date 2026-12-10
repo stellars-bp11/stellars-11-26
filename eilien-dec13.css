@@ -5812,3 +5812,363 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   .secret-envelope-flap,
   .secret-envelope-seal {transition:none;}
 }
+
+
+/* A Little Wish Jar: a local-only wish that folds into a star and rises into the sky. */
+.wish-jar-stage[hidden],
+.wish-flight-overlay[hidden],
+.wish-sky-ending[hidden] {
+  display:none!important;
+}
+.wish-jar-stage {
+  position:relative;
+  width:min(100%,560px);
+  margin:26px auto 24px;
+  padding:26px 18px 24px;
+  overflow:hidden;
+  border:1px solid rgba(222,207,237,.92);
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.96),transparent 42%),
+    linear-gradient(145deg,#fbf5ff 0%,#f5effc 54%,#fdf2f8 100%);
+  box-shadow:0 14px 34px rgba(145,119,165,.12);
+  text-align:center;
+  opacity:0;
+  transform:translateY(17px);
+}
+.wish-jar-stage.is-ready {
+  animation:wishJarArrive .8s cubic-bezier(.18,.82,.22,1) forwards;
+}
+@keyframes wishJarArrive {
+  0% {opacity:0;transform:translateY(17px);}
+  72% {opacity:1;transform:translateY(-2px);}
+  100% {opacity:1;transform:translateY(0);}
+}
+.wish-jar-kicker {
+  margin:0 0 8px;
+  color:#a98bb9;
+  font:800 8px 'DM Sans',sans-serif;
+  letter-spacing:.22em;
+}
+.wish-jar-stage h5 {
+  margin:0;
+  color:#9474a6;
+  font:italic 600 clamp(26px,4vw,34px)/1.2 'Playfair Display',Georgia,serif;
+}
+.wish-jar-intro {
+  max-width:390px;
+  margin:9px auto 0;
+  color:#927f9d;
+  font:italic 14px/1.7 'Playfair Display',Georgia,serif;
+}
+.wish-jar-illustration {
+  position:relative;
+  width:160px;
+  height:178px;
+  margin:16px auto 14px;
+}
+.wish-jar-glass {
+  position:absolute;
+  left:29px;
+  right:29px;
+  top:29px;
+  bottom:10px;
+  overflow:hidden;
+  border:2px solid rgba(175,154,197,.8);
+  border-top:0;
+  border-radius:17px 17px 30px 30px;
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.88),transparent 37%),
+    linear-gradient(105deg,rgba(255,255,255,.82),rgba(227,212,241,.48) 48%,rgba(255,255,255,.66));
+  box-shadow:inset 7px 0 13px rgba(255,255,255,.7),inset -7px 0 15px rgba(168,139,196,.13),0 11px 22px rgba(151,126,170,.13);
+}
+.wish-jar-glass::before {
+  content:"";
+  position:absolute;
+  left:10px;
+  top:13px;
+  width:14px;
+  height:86px;
+  border-radius:99px;
+  background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.08));
+  transform:rotate(5deg);
+}
+.wish-jar-lid {
+  position:absolute;
+  z-index:3;
+  left:25px;
+  right:25px;
+  top:21px;
+  height:14px;
+  border:1px solid #ad8fc1;
+  border-radius:5px;
+  background:linear-gradient(180deg,#d9c4e7,#b99dce);
+  box-shadow:0 3px 5px rgba(129,101,157,.18);
+}
+.wish-jar-ribbon {
+  position:absolute;
+  z-index:4;
+  top:47px;
+  left:20px;
+  width:120px;
+  height:8px;
+  border-radius:99px;
+  background:linear-gradient(90deg,#e5b2d1,#f7d7e9,#dca8cf);
+  box-shadow:0 2px 6px rgba(180,126,170,.18);
+}
+.wish-jar-label {
+  position:absolute;
+  left:50%;
+  bottom:28px;
+  padding:4px 9px;
+  border:1px solid rgba(191,164,210,.7);
+  border-radius:4px;
+  color:#9e80b2;
+  background:rgba(255,250,255,.72);
+  font:800 7px 'DM Sans',sans-serif;
+  letter-spacing:.18em;
+  transform:translateX(-50%);
+}
+.wish-jar-star {
+  position:absolute;
+  color:#c29bce;
+  text-shadow:0 0 9px rgba(216,184,232,.8);
+  animation:jarStarFloat 3.4s ease-in-out infinite;
+}
+.wish-jar-star.star-one {left:24px;top:48px;font-size:18px;}
+.wish-jar-star.star-two {right:24px;top:75px;font-size:14px;animation-delay:.6s;}
+.wish-jar-star.star-three {left:42px;top:101px;font-size:12px;animation-delay:1s;}
+.wish-jar-star.star-four {right:39px;top:37px;font-size:10px;animation-delay:1.4s;}
+@keyframes jarStarFloat {
+  0%,100% {transform:translateY(0) rotate(0);opacity:.75;}
+  50% {transform:translateY(-7px) rotate(16deg);opacity:1;}
+}
+.wish-jar-orbit {
+  position:absolute;
+  color:#b99dce;
+  text-shadow:0 0 11px rgba(215,188,232,.9);
+  animation:jarOrbitFloat 3.8s ease-in-out infinite;
+}
+.wish-jar-orbit-one {left:5px;top:47px;font-size:21px;}
+.wish-jar-orbit-two {right:0;top:82px;font-size:17px;animation-delay:1s;}
+@keyframes jarOrbitFloat {
+  0%,100% {transform:translateY(0) scale(.9);opacity:.6;}
+  50% {transform:translateY(-9px) scale(1.12);opacity:1;}
+}
+.wish-jar-form {
+  display:grid;
+  gap:10px;
+  max-width:410px;
+  margin:0 auto;
+  text-align:left;
+}
+.wish-jar-form label {
+  color:#897396;
+  font:700 10px 'DM Sans',sans-serif;
+  letter-spacing:.08em;
+}
+.wish-jar-form textarea {
+  width:100%;
+  min-height:82px;
+  box-sizing:border-box;
+  resize:vertical;
+  padding:12px 14px;
+  border:1px solid #ddcce8;
+  border-radius:12px;
+  outline:none;
+  color:#75647f;
+  background:rgba(255,255,255,.82);
+  box-shadow:inset 0 1px 4px rgba(135,110,154,.06);
+  font:500 15px/1.6 'DM Sans',sans-serif;
+}
+.wish-jar-form textarea::placeholder {color:#b3a2bd;}
+.wish-jar-form textarea:focus {
+  border-color:#b99acb;
+  box-shadow:0 0 0 3px rgba(185,154,203,.16);
+}
+.wish-jar-send {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:46px;
+  padding:11px 18px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:999px;
+  color:#fffaff;
+  background:linear-gradient(110deg,#b98fc7,#d38fb6);
+  box-shadow:0 5px 0 #9875a9,0 10px 20px rgba(150,112,164,.2);
+  font:800 10px 'DM Sans',sans-serif;
+  letter-spacing:.08em;
+  cursor:pointer;
+  transition:transform .2s ease,filter .2s ease;
+}
+.wish-jar-send:hover {filter:brightness(1.06);transform:translateY(-2px);}
+.wish-jar-send:active {transform:translateY(2px);}
+.wish-jar-send span {font-size:16px;}
+.wish-jar-privacy {
+  margin:0;
+  color:#ad9bb5;
+  font:italic 11px 'Playfair Display',Georgia,serif;
+  text-align:center;
+}
+
+/* Full-screen night sky that appears only after the wish is submitted. */
+.wish-flight-overlay {
+  position:fixed;
+  inset:0;
+  z-index:18000;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 88%,rgba(126,98,163,.34),transparent 35%),
+    radial-gradient(ellipse at 18% 20%,rgba(101,91,155,.28),transparent 40%),
+    linear-gradient(180deg,#17162f 0%,#282342 52%,#49345b 100%);
+  opacity:0;
+  transition:opacity .8s ease;
+}
+.wish-flight-overlay.is-active {opacity:1;}
+.wish-flight-sky {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 14% 26%,rgba(255,255,255,.7) 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 19%,rgba(255,255,255,.8) 0 1px,transparent 2px),
+    radial-gradient(circle at 71% 66%,rgba(255,255,255,.55) 0 1px,transparent 2px),
+    radial-gradient(circle at 27% 73%,rgba(255,255,255,.55) 0 1px,transparent 2px);
+}
+.wish-sky-speck {
+  position:absolute;
+  color:rgba(255,239,255,.78);
+  text-shadow:0 0 12px rgba(242,219,255,.9);
+  animation:skySpeckTwinkle 2.8s ease-in-out infinite;
+}
+.wish-sky-speck.speck-one {left:17%;top:22%;font-size:19px;}
+.wish-sky-speck.speck-two {right:18%;top:29%;font-size:14px;animation-delay:.8s;}
+.wish-sky-speck.speck-three {left:31%;top:57%;font-size:23px;animation-delay:1.2s;}
+.wish-sky-speck.speck-four {right:28%;top:68%;font-size:17px;animation-delay:.4s;}
+@keyframes skySpeckTwinkle {
+  0%,100% {opacity:.35;transform:scale(.8);}
+  50% {opacity:1;transform:scale(1.2);}
+}
+.wish-paper-card {
+  position:absolute;
+  left:50%;
+  bottom:19%;
+  display:grid;
+  place-items:center;
+  width:min(78vw,340px);
+  min-height:92px;
+  box-sizing:border-box;
+  padding:18px 20px;
+  border:1px solid #ead9ec;
+  border-radius:9px 9px 13px 13px;
+  color:#806b87;
+  background:linear-gradient(145deg,#fffefb,#f9eff8);
+  box-shadow:0 15px 45px rgba(0,0,0,.24),inset 0 0 0 4px rgba(255,255,255,.76);
+  transform:translateX(-50%) rotate(-2deg);
+  transform-origin:center center;
+}
+.wish-paper-card p {
+  margin:0;
+  overflow-wrap:anywhere;
+  color:#88718c;
+  font:italic 18px/1.5 'Caveat',cursive;
+  text-align:center;
+}
+.wish-paper-card.is-folding {
+  animation:wishPaperFold .82s cubic-bezier(.2,.78,.2,1) forwards;
+}
+@keyframes wishPaperFold {
+  0% {opacity:1;transform:translateX(-50%) rotate(-2deg) scale(1);filter:blur(0);}
+  45% {opacity:1;transform:translateX(-50%) rotateX(48deg) rotateY(18deg) scale(.72);filter:blur(0);}
+  100% {opacity:0;transform:translateX(-50%) rotateX(82deg) rotateY(65deg) rotateZ(28deg) scale(.08);filter:blur(4px);}
+}
+.wish-flight-star {
+  position:absolute;
+  left:50%;
+  bottom:19%;
+  color:#fff5c9;
+  font-size:clamp(37px,7vw,62px);
+  opacity:0;
+  transform:translateX(-50%) scale(.25);
+  filter:drop-shadow(0 0 9px #ffe9a4) drop-shadow(0 0 28px #e9c8ff);
+}
+.wish-flight-star.is-launching {
+  animation:wishStarLaunch 2.6s cubic-bezier(.18,.82,.22,1) forwards;
+}
+@keyframes wishStarLaunch {
+  0% {opacity:0;bottom:19%;transform:translateX(-50%) scale(.25) rotate(-30deg);}
+  14% {opacity:1;}
+  56% {opacity:1;transform:translateX(-50%) scale(1.25) rotate(18deg);}
+  100% {opacity:1;bottom:88%;transform:translateX(-50%) scale(1.7) rotate(48deg);}
+}
+.wish-flight-star.is-launching::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:3px;
+  height:clamp(90px,20vh,190px);
+  border-radius:99px;
+  background:linear-gradient(transparent,rgba(255,232,177,.55),rgba(245,217,255,.9));
+  filter:blur(2px);
+  transform:translate(-50%,0) rotate(180deg);
+  transform-origin:top center;
+  opacity:.9;
+}
+.wish-sky-ending {
+  position:absolute;
+  left:20px;
+  right:20px;
+  top:52%;
+  color:#fff4fc;
+  text-align:center;
+  opacity:0;
+  transform:translateY(12px);
+}
+.wish-sky-ending.is-visible {
+  animation:wishSkyMessageIn .9s cubic-bezier(.18,.82,.22,1) forwards;
+}
+.wish-sky-ending p {
+  margin:0 0 7px;
+  color:rgba(255,244,252,.78);
+  font:italic clamp(17px,3vw,24px) 'Playfair Display',Georgia,serif;
+}
+.wish-sky-ending strong {
+  display:block;
+  color:#ffe4f5;
+  font:italic 600 clamp(25px,5vw,42px)/1.25 'Playfair Display',Georgia,serif;
+  text-shadow:0 0 25px rgba(239,201,255,.38);
+}
+@keyframes wishSkyMessageIn {
+  from {opacity:0;transform:translateY(12px);}
+  to {opacity:1;transform:translateY(0);}
+}
+.wish-again-button {
+  margin:28px auto 0;
+  padding:11px 19px;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:999px;
+  color:#fff7ff;
+  background:rgba(255,255,255,.1);
+  font:800 9px 'DM Sans',sans-serif;
+  letter-spacing:.12em;
+  cursor:pointer;
+  transition:background .2s ease,transform .2s ease;
+}
+.wish-again-button:hover {background:rgba(255,255,255,.18);transform:translateY(-2px);}
+.wish-again-button:focus-visible {outline:3px solid #fff;outline-offset:4px;}
+@media(max-width:460px) {
+  .wish-jar-stage {margin:22px auto 18px;padding:22px 13px 19px;border-radius:20px;}
+  .wish-jar-illustration {margin:12px auto 10px;}
+  .wish-sky-ending {top:49%;}
+  .wish-sky-ending strong {font-size:clamp(24px,7vw,34px);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .wish-jar-stage.is-ready {animation:none;opacity:1;transform:none;}
+  .wish-jar-star,.wish-jar-orbit,.wish-sky-speck {animation:none;}
+  .wish-flight-overlay {transition:none;}
+  .wish-paper-card.is-folding,.wish-flight-star.is-launching,
+  .wish-sky-ending.is-visible {animation:none;opacity:1;transform:translateX(-50%);filter:none;}
+}
