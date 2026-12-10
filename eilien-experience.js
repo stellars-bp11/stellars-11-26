@@ -1231,7 +1231,7 @@
         requestAnimationFrame(() => wishSkyEnding.classList.add("is-visible"));
       }
       wishAgainButton?.focus({ preventScroll: true });
-    }, reducedMotion ? 250 : 4250));
+    }, reducedMotion ? 250 : 5200));
   });
 
   wishAgainButton?.addEventListener("click", () => {
