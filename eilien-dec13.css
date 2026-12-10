@@ -5478,3 +5478,14 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   .childhood-final-wall .final-wall-afterword,
   .childhood-final-wall .final-wall-letter-button {opacity:1;filter:none;transform:none;}
 }
+
+
+/* Override earlier wall timing so the new text builds line by line after the photo burst. */
+#childhoodFinalWall.is-revealed .childhood-final-wall-words {
+  animation:none!important;
+  opacity:1!important;
+  transform:none!important;
+}
+#childhoodFinalWall.is-revealed .final-wall-letter-button {
+  animation:finalLetterButtonAppear .72s cubic-bezier(.18,.82,.22,1) 2.55s forwards!important;
+}
