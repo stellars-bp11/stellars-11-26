@@ -1160,8 +1160,21 @@
     if (timeCapsuleContinue) timeCapsuleContinue.disabled = count < total;
   }
 
+  function stopTimeCapsuleVideo() {
+    if (!timeCapsulePlayer) return;
+    const frame = timeCapsulePlayer.querySelector("iframe");
+    if (frame) {
+      try {
+        frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func: "stopVideo", args: [] }), "https://www.youtube-nocookie.com");
+      } catch (_) {}
+      frame.src = "about:blank";
+      frame.remove();
+    }
+  }
+
   function openTimeCapsuleVideo(card) {
     if (!card || !timeCapsulePlayer) return;
+    stopTimeCapsuleVideo();
     const videoId = card.dataset.video;
     if (!videoId) return;
     discoveredVideos.add(videoId);
@@ -1171,7 +1184,7 @@
       item.setAttribute("aria-pressed", active ? "true" : "false");
     });
     const frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(window.location.origin);
     frame.title = "Eilien childhood memory " + card.dataset.memory;
     frame.loading = "lazy";
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -1198,16 +1211,26 @@
   }
 
   function revealOneLastPage() {
-    if (!oneLastPage || !oneLastPage.hidden) return;
+    if (!oneLastPage) return;
     oneLastPage.hidden = false;
     oneLastPage.classList.add("is-revealed");
-    scrollToElement(oneLastPage);
+    // Dismiss the full-screen wish sky so the final page and its navigation are clickable.
+    if (wishFlightOverlay) {
+      wishFlightOverlay.classList.remove("is-active");
+      wishFlightOverlay.hidden = true;
+    }
+    if (wishJarStage) wishJarStage.hidden = true;
+    requestAnimationFrame(() => scrollToElement(oneLastPage));
   }
 
-  wishLastPageButton?.addEventListener("click", revealOneLastPage);
+  wishLastPageButton?.addEventListener("click", event => {
+    event.preventDefault();
+    revealOneLastPage();
+  });
 
   function revealChildhoodLetter() {
     if (!childhoodLetter || !childhoodLetter.hidden) return;
+    stopTimeCapsuleVideo();
     if (littleTimeCapsule) littleTimeCapsule.hidden = true;
     changeAmbientTrack("before");
     childhoodLetter.hidden = false;
@@ -1312,6 +1335,7 @@
       card.classList.remove("is-selected");
       card.setAttribute("aria-pressed", "false");
     });
+    stopTimeCapsuleVideo();
     if (timeCapsulePlayer) {
       timeCapsulePlayer.innerHTML = '<div class="time-capsule-player-placeholder"><span>✿</span><strong>Choose a little memory</strong><small>Your next surprise is waiting.</small></div>';
     }
