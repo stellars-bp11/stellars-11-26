@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#ffeaf3">
   <meta name="description" content="A tiny scrapbook corner made for Eilien.">
   <title>For Eilien ✿</title>
-  <link rel="stylesheet" href="eilien-dec13.css?v=20261210-7">
+  <link rel="stylesheet" href="eilien-dec13.css?v=20261210-8">
   <script src="eilien-dec13.js" defer></script>
   <script src="eilien-gallery.js" defer></script>
-  <script src="eilien-experience.js?v=20261210-7" defer></script>
+  <script src="eilien-experience.js?v=20261210-8" defer></script>
 </head>
 <body>
   <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
@@ -2053,6 +2053,26 @@
               </div>
               <p class="childhood-letter-typing-status" id="childhoodLetterTypingStatus" aria-live="polite" hidden>Writing a little note...</p>
               <button class="childhood-letter-skip" id="skipChildhoodLetterTyping" type="button" hidden>skip typing ↗</button>
+              <section class="secret-envelope-stage" id="secretEnvelopeStage" hidden aria-label="A little secret envelope">
+                <p class="secret-envelope-kicker">✦ P.S. ONE LAST LITTLE THING ✦</p>
+                <button class="secret-envelope-button" id="secretEnvelopeButton" type="button" aria-expanded="false" aria-controls="secretEnvelopeNote">
+                  <span class="secret-envelope-art" aria-hidden="true">
+                    <span class="secret-envelope-paper"></span>
+                    <span class="secret-envelope-back"></span>
+                    <span class="secret-envelope-front"></span>
+                    <span class="secret-envelope-flap"></span>
+                    <span class="secret-envelope-seal">✿</span>
+                  </span>
+                  <span class="secret-envelope-label">One Last Little Thing...</span>
+                  <span class="secret-envelope-hint">Tap to open ✨</span>
+                </button>
+                <div class="secret-envelope-note" id="secretEnvelopeNote" hidden>
+                  <p class="secret-envelope-opening">ehhh.... kamu nemu amplop ini ya...</p>
+                  <p class="secret-envelope-setup">cuman pengen ngomong:</p>
+                  <h5>busung busung</h5>
+                  <p class="secret-envelope-whisper">aku &quot;beep&quot; kamu</p>
+                </div>
+              </section>
               <button class="childhood-letter-replay" id="replayChildhoodMemoriesButton" type="button">
                 ↻ Replay the five memories
               </button>
