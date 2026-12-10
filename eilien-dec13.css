@@ -6250,7 +6250,7 @@ body.is-childhood-gallery .childhood-photo.is-merging {
 .secret-envelope-stage.is-photo-corner .secret-envelope-button.is-open .secret-envelope-art {
   animation:none;
 }
-.secret-envelope-stage.is-photo-corner .secret-envelope-note {
+.secret-envelope-note.is-photo-corner-note {
   position:fixed;
   left:max(14px,env(safe-area-inset-left));
   bottom:calc(max(16px,env(safe-area-inset-bottom)) + 126px);
@@ -6285,13 +6285,13 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   outline:2px solid #d7a6cf;
   outline-offset:2px;
 }
-.secret-envelope-stage.is-photo-corner .secret-envelope-note h5 {
+.secret-envelope-note.is-photo-corner-note h5 {
   font-size:clamp(39px,10vw,66px);
 }
-.secret-envelope-stage.is-photo-corner .secret-envelope-note p {
+.secret-envelope-note.is-photo-corner-note p {
   font-size:15px;
 }
-.secret-envelope-stage.is-photo-corner .secret-envelope-note .secret-envelope-whisper {
+.secret-envelope-note.is-photo-corner-note .secret-envelope-whisper {
   font-size:16px;
 }
 @media(max-width:460px) {
@@ -6303,7 +6303,7 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   }
   .secret-envelope-stage.is-photo-corner .secret-envelope-art {width:84px;height:61px;}
   .secret-envelope-stage.is-photo-corner .secret-envelope-label {font-size:11px;}
-  .secret-envelope-stage.is-photo-corner .secret-envelope-note {
+  .secret-envelope-note.is-photo-corner-note {
     left:10px;
     bottom:calc(max(10px,env(safe-area-inset-bottom)) + 116px);
     width:min(318px,calc(100vw - 20px));
