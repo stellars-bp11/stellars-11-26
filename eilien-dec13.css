@@ -6959,7 +6959,7 @@ body.is-childhood-gallery .childhood-photo.is-merging {
 .time-capsule-player-placeholder strong{font:20px 'DM Serif Display',Georgia,serif;color:#866c83}
 .time-capsule-player-placeholder small{font:11px 'DM Sans',sans-serif;letter-spacing:.08em}
 .time-capsule-now-playing{position:absolute;left:12px;bottom:10px;margin:0;padding:5px 9px;border-radius:99px;background:rgba(48,35,55,.72);color:white;font:700 9px 'DM Sans',sans-serif;letter-spacing:.08em;pointer-events:none}
-.time-capsule-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 auto;max-width:820px}
+.time-capsule-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 auto;max-width:760px}
 .time-capsule-card{min-width:0;padding:7px 7px 10px;border:1px solid #f0e0eb;border-radius:12px;background:#fff;box-shadow:0 6px 16px rgba(132,99,122,.09);text-align:left;cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 .time-capsule-card:hover,.time-capsule-card.is-selected{transform:translateY(-4px);border-color:#d8a9c8;box-shadow:0 11px 22px rgba(132,99,122,.15)}
 .time-capsule-thumb{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:7px;background:#f1e4ee}
@@ -6976,7 +6976,7 @@ body.is-childhood-gallery .childhood-photo.is-merging {
 .time-capsule-continue{margin:18px auto 0;padding:12px 20px;border:1px solid #dfbfd5;border-radius:99px;background:linear-gradient(135deg,#f8e5ef,#eee5f7);color:#826780;font:800 10px 'DM Sans',sans-serif;letter-spacing:.1em;cursor:pointer;transition:transform .2s ease,opacity .2s ease}
 .time-capsule-continue:not(:disabled):hover{transform:translateY(-2px)}
 .time-capsule-continue:disabled{opacity:.42;cursor:not-allowed}
-@media(max-width:700px){.time-capsule-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.time-capsule-card:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center}.time-capsule-paper{padding:22px 14px}.time-capsule-player{border-width:4px;border-radius:12px}.time-capsule-card-copy strong{font-size:8px}}
+@media(max-width:700px){.time-capsule-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.time-capsule-paper{padding:22px 14px}.time-capsule-player{border-width:4px;border-radius:12px}.time-capsule-card-copy strong{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.little-time-capsule.is-revealed{animation:none}.time-capsule-card,.time-capsule-continue{transition:none}}
 
 
