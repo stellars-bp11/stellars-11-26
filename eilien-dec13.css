@@ -4935,3 +4935,100 @@ body.is-childhood-transition .childhood-photo-lightbox > .childhood-photo-captio
     transition:none;animation:none;
   }
 }
+
+
+/* Childhood archive polish: framed photos and a more readable final letter. */
+body.is-childhood-transition.is-childhood-gallery .childhood-photo-front {
+  padding:9px;
+  border:1px solid rgba(225,196,215,.9);
+  border-radius:10px;
+  background:linear-gradient(145deg,#fffefd,#fff8fb);
+  box-shadow:0 15px 36px rgba(72,53,83,.2),inset 0 0 0 4px rgba(255,255,255,.9);
+}
+body.is-childhood-transition.is-childhood-gallery .childhood-photo-front .childhood-photo-image {
+  inset:9px;
+  width:auto;height:auto;
+  border:3px solid #fff;
+  border-radius:4px;
+  box-shadow:0 3px 12px rgba(67,48,72,.13);
+}
+body.is-childhood-transition.is-childhood-gallery .childhood-photo-whisper {
+  right:9px;bottom:9px;left:9px;
+  border-radius:0 0 3px 3px;
+}
+body.is-childhood-transition .childhood-photo-lightbox-content .childhood-photo-image {
+  box-sizing:border-box;
+  padding:9px;
+  border:1px solid #f0dce8;
+  border-radius:7px;
+  background:linear-gradient(145deg,#fffefd,#fff8fb);
+  box-shadow:0 25px 70px rgba(0,0,0,.3),inset 0 0 0 4px #fff;
+}
+body.is-childhood-transition .childhood-photo-lightbox-content img {
+  border:3px solid #fff;
+  border-radius:3px;
+  box-shadow:0 2px 12px rgba(67,48,72,.12);
+}
+body.is-childhood-gallery .childhood-letter {
+  width:min(calc(100% - 36px),840px);
+  margin:78px auto 12px;
+  padding:24px 18px 18px;
+}
+body.is-childhood-gallery .childhood-letter .letter-kicker {
+  margin-bottom:12px;
+  font-size:11px;
+  letter-spacing:.22em;
+}
+body.is-childhood-gallery .childhood-letter h4 {
+  margin-bottom:27px;
+  font-size:clamp(36px,4.5vw,48px);
+  line-height:1.18;
+}
+body.is-childhood-gallery .childhood-letter-copy {
+  max-width:720px;
+}
+body.is-childhood-gallery .childhood-letter p:not(.letter-kicker) {
+  margin:18px 0;
+  font-size:clamp(16px,1.55vw,18px);
+  line-height:2.05;
+}
+body.is-childhood-gallery .childhood-letter .childhood-letter-signoff {
+  margin-top:30px;
+  font-size:22px;
+  line-height:1.6;
+}
+@media(max-width:760px) {
+  body.is-childhood-transition.is-childhood-gallery .childhood-photo-front {
+    padding:7px;
+    border-radius:8px;
+  }
+  body.is-childhood-transition.is-childhood-gallery .childhood-photo-front .childhood-photo-image {
+    inset:7px;
+    border-width:2px;
+  }
+  body.is-childhood-transition .childhood-photo-lightbox-content .childhood-photo-image {
+    padding:7px;
+  }
+  body.is-childhood-gallery .childhood-letter {
+    margin-top:60px;
+    padding:20px 10px 14px;
+  }
+  body.is-childhood-gallery .childhood-letter h4 {
+    margin-bottom:21px;
+    font-size:clamp(33px,8vw,40px);
+  }
+  body.is-childhood-gallery .childhood-letter p:not(.letter-kicker) {
+    margin:16px 0;
+    font-size:15.5px;
+    line-height:1.95;
+  }
+  body.is-childhood-gallery .childhood-letter .childhood-letter-signoff {
+    font-size:20px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.is-childhood-transition .childhood-photo-lightbox-content .childhood-photo-image,
+  body.is-childhood-transition .childhood-photo-lightbox-content img {
+    transition:none!important;
+  }
+}
