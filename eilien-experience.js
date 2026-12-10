@@ -810,10 +810,92 @@
   function revealChildhoodFinalWall() {
     if (!childhoodFinalWall || finalWallStarted || openedMemories.size !== childhoodPolaroids.length) return;
     finalWallStarted = true;
-    childhoodFinalWall.hidden = false;
-    childhoodFinalWall.classList.add("is-revealed");
-    burstParticles(childhoodFinalWall, 34);
-    scrollToElement(childhoodFinalWall);
+
+    const stage = document.createElement("div");
+    stage.className = "childhood-memory-merge-stage";
+    stage.setAttribute("aria-hidden", "true");
+    document.body.classList.add("is-final-wall-open");
+    document.body.appendChild(stage);
+
+    const flightCards = [];
+    childhoodPolaroids.forEach((photo, index) => {
+      const rect = photo.getBoundingClientRect();
+      const clone = photo.cloneNode(true);
+      clone.classList.remove("is-opening");
+      clone.classList.add("memory-flight-card");
+      clone.disabled = true;
+      clone.removeAttribute("aria-label");
+      clone.removeAttribute("aria-pressed");
+      clone.setAttribute("aria-hidden", "true");
+      clone.style.left = rect.left + "px";
+      clone.style.top = rect.top + "px";
+      clone.style.width = rect.width + "px";
+      clone.style.height = rect.height + "px";
+      clone.style.zIndex = String(20 + index);
+      clone.style.transform = "rotate(0deg) scale(1)";
+      stage.appendChild(clone);
+      photo.classList.add("is-merging");
+      flightCards.push(clone);
+    });
+
+    const targetWidth = Math.min(164, Math.max(112, window.innerWidth * 0.22));
+    const targetHeight = targetWidth * 1.28;
+    const centerX = window.innerWidth / 2;
+    const centerY = Math.min(window.innerHeight * 0.43, window.innerHeight - targetHeight / 2 - 42);
+    const xOffsets = [-24, -12, 0, 12, 24];
+    const yOffsets = [10, -7, 0, 8, -10];
+    const rotations = [-11, -5, 0, 6, 12];
+
+    requestAnimationFrame(() => {
+      flightCards.forEach((card, index) => {
+        card.style.left = (centerX - targetWidth / 2 + xOffsets[index]) + "px";
+        card.style.top = (centerY - targetHeight / 2 + yOffsets[index]) + "px";
+        card.style.width = targetWidth + "px";
+        card.style.height = targetHeight + "px";
+        card.style.transform = "rotate(" + rotations[index] + "deg) scale(.96)";
+        card.style.transitionDelay = (index * 75) + "ms";
+      });
+    });
+
+    // The five real photo cards meet in the centre, then burst apart into light.
+    window.setTimeout(() => {
+      const flash = document.createElement("span");
+      flash.className = "memory-merge-flash";
+      stage.appendChild(flash);
+
+      const symbols = ["✦", "✧", "✿", "·", "✧", "✦", "❀", "·"];
+      for (let index = 0; index < 36; index += 1) {
+        const angle = (Math.PI * 2 * index) / 36;
+        const distance = 100 + (index % 4) * 42;
+        const spark = document.createElement("span");
+        spark.className = "memory-merge-spark";
+        spark.textContent = symbols[index % symbols.length];
+        spark.style.setProperty("--spark-x", (Math.cos(angle) * distance) + "px");
+        spark.style.setProperty("--spark-y", (Math.sin(angle) * distance) + "px");
+        spark.style.setProperty("--spark-rotation", ((index * 47) % 360) + "deg");
+        spark.style.animationDelay = ((index % 6) * 22) + "ms";
+        stage.appendChild(spark);
+      }
+
+      stage.classList.add("is-bursting");
+      flightCards.forEach((card, index) => {
+        const angle = (-Math.PI / 2) + (index * Math.PI * 2 / flightCards.length);
+        card.style.setProperty("--blast-x", (Math.cos(angle) * (210 + index * 18)) + "px");
+        card.style.setProperty("--blast-y", (Math.sin(angle) * (190 + index * 14)) + "px");
+        card.style.setProperty("--blast-rotation", (index % 2 ? 95 : -95) + "deg");
+        card.classList.add("is-bursting");
+      });
+
+      window.setTimeout(() => {
+        flightCards.forEach(card => card.remove());
+        stage.classList.add("is-fading");
+        childhoodFinalWall.hidden = false;
+        childhoodFinalWall.classList.add("is-revealed");
+        requestAnimationFrame(() => {
+          window.setTimeout(() => stage.remove(), reducedMotion ? 0 : 650);
+        });
+      }, reducedMotion ? 0 : 760);
+    }, reducedMotion ? 0 : 1550);
   }
 
   function beginChildhoodChapter() {
@@ -939,7 +1021,15 @@
     if (event.key === "Escape") closeChildhoodPhoto();
   });
   skipChildhoodLetterTyping?.addEventListener("click", finishChildhoodLetterTyping);
-  finalWallLetterButton?.addEventListener("click", revealChildhoodLetter);
+  finalWallLetterButton?.addEventListener("click", () => {
+    if (!childhoodFinalWall || childhoodFinalWall.hidden) return;
+    childhoodFinalWall.classList.add("is-leaving");
+    window.setTimeout(() => {
+      childhoodFinalWall.hidden = true;
+      document.body.classList.remove("is-final-wall-open");
+      revealChildhoodLetter();
+    }, reducedMotion ? 0 : 420);
+  });
 
   function openChildhoodPhotoPreview(photo, memory) {
     activeChildhoodPhoto = photo;
