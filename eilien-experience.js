@@ -775,6 +775,7 @@
   const secretEnvelopeStage = $("secretEnvelopeStage");
   const secretEnvelopeButton = $("secretEnvelopeButton");
   const secretEnvelopeNote = $("secretEnvelopeNote");
+  const secretEnvelopeNoteClose = $("secretEnvelopeNoteClose");
   const wishJarStage = $("wishJarStage");
   const wishJarForm = $("wishJarForm");
   const wishJarInput = $("wishJarInput");
@@ -840,6 +841,10 @@
   function revealChildhoodFinalWall() {
     if (!childhoodFinalWall || finalWallStarted || openedMemories.size !== childhoodPolaroids.length) return;
     finalWallStarted = true;
+    if (secretEnvelopeStage) {
+      secretEnvelopeStage.hidden = true;
+      secretEnvelopeStage.classList.remove("is-ready", "is-photo-corner");
+    }
 
     const stage = document.createElement("div");
     stage.className = "childhood-memory-merge-stage";
@@ -972,6 +977,7 @@
       if (childhoodArchive) {
         childhoodArchive.hidden = false;
         childhoodArchive.classList.add("is-revealed");
+        showSecretEnvelopeForPhotoStage();
         scrollToElement(childhoodArchive);
       }
     }, reducedMotion ? 0 : 1150);
@@ -991,9 +997,9 @@
       childhoodLetterTypingStatus.textContent = "A little note, written just for you. ✿";
     }
     if (skipChildhoodLetterTyping) skipChildhoodLetterTyping.hidden = true;
-    if (secretEnvelopeStage) {
-      secretEnvelopeStage.hidden = false;
-      requestAnimationFrame(() => secretEnvelopeStage.classList.add("is-ready"));
+    if (wishJarStage) {
+      wishJarStage.hidden = false;
+      requestAnimationFrame(() => wishJarStage.classList.add("is-ready"));
     }
   }
 
@@ -1042,6 +1048,25 @@
     burstParticles(childhoodLetter, 20);
     scrollToElement(childhoodLetter);
     startChildhoodLetterTyping();
+  }
+
+  function showSecretEnvelopeForPhotoStage() {
+    if (!secretEnvelopeStage) return;
+    if (secretEnvelopeStage.parentElement !== document.body) {
+      document.body.appendChild(secretEnvelopeStage);
+    }
+    secretEnvelopeStage.hidden = false;
+    secretEnvelopeStage.classList.add("is-photo-corner");
+    requestAnimationFrame(() => secretEnvelopeStage.classList.add("is-ready"));
+  }
+
+  function closeSecretEnvelopeNote() {
+    if (!secretEnvelopeNote || secretEnvelopeNote.hidden) return;
+    secretEnvelopeNote.classList.remove("is-visible");
+    secretEnvelopeNote.hidden = true;
+    secretEnvelopeButton?.classList.remove("is-open");
+    secretEnvelopeButton?.setAttribute("aria-expanded", "false");
+    secretEnvelopeButton?.focus({ preventScroll: true });
   }
 
   function clearWishJarTimers() {
@@ -1099,7 +1124,7 @@
     }
     if (secretEnvelopeStage) {
       secretEnvelopeStage.hidden = true;
-      secretEnvelopeStage.classList.remove("is-ready");
+      secretEnvelopeStage.classList.remove("is-ready", "is-photo-corner");
     }
     secretEnvelopeButton?.classList.remove("is-open");
     secretEnvelopeButton?.setAttribute("aria-expanded", "false");
@@ -1134,6 +1159,7 @@
     });
     updateChildhoodCollectionProgress();
 
+    showSecretEnvelopeForPhotoStage();
     scrollToElement(childhoodArchive);
     window.setTimeout(() => childhoodPolaroids[0]?.focus({ preventScroll: true }), reducedMotion ? 0 : 450);
   }
@@ -1163,12 +1189,9 @@
     secretEnvelopeButton.setAttribute("aria-expanded", "true");
     secretEnvelopeNote.hidden = false;
     requestAnimationFrame(() => secretEnvelopeNote.classList.add("is-visible"));
-    if (wishJarStage) {
-      wishJarStage.hidden = false;
-      requestAnimationFrame(() => wishJarStage.classList.add("is-ready"));
-    }
-    scrollToElement(secretEnvelopeNote);
+    secretEnvelopeNoteClose?.focus({ preventScroll: true });
   });
+  secretEnvelopeNoteClose?.addEventListener("click", closeSecretEnvelopeNote);
 
   wishJarForm?.addEventListener("submit", event => {
     event.preventDefault();
