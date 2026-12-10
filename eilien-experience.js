@@ -1154,9 +1154,10 @@
 
   function updateTimeCapsuleProgress() {
     const count = discoveredVideos.size;
-    if (timeCapsuleCount) timeCapsuleCount.textContent = count + " / 5 LITTLE MEMORIES DISCOVERED";
-    if (timeCapsuleFill) timeCapsuleFill.style.width = (count / 5 * 100) + "%";
-    if (timeCapsuleContinue) timeCapsuleContinue.disabled = count < 5;
+    const total = timeCapsuleGrid?.querySelectorAll(".time-capsule-card").length || 0;
+    if (timeCapsuleCount) timeCapsuleCount.textContent = count + " / " + total + " LITTLE MEMORIES DISCOVERED";
+    if (timeCapsuleFill) timeCapsuleFill.style.width = (total ? count / total * 100 : 0) + "%";
+    if (timeCapsuleContinue) timeCapsuleContinue.disabled = count < total;
   }
 
   function openTimeCapsuleVideo(card) {
@@ -1221,7 +1222,8 @@
     if (card) openTimeCapsuleVideo(card);
   });
   timeCapsuleContinue?.addEventListener("click", () => {
-    if (discoveredVideos.size !== 5) return;
+    const total = timeCapsuleGrid?.querySelectorAll(".time-capsule-card").length || 0;
+    if (discoveredVideos.size !== total) return;
     revealChildhoodLetter();
   });
 
