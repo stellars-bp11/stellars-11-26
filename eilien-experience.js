@@ -734,13 +734,13 @@
 
     if (gardenBloomCount < gardenFlowers.length) {
       const gardenNotes = [
-        "One little flower found its courage to bloom. ✿",
-        "A little more color, a little more joy. 🌷",
-        "Look! The garden is slowly waking up. ✨",
-        "Almost there. Every flower has its own time. 🌼"
+        "The first blooms are waking up — and tiny leaves are reaching for the sun! ✿",
+        "Look at those little branches stretching higher. The garden is getting fuller! 🌱",
+        "More blossoms, more greenery, more life in every corner. 🌷",
+        "One last splash... let the whole garden reach for the sky! 🌳"
       ];
       if (gardenStatus) gardenStatus.textContent = gardenNotes[gardenBloomCount - 1];
-      burstParticles(bloomGarden, 7);
+      burstParticles(gardenWorld || bloomGarden, 16);
     } else {
       if (gardenStatus) gardenStatus.textContent = "You did it. The whole garden is blooming!";
       if (gardenCompleteMessage) gardenCompleteMessage.hidden = false;
@@ -751,7 +751,7 @@
       document.body.classList.add("is-sakura-garden");
       if (themeColorMeta) themeColorMeta.setAttribute("content", "#eaf4ff");
       if (gardenStatus) gardenStatus.textContent = "A little sakura tree is waking up... let's give it a moment. 🌸";
-      burstParticles(bloomGarden, 34);
+      burstParticles(gardenWorld || bloomGarden, 52);
       window.setTimeout(() => {
         if (gardenStatus) gardenStatus.textContent = "There it is. A whole tree full of little blossoms, just like a new chapter. ✿";
         beginChildhoodChapter();
@@ -762,6 +762,11 @@
   const childhoodDoorScene = $("childhoodDoorScene");
   const childhoodDoor = $("childhoodDoor");
   const childhoodArchive = $("childhoodArchive");
+  const childhoodFinalWall = $("childhoodFinalWall");
+  const childhoodCollectionCount = $("childhoodCollectionCount");
+  const childhoodCollectionProgress = $("childhoodCollectionProgress");
+  const childhoodCollectionFill = $("childhoodCollectionFill");
+  const finalWallLetterButton = $("finalWallLetterButton");
   const childhoodPolaroids = Array.from(document.querySelectorAll(".childhood-photo"));
   const childhoodLetter = $("childhoodLetter");
   const childhoodPhotoLightbox = $("childhoodPhotoLightbox");
@@ -780,6 +785,7 @@
   const childhoodLetterTypingStatus = $("childhoodLetterTypingStatus");
   const skipChildhoodLetterTyping = $("skipChildhoodLetterTyping");
   let openedMemories = new Set();
+  let finalWallStarted = false;
   let activeChildhoodPhoto = null;
   let childhoodLetterTypingStarted = false;
   let childhoodLetterTypingFinished = false;
@@ -787,6 +793,28 @@
   let childhoodLetterParagraphs = [];
   let childhoodLetterParagraphIndex = 0;
   let childhoodLetterCharacterIndex = 0;
+
+  function updateChildhoodCollectionProgress() {
+    const count = Math.min(openedMemories.size, childhoodPolaroids.length);
+    if (childhoodCollectionCount) {
+      childhoodCollectionCount.textContent = count + " / " + childhoodPolaroids.length + " MEMORIES DISCOVERED";
+    }
+    if (childhoodCollectionProgress) {
+      childhoodCollectionProgress.setAttribute("aria-valuenow", String(count));
+    }
+    if (childhoodCollectionFill) {
+      childhoodCollectionFill.style.width = (childhoodPolaroids.length ? count / childhoodPolaroids.length * 100 : 0) + "%";
+    }
+  }
+
+  function revealChildhoodFinalWall() {
+    if (!childhoodFinalWall || finalWallStarted || openedMemories.size !== childhoodPolaroids.length) return;
+    finalWallStarted = true;
+    childhoodFinalWall.hidden = false;
+    childhoodFinalWall.classList.add("is-revealed");
+    burstParticles(childhoodFinalWall, 34);
+    scrollToElement(childhoodFinalWall);
+  }
 
   function beginChildhoodChapter() {
     if (postCreditScene && postCreditScene.parentElement !== document.body) {
@@ -899,7 +927,7 @@
       childhoodPhotoLightbox.hidden = true;
       if (activeChildhoodPhoto) activeChildhoodPhoto.focus({ preventScroll: true });
       activeChildhoodPhoto = null;
-      if (openedMemories.size === childhoodPolaroids.length) revealChildhoodLetter();
+      if (openedMemories.size === childhoodPolaroids.length) revealChildhoodFinalWall();
     }, reducedMotion ? 0 : 240);
   }
 
@@ -911,6 +939,7 @@
     if (event.key === "Escape") closeChildhoodPhoto();
   });
   skipChildhoodLetterTyping?.addEventListener("click", finishChildhoodLetterTyping);
+  finalWallLetterButton?.addEventListener("click", revealChildhoodLetter);
 
   function openChildhoodPhotoPreview(photo, memory) {
     activeChildhoodPhoto = photo;
@@ -942,6 +971,7 @@
       // First click turns the card over. A later click opens the revealed photo.
       if (!openedMemories.has(memory)) {
         openedMemories.add(memory);
+        updateChildhoodCollectionProgress();
         photo.classList.add("is-open", "is-opening");
         photo.setAttribute("aria-pressed", "true");
         photo.setAttribute("aria-label", "View childhood photo " + memory);
@@ -949,7 +979,7 @@
         burstParticles(photo, 18);
 
         if (openedMemories.size === childhoodPolaroids.length) {
-          window.setTimeout(revealChildhoodLetter, reducedMotion ? 0 : 1050);
+          window.setTimeout(revealChildhoodFinalWall, reducedMotion ? 0 : 1250);
         }
         return;
       }
