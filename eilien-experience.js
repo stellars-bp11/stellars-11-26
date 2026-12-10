@@ -775,6 +775,15 @@
   const secretEnvelopeStage = $("secretEnvelopeStage");
   const secretEnvelopeButton = $("secretEnvelopeButton");
   const secretEnvelopeNote = $("secretEnvelopeNote");
+  const wishJarStage = $("wishJarStage");
+  const wishJarForm = $("wishJarForm");
+  const wishJarInput = $("wishJarInput");
+  const wishFlightOverlay = $("wishFlightOverlay");
+  const wishPaperCard = $("wishPaperCard");
+  const wishPaperText = $("wishPaperText");
+  const wishFlightStar = $("wishFlightStar");
+  const wishSkyEnding = $("wishSkyEnding");
+  const wishAgainButton = $("wishAgainButton");
   const childhoodPhotoLightbox = $("childhoodPhotoLightbox");
   const childhoodPhotoLightboxContent = $("childhoodPhotoLightboxContent");
   const childhoodPhotoLightboxTitle = $("childhoodPhotoLightboxTitle");
@@ -794,6 +803,7 @@
   let finalWallStarted = false;
   let finalWallButtonArmed = false;
   let finalWallArmTimer = null;
+  let wishJarTimers = [];
   let activeChildhoodPhoto = null;
   let childhoodLetterTypingStarted = false;
   let childhoodLetterTypingFinished = false;
@@ -1034,6 +1044,33 @@
     startChildhoodLetterTyping();
   }
 
+  function clearWishJarTimers() {
+    wishJarTimers.forEach(timer => window.clearTimeout(timer));
+    wishJarTimers = [];
+  }
+
+  function resetWishJar() {
+    clearWishJarTimers();
+    wishJarStage?.classList.remove("is-ready");
+    if (wishJarStage) wishJarStage.hidden = true;
+    if (wishJarForm) wishJarForm.hidden = false;
+    if (wishJarInput) {
+      wishJarInput.disabled = false;
+      wishJarInput.value = "";
+    }
+    if (wishFlightOverlay) {
+      wishFlightOverlay.hidden = true;
+      wishFlightOverlay.classList.remove("is-active");
+    }
+    wishPaperCard?.classList.remove("is-folding");
+    wishFlightStar?.classList.remove("is-launching");
+    if (wishPaperText) wishPaperText.textContent = "";
+    if (wishSkyEnding) {
+      wishSkyEnding.hidden = true;
+      wishSkyEnding.classList.remove("is-visible");
+    }
+  }
+
   function replayChildhoodMemories() {
     if (childhoodLetterTypingTimer !== null) {
       window.clearTimeout(childhoodLetterTypingTimer);
@@ -1067,6 +1104,7 @@
       secretEnvelopeNote.hidden = true;
       secretEnvelopeNote.classList.remove("is-visible");
     }
+    resetWishJar();
     if (childhoodFinalWall) {
       childhoodFinalWall.hidden = true;
       childhoodFinalWall.classList.remove("is-revealed", "is-leaving");
@@ -1122,8 +1160,47 @@
     secretEnvelopeButton.setAttribute("aria-expanded", "true");
     secretEnvelopeNote.hidden = false;
     requestAnimationFrame(() => secretEnvelopeNote.classList.add("is-visible"));
+    if (wishJarStage) {
+      wishJarStage.hidden = false;
+      requestAnimationFrame(() => wishJarStage.classList.add("is-ready"));
+    }
     scrollToElement(secretEnvelopeNote);
   });
+
+  wishJarForm?.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!wishJarInput || !wishFlightOverlay || !wishPaperCard || !wishFlightStar) return;
+    const wish = wishJarInput.value.trim();
+    if (!wish) {
+      wishJarInput.focus();
+      return;
+    }
+
+    clearWishJarTimers();
+    wishPaperText.textContent = wish;
+    wishJarInput.disabled = true;
+    wishJarForm.hidden = true;
+    wishFlightOverlay.hidden = false;
+    requestAnimationFrame(() => wishFlightOverlay.classList.add("is-active"));
+
+    // The written wish folds into a star, which then travels into the night sky.
+    wishJarTimers.push(window.setTimeout(() => {
+      wishPaperCard.classList.add("is-folding");
+    }, reducedMotion ? 0 : 1050));
+    wishJarTimers.push(window.setTimeout(() => {
+      wishFlightStar.classList.add("is-launching");
+    }, reducedMotion ? 0 : 1650));
+    wishJarTimers.push(window.setTimeout(() => {
+      if (wishSkyEnding) {
+        wishSkyEnding.hidden = false;
+        requestAnimationFrame(() => wishSkyEnding.classList.add("is-visible"));
+      }
+      wishAgainButton?.focus({ preventScroll: true });
+    }, reducedMotion ? 250 : 4250));
+  });
+
+  wishAgainButton?.addEventListener("click", resetWishJar);
+
   finalWallLetterButton?.addEventListener("click", () => {
     if (!childhoodFinalWall || childhoodFinalWall.hidden || finalWallLetterButton.disabled) return;
 
