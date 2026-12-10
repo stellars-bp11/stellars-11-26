@@ -5305,7 +5305,7 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   animation:memoryMergeStageIn .45s ease forwards;
 }
 @keyframes memoryMergeStageIn {to{opacity:1;}}
-.memory-merge-stage .memory-flight-card {
+.childhood-memory-merge-stage .memory-flight-card {
   position:absolute!important;display:block!important;
   min-width:0!important;max-width:none!important;
   margin:0!important;padding:0!important;
@@ -5323,17 +5323,17 @@ body.is-childhood-gallery .childhood-photo.is-merging {
     opacity .72s ease,
     filter .72s ease;
 }
-.memory-merge-stage .memory-flight-card .childhood-photo-front {
+.childhood-memory-merge-stage .memory-flight-card .childhood-photo-front {
   padding:7px!important;border:1px solid #f2dce9!important;
   border-radius:7px!important;background:#fff!important;
   box-shadow:0 12px 32px rgba(35,22,42,.24)!important;
 }
-.memory-merge-stage .memory-flight-card .childhood-photo-front .childhood-photo-image {
+.childhood-memory-merge-stage .memory-flight-card .childhood-photo-front .childhood-photo-image {
   inset:7px!important;width:auto!important;height:auto!important;
   border:3px solid #fff!important;border-radius:3px!important;
 }
-.memory-merge-stage .memory-flight-card .childhood-photo-whisper {display:none!important;}
-.memory-merge-stage .memory-flight-card.is-bursting {
+.childhood-memory-merge-stage .memory-flight-card .childhood-photo-whisper {display:none!important;}
+.childhood-memory-merge-stage .memory-flight-card.is-bursting {
   opacity:0;filter:blur(5px);
   transform:translate3d(var(--blast-x),var(--blast-y),0) rotate(var(--blast-rotation)) scale(.08)!important;
 }
@@ -5454,8 +5454,8 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   100% {opacity:1;transform:translateY(0) scale(1);}
 }
 @media(max-width:760px) {
-  .memory-merge-stage .memory-flight-card .childhood-photo-front {padding:5px!important;}
-  .memory-merge-stage .memory-flight-card .childhood-photo-front .childhood-photo-image {inset:5px!important;}
+  .childhood-memory-merge-stage .memory-flight-card .childhood-photo-front {padding:5px!important;}
+  .childhood-memory-merge-stage .memory-flight-card .childhood-photo-front .childhood-photo-image {inset:5px!important;}
   .childhood-final-wall {padding:28px 20px!important;}
   .childhood-final-wall .final-wall-kicker {font-size:8px;letter-spacing:.18em;line-height:1.6;}
   .childhood-final-wall h4 {font-size:20px;margin-bottom:22px;}
@@ -5488,4 +5488,15 @@ body.is-childhood-gallery .childhood-photo.is-merging {
 }
 #childhoodFinalWall.is-revealed .final-wall-letter-button {
   animation:finalLetterButtonAppear .72s cubic-bezier(.18,.82,.22,1) 2.55s forwards!important;
+}
+
+
+/* Keep the final letter control visually stable and unavailable until its entrance finishes. */
+.childhood-final-wall .final-wall-letter-button:disabled {
+  pointer-events:none;
+  cursor:default;
+}
+.childhood-final-wall .final-wall-letter-button:hover {
+  transform:none;
+  box-shadow:0 10px 25px rgba(154,108,151,.24);
 }
