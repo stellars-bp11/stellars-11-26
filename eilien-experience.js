@@ -1049,10 +1049,13 @@
     wishJarTimers = [];
   }
 
-  function resetWishJar() {
+  function resetWishJar(hideStage = false) {
     clearWishJarTimers();
-    wishJarStage?.classList.remove("is-ready");
-    if (wishJarStage) wishJarStage.hidden = true;
+    if (wishJarStage) {
+      wishJarStage.hidden = hideStage;
+      if (hideStage) wishJarStage.classList.remove("is-ready");
+      else wishJarStage.classList.add("is-ready");
+    }
     if (wishJarForm) wishJarForm.hidden = false;
     if (wishJarInput) {
       wishJarInput.disabled = false;
@@ -1104,7 +1107,7 @@
       secretEnvelopeNote.hidden = true;
       secretEnvelopeNote.classList.remove("is-visible");
     }
-    resetWishJar();
+    resetWishJar(true);
     if (childhoodFinalWall) {
       childhoodFinalWall.hidden = true;
       childhoodFinalWall.classList.remove("is-revealed", "is-leaving");
@@ -1180,6 +1183,10 @@
     wishPaperText.textContent = wish;
     wishJarInput.disabled = true;
     wishJarForm.hidden = true;
+    // Move the full-screen night sky outside the animated letter card so it covers the viewport.
+    if (wishFlightOverlay.parentElement !== document.body) {
+      document.body.appendChild(wishFlightOverlay);
+    }
     wishFlightOverlay.hidden = false;
     requestAnimationFrame(() => wishFlightOverlay.classList.add("is-active"));
 
@@ -1199,7 +1206,11 @@
     }, reducedMotion ? 250 : 4250));
   });
 
-  wishAgainButton?.addEventListener("click", resetWishJar);
+  wishAgainButton?.addEventListener("click", () => {
+    resetWishJar(false);
+    scrollToElement(wishJarStage);
+    wishJarInput?.focus({ preventScroll: true });
+  });
 
   finalWallLetterButton?.addEventListener("click", () => {
     if (!childhoodFinalWall || childhoodFinalWall.hidden || finalWallLetterButton.disabled) return;
