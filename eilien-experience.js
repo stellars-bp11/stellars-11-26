@@ -767,6 +767,7 @@
   const childhoodCollectionProgress = $("childhoodCollectionProgress");
   const childhoodCollectionFill = $("childhoodCollectionFill");
   const finalWallLetterButton = $("finalWallLetterButton");
+  if (finalWallLetterButton) finalWallLetterButton.disabled = true;
   const childhoodPolaroids = Array.from(document.querySelectorAll(".childhood-photo"));
   const childhoodLetter = $("childhoodLetter");
   const childhoodPhotoLightbox = $("childhoodPhotoLightbox");
@@ -891,6 +892,13 @@
         stage.classList.add("is-fading");
         childhoodFinalWall.hidden = false;
         childhoodFinalWall.classList.add("is-revealed");
+        // The button only becomes clickable after its entrance animation has fully settled.
+        if (finalWallLetterButton) {
+          finalWallLetterButton.disabled = true;
+          window.setTimeout(() => {
+            if (!childhoodFinalWall.hidden) finalWallLetterButton.disabled = false;
+          }, reducedMotion ? 450 : 3600);
+        }
         requestAnimationFrame(() => {
           window.setTimeout(() => stage.remove(), reducedMotion ? 0 : 650);
         });
