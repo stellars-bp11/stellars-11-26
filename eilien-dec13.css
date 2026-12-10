@@ -5032,3 +5032,257 @@ body.is-childhood-gallery .childhood-letter .childhood-letter-signoff {
     transition:none!important;
   }
 }
+
+
+/* Lush garden growth and the five-memory final wall. */
+.garden-world {
+  width:min(100%,860px);
+  height:clamp(390px,48vw,560px);
+}
+.garden-trees {
+  position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;
+}
+.garden-tall-tree {
+  --tree-crown:#9fc596;
+  --tree-crown-light:#c5dbaa;
+  position:absolute;bottom:31px;left:var(--tree-left);
+  width:var(--tree-width);height:var(--tree-height);
+  opacity:0;transform:scaleY(.035);transform-origin:50% 100%;
+}
+.garden-tree-crown {
+  position:absolute;top:0;left:50%;
+  width:var(--crown-width);height:var(--crown-height);
+  transform:translateX(-50%);
+  border-radius:48% 52% 45% 55%;
+  background:
+    radial-gradient(ellipse at 22% 55%,var(--tree-crown-light) 0 18%,transparent 19%),
+    radial-gradient(ellipse at 43% 26%,var(--tree-crown) 0 26%,transparent 27%),
+    radial-gradient(ellipse at 72% 43%,var(--tree-crown-light) 0 24%,transparent 25%),
+    radial-gradient(ellipse at 52% 70%,var(--tree-crown) 0 32%,transparent 33%),
+    radial-gradient(ellipse at 82% 72%,var(--tree-crown-light) 0 19%,transparent 20%);
+  filter:drop-shadow(0 5px 7px rgba(76,117,80,.13));
+}
+.garden-tree-crown::after {
+  content:"";position:absolute;inset:17% 12%;
+  background:
+    radial-gradient(circle at 20% 27%,rgba(255,248,220,.85) 0 2px,transparent 3px),
+    radial-gradient(circle at 70% 48%,rgba(255,238,247,.9) 0 2.5px,transparent 3.5px),
+    radial-gradient(circle at 43% 74%,rgba(255,244,211,.9) 0 2px,transparent 3px),
+    radial-gradient(circle at 85% 22%,rgba(255,238,247,.85) 0 2px,transparent 3px);
+}
+.garden-tree-trunk {
+  position:absolute;left:50%;bottom:0;
+  width:var(--trunk-width,12px);height:76%;
+  transform:translateX(-50%);
+  border-radius:55% 55% 10% 10%;
+  background:linear-gradient(90deg,#876b60,#b58b75 48%,#806457);
+  clip-path:polygon(34% 0,68% 0,76% 46%,100% 100%,0 100%,25% 48%);
+}
+.garden-tree-trunk::before,.garden-tree-trunk::after {
+  content:"";position:absolute;top:22%;
+  width:var(--branch-width,60px);height:8px;
+  border-radius:100%;background:linear-gradient(90deg,#8d6d60,#b58b75);
+}
+.garden-tree-trunk::before {left:-42px;transform:rotate(-34deg);}
+.garden-tree-trunk::after {right:-42px;transform:rotate(34deg);}
+.garden-tree-trunk::after {transform:rotate(34deg);}
+.garden-tall-tree.tree-one {--tree-left:2%;--tree-width:130px;--tree-height:225px;--crown-width:142px;--crown-height:112px;--trunk-width:11px;--branch-width:48px;--tree-crown:#a7c995;--tree-crown-light:#d0e0b9;}
+.garden-tall-tree.tree-two {--tree-left:22%;--tree-width:150px;--tree-height:285px;--crown-width:160px;--crown-height:130px;--trunk-width:13px;--branch-width:56px;--tree-crown:#9cbd91;--tree-crown-light:#c5dba9;}
+.garden-tall-tree.tree-three {--tree-left:44%;--tree-width:118px;--tree-height:205px;--crown-width:126px;--crown-height:104px;--trunk-width:10px;--branch-width:42px;--tree-crown:#b9a0d6;--tree-crown-light:#d9c3e9;}
+.garden-tall-tree.tree-four {--tree-left:66%;--tree-width:145px;--tree-height:260px;--crown-width:158px;--crown-height:126px;--trunk-width:12px;--branch-width:54px;--tree-crown:#a3c38f;--tree-crown-light:#d0e0b9;}
+.garden-tall-tree.tree-five {--tree-left:86%;--tree-width:135px;--tree-height:310px;--crown-width:150px;--crown-height:136px;--trunk-width:12px;--branch-width:50px;--tree-crown:#91b98d;--tree-crown-light:#c2d9a8;}
+.garden-world.is-growing-stage-1 .garden-tall-tree[data-stage="1"],
+.garden-world.is-growing-stage-2 .garden-tall-tree[data-stage="2"],
+.garden-world.is-growing-stage-3 .garden-tall-tree[data-stage="3"],
+.garden-world.is-growing-stage-4 .garden-tall-tree[data-stage="4"],
+.garden-world.is-growing-stage-5 .garden-tall-tree[data-stage="5"] {
+  animation:gardenTreeShoot 1.05s cubic-bezier(.18,.82,.22,1.16) both;
+}
+@keyframes gardenTreeShoot {
+  0% {opacity:0;transform:scaleY(.035) translateY(20px);}
+  68% {opacity:1;transform:scaleY(1.08) translateY(-3px);}
+  100% {opacity:1;transform:scaleY(1) translateY(0);}
+}
+.garden-world.is-growing-garden .garden-tree-crown {
+  animation:gardenCrownSway 4.3s ease-in-out infinite alternate;
+  transform-origin:50% 65%;
+}
+@keyframes gardenCrownSway {
+  from {transform:translateX(-50%) rotate(-2deg);}
+  to {transform:translateX(-50%) rotate(2deg);}
+}
+.garden-grass.grass-f {--grass-left:12%;bottom:50px;}
+.garden-grass.grass-g {--grass-left:35%;bottom:42px;}
+.garden-grass.grass-h {--grass-left:57%;bottom:47px;}
+.garden-grass.grass-i {--grass-left:78%;bottom:43px;}
+.garden-grass.grass-j {--grass-left:97%;bottom:55px;}
+.garden-grass.grass-k {--grass-left:28%;bottom:96px;}
+.garden-grass.grass-l {--grass-left:72%;bottom:102px;}
+.garden-grass.grass-m {--grass-left:48%;bottom:63px;}
+body.is-sakura-garden .sakura-tree-art {
+  width:min(43vw,590px);
+  height:min(94vh,900px);
+  min-height:570px;
+  bottom:-76px;
+}
+body.is-sakura-garden .sakura-tree-oak {left:-105px;}
+body.is-sakura-garden .sakura-tree-jacaranda {right:-105px;}
+
+/* Five photographs gather into one composed wall before the letter appears. */
+.childhood-collection-progress {
+  width:min(100% - 44px,620px);
+  margin:28px auto 0;
+  padding:0 8px;
+}
+.childhood-collection-progress-meta {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  color:#a47b9b;font:800 8px 'DM Sans',sans-serif;letter-spacing:.16em;
+}
+.childhood-collection-progress-meta span:last-child {
+  color:#d1a4c2;font-size:13px;letter-spacing:.18em;
+}
+.childhood-collection-track {
+  height:7px;margin-top:10px;overflow:hidden;
+  border:1px solid rgba(224,192,214,.75);border-radius:999px;
+  background:rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 3px rgba(129,93,125,.08);
+}
+.childhood-collection-track > span {
+  display:block;width:0;height:100%;border-radius:inherit;
+  background:linear-gradient(90deg,#e8a9c9,#c9a8df,#a9c99d);
+  box-shadow:0 0 12px rgba(210,155,198,.3);
+  transition:width .65s cubic-bezier(.18,.82,.22,1);
+}
+.childhood-final-wall[hidden] {display:none!important;}
+.childhood-final-wall {
+  position:relative;z-index:3;
+  width:min(calc(100% - 36px),960px);
+  margin:64px auto 12px;padding:34px clamp(14px,3vw,34px) 30px;
+  border:1px solid rgba(235,211,228,.8);
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 8% 12%,rgba(248,219,234,.55),transparent 28%),
+    radial-gradient(circle at 90% 82%,rgba(220,213,239,.45),transparent 30%),
+    linear-gradient(145deg,rgba(255,253,251,.96),rgba(255,247,251,.94));
+  box-shadow:0 22px 58px rgba(124,91,126,.12),inset 0 0 0 7px rgba(255,255,255,.58);
+  text-align:center;
+}
+.childhood-final-wall.is-revealed {animation:finalWallArrive .8s cubic-bezier(.18,.82,.22,1) both;}
+@keyframes finalWallArrive {
+  from {opacity:0;transform:translateY(28px) scale(.97);}
+  to {opacity:1;transform:translateY(0) scale(1);}
+}
+.final-wall-kicker {
+  margin:0 0 9px;color:#bb8cac;
+  font:800 8px 'DM Sans',sans-serif;letter-spacing:.23em;
+}
+.childhood-final-wall h4 {
+  margin:0 0 25px;color:#846882;
+  font:italic 600 clamp(26px,4vw,38px)/1.2 'Playfair Display',Georgia,serif;
+}
+.childhood-final-wall-photos {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:clamp(9px,1.5vw,16px);align-items:start;
+  width:min(100%,760px);margin:0 auto;
+}
+.childhood-final-photo {
+  min-width:0;margin:0;padding:8px 8px 7px;
+  border:1px solid #ead9e4;border-radius:5px;
+  background:#fff;
+  box-shadow:0 11px 25px rgba(106,78,105,.14);
+  opacity:0;
+  animation:finalWallGather .95s cubic-bezier(.18,.82,.22,1) var(--wall-delay,0s) both;
+}
+.childhood-final-photo:nth-child(1) {grid-column:1/span 2;--wall-delay:.1s;--from-x:-90px;--from-y:44px;--from-r:-14deg;--rest-r:-3deg;}
+.childhood-final-photo:nth-child(2) {grid-column:3/span 2;--wall-delay:.28s;--from-x:0px;--from-y:-75px;--from-r:10deg;--rest-r:2deg;}
+.childhood-final-photo:nth-child(3) {grid-column:5/span 2;--wall-delay:.46s;--from-x:90px;--from-y:45px;--from-r:15deg;--rest-r:-1deg;}
+.childhood-final-photo:nth-child(4) {grid-column:2/span 2;--wall-delay:.64s;--from-x:-70px;--from-y:90px;--from-r:12deg;--rest-r:2deg;}
+.childhood-final-photo:nth-child(5) {grid-column:4/span 2;--wall-delay:.82s;--from-x:75px;--from-y:90px;--from-r:-12deg;--rest-r:-2deg;}
+@keyframes finalWallGather {
+  0% {opacity:0;transform:translate3d(var(--from-x),var(--from-y),0) rotate(var(--from-r)) scale(.54);}
+  72% {opacity:1;transform:translate3d(0,-5px,0) rotate(calc(var(--rest-r) * 1.4)) scale(1.035);}
+  100% {opacity:1;transform:rotate(var(--rest-r)) scale(1);}
+}
+.childhood-final-photo-frame {
+  width:100%;aspect-ratio:4/5;overflow:hidden;
+  border:3px solid #fff;border-radius:2px;
+  background:#f7eaf1;box-shadow:0 2px 10px rgba(77,52,76,.11);
+}
+.childhood-final-photo-frame img {
+  display:block;width:100%;height:100%;object-fit:cover;
+}
+.childhood-final-photo figcaption {
+  padding-top:7px;color:#b18ba5;
+  font:italic 10px 'Playfair Display',Georgia,serif;
+}
+.childhood-final-wall-words {
+  margin:30px auto 0;color:#997593;
+  opacity:0;transform:translateY(12px);
+}
+.childhood-final-wall.is-revealed .childhood-final-wall-words {
+  animation:finalWallWords .8s ease 1.9s forwards;
+}
+.childhood-final-wall-words p {
+  margin:0 0 5px;font:italic clamp(22px,3vw,30px)/1.25 'Playfair Display',Georgia,serif;
+}
+.childhood-final-wall-words strong {
+  display:block;color:#aa789d;
+  font:italic 600 clamp(24px,3.6vw,36px)/1.25 'Playfair Display',Georgia,serif;
+}
+@keyframes finalWallWords {
+  to {opacity:1;transform:translateY(0);}
+}
+.final-wall-letter-button {
+  display:inline-flex;align-items:center;gap:10px;
+  margin:22px auto 0;padding:12px 19px;
+  border:1px solid #e9cfdf;border-radius:999px;
+  color:#936d8d;background:linear-gradient(135deg,#fff,#f8eaf3);
+  box-shadow:0 7px 18px rgba(170,126,159,.12);
+  font:800 9px 'DM Sans',sans-serif;letter-spacing:.12em;
+  opacity:0;transform:translateY(10px);cursor:pointer;
+}
+.childhood-final-wall.is-revealed .final-wall-letter-button {
+  animation:finalWallWords .75s ease 2.65s forwards;
+}
+.final-wall-letter-button:hover {transform:translateY(-2px);box-shadow:0 11px 22px rgba(170,126,159,.18);}
+.final-wall-letter-button:focus-visible {outline:3px solid #c98eaf;outline-offset:4px;}
+@media(max-width:760px) {
+  .garden-world {width:100%;height:clamp(390px,72vw,470px);}
+  .garden-tall-tree.tree-one {--tree-left:-2%;--tree-width:92px;--tree-height:185px;--crown-width:112px;--crown-height:92px;}
+  .garden-tall-tree.tree-two {--tree-left:17%;--tree-width:105px;--tree-height:230px;--crown-width:125px;--crown-height:105px;}
+  .garden-tall-tree.tree-three {--tree-left:39%;--tree-width:88px;--tree-height:175px;--crown-width:100px;--crown-height:85px;}
+  .garden-tall-tree.tree-four {--tree-left:62%;--tree-width:100px;--tree-height:220px;--crown-width:118px;--crown-height:98px;}
+  .garden-tall-tree.tree-five {--tree-left:83%;--tree-width:90px;--tree-height:255px;--crown-width:110px;--crown-height:108px;}
+  body.is-sakura-garden .sakura-tree-art {
+    width:min(58vw,390px);height:min(88vh,670px);min-height:440px;bottom:-48px;
+  }
+  body.is-sakura-garden .sakura-tree-oak {left:-118px;}
+  body.is-sakura-garden .sakura-tree-jacaranda {right:-118px;}
+  .childhood-final-wall {margin-top:48px;padding:26px 12px 24px;border-radius:22px;}
+  .childhood-final-wall h4 {font-size:27px;margin-bottom:19px;}
+  .childhood-final-wall-photos {grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;}
+  .childhood-final-photo:nth-child(1),
+  .childhood-final-photo:nth-child(2),
+  .childhood-final-photo:nth-child(3),
+  .childhood-final-photo:nth-child(4),
+  .childhood-final-photo:nth-child(5) {grid-column:auto;}
+  .childhood-final-photo:nth-child(5) {grid-column:1/-1;width:calc(50% - 7px);justify-self:center;}
+  .childhood-final-wall-words {margin-top:24px;}
+}
+@media(max-width:420px) {
+  .childhood-final-wall-photos {grid-template-columns:1fr;gap:15px;}
+  .childhood-final-photo:nth-child(5) {grid-column:1;width:min(100%,220px);}
+  .childhood-final-photo {width:min(100%,220px);justify-self:center;}
+  .garden-tall-tree.tree-five {--tree-left:80%;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .garden-tall-tree {opacity:1;transform:none;animation:none!important;}
+  .garden-tree-crown {animation:none!important;}
+  .childhood-final-wall.is-revealed,
+  .childhood-final-photo,
+  .childhood-final-wall.is-revealed .childhood-final-wall-words,
+  .childhood-final-wall.is-revealed .final-wall-letter-button {
+    opacity:1;transform:none;animation:none!important;
+  }
+  .childhood-collection-track > span {transition:none!important;}
+}
