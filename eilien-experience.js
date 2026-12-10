@@ -859,6 +859,13 @@
   const childhoodDoor = $("childhoodDoor");
   const childhoodArchive = $("childhoodArchive");
   const childhoodFinalWall = $("childhoodFinalWall");
+  const littleTimeCapsule = $("littleTimeCapsule");
+  const timeCapsulePlayer = $("timeCapsulePlayer");
+  const timeCapsuleGrid = $("timeCapsuleGrid");
+  const timeCapsuleCount = $("timeCapsuleCount");
+  const timeCapsuleFill = $("timeCapsuleFill");
+  const timeCapsuleContinue = $("timeCapsuleContinue");
+  const discoveredVideos = new Set();
   const childhoodCollectionCount = $("childhoodCollectionCount");
   const childhoodCollectionProgress = $("childhoodCollectionProgress");
   const childhoodCollectionFill = $("childhoodCollectionFill");
@@ -1143,8 +1150,53 @@
     typeChildhoodLetterCharacter();
   }
 
+  function updateTimeCapsuleProgress() {
+    const count = discoveredVideos.size;
+    if (timeCapsuleCount) timeCapsuleCount.textContent = count + " / 5 LITTLE MEMORIES DISCOVERED";
+    if (timeCapsuleFill) timeCapsuleFill.style.width = (count / 5 * 100) + "%";
+    if (timeCapsuleContinue) timeCapsuleContinue.disabled = count < 5;
+  }
+
+  function openTimeCapsuleVideo(card) {
+    if (!card || !timeCapsulePlayer) return;
+    const videoId = card.dataset.video;
+    if (!videoId) return;
+    discoveredVideos.add(videoId);
+    timeCapsuleGrid?.querySelectorAll(".time-capsule-card").forEach(item => {
+      const active = item === card;
+      item.classList.toggle("is-selected", active);
+      item.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
+    frame.title = "Eilien childhood memory " + card.dataset.memory;
+    frame.loading = "lazy";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    timeCapsulePlayer.replaceChildren(frame);
+    const status = document.createElement("p");
+    status.className = "time-capsule-now-playing";
+    status.textContent = "Now playing · Memory No. " + String(card.dataset.memory).padStart(2, "0");
+    timeCapsulePlayer.appendChild(status);
+    updateTimeCapsuleProgress();
+  }
+
+  function revealTimeCapsule() {
+    if (!littleTimeCapsule || !littleTimeCapsule.hidden) return;
+    if (childhoodFinalWall) {
+      childhoodFinalWall.hidden = true;
+      childhoodFinalWall.classList.remove("is-revealed");
+    }
+    littleTimeCapsule.hidden = false;
+    littleTimeCapsule.classList.add("is-revealed");
+    scrollToElement(littleTimeCapsule);
+    updateTimeCapsuleProgress();
+  }
+
   function revealChildhoodLetter() {
     if (!childhoodLetter || !childhoodLetter.hidden) return;
+    if (littleTimeCapsule) littleTimeCapsule.hidden = true;
     changeAmbientTrack("before");
     childhoodLetter.hidden = false;
     childhoodLetter.classList.add("is-revealed");
@@ -1152,6 +1204,15 @@
     scrollToElement(childhoodLetter);
     startChildhoodLetterTyping();
   }
+
+  timeCapsuleGrid?.addEventListener("click", event => {
+    const card = event.target.closest(".time-capsule-card");
+    if (card) openTimeCapsuleVideo(card);
+  });
+  timeCapsuleContinue?.addEventListener("click", () => {
+    if (discoveredVideos.size !== 5) return;
+    revealChildhoodLetter();
+  });
 
   function showSecretEnvelopeForPhotoStage() {
     if (!secretEnvelopeStage) return;
@@ -1225,6 +1286,19 @@
       childhoodLetter.hidden = true;
       childhoodLetter.classList.remove("is-revealed");
     }
+    if (littleTimeCapsule) {
+      littleTimeCapsule.hidden = true;
+      littleTimeCapsule.classList.remove("is-revealed");
+    }
+    discoveredVideos.clear();
+    timeCapsuleGrid?.querySelectorAll(".time-capsule-card").forEach(card => {
+      card.classList.remove("is-selected");
+      card.setAttribute("aria-pressed", "false");
+    });
+    if (timeCapsulePlayer) {
+      timeCapsulePlayer.innerHTML = '<div class="time-capsule-player-placeholder"><span>✿</span><strong>Choose a little memory</strong><small>Your next surprise is waiting.</small></div>';
+    }
+    updateTimeCapsuleProgress();
     if (secretEnvelopeStage) {
       secretEnvelopeStage.hidden = true;
       secretEnvelopeStage.classList.remove("is-ready", "is-photo-corner");
@@ -1359,9 +1433,8 @@
     finalWallLetterButton.disabled = true;
     childhoodFinalWall.classList.add("is-leaving");
     window.setTimeout(() => {
-      childhoodFinalWall.hidden = true;
       document.body.classList.remove("is-final-wall-open");
-      revealChildhoodLetter();
+      revealTimeCapsule();
     }, reducedMotion ? 0 : 420);
   });
 
