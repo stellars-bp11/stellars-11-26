@@ -888,6 +888,8 @@
   const wishFlightStar = $("wishFlightStar");
   const wishSkyEnding = $("wishSkyEnding");
   const wishAgainButton = $("wishAgainButton");
+  const wishLastPageButton = $("wishLastPageButton");
+  const oneLastPage = $("oneLastPage");
   const childhoodPhotoLightbox = $("childhoodPhotoLightbox");
   const childhoodPhotoLightboxContent = $("childhoodPhotoLightboxContent");
   const childhoodPhotoLightboxTitle = $("childhoodPhotoLightboxTitle");
@@ -1194,6 +1196,15 @@
     updateTimeCapsuleProgress();
   }
 
+  function revealOneLastPage() {
+    if (!oneLastPage || !oneLastPage.hidden) return;
+    oneLastPage.hidden = false;
+    oneLastPage.classList.add("is-revealed");
+    scrollToElement(oneLastPage);
+  }
+
+  wishLastPageButton?.addEventListener("click", revealOneLastPage);
+
   function revealChildhoodLetter() {
     if (!childhoodLetter || !childhoodLetter.hidden) return;
     if (littleTimeCapsule) littleTimeCapsule.hidden = true;
@@ -1285,6 +1296,10 @@
     if (childhoodLetter) {
       childhoodLetter.hidden = true;
       childhoodLetter.classList.remove("is-revealed");
+    }
+    if (oneLastPage) {
+      oneLastPage.hidden = true;
+      oneLastPage.classList.remove("is-revealed");
     }
     if (littleTimeCapsule) {
       littleTimeCapsule.hidden = true;
