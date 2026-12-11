@@ -7136,3 +7136,75 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   .sneakpeek-card { transition: none; }
   .sneakpeek-card-detail { animation: none; }
 }
+
+
+/* FINAL MASCOT LETTER — wider landscape layout to keep the note compact. */
+.final-mascot-step{
+  width:min(1120px,calc(100% - 48px));
+  max-width:1120px;
+  padding:clamp(22px,3vw,34px) clamp(20px,3.2vw,42px) 34px;
+}
+.final-mascot-step .mascot-message-card{
+  width:100%;
+  grid-template-columns:minmax(165px,210px) minmax(0,1fr);
+  align-items:stretch;
+  gap:clamp(17px,2.5vw,30px);
+  margin-top:14px;
+}
+.final-mascot-step .mascot-image-frame{
+  width:min(100%,210px);
+  aspect-ratio:1;
+  align-self:start;
+  border-radius:24px;
+}
+.final-mascot-step .mascot-image{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform:scale(1.12) translateY(2%);
+}
+.final-mascot-step .mascot-speech{
+  min-width:0;
+  height:100%;
+  padding:clamp(20px,2.7vw,30px);
+  border-radius:22px;
+}
+.final-mascot-step .mascot-speech-tail{
+  left:-10px;
+  top:48%;
+  transform:rotate(45deg);
+}
+.final-mascot-step .mascot-handwritten-message{
+  font-size:clamp(18px,1.75vw,21px);
+  line-height:1.42;
+}
+.final-mascot-step .mascot-handwritten-message p{
+  margin:0 0 9px;
+}
+@media(max-width:760px){
+  .final-mascot-step{
+    width:calc(100% - 30px);
+    padding:24px 17px 28px;
+  }
+  .final-mascot-step .mascot-message-card{
+    grid-template-columns:minmax(140px,175px) minmax(0,1fr);
+    gap:15px;
+  }
+  .final-mascot-step .mascot-image-frame{
+    width:min(100%,175px);
+    border-radius:20px;
+  }
+  .final-mascot-step .mascot-speech{padding:19px 17px}
+  .final-mascot-step .mascot-handwritten-message{font-size:18px;line-height:1.4}
+}
+@media(max-width:620px){
+  .final-mascot-step{width:calc(100% - 24px)}
+  .final-mascot-step .mascot-message-card{grid-template-columns:minmax(0,1fr);gap:18px}
+  .final-mascot-step .mascot-image-frame{width:min(48vw,190px);justify-self:center}
+  .final-mascot-step .mascot-speech-tail{
+    left:calc(50% - 9px);
+    top:-10px;
+    transform:rotate(135deg);
+  }
+  .final-mascot-step .mascot-handwritten-message{font-size:20px;line-height:1.45}
+}
