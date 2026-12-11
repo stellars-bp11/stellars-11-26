@@ -377,7 +377,6 @@
 
   function openLetter() {
     if (!modal || digitalLetterFinished) return;
-    changeAmbientTrack("apartment");
     modal.hidden = false;
     document.body.classList.add("letter-modal-open");
     burstParticles(openDigitalLetterButton, 16);
@@ -525,183 +524,6 @@
   });
 
 
-  // NIKI soundtrack: Anaheim → The Apartment We Won't Share → Before.
-  // Browsers require a user gesture before sound can autoplay.
-  let changeAmbientTrack = () => {};
-
-  function setupAmbientPlayer() {
-    const dock = $("ambientPlayer");
-    const toggle = $("ambientToggleButton");
-    const toggleIcon = $("ambientToggleIcon");
-    const status = $("ambientPlayerStatus");
-    const volume = $("ambientVolume");
-    const volumeValue = $("ambientVolumeValue");
-    const frame = $("birthdayMusicFrame");
-    if (!dock || !toggle || !volume || !frame) return;
-
-    const tracks = {
-      anaheim: { title: "Anaheim", videoId: "XAJyKHFe0ME" },
-      apartment: { title: "The Apartment We Won't Share", videoId: "h1bF3gYKK44" },
-      before: { title: "Before", videoId: "PqBEmfy3q0o" }
-    };
-    let activeTrackKey = "anaheim";
-    let isPlaying = false;
-    let hasStarted = false;
-    let transitionId = 0;
-    let isTransitioning = false;
-
-    function activeTrack() {
-      return tracks[activeTrackKey];
-    }
-
-    function setStatus(prefix) {
-      if (status) status.textContent = prefix + " · " + activeTrack().title;
-    }
-
-    function updateTrackLabels() {
-      const title = activeTrack().title;
-      frame.title = "NIKI - " + title;
-      dock.setAttribute("aria-label", "Pemutar lagu " + title + " oleh NIKI");
-      toggle.setAttribute("aria-label", (isPlaying ? "Jeda " : "Putar ") + title);
-    }
-
-    function sendPlayerCommand(func, args = []) {
-      if (!frame.contentWindow || !hasStarted) return;
-      frame.contentWindow.postMessage(JSON.stringify({
-        event: "command",
-        func,
-        args
-      }), "https://www.youtube-nocookie.com");
-    }
-
-    function updateVolumeLabel() {
-      if (volumeValue) volumeValue.textContent = volume.value + "%";
-      if (hasStarted && !isTransitioning) {
-        sendPlayerCommand("setVolume", [Number(volume.value)]);
-      }
-    }
-
-    function startSong() {
-      if (hasStarted) return;
-      hasStarted = true;
-      const track = activeTrack();
-      frame.src = "https://www.youtube-nocookie.com/embed/" + track.videoId +
-        "?autoplay=1&controls=0&disablekb=1&fs=0&loop=1&playlist=" + track.videoId +
-        "&playsinline=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(window.location.origin);
-      isPlaying = true;
-      dock.classList.add("is-playing");
-      toggle.setAttribute("aria-pressed", "true");
-      toggleIcon.textContent = "Ⅱ";
-      updateTrackLabels();
-      setStatus("playing");
-      window.setTimeout(() => sendPlayerCommand("setVolume", [Number(volume.value)]), 1100);
-    }
-
-    function fadeVolume(from, to, duration, token, onComplete) {
-      const steps = 12;
-      let step = 0;
-      const timer = window.setInterval(() => {
-        if (token !== transitionId) {
-          window.clearInterval(timer);
-          return;
-        }
-        step += 1;
-        const progress = step / steps;
-        const eased = progress * progress * (3 - 2 * progress);
-        const nextVolume = Math.round(from + (to - from) * eased);
-        sendPlayerCommand("setVolume", [nextVolume]);
-        if (step >= steps) {
-          window.clearInterval(timer);
-          if (onComplete) onComplete();
-        }
-      }, duration / steps);
-    }
-
-    function changeTrack(trackKey) {
-      const nextTrack = tracks[trackKey];
-      if (!nextTrack || trackKey === activeTrackKey) return;
-
-      activeTrackKey = trackKey;
-      const token = ++transitionId;
-      updateTrackLabels();
-
-      if (!hasStarted) {
-        setStatus("ready");
-        return;
-      }
-
-      isTransitioning = true;
-      const targetVolume = Number(volume.value);
-
-      if (!isPlaying) {
-        sendPlayerCommand("setVolume", [0]);
-        sendPlayerCommand("cueVideoById", [{ videoId: nextTrack.videoId, startSeconds: 0 }]);
-        window.setTimeout(() => {
-          if (token !== transitionId) return;
-          sendPlayerCommand("setVolume", [Number(volume.value)]);
-          isTransitioning = false;
-          setStatus("paused");
-        }, 420);
-        return;
-      }
-
-      fadeVolume(targetVolume, 0, 720, token, () => {
-        if (token !== transitionId) return;
-        sendPlayerCommand("loadVideoById", [{ videoId: nextTrack.videoId, startSeconds: 0 }]);
-        window.setTimeout(() => {
-          if (token !== transitionId) return;
-          if (!isPlaying) {
-            sendPlayerCommand("pauseVideo");
-            sendPlayerCommand("setVolume", [Number(volume.value)]);
-            isTransitioning = false;
-            setStatus("paused");
-            return;
-          }
-          fadeVolume(0, Number(volume.value), 920, token, () => {
-            isTransitioning = false;
-            setStatus("playing");
-          });
-        }, 320);
-      });
-    }
-
-    changeAmbientTrack = changeTrack;
-
-    function pauseSong() {
-      sendPlayerCommand("pauseVideo");
-      isPlaying = false;
-      dock.classList.remove("is-playing");
-      toggle.setAttribute("aria-pressed", "false");
-      toggleIcon.textContent = "▶";
-      updateTrackLabels();
-      setStatus("paused");
-    }
-
-    function resumeSong() {
-      sendPlayerCommand("playVideo");
-      isPlaying = true;
-      dock.classList.add("is-playing");
-      toggle.setAttribute("aria-pressed", "true");
-      toggleIcon.textContent = "Ⅱ";
-      updateTrackLabels();
-      setStatus("playing");
-    }
-
-    toggle.addEventListener("click", () => {
-      if (!hasStarted) {
-        startSong();
-      } else if (isPlaying) {
-        pauseSong();
-      } else {
-        resumeSong();
-      }
-    });
-
-    volume.addEventListener("input", updateVolumeLabel);
-    updateVolumeLabel();
-    updateTrackLabels();
-    setStatus("tap play to start");
-  }
   // Type the digital letter once; reduced-motion users receive the complete text immediately.
   const handwrittenLetter = $("handwrittenLetter");
   const skipLetterTyping = $("skipLetterTyping");
@@ -1221,7 +1043,6 @@
     if (!childhoodLetter || !childhoodLetter.hidden) return;
     stopTimeCapsuleVideo();
     if (littleTimeCapsule) littleTimeCapsule.hidden = true;
-    changeAmbientTrack("before");
     childhoodLetter.hidden = false;
     childhoodLetter.classList.add("is-revealed");
     burstParticles(childhoodLetter, 20);
@@ -1537,7 +1358,6 @@
     window.addEventListener("focus", () => cursorGlow.classList.remove("is-away"));
   }
 
-  setupAmbientPlayer();
 
   updateProgress();
 })();
