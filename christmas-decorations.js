@@ -2,8 +2,8 @@
 (() => {
 "use strict";
 const body=document.body;
-if(!body||body.dataset.christmasDecorReady==="v7")return;
-body.dataset.christmasDecorReady="v7";
+if(!body||body.dataset.christmasDecorReady==="v8")return;
+body.dataset.christmasDecorReady="v8";
 const themeUrl="christmas-theme.css?v=20261211-solid-v8";
 const themeLink=document.querySelector('link[href*="christmas-theme.css"]');
 if(themeLink)themeLink.href=themeUrl;
@@ -96,6 +96,7 @@ for(let i=0;i<count;i++){
  snow.appendChild(flake);
 }
 
+if(page!=="eilien"){
 /* Compact functional controls: snowfall is on by default and remembers the user's choice. */
 let snowOff=false;
 try{snowOff=localStorage.getItem("stellars-xmas-snow-v1")==="off"}catch(_){}
@@ -136,6 +137,8 @@ if(page!=="eilien"){
  dock.appendChild(musicButton)
 }
 body.appendChild(dock);
+}
+
 
 /* The present becomes available at midnight WIB on 18 December 2026. */
 const treeSection=document.querySelector("#stellars-christmas-tree");
