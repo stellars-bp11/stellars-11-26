@@ -1,0 +1,52 @@
+/* Eilien-only sound-effects control. Kept separate from the background music toggle. */
+.birthday-sfx-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 0 12px;
+  border: 1px solid rgba(225,185,207,.9);
+  border-radius: 999px;
+  color: #95677f;
+  background: rgba(255,249,252,.96);
+  box-shadow: 0 5px 18px rgba(116,83,104,.11);
+  font: 700 10px/1 'DM Sans',sans-serif;
+  letter-spacing: .045em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, opacity .2s ease;
+}
+.birthday-sfx-toggle:hover {
+  transform: translateY(-2px);
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(116,83,104,.15);
+}
+.birthday-sfx-toggle:focus-visible {
+  outline: 3px solid rgba(196,139,171,.55);
+  outline-offset: 3px;
+}
+.birthday-sfx-toggle-icon {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #d4a0bb;
+  font-size: 11px;
+}
+.birthday-sfx-toggle.is-muted {
+  opacity: .72;
+  background: rgba(247,241,245,.95);
+}
+.birthday-sfx-toggle.is-muted .birthday-sfx-toggle-icon {
+  background: #b8a7b2;
+}
+@media(max-width:520px) {
+  .birthday-sfx-toggle { min-height: 36px; padding: 0 10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .birthday-sfx-toggle { transition: none; }
+}
