@@ -1,170 +1,199 @@
-/* STELLARS — Global Christmas atmosphere (seasonal overlay; original layouts and functions stay intact) */
+/* STELLARS — Full Christmas takeover: evergreen, cranberry, snowy and festive. */
 :root {
-  --xmas-accent: #d7b86f;
-  --xmas-accent-alt: #b94f58;
-  --xmas-glow: rgba(215, 184, 111, .12);
-  --xmas-glow-alt: rgba(185, 79, 88, .10);
+  --xmas-red: #d52f46;
+  --xmas-green: #16734b;
+  --xmas-deep-green: #0c3929;
+  --xmas-gold: #f4cb69;
+  --xmas-snow: #fffdf7;
+  --xmas-red-glow: rgba(213, 47, 70, .20);
+  --xmas-green-glow: rgba(22, 115, 75, .22);
 }
 
-body[data-christmas-page="home"] {
-  --xmas-accent: #e0bd72;
-  --xmas-accent-alt: #bb4857;
-  --xmas-glow: rgba(224, 189, 114, .17);
-  --xmas-glow-alt: rgba(187, 72, 87, .12);
-}
-body[data-christmas-page="library"] {
-  --xmas-accent: #6fbd91;
-  --xmas-accent-alt: #e7c879;
-  --xmas-glow: rgba(73, 158, 117, .17);
-  --xmas-glow-alt: rgba(231, 200, 121, .12);
-}
-body[data-christmas-page="crewmates"] {
-  --xmas-accent: #cf6875;
-  --xmas-accent-alt: #c5d9ec;
-  --xmas-glow: rgba(207, 104, 117, .16);
-  --xmas-glow-alt: rgba(197, 217, 236, .13);
-}
-body[data-christmas-page="lecturers"] {
-  --xmas-accent: #78b78b;
-  --xmas-accent-alt: #d5b77a;
-  --xmas-glow: rgba(120, 183, 139, .15);
-  --xmas-glow-alt: rgba(213, 183, 122, .12);
-}
-body[data-christmas-page="academic"] {
-  --xmas-accent: #d2b36c;
-  --xmas-accent-alt: #7998c7;
-  --xmas-glow: rgba(210, 179, 108, .14);
-  --xmas-glow-alt: rgba(121, 152, 199, .12);
-}
-body[data-christmas-page="world"] {
-  --xmas-accent: #8bcbd7;
-  --xmas-accent-alt: #e8d9a7;
-  --xmas-glow: rgba(139, 203, 215, .17);
-  --xmas-glow-alt: rgba(232, 217, 167, .13);
-}
-body[data-christmas-page="radio"] {
-  --xmas-accent: #d6a45d;
-  --xmas-accent-alt: #bd5361;
-  --xmas-glow: rgba(214, 164, 93, .16);
-  --xmas-glow-alt: rgba(189, 83, 97, .13);
-}
-body[data-christmas-page="birthday"] {
-  --xmas-accent: #d58b9e;
-  --xmas-accent-alt: #d8bd78;
-  --xmas-glow: rgba(213, 139, 158, .15);
-  --xmas-glow-alt: rgba(216, 189, 120, .12);
-}
-body[data-christmas-page="study"] {
-  --xmas-accent: #7db48b;
-  --xmas-accent-alt: #d9bd79;
-  --xmas-glow: rgba(125, 180, 139, .16);
-  --xmas-glow-alt: rgba(217, 189, 121, .13);
-}
-body[data-christmas-page="letters"] {
-  --xmas-accent: #d5b36f;
-  --xmas-accent-alt: #9aafcf;
-  --xmas-glow: rgba(213, 179, 111, .15);
-  --xmas-glow-alt: rgba(154, 175, 207, .12);
-}
-body[data-christmas-page="suggestion"] {
-  --xmas-accent: #c96d75;
-  --xmas-accent-alt: #8fb99a;
-  --xmas-glow: rgba(201, 109, 117, .15);
-  --xmas-glow-alt: rgba(143, 185, 154, .12);
-}
-body[data-christmas-page="eilien"] {
-  --xmas-accent: #ce819b;
-  --xmas-accent-alt: #8ab69a;
-  --xmas-glow: rgba(206, 129, 155, .14);
-  --xmas-glow-alt: rgba(138, 182, 154, .11);
-}
-body[data-christmas-page="hub"],
-body[data-christmas-page="admin"] {
-  --xmas-accent: #d4b36d;
-  --xmas-accent-alt: #a84d59;
-  --xmas-glow: rgba(212, 179, 109, .14);
-  --xmas-glow-alt: rgba(168, 77, 89, .11);
-}
+/* Every page keeps its own personality, but red + green stay unmistakably Christmas. */
+body[data-christmas-page="home"] { --xmas-red:#db3048; --xmas-green:#137a4b; }
+body[data-christmas-page="library"] { --xmas-red:#bf2e42; --xmas-green:#188354; }
+body[data-christmas-page="crewmates"] { --xmas-red:#df4055; --xmas-green:#126b46; }
+body[data-christmas-page="lecturers"] { --xmas-red:#c42e3c; --xmas-green:#1c8050; }
+body[data-christmas-page="academic"] { --xmas-red:#bd263d; --xmas-green:#176e4c; }
+body[data-christmas-page="world"] { --xmas-red:#d63843; --xmas-green:#0e7042; }
+body[data-christmas-page="radio"] { --xmas-red:#e0444d; --xmas-green:#155f45; }
+body[data-christmas-page="birthday"] { --xmas-red:#d64c66; --xmas-green:#287c53; }
+body[data-christmas-page="study"] { --xmas-red:#c93642; --xmas-green:#23754a; }
+body[data-christmas-page="letters"] { --xmas-red:#c9344d; --xmas-green:#176b48; }
+body[data-christmas-page="suggestion"] { --xmas-red:#d33a4a; --xmas-green:#0c7655; }
+body[data-christmas-page="eilien"] { --xmas-red:#d84c69; --xmas-green:#39845b; }
+body[data-christmas-page="admin"],
+body[data-christmas-page="hub"] { --xmas-red:#c92f40; --xmas-green:#176d47; }
 
-/* Soft seasonal light and falling snow. The layer never intercepts clicks. */
+/* A red-and-pine glow subtly recolours the atmosphere without replacing page backgrounds. */
 body[data-christmas-page]::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 9996;
+  z-index: 9990;
   pointer-events: none;
-  opacity: .42;
+  opacity: .97;
   background-image:
-    radial-gradient(ellipse at 7% 10%, var(--xmas-glow), transparent 40%),
-    radial-gradient(ellipse at 94% 88%, var(--xmas-glow-alt), transparent 42%),
-    radial-gradient(circle, rgba(255,255,255,.84) 0 1px, transparent 1.65px),
-    radial-gradient(circle, rgba(255,244,216,.86) 0 1px, transparent 1.7px);
-  background-size: 100% 100%, 100% 100%, 178px 190px, 246px 258px;
-  background-position: 0 0, 0 0, 24px -190px, 92px -258px;
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
-  animation: stellarsChristmasSnow 30s linear infinite;
+    radial-gradient(ellipse at 0% 8%, var(--xmas-green-glow), transparent 36%),
+    radial-gradient(ellipse at 100% 88%, var(--xmas-red-glow), transparent 38%),
+    url("assets/christmas/santa.svg"),
+    url("assets/christmas/reindeer.svg"),
+    url("assets/christmas/candy-cane.svg"),
+    url("assets/christmas/tree.svg"),
+    url("assets/christmas/star.svg"),
+    url("assets/christmas/gift.svg"),
+    url("assets/christmas/scarf.svg");
+  background-repeat: no-repeat;
+  background-size:
+    100% 100%, 100% 100%,
+    70px 70px, 76px 76px, 44px 84px, 70px 96px, 42px 42px, 66px 66px, 78px 62px;
+  background-position:
+    center, center,
+    left 12px top 42px, right 12px top 42px,
+    left 18px center, right 14px center,
+    center top 58px, left 22px bottom 42px, right 20px bottom 38px;
+  filter: drop-shadow(0 5px 9px rgba(0,0,0,.22));
+  animation: christmasStickerFloat 8s ease-in-out infinite alternate;
 }
 
-/* Tiny warm Christmas lights along the top edge on every page. */
+/* Snow banks at the foot of the page. */
 body[data-christmas-page]::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 55px;
+  z-index: 9993;
+  pointer-events: none;
+  opacity: .96;
+  background:
+    radial-gradient(ellipse at 6% 100%, rgba(255,255,255,.98) 0 42%, transparent 44%),
+    radial-gradient(ellipse at 17% 112%, rgba(245,251,255,.97) 0 45%, transparent 47%),
+    radial-gradient(ellipse at 91% 104%, rgba(255,255,255,.98) 0 43%, transparent 45%),
+    radial-gradient(ellipse at 100% 112%, rgba(244,250,255,.96) 0 46%, transparent 48%);
+  background-size: 220px 58px, 260px 62px, 250px 60px, 230px 62px;
+  background-repeat: no-repeat;
+  background-position: left bottom, 110px bottom, right bottom, right 130px bottom;
+}
+
+/* Festoon lights: alternating ruby, pine, warm white and gold bulbs. */
+html::before {
   content: "";
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 26px;
-  z-index: 9997;
+  height: 37px;
+  z-index: 9998;
   pointer-events: none;
-  opacity: .82;
+  opacity: .98;
   background-image:
-    radial-gradient(circle at 5% 13px, var(--xmas-accent) 0 3px, transparent 4px),
-    radial-gradient(circle at 15% 8px, var(--xmas-accent-alt) 0 3px, transparent 4px),
-    radial-gradient(circle at 25% 15px, #e8d7a8 0 2.7px, transparent 3.8px),
-    radial-gradient(circle at 35% 9px, var(--xmas-accent) 0 3px, transparent 4px),
-    radial-gradient(circle at 45% 15px, var(--xmas-accent-alt) 0 3px, transparent 4px),
-    radial-gradient(circle at 55% 8px, #e8d7a8 0 2.7px, transparent 3.8px),
-    radial-gradient(circle at 65% 15px, var(--xmas-accent) 0 3px, transparent 4px),
-    radial-gradient(circle at 75% 9px, var(--xmas-accent-alt) 0 3px, transparent 4px),
-    radial-gradient(circle at 85% 15px, #e8d7a8 0 2.7px, transparent 3.8px),
-    radial-gradient(circle at 95% 8px, var(--xmas-accent) 0 3px, transparent 4px),
-    linear-gradient(176deg, transparent 0 45%, rgba(219, 201, 158, .72) 46% 48%, transparent 49%);
+    linear-gradient(178deg, transparent 0 15px, rgba(29,65,43,.95) 15.5px 17px, transparent 17.8px),
+    radial-gradient(circle at 3% 19px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 8% 23px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px),
+    radial-gradient(circle at 13% 16px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 18% 23px, #f7eee0 0 3.5px, rgba(247,238,224,.25) 4.5px, transparent 7px),
+    radial-gradient(circle at 23% 17px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 28% 23px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 33% 16px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px),
+    radial-gradient(circle at 38% 23px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 43% 17px, #f7eee0 0 3.5px, rgba(247,238,224,.25) 4.5px, transparent 7px),
+    radial-gradient(circle at 48% 23px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 53% 16px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 58% 23px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px),
+    radial-gradient(circle at 63% 17px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 68% 23px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 73% 16px, #f7eee0 0 3.5px, rgba(247,238,224,.25) 4.5px, transparent 7px),
+    radial-gradient(circle at 78% 23px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 83% 17px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px),
+    radial-gradient(circle at 88% 23px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 93% 16px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
+    radial-gradient(circle at 98% 23px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px);
   background-repeat: no-repeat;
-  animation: stellarsChristmasLights 3.8s ease-in-out infinite alternate;
+  animation: christmasLightsBlink 1.7s ease-in-out infinite alternate;
+  filter: drop-shadow(0 1px 5px rgba(244,203,105,.45));
 }
 
-/* Page-specific festive trim on existing cards; no component is moved or resized. */
-body[data-christmas-page="home"] :is(.accountings .item, .quick-access-card) ,
-body[data-christmas-page="library"] .memory-card,
-body[data-christmas-page="crewmates"] :is(.crew-card, .crewmate-card),
-body[data-christmas-page="lecturers"] :is(.featured-lecturer, .lecturer-card),
-body[data-christmas-page="academic"] :is(.academic-login-card, .academic-result-card, .admin-module-card, .academic-access-card),
-body[data-christmas-page="world"] :is(.panel, .task-panel, .places-panel, .job-card, .inventory-panel, .gender-card),
-body[data-christmas-page="radio"] :is(.radio-countdown-card, .radio-share-card, .radio-station-card, .radio-song-card),
-body[data-christmas-page="birthday"] :is(.birthday-person-card, .birthday-preview-card, .birthday-wishes-panel),
-body[data-christmas-page="study"] :is(.study-gate-card, .study-panel, .study-folder-card),
-body[data-christmas-page="letters"] :is(.letters-card, .letters-compose-card),
-body[data-christmas-page="suggestion"] :is(.suggestion-gate-card, .suggestion-panel, .suggestion-card),
-body[data-christmas-page="admin"] :is(.panel, .card, .upload-card, .export-card) {
-  border-color: color-mix(in srgb, var(--xmas-accent) 30%, rgba(255,255,255,.24));
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--xmas-accent) 8%, transparent);
+/* Heavy-but-soft snowfall in several different flake sizes and speeds. */
+html::after {
+  content: "";
+  position: fixed;
+  inset: -10vh 0 0;
+  z-index: 9991;
+  pointer-events: none;
+  opacity: .84;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.98) 0 1.7px, transparent 2.6px),
+    radial-gradient(circle, rgba(255,255,255,.94) 0 2.2px, transparent 3.2px),
+    radial-gradient(circle, rgba(239,249,255,.92) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle, rgba(255,249,235,.9) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(255,255,255,.85) 0 1px, transparent 1.9px),
+    radial-gradient(circle, rgba(255,255,255,.78) 0 2.8px, transparent 4px);
+  background-size: 84px 96px, 137px 154px, 61px 72px, 192px 185px, 111px 126px, 255px 230px;
+  background-position: 8px -96px, 55px -154px, 17px -72px, 99px -185px, 42px -126px, 130px -230px;
+  background-repeat: repeat;
+  animation: christmasSnowFall 15s linear infinite;
 }
 
+/* Existing cards pick up a festive red/green trim without moving any content. */
+body[data-christmas-page] :is(
+  .accountings .item, .quick-access-card, .memory-card,
+  .crew-card, .crewmate-card, .featured-lecturer, .lecturer-card,
+  .academic-login-card, .academic-result-card, .admin-module-card, .academic-access-card,
+  .panel, .task-panel, .places-panel, .job-card, .inventory-panel, .gender-card,
+  .radio-countdown-card, .radio-share-card, .radio-station-card, .radio-song-card,
+  .birthday-person-card, .birthday-preview-card, .birthday-wishes-panel,
+  .study-gate-card, .study-panel, .study-folder-card,
+  .letters-card, .letters-compose-card, .suggestion-gate-card, .suggestion-panel, .suggestion-card
+) {
+  border-color: color-mix(in srgb, var(--xmas-green) 68%, var(--xmas-red) 32%) !important;
+}
+
+/* Heading highlights and focus states share the new holiday palette. */
+body[data-christmas-page] :is(
+  .hero-content .eyebrow, .section-heading .eyebrow,
+  .radio-section-kicker, .study-eyebrow, .suggestion-kicker,
+  .pixel-kicker
+) {
+  text-decoration-color: var(--xmas-red);
+}
+body[data-christmas-page] :is(
+  .radio-hero h1 em, .letters-hero h1 em,
+  .study-hero h1 em, .suggestion-hero h1 em
+) {
+  text-shadow: 0 0 22px var(--xmas-green-glow);
+}
 body[data-christmas-page] :is(button, a, input, select, textarea):focus-visible {
-  outline-color: var(--xmas-accent);
+  outline-color: var(--xmas-gold);
 }
 
-@keyframes stellarsChristmasSnow {
-  from { background-position: 0 0, 0 0, 24px -190px, 92px -258px; }
-  to   { background-position: 0 0, 0 0, 24px 760px, 92px 774px; }
+@keyframes christmasSnowFall {
+  from { background-position: 8px -96px, 55px -154px, 17px -72px, 99px -185px, 42px -126px, 130px -230px; }
+  to   { background-position: 38px 850px, 85px 920px, 47px 790px, 129px 880px, 72px 820px, 160px 900px; }
 }
-@keyframes stellarsChristmasLights {
-  from { opacity: .62; }
-  to   { opacity: .96; }
+@keyframes christmasLightsBlink {
+  0%, 100% { opacity: .72; filter: brightness(.92) drop-shadow(0 1px 3px rgba(244,203,105,.3)); }
+  50% { opacity: 1; filter: brightness(1.24) drop-shadow(0 1px 8px rgba(244,203,105,.65)); }
+}
+@keyframes christmasStickerFloat {
+  from { background-position: center, center, left 12px top 42px, right 12px top 42px, left 18px center, right 14px center, center top 58px, left 22px bottom 42px, right 20px bottom 38px; }
+  to { background-position: center, center, left 12px top 48px, right 12px top 48px, left 18px center, right 14px center, center top 64px, left 22px bottom 48px, right 20px bottom 44px; }
+}
+
+@media (max-width: 760px) {
+  body[data-christmas-page]::before {
+    background-size: 100% 100%, 100% 100%, 52px 52px, 56px 56px, 32px 62px, 52px 72px, 30px 30px, 50px 50px, 58px 46px;
+    background-position: center, center, left 2px top 40px, right 2px top 40px, left 3px center, right 3px center, center top 48px, left 5px bottom 38px, right 5px bottom 36px;
+    opacity: .82;
+  }
+  body[data-christmas-page]::after { height: 34px; }
+  html::before { height: 31px; }
+  html::after { opacity: .72; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-christmas-page]::before,
-  body[data-christmas-page]::after {
-    animation: none;
+  html::before, html::after, body[data-christmas-page]::before {
+    animation: none !important;
   }
 }
