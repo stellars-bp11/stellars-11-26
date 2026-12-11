@@ -7243,3 +7243,12 @@ body.is-childhood-gallery .childhood-photo.is-merging {
 @media(prefers-reduced-motion:reduce){
   .post-credit-hint-arrow{animation:none}
 }
+
+/* Eilien scrapbook is a separate personal experience: never show global site controls here. */
+body[data-christmas-page="eilien"] .st-xmas-tools,
+body[data-christmas-page="eilien"] .st-xmas-player,
+body[data-christmas-page="eilien"] .st-xmas-music-toggle{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}

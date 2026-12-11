@@ -9,6 +9,9 @@ const themeLink=document.querySelector('link[href*="christmas-theme.css"]');
 if(themeLink)themeLink.href=themeUrl;
 else{const link=document.createElement("link");link.rel="stylesheet";link.href=themeUrl;document.head.appendChild(link)}
 const page=body.dataset.christmasPage||"home";
+if(page==="eilien"){
+ document.querySelectorAll(".st-xmas-tools,.st-xmas-player").forEach(el=>el.remove());
+}
 const config={
 home:{hero:[".home-hero"],cards:[".pulse-home-shell",".quick-access-card"]},
 library:{hero:[".library-hero"],cards:[".library-access-card",".memory-card"]},
