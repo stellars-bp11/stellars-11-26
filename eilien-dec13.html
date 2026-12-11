@@ -8,6 +8,7 @@
   <title>For Eilien ✿</title>
   <link rel="stylesheet" href="eilien-dec13.css?v=20261211-entry-gate-no-snow-v1">
   <link rel="stylesheet" href="eilien-countdown-sneakpeek.css?v=20261211-local-audio-v1">
+  <link rel="stylesheet" href="eilien-sfx.css?v=20261211-soft-sfx-v1">
   <script src="eilien-dec13.js?v=20261211-entry-gate-v1" defer></script>
   <script src="eilien-gallery.js" defer></script>
   <script src="eilien-experience.js?v=20261211-no-music-3" defer></script>
@@ -2322,6 +2323,11 @@
   </main>
 
   <div class="birthday-audio-dock" id="birthdayAudioDock">
+    <button class="birthday-sfx-toggle" id="birthdaySfxToggle" type="button"
+      aria-label="Matikan sound effects" aria-pressed="true" title="Sound effects on">
+      <span class="birthday-sfx-toggle-icon" aria-hidden="true">✧</span>
+      <span id="birthdaySfxToggleLabel">SFX On</span>
+    </button>
     <button class="birthday-audio-toggle" id="birthdayAudioToggle" type="button"
       aria-label="Putar musik latar" aria-pressed="false">
       <span class="birthday-audio-toggle-icon" id="birthdayAudioToggleIcon" aria-hidden="true">▶</span>
@@ -2332,5 +2338,6 @@
   <audio id="birthdayBackgroundAudio" autoplay loop preload="auto" playsinline hidden aria-hidden="true">
     <source src="assets/eilien/la-la-lost-you-live-acoustic.mp3?v=20261211-local-audio-v1" type="audio/mpeg">
   </audio>
+<script src="eilien-sfx.js?v=20261211-soft-sfx-v1" defer></script>
 <script src="christmas-decorations.js?v=20261211-no-snow-eilien-v1"></script></body>
 </html>
