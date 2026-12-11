@@ -10,7 +10,7 @@ main{width:min(760px,100%);margin:5vh auto;padding:clamp(22px,5vw,42px);border:1
 button{border:0;border-radius:5px;padding:12px 16px;background:#d3e5b8;color:#243322;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
 textarea{display:block;width:100%;min-height:220px;margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:6px;background:#14221a;color:#eaf0df;font:12px/1.5 monospace;resize:vertical}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.secondary{background:#657f55;color:white}.small{font-size:12px}a{color:#d5e8b9}
-</style><link rel="stylesheet" href="christmas-theme.css?v=20261211-solid-v4"></head><body data-christmas-page="admin"><main>
+</style><link rel="stylesheet" href="christmas-theme.css?v=20261211-solid-v6"></head><body data-christmas-page="admin"><main>
 <span class="kicker">STELLARS WORLD / MULTIPLAYER SETUP</span><h1>Member allowlist exporter</h1>
 <p>This setup helper exports only Firebase UIDs for active STELLARS class accounts. It does not export names, NIMs, emails, or other profile details. Sign in with the project's active Super Admin account.</p>
 <div class="status" id="status" role="status">Checking your STELLARS account…</div>
@@ -49,4 +49,4 @@ generate.addEventListener("click",async()=>{
  finally{generate.disabled=!verified;}
 });
 download.addEventListener("click",()=>{if(!generated||!verified)return;const blob=new Blob([output.value],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="stellars-world-members.json";link.click();URL.revokeObjectURL(url);});
-</script><script src="christmas-decorations.js?v=20261211-solid-v4"></script></body></html>
+</script><script src="christmas-decorations.js?v=20261211-solid-v6"></script></body></html>

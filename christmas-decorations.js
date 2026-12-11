@@ -144,8 +144,13 @@ if(treeSection){
   const left=unlockAt-Date.now();
   if(left<=0){
    Object.values(ids).forEach(el=>{if(el)el.textContent="00"});
-   giftTitle.textContent="Open Your Gift";giftButton.classList.remove("is-locked");giftButton.classList.add("is-unlocked");
-   status.textContent="The wait is over. Your Christmas gift is ready to open.";return
+   giftButton.classList.remove("is-locked");giftButton.classList.add("is-unlocked");
+   if(reveal&&!reveal.hidden){
+    giftTitle.textContent="Your gift is open";status.textContent="The surprise is yours, Stars!";
+   }else{
+    giftTitle.textContent="Open Your Gift";status.textContent="The wait is over. Your Christmas gift is ready to open.";
+   }
+   return
   }
   const seconds=Math.floor(left/1000);
   if(ids.days)ids.days.textContent=String(Math.floor(seconds/86400)).padStart(2,"0");
