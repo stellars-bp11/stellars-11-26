@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Cream teddy bear sticker">
+<defs>
+ <linearGradient id="bearfur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4e7"/><stop offset=".58" stop-color="#e8c5a8"/><stop offset="1" stop-color="#d6a78f"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#805c53" flood-opacity=".23"/></filter>
+</defs>
+<g filter="url(#shadow)" stroke="#a47a6b" stroke-width="2.5" stroke-linejoin="round">
+ <circle cx="51" cy="44" r="24" fill="url(#bearfur)"/><circle cx="51" cy="44" r="12" fill="#efc4c5" stroke="none"/>
+ <circle cx="129" cy="44" r="24" fill="url(#bearfur)"/><circle cx="129" cy="44" r="12" fill="#efc4c5" stroke="none"/>
+ <ellipse cx="90" cy="128" rx="48" ry="39" fill="url(#bearfur)"/>
+ <circle cx="90" cy="83" r="49" fill="url(#bearfur)"/>
+ <ellipse cx="90" cy="99" rx="23" ry="18" fill="#fff0df" stroke="#bd9581"/>
+ <ellipse cx="90" cy="93" rx="6" ry="5" fill="#76534c" stroke="none"/>
+ <path d="M84 104 Q90 111 96 104" fill="none" stroke="#805b55" stroke-width="2.5" stroke-linecap="round"/>
+ <circle cx="70" cy="83" r="4.5" fill="#65464b" stroke="none"/>
+ <circle cx="110" cy="83" r="4.5" fill="#65464b" stroke="none"/>
+ <ellipse cx="59" cy="96" rx="8" ry="5" fill="#ef9db4" stroke="none"/>
+ <ellipse cx="121" cy="96" rx="8" ry="5" fill="#ef9db4" stroke="none"/>
+ <ellipse cx="43" cy="132" rx="16" ry="19" fill="url(#bearfur)"/>
+ <ellipse cx="137" cy="132" rx="16" ry="19" fill="url(#bearfur)"/>
+ <ellipse cx="65" cy="159" rx="18" ry="10" fill="#f5dfcf"/>
+ <ellipse cx="115" cy="159" rx="18" ry="10" fill="#f5dfcf"/>
+ <path d="M118 48 C106 34 96 48 108 59 L118 66 L128 59 C140 48 130 34 118 48Z" fill="#e878a5" stroke="#b75d83"/>
+ <circle cx="118" cy="51" r="4" fill="#ffd8e7" stroke="none"/>
+</g>
+<path d="M30 19 l4 -8 4 8 8 4 -8 4 -4 8 -4 -8 -8 -4Z" fill="#f4c06c" stroke="#fff" stroke-width="2"/>
+</svg>
