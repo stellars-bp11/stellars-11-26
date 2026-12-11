@@ -545,3 +545,286 @@ body[data-christmas-page] .st-christmas-bulb{width:9px!important;height:11px!imp
  body[data-christmas-page] :is(.library-hero,.lecturers-hero,.birthday-hero,.study-hero,.letters-hero,.suggestion-hero,.radio-hero,.academic-access-card,.world-intro){background-position:65% center!important}
  body[data-christmas-page="home"] .home-quick-access{width:calc(100% - 28px)!important;padding:32px 16px 24px!important}
 }
+
+
+/* STELLARS CHRISTMAS v6 — matching winter-paper treatment for secondary pages. */
+body[data-christmas-page="lecturers"],
+body[data-christmas-page="crewmates"],
+body[data-christmas-page="library"],
+body[data-christmas-page="academic"]{
+ background-color:#f7f1e5!important;
+ background-image:url("assets/christmas/winter-paper-pattern.svg")!important;
+ background-repeat:repeat!important;
+ background-size:560px 560px!important;
+ color:#234332!important;
+}
+body[data-christmas-page="lecturers"] .background-video,
+body[data-christmas-page="crewmates"] .background-video,
+body[data-christmas-page="library"] .background-video,
+body[data-christmas-page="academic"] .academic-background-video{
+ opacity:.15!important;
+ filter:saturate(.72) contrast(1.02)!important;
+}
+body[data-christmas-page="lecturers"] .background-overlay,
+body[data-christmas-page="crewmates"] .background-overlay,
+body[data-christmas-page="library"] .background-overlay,
+body[data-christmas-page="academic"] .academic-background-overlay{
+ background-color:rgba(247,241,229,.78)!important;
+ background-image:url("assets/christmas/winter-paper-pattern.svg")!important;
+ background-repeat:repeat!important;
+ background-size:560px 560px!important;
+}
+body[data-christmas-page="lecturers"] .background-overlay::before,
+body[data-christmas-page="lecturers"] .background-overlay::after,
+body[data-christmas-page="crewmates"] .background-overlay::before,
+body[data-christmas-page="crewmates"] .background-overlay::after,
+body[data-christmas-page="library"] .background-overlay::before,
+body[data-christmas-page="library"] .background-overlay::after{opacity:.24!important}
+body[data-christmas-page="lecturers"] main,
+body[data-christmas-page="crewmates"] main,
+body[data-christmas-page="library"] main,
+body[data-christmas-page="academic"] main{position:relative;background:transparent!important;color:#244333!important}
+body[data-christmas-page="lecturers"] .lecturers-hero,
+body[data-christmas-page="crewmates"] .library-hero,
+body[data-christmas-page="library"] .library-hero{
+ min-height:clamp(340px,48vh,520px)!important;
+ margin:24px auto 42px!important;
+ width:calc(100% - 48px)!important;
+ border:3px solid #e9c46c!important;
+ border-radius:26px!important;
+ overflow:hidden!important;
+ box-shadow:0 12px 0 #b92f43,0 20px 42px rgba(24,68,43,.16)!important;
+ background-color:#14563a!important;
+ background-image:url("assets/christmas/evergreen-night.svg")!important;
+ background-size:cover!important;
+ background-position:center!important;
+}
+body[data-christmas-page="lecturers"] .hero-content h1,
+body[data-christmas-page="crewmates"] .hero-content h1,
+body[data-christmas-page="library"] .hero-content h1{
+ color:#fffaf0!important;background:none!important;-webkit-text-fill-color:#fffaf0!important;
+ font-size:clamp(54px,8vw,98px)!important;letter-spacing:-2px!important;
+ text-shadow:0 4px 0 rgba(10,51,34,.26),0 12px 25px rgba(0,0,0,.2)!important;
+}
+body[data-christmas-page="lecturers"] .hero-content .eyebrow,
+body[data-christmas-page="crewmates"] .hero-content .eyebrow,
+body[data-christmas-page="library"] .hero-content .eyebrow{
+ display:inline-flex!important;padding:8px 14px!important;
+ color:#fff8e6!important;background-color:#a52b3e!important;
+ border:1px solid #f0d183!important;border-radius:8px 16px 8px 16px!important;
+}
+body[data-christmas-page="lecturers"] .hero-content>p:last-child,
+body[data-christmas-page="crewmates"] .hero-content>p:last-child,
+body[data-christmas-page="library"] .hero-content>p:last-child{color:#fffaf0!important;text-shadow:0 2px 8px rgba(0,0,0,.4)!important}
+body[data-christmas-page="lecturers"] .section-heading,
+body[data-christmas-page="crewmates"] .section-heading,
+body[data-christmas-page="library"] .section-heading{margin-bottom:34px!important}
+body[data-christmas-page="lecturers"] .section-heading h2,
+body[data-christmas-page="crewmates"] .section-heading h2,
+body[data-christmas-page="library"] .section-heading h2{
+ color:#174b35!important;text-shadow:none!important;font-size:clamp(30px,4vw,44px)!important;
+}
+body[data-christmas-page="lecturers"] .section-heading .eyebrow,
+body[data-christmas-page="crewmates"] .section-heading .eyebrow,
+body[data-christmas-page="library"] .section-heading .eyebrow{color:#a52d3e!important}
+body[data-christmas-page="lecturers"] .section-heading h2::after,
+body[data-christmas-page="crewmates"] .section-heading h2::after,
+body[data-christmas-page="library"] .section-heading h2::after{
+ width:76px!important;height:4px!important;background-color:#b92f43!important;
+ box-shadow:0 2px 0 #e9c46c!important;border-radius:8px!important;
+}
+body[data-christmas-page="lecturers"] .featured-lecturer,
+body[data-christmas-page="lecturers"] .lecturer-card,
+body[data-christmas-page="crewmates"] .crew-card,
+body[data-christmas-page="crewmates"] .crewmate-card,
+body[data-christmas-page="library"] .memory-card{
+ background-color:#fffaf0!important;background-image:none!important;
+ color:#284333!important;border:2px solid #d8c27f!important;
+ border-radius:22px!important;box-shadow:0 7px 0 #d7c9a6,0 16px 30px rgba(32,64,43,.09)!important;
+}
+body[data-christmas-page="lecturers"] .lecturer-card:nth-child(even),
+body[data-christmas-page="crewmates"] .crew-card:nth-child(even),
+body[data-christmas-page="crewmates"] .crewmate-card:nth-child(even),
+body[data-christmas-page="library"] .memory-card:nth-child(even){
+ background-color:#f5e6e3!important;border-color:#bd6670!important;box-shadow:0 7px 0 #e0c0bb,0 16px 30px rgba(32,64,43,.08)!important;
+}
+body[data-christmas-page="lecturers"] .featured-lecturer{margin-top:40px!important}
+body[data-christmas-page="lecturers"] .featured-info h2,
+body[data-christmas-page="lecturers"] .lecturer-card h3,
+body[data-christmas-page="crewmates"] .crew-info h3,
+body[data-christmas-page="crewmates"] .crewmate-info h3{color:#174b35!important}
+body[data-christmas-page="lecturers"] .featured-info .eyebrow,
+body[data-christmas-page="lecturers"] .lecturer-field,
+body[data-christmas-page="crewmates"] .crew-role{color:#a52d3e!important}
+body[data-christmas-page="lecturers"] .featured-info>p:not(.eyebrow):not(.lecturer-field),
+body[data-christmas-page="crewmates"] .crew-info,
+body[data-christmas-page="library"] .memory-card{color:#344d3d!important}
+body[data-christmas-page="lecturers"] :is(.featured-image img,.lecturer-image img),
+body[data-christmas-page="crewmates"] :is(.crew-photo img,.crewmate-photo img){filter:none!important}
+body[data-christmas-page="lecturers"] :is(.lecturer-image,.featured-image),
+body[data-christmas-page="crewmates"] :is(.crew-photo,.crewmate-photo),
+body[data-christmas-page="library"] .memory-image{background-color:#e5ede2!important}
+body[data-christmas-page="lecturers"] .lecturer-directory,
+body[data-christmas-page="crewmates"] .crew-role-section,
+body[data-christmas-page="crewmates"] .library-section,
+body[data-christmas-page="library"] .library-section{
+ position:relative!important;padding-top:18px!important;
+}
+body[data-christmas-page="library"] .library-access-gate{
+ min-height:calc(100vh - 84px)!important;display:grid!important;place-items:center!important;
+ padding:40px 22px!important;background-color:transparent!important;
+}
+body[data-christmas-page="library"] .library-access-card{
+ max-width:760px!important;width:min(100%,760px)!important;
+ padding:clamp(30px,5vw,64px)!important;border:3px solid #e9c46c!important;
+ border-radius:28px!important;box-shadow:0 12px 0 #b92f43,0 20px 48px rgba(24,68,43,.18)!important;
+ background-color:#14563a!important;background-image:url("assets/christmas/evergreen-night.svg")!important;
+ background-size:cover!important;background-position:center!important;
+}
+body[data-christmas-page="library"] .library-access-card :is(h1,p){color:#fffaf0!important}
+body[data-christmas-page="library"] .library-access-card .eyebrow{color:#f0d183!important}
+body[data-christmas-page="library"] .library-access-card a{background-color:#b92f43!important;border:1px solid #f0d183!important;color:#fff!important}
+body[data-christmas-page="academic"] .academic-background-overlay{
+ background-color:rgba(247,241,229,.78)!important;background-image:url("assets/christmas/winter-paper-pattern.svg")!important;
+ background-repeat:repeat!important;background-size:560px 560px!important;
+}
+body[data-christmas-page="academic"] .academic-access-main,
+body[data-christmas-page="academic"] .academic-portal-shell{color:#244333!important}
+body[data-christmas-page="academic"] .academic-access-main{min-height:calc(100vh - 84px)!important}
+body[data-christmas-page="academic"] .academic-access-card,
+body[data-christmas-page="academic"] .portal-welcome{
+ border:3px solid #e9c46c!important;border-radius:26px!important;
+ box-shadow:0 12px 0 #b92f43,0 20px 44px rgba(24,68,43,.15)!important;
+ background-color:#14563a!important;background-image:url("assets/christmas/evergreen-night.svg")!important;
+ background-size:cover!important;background-position:center!important;
+}
+body[data-christmas-page="academic"] .academic-access-card :is(h1,p,a),
+body[data-christmas-page="academic"] .portal-welcome :is(h1,p){color:#fffaf0!important}
+body[data-christmas-page="academic"] .academic-access-card .academic-eyebrow{color:#f0d183!important}
+body[data-christmas-page="academic"] .academic-access-button{background-color:#b92f43!important;color:#fff!important;border:1px solid #f0d183!important}
+body[data-christmas-page="academic"] .academic-access-home{color:#fff4d8!important}
+body[data-christmas-page="academic"] .academic-personal-results-panel,
+body[data-christmas-page="academic"] .activation-manager-panel,
+body[data-christmas-page="academic"] .academic-import-workspace,
+body[data-christmas-page="academic"] .admin-results-stat,
+body[data-christmas-page="academic"] .academic-result-card,
+body[data-christmas-page="academic"] .admin-module-card{
+ background-color:#fffaf0!important;background-image:none!important;
+ color:#284333!important;border:2px solid #d8c27f!important;border-radius:18px!important;
+ box-shadow:0 6px 0 #d7c9a6!important;
+}
+body[data-christmas-page="academic"] .academic-admin-results-heading h2,
+body[data-christmas-page="academic"] .portal-section-heading h2,
+body[data-christmas-page="academic"] .activation-manager-copy h3{color:#174b35!important}
+body[data-christmas-page="academic"] :is(.academic-import-field input,.academic-import-field select,.academic-input-wrap){background-color:#fffdf7!important;border-color:#b5c9b3!important;color:#234332!important}
+body[data-christmas-page="academic"] .academic-submit-button,
+body[data-christmas-page="academic"] .activation-import-button{background-color:#176b47!important;background-image:none!important;color:#fff!important;border:1px solid #e9c46c!important}
+@media(max-width:760px){
+ body[data-christmas-page="lecturers"] :is(.lecturers-hero,.library-hero),
+ body[data-christmas-page="crewmates"] .library-hero,
+ body[data-christmas-page="library"] .library-hero{width:calc(100% - 24px)!important;min-height:340px!important;margin:14px auto 30px!important;border-radius:18px!important;background-position:62% center!important}
+ body[data-christmas-page="lecturers"] .featured-lecturer{grid-template-columns:1fr!important;margin:28px 14px 72px!important}
+ body[data-christmas-page="lecturers"] .featured-info{padding:28px!important}
+ body[data-christmas-page="lecturers"] .lecturer-directory,
+ body[data-christmas-page="crewmates"] .crew-role-section,
+ body[data-christmas-page="crewmates"] .library-section,
+ body[data-christmas-page="library"] .library-section{padding-left:16px!important;padding-right:16px!important}
+ body[data-christmas-page="academic"] .academic-access-main,
+ body[data-christmas-page="academic"] .academic-portal-shell{width:calc(100% - 28px)!important}
+}
+
+/* Home video stays clearly visible above the illustrated Christmas scene. */
+body[data-christmas-page="home"] .home-hero .background-video{
+ opacity:.68!important;mix-blend-mode:normal!important;filter:saturate(1.08) contrast(1.08)!important;
+}
+body[data-christmas-page="home"] .home-hero::after{background-color:rgba(7,34,25,.08)!important;background-image:none!important}
+
+/* Large Christmas Tree and the date-locked STELLARS present. */
+body[data-christmas-page="home"] .christmas-tree-section{
+ width:min(1320px,calc(100% - 64px));margin:72px auto 78px;padding:clamp(28px,4.5vw,62px);
+ position:relative;overflow:hidden;color:#fff9e9;
+ background-color:#103d2c;background-image:url("assets/christmas/winter-night-pattern.svg");background-repeat:repeat;
+ border:3px solid #e9c46c;border-radius:30px;box-shadow:0 12px 0 #b92f43,0 24px 46px rgba(17,63,43,.16);
+}
+.christmas-tree-heading{text-align:center;max-width:760px;margin:0 auto 26px;position:relative;z-index:1}
+.christmas-tree-kicker,.christmas-tree-small-kicker{display:inline-block;color:#f0d183;font-size:10px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase}
+.christmas-tree-heading h2{margin:10px 0;color:#fff9e9;font-size:clamp(30px,4.2vw,48px);letter-spacing:-1.2px}
+.christmas-tree-heading h2 em{color:#f0ce72;font-style:normal}
+.christmas-tree-heading p{color:#e6eadc;font-size:14px;line-height:1.7}
+.christmas-tree-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);align-items:center;gap:clamp(20px,4vw,54px);position:relative;z-index:1}
+.christmas-tree-art-wrap{display:flex;flex-direction:column;align-items:center;min-width:0}
+.christmas-tree-art{width:min(100%,490px);height:clamp(330px,42vw,510px);object-fit:contain;filter:drop-shadow(0 10px 13px rgba(0,0,0,.2));animation:stTreeFloat 8s ease-in-out infinite}
+@keyframes stTreeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.christmas-tree-gifts{width:100%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,22px);margin-top:-12px;position:relative;z-index:2}
+.christmas-gift-decor{position:relative;width:70px;height:62px;display:block;flex:0 0 auto;border-radius:6px;background-color:#b92f43;border:2px solid #f1d58b;box-shadow:0 6px 0 #772535}
+.christmas-gift-decor::before{content:"";position:absolute;left:0;right:0;top:-9px;height:14px;border:2px solid #f1d58b;border-radius:4px;background-color:#cf4352}
+.christmas-gift-decor::after{content:"";position:absolute;left:29px;top:0;bottom:0;width:10px;background-color:#f1d58b}
+.christmas-gift-decor i{position:absolute;z-index:2;left:24px;top:-23px;width:23px;height:17px;border:4px solid #f1d58b;border-radius:50% 50% 0 50%;transform:rotate(24deg)}
+.christmas-gift-decor.gift-green{width:82px;height:70px;background-color:#176b47;box-shadow:0 6px 0 #0a3627}
+.christmas-gift-decor.gift-green::before{background-color:#258457}
+.christmas-gift-decor.gift-green::after{background-color:#b92f43}
+.christmas-gift-decor.gift-green i{border-color:#b92f43}
+.christmas-locked-gift{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:150px;padding:6px 14px 12px;border:2px solid #e9c46c;border-radius:18px;background-color:#174c35;color:#fff9e9;cursor:pointer;box-shadow:0 7px 0 #8f2435;transition:transform .2s ease,filter .2s ease}
+.christmas-locked-gift:hover{transform:translateY(-4px);filter:brightness(1.08)}
+.christmas-gift-art{position:relative;display:block;width:98px;height:88px}
+.gift-body{position:absolute;left:13px;right:13px;bottom:2px;height:57px;border:3px solid #f1d58b;border-radius:7px;background-color:#b92f43;box-shadow:inset -13px 0 rgba(120,25,40,.17)}
+.gift-lid{position:absolute;z-index:2;left:6px;right:6px;top:22px;height:18px;border:3px solid #f1d58b;border-radius:6px;background-color:#d34a58}
+.gift-ribbon{position:absolute;z-index:3;left:43px;top:25px;bottom:5px;width:12px;background-color:#f1d58b}
+.gift-bow{position:absolute;z-index:4;top:4px;width:28px;height:21px;border:5px solid #f1d58b}
+.gift-bow-left{left:24px;border-radius:70% 20% 65% 25%;transform:rotate(25deg)}
+.gift-bow-right{right:24px;border-radius:20% 70% 25% 65%;transform:rotate(-25deg)}
+.gift-lock{position:absolute;z-index:5;top:42px;left:40px;font-size:18px;font-style:normal;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.christmas-gift-label{display:grid;gap:3px;text-align:center}
+.christmas-gift-label strong{font-size:12px;color:#fff6d9}
+.christmas-gift-label small{font-size:10px;color:#e9d9ad}
+.christmas-locked-gift.is-locked-feedback{animation:stGiftNudge .34s ease}
+@keyframes stGiftNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.christmas-locked-gift.is-unlocked{background-color:#b92f43;box-shadow:0 7px 0 #702235}
+.christmas-locked-gift.is-open .christmas-gift-art{animation:stGiftOpen .65s ease forwards}
+@keyframes stGiftOpen{0%{transform:scale(1)}45%{transform:translateY(-14px) rotate(-8deg) scale(1.08)}100%{transform:translateY(-5px) rotate(4deg) scale(1.03)}}
+.christmas-tree-copy{padding:clamp(18px,3vw,32px);border:1px solid rgba(233,196,108,.56);border-radius:22px;background-color:rgba(9,49,34,.78)}
+.christmas-tree-copy h3{margin:12px 0;color:#fff9e9;font-size:clamp(27px,3.5vw,40px);line-height:1.15;letter-spacing:-.8px}
+.christmas-tree-copy>p{color:#e6eadc;font-size:14px;line-height:1.8}
+.christmas-tree-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:24px 0 15px}
+.christmas-tree-countdown div{display:grid;gap:4px;place-items:center;padding:13px 6px;border-radius:12px;border:1px solid rgba(233,196,108,.58);background-color:#0b3929}
+.christmas-tree-countdown strong{font-size:clamp(21px,3vw,30px);font-variant-numeric:tabular-nums;color:#f0ce72}
+.christmas-tree-countdown span{color:#dce7d9;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.christmas-tree-status{margin-top:10px;color:#f5d58b!important;font-size:12px!important;line-height:1.65!important}
+.christmas-gift-reveal{margin-top:20px;padding:20px;border:2px solid #e9c46c;border-radius:16px;background-color:#fff8e8;color:#19432f;box-shadow:0 7px 0 #b92f43;animation:stGiftReveal .55s ease both}
+.christmas-gift-reveal[hidden]{display:none!important}
+.christmas-gift-reveal h4{margin:6px 0 8px;color:#176b47;font-size:22px}
+.christmas-gift-reveal p{color:#4e5d4c;font-size:13px;line-height:1.7}
+.christmas-reveal-sparkle{color:#b92f43;letter-spacing:9px}
+@keyframes stGiftReveal{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){
+ body[data-christmas-page="home"] .christmas-tree-section{width:calc(100% - 24px);margin:46px auto 56px;padding:26px 16px 30px;border-radius:20px}
+ .christmas-tree-layout{grid-template-columns:1fr;gap:20px}
+ .christmas-tree-art{width:min(100%,390px);height:380px}
+ .christmas-tree-gifts{gap:8px}
+ .christmas-gift-decor{width:48px;height:46px}
+ .christmas-gift-decor.gift-green{width:56px;height:52px}
+ .christmas-locked-gift{min-width:132px;padding:4px 8px 10px}
+ .christmas-gift-art{width:82px;height:74px}
+ .gift-body{left:12px;right:12px;height:48px}
+ .gift-lid{height:15px;top:19px}
+ .gift-ribbon{left:36px;top:22px;bottom:4px;width:10px}
+ .gift-bow-left{left:19px}.gift-bow-right{right:19px}.gift-lock{top:37px;left:33px}
+ .christmas-tree-countdown{gap:5px}.christmas-tree-countdown div{padding:10px 3px}
+}
+.st-xmas-tools{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:7px;max-width:calc(100vw - 24px);padding:7px;border:1px solid #e9c46c;border-radius:16px;background-color:rgba(13,61,42,.96);box-shadow:0 5px 18px rgba(9,36,26,.24);backdrop-filter:blur(8px)}
+.st-xmas-tool{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 11px;border:1px solid rgba(240,213,139,.68);border-radius:10px;background-color:#176b47;color:#fff9e9;font:700 11px/1.2 'Ubuntu',sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.st-xmas-tool:hover{background-color:#b92f43;color:#fff}
+.st-xmas-player{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:66px;z-index:9998;width:min(340px,calc(100vw - 24px));padding:10px;border:2px solid #e9c46c;border-radius:16px;background-color:#103d2c;color:#fff9e9;box-shadow:0 12px 32px rgba(5,25,18,.3)}
+.st-xmas-player[hidden]{display:none!important}
+.st-xmas-player-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:12px}
+.st-xmas-player-close{width:28px;height:28px;border:1px solid #e9c46c;border-radius:50%;background-color:#b92f43;color:white;font-size:20px;line-height:1;cursor:pointer}
+.st-xmas-player-frame{aspect-ratio:16/9;overflow:hidden;border-radius:9px;background:#061d14}
+.st-xmas-player-frame iframe{width:100%;height:100%;border:0;display:block}
+body.st-snow-paused .st-christmas-snowfield{display:none!important}
+.st-christmas-flake{color:rgba(255,255,255,.58)!important;text-shadow:0 1px 3px rgba(42,67,54,.22)!important}
+@media(max-width:480px){
+ .st-xmas-tools{left:10px;right:10px;justify-content:center;gap:5px}
+ .st-xmas-tool{flex:1;min-width:0;padding:0 7px;font-size:10px}
+ .st-xmas-player{left:12px;right:12px;bottom:66px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){.christmas-tree-art,.christmas-locked-gift.is-open .christmas-gift-art{animation:none!important}}

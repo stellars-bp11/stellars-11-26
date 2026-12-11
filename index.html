@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="birthday.css?v=public-pink-plush-v1-20261211">
     <link rel="stylesheet" href="delfina-birthday-promo.css?v=20261210">
     <link rel="stylesheet" href="pink-boxes.css?v=20261211-plush-global">
-<link rel="stylesheet" href="christmas-theme.css?v=20261211-solid-v4"></head>
+<link rel="stylesheet" href="christmas-theme.css?v=20261211-solid-v6"></head>
 
 
 <body data-christmas-page="home">
@@ -211,6 +211,52 @@
                         <span class="pulse-panel-kicker">THE DAILY RANDOMIZER</span>
                         <h3>Today's question is getting ready.</h3>
                         <p>Four random classmates. One unexpected question. Voting opens at 09:30 WIB.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             STELLARS CHRISTMAS TREE — LOCKED GIFT
+        ====================================== -->
+        <section class="christmas-tree-section" id="stellars-christmas-tree" aria-labelledby="christmas-tree-title">
+            <div class="christmas-tree-heading">
+                <span class="christmas-tree-kicker">A LITTLE CHRISTMAS MAGIC</span>
+                <h2 id="christmas-tree-title">The STELLARS <em>Christmas Tree</em></h2>
+                <p>One tree, many stars, and one little surprise waiting underneath.</p>
+            </div>
+            <div class="christmas-tree-layout">
+                <div class="christmas-tree-art-wrap">
+                    <img class="christmas-tree-art" src="assets/christmas/tree-feature.svg" alt="A large decorated evergreen Christmas tree with golden lights and ornaments" loading="lazy">
+                    <div class="christmas-tree-gifts" aria-label="Christmas presents beneath the tree">
+                        <span class="christmas-gift-decor gift-red" aria-hidden="true"><i></i></span>
+                        <button class="christmas-locked-gift" id="christmasGiftButton" type="button" aria-describedby="christmasGiftStatus">
+                            <span class="christmas-gift-art" aria-hidden="true">
+                                <i class="gift-bow gift-bow-left"></i><i class="gift-bow gift-bow-right"></i>
+                                <i class="gift-lid"></i><i class="gift-body"></i><i class="gift-ribbon"></i>
+                                <i class="gift-lock">🔒</i>
+                            </span>
+                            <span class="christmas-gift-label"><strong id="christmasGiftButtonTitle">A Gift for Our Stars</strong><small>Locked until 18 December</small></span>
+                        </button>
+                        <span class="christmas-gift-decor gift-green" aria-hidden="true"><i></i></span>
+                    </div>
+                </div>
+                <div class="christmas-tree-copy">
+                    <span class="christmas-tree-small-kicker">SAVE THE DATE · 18 DECEMBER 2026</span>
+                    <h3>A surprise is waiting<br>under the tree.</h3>
+                    <p>Our little Christmas present is sealed for now. Come back when the countdown reaches zero and see what’s inside.</p>
+                    <div class="christmas-tree-countdown" id="christmasTreeCountdown" aria-live="polite">
+                        <div><strong id="christmasTreeDays">--</strong><span>Days</span></div>
+                        <div><strong id="christmasTreeHours">--</strong><span>Hours</span></div>
+                        <div><strong id="christmasTreeMinutes">--</strong><span>Minutes</span></div>
+                        <div><strong id="christmasTreeSeconds">--</strong><span>Seconds</span></div>
+                    </div>
+                    <p class="christmas-tree-status" id="christmasGiftStatus" role="status">This gift opens on 18 December 2026 at 00:00 WIB.</p>
+                    <div class="christmas-gift-reveal" id="christmasGiftReveal" hidden>
+                        <span class="christmas-reveal-sparkle" aria-hidden="true">✦ ✧ ✦</span>
+                        <h4>Merry Christmas, STELLARS!</h4>
+                        <p>Thank you for making this year brighter. Keep shining, growing, and creating stories together. This little universe is special because of every one of you.</p>
                     </div>
                 </div>
             </div>
@@ -689,7 +735,7 @@
 
     <script src="delfina-birthday-promo.js?v=20261210" defer></script>
     <script src="letters-launcher.js?v=hub-drawer-v2-20261201" defer></script>
-    <script src="pink-boxes.js?v=20261211-solid-v4" defer></script>
+    <script src="pink-boxes.js?v=20261211-solid-v6" defer></script>
 </body>
 
 </html>
