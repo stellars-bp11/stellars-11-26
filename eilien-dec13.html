@@ -7,11 +7,11 @@
   <meta name="description" content="A tiny scrapbook corner made for Eilien.">
   <title>For Eilien ✿</title>
   <link rel="stylesheet" href="eilien-dec13.css?v=20261211-entry-gate-no-snow-v1">
-  <link rel="stylesheet" href="eilien-countdown-sneakpeek.css?v=20261211-audio-1">
+  <link rel="stylesheet" href="eilien-countdown-sneakpeek.css?v=20261211-youtube-player-v1">
   <script src="eilien-dec13.js?v=20261211-entry-gate-v1" defer></script>
   <script src="eilien-gallery.js" defer></script>
   <script src="eilien-experience.js?v=20261211-no-music-3" defer></script>
-  <script src="eilien-background-audio.js?v=20261211-audio-1" defer></script>
+  <script src="eilien-background-audio.js?v=20261211-youtube-player-v1" defer></script>
 <link rel="stylesheet" href="christmas-theme.css?v=20261211-solid-v6"></head>
 <body data-christmas-page="eilien">
   <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
@@ -1422,7 +1422,7 @@
               <div><strong>Nyalakan musiknya</strong><p>Tekan tombol <b>Play music</b> yang ada di <b>pojok kanan bawah layar</b>.</p></div>
             </div>
           </div>
-          <p class="scrapbook-entry-tip">Kalau musik sudah menyala otomatis, tombolnya akan berubah menjadi <b>Music on</b>. Kalau belum, cukup tekan tombol itu sekali.</p>
+          <p class="scrapbook-entry-tip">Tekan tombol <b>Play music</b> di pojok kanan bawah. Pemutar lagu resmi YouTube akan muncul; tekan tombol Play pada videonya untuk mulai mendengarkan.</p>
           <button class="scrapbook-entry-button" id="scrapbookEnterButton" type="button">I'm ready, open the scrapbook <span aria-hidden="true">→</span></button>
           <p class="scrapbook-entry-footnote">Take your time. There's no rush. ✿</p>
         </div>
@@ -2322,15 +2322,14 @@
   </main>
 
   <div class="birthday-audio-dock" id="birthdayAudioDock">
+    <div class="birthday-audio-player" id="birthdayAudioPlayer" hidden aria-label="Pemutar lagu La La Lost You">
+    </div>
     <button class="birthday-audio-toggle" id="birthdayAudioToggle" type="button"
-      aria-label="Putar musik latar" aria-pressed="false">
+      aria-label="Buka pemutar musik" aria-expanded="false">
       <span class="birthday-audio-toggle-icon" id="birthdayAudioToggleIcon" aria-hidden="true">▶</span>
       <span id="birthdayAudioToggleLabel">Play music</span>
     </button>
-    <span class="birthday-audio-status" id="birthdayAudioStatus" role="status" aria-live="polite">Mencoba memutar musik…</span>
+    <span class="birthday-audio-status" id="birthdayAudioStatus" role="status" aria-live="polite">La La Lost You — NIKI (Live Acoustic)</span>
   </div>
-  <audio id="birthdayBackgroundAudio" autoplay loop preload="auto" playsinline hidden aria-hidden="true">
-    <source src="assets/eilien/dream%20lantern%20(Piano%20Instrumental)%20%5BRcNVX8tTzxk%5D.mp3?v=20261211-2" type="audio/mpeg">
-  </audio>
 <script src="christmas-decorations.js?v=20261211-no-snow-eilien-v1"></script></body>
 </html>

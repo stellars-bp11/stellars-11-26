@@ -1,59 +1,46 @@
 (() => {
   "use strict";
 
-  const audio = document.getElementById("birthdayBackgroundAudio");
+  const player = document.getElementById("birthdayAudioPlayer");
   const toggle = document.getElementById("birthdayAudioToggle");
   const icon = document.getElementById("birthdayAudioToggleIcon");
   const label = document.getElementById("birthdayAudioToggleLabel");
   const status = document.getElementById("birthdayAudioStatus");
 
-  if (!audio || !toggle || !icon || !label || !status) return;
+  if (!player || !toggle || !icon || !label || !status) return;
 
-  audio.loop = true;
-  audio.preload = "auto";
-  audio.volume = 0.48;
+  const videoId = "5YlJt5EYrlM";
 
-  function syncAudioControl() {
-    const isPlaying = !audio.paused && !audio.ended;
-    toggle.setAttribute("aria-pressed", String(isPlaying));
-    toggle.setAttribute("aria-label", isPlaying ? "Jeda musik latar" : "Putar musik latar");
-    icon.textContent = isPlaying ? "Ⅱ" : "▶";
-    label.textContent = isPlaying ? "Music on" : "Play music";
-    status.textContent = isPlaying
-      ? "Musik sedang diputar"
-      : "Ketuk Play bila suara otomatis diblokir";
+  function closePlayer() {
+    player.replaceChildren();
+    player.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Buka pemutar musik");
+    icon.textContent = "▶";
+    label.textContent = "Play music";
+    status.textContent = "La La Lost You — NIKI (Live Acoustic)";
   }
 
-  audio.addEventListener("play", syncAudioControl);
-  audio.addEventListener("pause", syncAudioControl);
-  audio.addEventListener("ended", syncAudioControl);
-  audio.addEventListener("error", () => {
-    status.textContent = "File musik belum termuat";
-    label.textContent = "Play music";
-  });
+  function openPlayer() {
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&playsinline=1&rel=0";
+    frame.title = "NIKI - La La Lost You (Live) | Acoustic Sessions";
+    frame.loading = "lazy";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
 
-  toggle.addEventListener("click", async () => {
-    if (audio.paused) {
-      try {
-        await audio.play();
-      } catch (error) {
-        status.textContent = "Musik belum bisa diputar di browser ini";
-      }
-    } else {
-      audio.pause();
-    }
-    syncAudioControl();
-  });
+    player.replaceChildren(frame);
+    player.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Tutup pemutar musik");
+    icon.textContent = "♫";
+    label.textContent = "Hide music";
+    status.textContent = "Pemutar YouTube terbuka — tekan Play pada videonya";
+  }
 
-  // Try once as soon as this page finishes loading. No click elsewhere on the
-  // page will unexpectedly start the soundtrack.
-  (async () => {
-    try {
-      await audio.play();
-      syncAudioControl();
-    } catch (error) {
-      syncAudioControl();
-      status.textContent = "Ketuk Play bila autoplay diblokir browser";
-    }
-  })();
+  toggle.addEventListener("click", () => {
+    if (player.hidden) openPlayer();
+    else closePlayer();
+  });
 })();
