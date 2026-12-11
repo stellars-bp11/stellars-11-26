@@ -440,3 +440,138 @@
     text-align: center;
     font-size: 13px;
 }
+
+
+/* =========================================================
+   STELLARS HOMEPAGE — PUBLIC BIRTHDAY PREVIEW
+   Soft pink plushie treatment for the shared crew countdown.
+========================================================= */
+.birthday-home-section .birthday-preview-card {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgba(232, 166, 194, .62);
+    background:
+        radial-gradient(ellipse at 94% 0%, rgba(255, 197, 219, .42), transparent 34%),
+        radial-gradient(ellipse at 8% 100%, rgba(255, 222, 235, .55), transparent 36%),
+        linear-gradient(125deg, #fffafd 0%, #fff0f6 52%, #fff8fb 100%);
+    box-shadow:
+        0 16px 38px rgba(163, 91, 126, .12),
+        inset 0 0 0 4px rgba(255, 255, 255, .72);
+}
+.birthday-home-section .birthday-preview-card.is-birthday-today {
+    border-color: rgba(225, 151, 184, .72);
+    background:
+        radial-gradient(ellipse at 93% 0%, rgba(255, 193, 215, .52), transparent 36%),
+        linear-gradient(125deg, #fff8fc 0%, #ffeaf3 54%, #fff7fa 100%);
+    box-shadow:
+        0 18px 42px rgba(163, 91, 126, .15),
+        inset 0 0 0 4px rgba(255, 255, 255, .72);
+}
+.birthday-home-section .birthday-preview-card.is-birthday-today::before {
+    height: 4px;
+    background: linear-gradient(90deg, #f6b7d0, #e88fb5, #cba9e9, #f6b7d0);
+    background-size: 220% 100%;
+}
+.birthday-home-section .birthday-preview-people,
+.birthday-home-section .birthday-preview-person {
+    border-radius: 15px;
+}
+.birthday-home-section .birthday-preview-person {
+    border: 3px solid rgba(255, 255, 255, .94);
+    box-shadow: 0 5px 15px rgba(167, 104, 132, .12);
+    background: #f9dce8;
+}
+.birthday-home-section .birthday-preview-copy {
+    position: relative;
+    padding: 38px 12px 12px 0;
+}
+.birthday-home-section .birthday-preview-copy::before,
+.birthday-home-section .birthday-preview-copy::after {
+    position: absolute;
+    top: 4px;
+    display: grid;
+    width: 31px;
+    height: 31px;
+    place-items: center;
+    border: 1px solid rgba(232, 173, 198, .62);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .88);
+    box-shadow: 0 4px 12px rgba(169, 104, 135, .12);
+    font-size: 18px;
+    line-height: 1;
+    pointer-events: none;
+    animation: stellars-plushie-bob 3.8s ease-in-out infinite;
+}
+.birthday-home-section .birthday-preview-copy::before {
+    right: 43px;
+    content: "🐰";
+}
+.birthday-home-section .birthday-preview-copy::after {
+    right: 5px;
+    content: "🧸";
+    animation-delay: -1.9s;
+}
+.birthday-home-section .birthday-preview-kicker {
+    color: #b36d91;
+}
+.birthday-home-section .birthday-preview-copy .birthday-preview-name {
+    color: #7f4563;
+}
+.birthday-home-section .birthday-preview-date,
+.birthday-home-section .birthday-preview-date i {
+    color: #b36f91;
+}
+.birthday-home-section .birthday-countdown-label {
+    color: #a65d82;
+}
+.birthday-home-section .birthday-countdown-unit {
+    border: 1px solid rgba(232, 173, 198, .64);
+    border-radius: 13px;
+    background: linear-gradient(155deg, rgba(255,255,255,.98), #ffeaf3);
+    box-shadow: 0 4px 11px rgba(174, 111, 143, .08);
+}
+.birthday-home-section .birthday-countdown-unit strong {
+    color: #9a4e76;
+}
+.birthday-home-section .birthday-countdown-unit small {
+    color: #b27c99;
+}
+.birthday-home-section .birthday-preview-photo-badge {
+    border-color: rgba(255,255,255,.82);
+    background: linear-gradient(110deg, #d879a4, #a77fc4);
+}
+.birthday-home-section .birthday-preview-celebration {
+    border-color: rgba(232, 173, 198, .7);
+    color: #a34f79;
+    background: linear-gradient(100deg, #fff0f6, #fceafa);
+}
+.birthday-home-section .birthday-wishes-panel {
+    border-color: rgba(232, 173, 198, .56);
+    background: rgba(255, 250, 253, .88);
+}
+.birthday-home-section .birthday-wishes-heading h4 {
+    color: #914f71;
+}
+@keyframes stellars-plushie-bob {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-4px) rotate(3deg); }
+}
+@media (max-width: 760px) {
+    .birthday-home-section .birthday-preview-copy {
+        padding: 39px 5px 8px;
+    }
+    .birthday-home-section .birthday-preview-copy::before,
+    .birthday-home-section .birthday-preview-copy::after {
+        top: 3px;
+        width: 29px;
+        height: 29px;
+    }
+    .birthday-home-section .birthday-preview-copy::before { right: 40px; }
+    .birthday-home-section .birthday-preview-copy::after { right: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .birthday-home-section .birthday-preview-copy::before,
+    .birthday-home-section .birthday-preview-copy::after {
+        animation: none;
+    }
+}
