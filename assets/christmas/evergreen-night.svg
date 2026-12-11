@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 860" role="img" aria-label="A snowy evergreen Christmas night with lights and gifts">
+<rect width="1920" height="860" fill="#123f31"/>
+<path d="M0 0H1920V180Q1670 120 1450 168T980 145T470 160T0 130Z" fill="#10402f"/>
+<g fill="#f8e9b7" opacity=".95">
+<circle cx="104" cy="112" r="3"/><circle cx="180" cy="240" r="2"/><circle cx="278" cy="90" r="3"/><circle cx="392" cy="202" r="2"/><circle cx="518" cy="116" r="3"/><circle cx="632" cy="260" r="2"/><circle cx="742" cy="92" r="2"/><circle cx="864" cy="186" r="3"/><circle cx="966" cy="80" r="2"/><circle cx="1084" cy="215" r="3"/><circle cx="1194" cy="104" r="2"/><circle cx="1306" cy="188" r="3"/><circle cx="1442" cy="76" r="2"/><circle cx="1562" cy="220" r="3"/><circle cx="1690" cy="102" r="2"/><circle cx="1810" cy="244" r="3"/>
+</g>
+<g fill="#e9c46c">
+<path d="M355 145l7 17 18 1-14 11 5 18-16-10-16 10 5-18-14-11 18-1z"/>
+<path d="M900 95l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z"/>
+<path d="M1190 260l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/>
+</g>
+<!-- A loose strand of warm Christmas lights frames the sky. -->
+<path d="M0 30C260 130 420 20 660 65S1090 135 1320 58 1680 30 1920 86" fill="none" stroke="#d8bd72" stroke-width="5"/>
+<g stroke="#d8bd72" stroke-width="4">
+<path d="M150 73v25M420 43v28M690 71v26M950 91v26M1220 83v25M1500 51v25M1770 61v28"/>
+</g>
+<g>
+<circle cx="150" cy="111" r="18" fill="#b92f43" stroke="#e9c46c" stroke-width="4"/><circle cx="420" cy="86" r="15" fill="#e9c46c" stroke="#fff4d5" stroke-width="3"/>
+<circle cx="690" cy="112" r="17" fill="#176b47" stroke="#e9c46c" stroke-width="4"/><circle cx="950" cy="132" r="15" fill="#b92f43" stroke="#e9c46c" stroke-width="3"/>
+<circle cx="1220" cy="122" r="17" fill="#e9c46c" stroke="#fff4d5" stroke-width="3"/><circle cx="1500" cy="88" r="18" fill="#176b47" stroke="#e9c46c" stroke-width="4"/>
+<circle cx="1770" cy="103" r="16" fill="#b92f43" stroke="#e9c46c" stroke-width="3"/>
+</g>
+<!-- distant dark pine forest -->
+<path d="M0 670l70-135 40 75 54-130 55 94 66-164 64 158 68-88 54 190 58-118 53 94 63-170 61 155 80-92 66 131 83-175 73 140 83-95 69 165 80-120 62 95 77-166 61 125 69-88 73 126 78-141 81 155 79-111 58 118 80-85 63 136v200H0Z" fill="#0b3025"/>
+<!-- snow covered hill and forest edge -->
+<path d="M0 718Q220 640 425 704T850 690T1280 698T1660 674T1920 706V860H0Z" fill="#e8eee0"/>
+<path d="M0 775Q250 700 490 775T930 766T1400 760T1920 775V860H0Z" fill="#fbf7e9"/>
+<!-- little cabin -->
+<g transform="translate(1260 446)">
+ <path d="M0 105L146 0l150 105v191H0Z" fill="#863b38" stroke="#542c2b" stroke-width="10"/>
+ <path d="M-23 112L145-20l173 132-20 22L145 10 0 134Z" fill="#f3ead7" stroke="#b92f43" stroke-width="8"/>
+ <path d="M28 136h72v92H28zM187 143h70v75h-70z" fill="#f3cd75" stroke="#f8e6bd" stroke-width="8"/>
+ <path d="M141 195h45v101h-45z" fill="#4d3027"/>
+ <path d="M18 291q135-25 275 0" fill="none" stroke="#fbf7e9" stroke-width="19" stroke-linecap="round"/>
+</g>
+<!-- Christmas tree on the right, with flat color layers -->
+<g transform="translate(1550 252)">
+ <path d="M150 0l22 55 55-4-34 47 67 49-72 13 90 92-80 4 103 105H-4L99 261l-81-5 83-94-69-13 64-48-32-50 56 4Z" fill="#176b47" stroke="#0a3a2b" stroke-width="10" stroke-linejoin="round"/>
+ <path d="M117 341h68v107h-68z" fill="#7b4a30"/>
+ <path d="M40 153q113 35 225 0M18 257q132 37 264 0" fill="none" stroke="#f2eee1" stroke-width="13" stroke-linecap="round"/>
+ <g stroke="#e9c46c" stroke-width="7">
+  <path d="M150 26v30M72 169v28M230 225v30"/>
+ </g>
+ <g>
+  <circle cx="90" cy="113" r="16" fill="#b92f43" stroke="#f0d27b" stroke-width="5"/>
+  <circle cx="199" cy="143" r="15" fill="#e9c46c" stroke="#fff5d9" stroke-width="4"/>
+  <circle cx="119" cy="222" r="17" fill="#b92f43" stroke="#f0d27b" stroke-width="5"/>
+  <circle cx="225" cy="281" r="14" fill="#e9c46c" stroke="#fff5d9" stroke-width="4"/>
+  <circle cx="65" cy="288" r="14" fill="#b92f43" stroke="#f0d27b" stroke-width="4"/>
+ </g>
+ <path d="M150-19l13 25 28 3-21 18 6 27-26-14-25 14 5-27-21-18 28-3Z" fill="#f2ce70" stroke="#b88a3e" stroke-width="5"/>
+</g>
+<!-- wrapped gifts at the foot of the tree -->
+<g transform="translate(1600 665)">
+ <rect x="0" y="35" width="105" height="75" rx="7" fill="#b92f43" stroke="#f2d27b" stroke-width="5"/>
+ <path d="M48 35h17v75H48z" fill="#f1d27a"/><path d="M54 35C5 20 30-10 54 20c24-30 48 0 0 15Z" fill="#f1d27a"/>
+ <rect x="116" y="12" width="130" height="98" rx="8" fill="#176b47" stroke="#f1d27a" stroke-width="5"/>
+ <path d="M170 12h20v98h-20z" fill="#b92f43"/><path d="M180 12c-47-18-21-47 0-15 23-32 49-3 0 15Z" fill="#b92f43"/>
+</g>
+<!-- snow flakes -->
+<g fill="#fffdf3" opacity=".84">
+ <circle cx="1080" cy="390" r="5"/><circle cx="1160" cy="520" r="4"/><circle cx="1450" cy="365" r="4"/><circle cx="1785" cy="430" r="5"/><circle cx="1010" cy="605" r="4"/><circle cx="1840" cy="590" r="3"/><circle cx="1370" cy="300" r="4"/>
+</g>
+</svg>

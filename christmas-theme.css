@@ -331,3 +331,217 @@ body[data-christmas-page="home"] .delfina-birthday-eyebrow,
 body[data-christmas-page="home"] .delfina-birthday-copy h2 em,
 body[data-christmas-page="home"] .delfina-birthday-fullname{color:#f1d58b!important}
 body[data-christmas-page="home"] .delfina-birthday-cta{background-color:#f1d58b!important;background-image:none!important;color:#17452f!important}
+
+
+/* CHRISTMAS SCENE REDESIGN — v5: immersive, illustrated, editorial Christmas atmosphere. */
+body[data-christmas-page="home"] .home-hero{
+  isolation:isolate!important;
+  height:clamp(590px,76svh,760px)!important;
+  min-height:590px!important;
+  padding:0 clamp(28px,8vw,120px)!important;
+  background-color:#123f31!important;
+  background-image:url("assets/christmas/evergreen-night.svg")!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  border-bottom:7px solid #b92f43!important;
+}
+body[data-christmas-page="home"] .home-hero .background-video{
+  opacity:.14!important;
+  filter:saturate(.65) contrast(1.04)!important;
+  mix-blend-mode:screen!important;
+}
+body[data-christmas-page="home"] .home-hero::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background-color:rgba(7,34,25,.16)!important;
+}
+body[data-christmas-page="home"] .home-hero::before{
+  content:""!important;
+  position:absolute!important;
+  left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  height:34px!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background-color:#f7f1e5!important;
+  clip-path:polygon(0 42%,7% 55%,15% 35%,24% 55%,33% 38%,43% 58%,54% 36%,65% 56%,75% 37%,86% 56%,94% 39%,100% 50%,100% 100%,0 100%)!important;
+}
+body[data-christmas-page="home"] .home-hero .left{
+  width:min(720px,58%)!important;
+  padding:20px 0 56px!important;
+  z-index:2!important;
+}
+body[data-christmas-page="home"] .home-hero-eyebrow{
+  color:#fff9e9!important;
+  background-color:#a9273c!important;
+  border:2px solid #e9c46c!important;
+  border-radius:9px 18px 9px 18px!important;
+  box-shadow:4px 4px 0 rgba(12,48,34,.55)!important;
+  letter-spacing:2px!important;
+}
+body[data-christmas-page="home"] .home-hero-eyebrow span{color:#f5d681!important}
+body[data-christmas-page="home"] .home-hero .left h1{
+  color:#fffdf4!important;
+  text-shadow:0 4px 0 rgba(11,48,34,.24),0 9px 24px rgba(0,0,0,.2)!important;
+}
+body[data-christmas-page="home"] .home-hero .left h1 span{
+  color:#f3cf70!important;
+  -webkit-text-fill-color:#f3cf70!important;
+  text-shadow:2px 3px 0 #8c2637!important;
+}
+body[data-christmas-page="home"] .home-hero .left .home-hero-tagline{
+  color:#fff8e9!important;
+  text-shadow:0 2px 6px rgba(0,0,0,.3)!important;
+}
+body[data-christmas-page="home"] .home-hero-button-primary{
+  color:#fff!important;
+  background-color:#b92f43!important;
+  border:2px solid #f0cc71!important;
+  border-radius:12px 12px 12px 4px!important;
+  box-shadow:4px 4px 0 #702235!important;
+}
+body[data-christmas-page="home"] .home-hero-button-secondary{
+  color:#fff!important;
+  background-color:#176b47!important;
+  border:2px solid #f0cc71!important;
+  border-radius:12px 12px 4px 12px!important;
+  box-shadow:4px 4px 0 #0a3e2b!important;
+  backdrop-filter:none!important;
+}
+body[data-christmas-page="home"] .home-hero-button-primary:hover,
+body[data-christmas-page="home"] .home-hero-button-secondary:hover{
+  transform:translateY(-3px)!important;
+  filter:brightness(1.08)!important;
+}
+body[data-christmas-page="home"] .home-hero-note{
+  color:#fff4dc!important;
+  text-shadow:0 2px 5px rgba(0,0,0,.35)!important;
+}
+body[data-christmas-page="home"] .home-hero-note-line{background-color:#f0cc71!important}
+
+/* Home canvas becomes warm winter paper instead of a washed-out green block. */
+body[data-christmas-page="home"] .home-main{
+  background-color:#f7f1e5!important;
+  background-image:none!important;
+}
+body[data-christmas-page="home"] .home-main::before{display:none!important}
+body[data-christmas-page="home"] .home-quick-access{
+  position:relative!important;
+  padding:44px clamp(20px,4vw,48px) 34px!important;
+  margin-top:38px!important;
+  border:2px solid #d4b86e!important;
+  border-radius:24px!important;
+  background-color:#fffaf0!important;
+  box-shadow:0 12px 0 #e9dfca!important;
+}
+body[data-christmas-page="home"] .quick-access-heading>p,
+body[data-christmas-page="home"] .home-section-kicker{color:#a52d3e!important}
+body[data-christmas-page="home"] .quick-access-heading h2,
+body[data-christmas-page="home"] .home-section-heading h2{color:#174d36!important}
+body[data-christmas-page="home"] .quick-access-heading h2 span{color:#b92f43!important}
+body[data-christmas-page="home"] .quick-access-heading>span,
+body[data-christmas-page="home"] .home-section-heading p{color:#5a6254!important}
+body[data-christmas-page="home"] .quick-access-card{
+  border:2px solid #176b47!important;
+  border-radius:16px 16px 16px 5px!important;
+  background-color:#e6efe2!important;
+  box-shadow:0 5px 0 #b7cdb8!important;
+  color:#174d36!important;
+}
+body[data-christmas-page="home"] .quick-access-card:nth-child(4n+2){
+  border-color:#b92f43!important;
+  background-color:#f5e4e2!important;
+  box-shadow:0 5px 0 #dfb9b6!important;
+}
+body[data-christmas-page="home"] .quick-access-card:nth-child(4n+3){
+  border-color:#d0ad59!important;
+  background-color:#fff5d9!important;
+  box-shadow:0 5px 0 #e5d5a8!important;
+}
+body[data-christmas-page="home"] .quick-access-card:nth-child(4n+4){
+  border-color:#176b47!important;
+  background-color:#dcebe0!important;
+  box-shadow:0 5px 0 #b8d0bd!important;
+}
+body[data-christmas-page="home"] .quick-access-card .quick-access-icon{
+  color:#fff!important;background-color:#176b47!important;border:2px solid #d6b75f!important;box-shadow:none!important;
+}
+body[data-christmas-page="home"] .quick-access-card:nth-child(4n+2) .quick-access-icon{background-color:#b92f43!important}
+body[data-christmas-page="home"] .quick-access-card:nth-child(4n+3) .quick-access-icon{background-color:#9b7430!important}
+body[data-christmas-page="home"] .quick-access-copy strong{color:#174d36!important}
+body[data-christmas-page="home"] .quick-access-card:nth-child(4n+2) .quick-access-copy strong{color:#8e2638!important}
+body[data-christmas-page="home"] .quick-access-copy small{color:#5f695c!important}
+body[data-christmas-page="home"] .quick-access-arrow{color:#a52d3e!important}
+
+/* Class identity cards and history use alternating Christmas-paper panels. */
+body[data-christmas-page="home"] .home-identities .accountings .item{
+  background-color:#e2ede2!important;border:2px solid #176b47!important;
+  box-shadow:0 7px 0 #b9cdb9!important;border-radius:18px 18px 18px 5px!important;
+}
+body[data-christmas-page="home"] .home-identities .accountings .item:nth-child(even){
+  background-color:#f5e4e3!important;border-color:#b92f43!important;box-shadow:0 7px 0 #dfb9b6!important;
+}
+body[data-christmas-page="home"] .home-identities .accountings .item::before{background-color:#e9c46c!important}
+body[data-christmas-page="home"] .home-identities .accountings .item .header i{background-color:#176b47!important;border:2px solid #e9c46c!important}
+body[data-christmas-page="home"] .home-identities .accountings .item:nth-child(even) .header i{background-color:#b92f43!important}
+body[data-christmas-page="home"] .home-history-section .history .entry{
+  background-color:#fffaf0!important;border:2px solid #d9c68b!important;border-left:7px solid #b92f43!important;
+}
+body[data-christmas-page="home"] .home-history-section .history .entry:nth-child(even){border-left-color:#176b47!important}
+body[data-christmas-page="home"] .home-history-section .history .text h5{color:#174d36!important}
+body[data-christmas-page="home"] .pulse-home-shell{
+  background-color:#14563a!important;background-image:none!important;border:3px solid #b92f43!important;
+  box-shadow:0 9px 0 #d8bb6f!important;border-radius:24px!important;
+}
+body[data-christmas-page="home"] .pulse-home-shell::before{display:none!important}
+body[data-christmas-page="home"] .birthday-home-section{
+  background-color:#e4eee2!important;border:2px solid #176b47!important;
+  box-shadow:0 7px 0 #bdd0bd!important;border-radius:22px!important;
+}
+body[data-christmas-page="home"] .delfina-birthday-spotlight{
+  border-radius:24px!important;box-shadow:0 8px 0 #8f2435!important;
+}
+
+/* All other page hero panels get the same illustrated holiday backdrop, while their layout stays intact. */
+body[data-christmas-page]:not([data-christmas-page="home"]) :is(
+  .library-hero,.lecturers-hero,.birthday-hero,.study-hero,.letters-hero,
+  .suggestion-hero,.radio-hero,.academic-access-card,.world-intro
+){
+  background-color:#14563a!important;
+  background-image:url("assets/christmas/evergreen-night.svg")!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  border:2px solid #b92f43!important;
+  color:#fff!important;
+}
+body[data-christmas-page] :is(.library-hero,.lecturers-hero,.birthday-hero,.study-hero,.letters-hero,.suggestion-hero,.radio-hero) :is(h1,h2,p){
+  text-shadow:0 1px 3px rgba(0,0,0,.24)!important;
+}
+body[data-christmas-page] .section-heading h2::after{
+  height:4px!important;width:64px!important;border-radius:99px!important;
+  background-color:#b92f43!important;box-shadow:0 2px 0 #e9c46c!important;
+}
+
+/* Ornaments sit naturally on the section itself, not inside white sticker badges. */
+body[data-christmas-page] .st-christmas-sticker{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding:0!important;max-height:76px!important;
+  filter:drop-shadow(0 3px 2px rgba(8,34,23,.22))!important;opacity:1!important;
+}
+body[data-christmas-page] .st-christmas-sticker.top-right{top:-9px!important;right:15px!important}
+body[data-christmas-page] .st-christmas-sticker.bottom-right{bottom:-8px!important;right:15px!important}
+body[data-christmas-page] .st-christmas-sticker.top-left{top:-9px!important;left:15px!important}
+body[data-christmas-page] .st-christmas-lights{height:20px!important;left:18px!important;right:18px!important}
+body[data-christmas-page] .st-christmas-lights::before{border-top:2px solid #ddc16f!important;top:2px!important}
+body[data-christmas-page] .st-christmas-bulb{width:9px!important;height:11px!important;top:8px!important;box-shadow:0 0 7px var(--bulb-color,#b92f43)!important}
+@media(max-width:760px){
+ body[data-christmas-page="home"] .home-hero{height:clamp(590px,78svh,700px)!important;min-height:590px!important;background-position:63% center!important}
+ body[data-christmas-page="home"] .home-hero .left{width:min(100%,620px)!important;padding-bottom:68px!important}
+ body[data-christmas-page="home"] .home-hero .left h1{font-size:clamp(48px,12vw,70px)!important;letter-spacing:-2px!important}
+ body[data-christmas-page] :is(.library-hero,.lecturers-hero,.birthday-hero,.study-hero,.letters-hero,.suggestion-hero,.radio-hero,.academic-access-card,.world-intro){background-position:65% center!important}
+ body[data-christmas-page="home"] .home-quick-access{width:calc(100% - 28px)!important;padding:32px 16px 24px!important}
+}

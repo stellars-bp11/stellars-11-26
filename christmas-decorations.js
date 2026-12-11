@@ -4,13 +4,13 @@
 const body=document.body;
 if(!body||body.dataset.christmasDecorReady==="v4")return;
 body.dataset.christmasDecorReady="v4";
-const themeUrl="christmas-theme.css?v=20261211-solid-v4";
+const themeUrl="christmas-theme.css?v=20261211-solid-v5";
 const themeLink=document.querySelector('link[href*="christmas-theme.css"]');
 if(themeLink)themeLink.href=themeUrl;
 else{const link=document.createElement("link");link.rel="stylesheet";link.href=themeUrl;document.head.appendChild(link)}
 const page=body.dataset.christmasPage||"home";
 const config={
-home:{hero:["header"],cards:[".quick-access-card",".accountings .item"]},
+home:{hero:[".home-hero"],cards:[".pulse-home-shell",".quick-access-card"]},
 library:{hero:[".library-hero"],cards:[".library-access-card",".memory-card"]},
 crewmates:{hero:[".library-hero"],cards:[".crew-card",".crewmate-card"]},
 lecturers:{hero:[".lecturers-hero"],cards:[".featured-lecturer",".lecturer-card"]},
