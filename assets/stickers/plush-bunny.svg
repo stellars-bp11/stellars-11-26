@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" role="img" aria-label="Pink plush bunny sticker">
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7fb"/><stop offset=".55" stop-color="#f8c9dd"/><stop offset="1" stop-color="#eaa5c4"/></linearGradient>
+ <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5a9c7"/><stop offset="1" stop-color="#e889b2"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#9f5576" flood-opacity=".2"/></filter>
+</defs>
+<g filter="url(#shadow)" stroke="#b56d8b" stroke-width="2.5" stroke-linejoin="round">
+ <ellipse cx="62" cy="46" rx="18" ry="43" transform="rotate(-15 62 46)" fill="url(#fur)"/>
+ <ellipse cx="62" cy="46" rx="8" ry="29" transform="rotate(-15 62 46)" fill="url(#ear)" stroke="none"/>
+ <ellipse cx="118" cy="43" rx="18" ry="45" transform="rotate(13 118 43)" fill="url(#fur)"/>
+ <ellipse cx="118" cy="43" rx="8" ry="30" transform="rotate(13 118 43)" fill="url(#ear)" stroke="none"/>
+ <ellipse cx="90" cy="143" rx="49" ry="39" fill="url(#fur)"/>
+ <ellipse cx="90" cy="91" rx="48" ry="43" fill="url(#fur)"/>
+ <ellipse cx="47" cy="157" rx="16" ry="12" fill="#f4c3d8"/>
+ <ellipse cx="133" cy="157" rx="16" ry="12" fill="#f4c3d8"/>
+ <ellipse cx="72" cy="87" rx="4" ry="5" fill="#69445a" stroke="none"/>
+ <ellipse cx="108" cy="87" rx="4" ry="5" fill="#69445a" stroke="none"/>
+ <ellipse cx="61" cy="101" rx="8" ry="5" fill="#ee9ab9" stroke="none" opacity=".85"/>
+ <ellipse cx="119" cy="101" rx="8" ry="5" fill="#ee9ab9" stroke="none" opacity=".85"/>
+ <path d="M84 101 Q90 108 96 101" fill="none" stroke="#8f5570" stroke-width="2"/>
+ <path d="M90 107 Q84 115 80 109 M90 107 Q96 115 100 109" fill="none" stroke="#8f5570" stroke-width="2"/>
+ <path d="M90 52 C75 31 58 50 77 63 L90 71 L103 63 C122 50 105 31 90 52Z" fill="#e878a5" stroke="#b75d83"/>
+ <circle cx="90" cy="55" r="5" fill="#ffd8e7" stroke="none"/>
+ <path d="M75 139 Q90 129 105 139" fill="none" stroke="#d994b1" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M31 115 l-8 -5 M149 114 l8 -5" stroke="#e49ab7" stroke-width="3" stroke-linecap="round"/>
+<path d="M140 22 l4 -9 4 9 9 4 -9 4 -4 9 -4 -9 -9 -4Z" fill="#f4c06c" stroke="#fff" stroke-width="2"/>
+</svg>
