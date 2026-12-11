@@ -33,4 +33,4 @@
 })();
 
 /* Load Christmas decorations on pages already sharing the global Home embellishment script. */
-(() => { if (document.querySelector('script[src*="christmas-decorations.js"]')) return; const s=document.createElement("script"); s.src="christmas-decorations.js?v=20261211-solid-v7"; document.head.appendChild(s); })();
+(() => { if (document.querySelector('script[src*="christmas-decorations.js"]')) return; const s=document.createElement("script"); s.src="christmas-decorations.js?v=20261211-solid-v8"; document.head.appendChild(s); })();

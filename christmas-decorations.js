@@ -4,7 +4,7 @@
 const body=document.body;
 if(!body||body.dataset.christmasDecorReady==="v7")return;
 body.dataset.christmasDecorReady="v7";
-const themeUrl="christmas-theme.css?v=20261211-solid-v7";
+const themeUrl="christmas-theme.css?v=20261211-solid-v8";
 const themeLink=document.querySelector('link[href*="christmas-theme.css"]');
 if(themeLink)themeLink.href=themeUrl;
 else{const link=document.createElement("link");link.rel="stylesheet";link.href=themeUrl;document.head.appendChild(link)}

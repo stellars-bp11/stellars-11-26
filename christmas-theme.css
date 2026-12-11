@@ -993,3 +993,86 @@ body[data-christmas-page="world"] :is(.job-card,.gender-card,.store-card,.world-
 }
 body[data-christmas-page="world"] :is(.job-card:hover,.job-card.selected,.gender-card:hover){background-color:#8f2435!important;background-image:none!important}
 body[data-christmas-page="world"] .world-access-icon{background-color:#b92f43!important;background-image:none!important;border-color:#e9c46c!important}
+
+
+/* HOME OUTER SPACE — true source selectors for Radio, Birthday & World cards. */
+body[data-christmas-page="home"] .outer-space-radio-card{
+  background-color:#e8f0e6!important;
+  background-image:none!important;
+  border:2px solid #176b47!important;
+  border-left:6px solid #176b47!important;
+  box-shadow:0 8px 0 #c8dac7,0 12px 24px rgba(20,66,43,.08)!important;
+}
+body[data-christmas-page="home"] .outer-space-radio-visual{
+  background-color:#176b47!important;
+  background-image:url("assets/christmas/winter-night-pattern.svg")!important;
+  background-repeat:repeat!important;
+  background-size:260px auto!important;
+  border:2px solid #e9c46c!important;
+}
+body[data-christmas-page="home"] .outer-space-radio-visual::after{
+  border-color:rgba(241,213,139,.72)!important;
+  background:none!important;
+}
+body[data-christmas-page="home"] .outer-space-radio-card .outer-space-copy :is(.outer-space-label,h3,.outer-space-action,.outer-space-action i){
+  color:#176b47!important;
+}
+
+/* Birthday gets cranberry red with warm gold details. */
+body[data-christmas-page="home"] .outer-space-birthday-card{
+  background-color:#f6e8e8!important;
+  background-image:none!important;
+  border:2px solid #b92f43!important;
+  border-left:6px solid #b92f43!important;
+  box-shadow:0 8px 0 #e3c4c6,0 12px 24px rgba(112,32,48,.08)!important;
+}
+body[data-christmas-page="home"] .outer-space-birthday-visual{
+  background-color:#b92f43!important;
+  background-image:url("assets/christmas/winter-night-pattern.svg")!important;
+  background-repeat:repeat!important;
+  background-size:260px auto!important;
+  border:2px solid #e9c46c!important;
+}
+body[data-christmas-page="home"] .outer-space-birthday-visual::after{
+  border-color:rgba(255,231,183,.8)!important;
+  background:none!important;
+}
+body[data-christmas-page="home"] .outer-space-birthday-card .outer-space-copy :is(.outer-space-label,h3,.outer-space-action,.outer-space-action i){
+  color:#a52c3d!important;
+}
+
+/* World gets deep pine green, not the former purple nightscape. */
+body[data-christmas-page="home"] .outer-space-world-card{
+  background-color:#e8f0e6!important;
+  background-image:none!important;
+  border:2px solid #176b47!important;
+  border-left:6px solid #176b47!important;
+  box-shadow:0 8px 0 #c8dac7,0 12px 24px rgba(20,66,43,.08)!important;
+}
+body[data-christmas-page="home"] .outer-space-world-visual{
+  background-color:#10482f!important;
+  background-image:url("assets/christmas/winter-night-pattern.svg")!important;
+  background-repeat:repeat!important;
+  background-size:260px auto!important;
+  border:2px solid #e9c46c!important;
+}
+body[data-christmas-page="home"] .outer-space-world-visual::after{
+  background-color:#0b3827!important;
+  border-top:2px solid rgba(241,213,139,.58)!important;
+}
+body[data-christmas-page="home"] .outer-space-world-card .outer-space-copy :is(.outer-space-label,h3,.outer-space-action,.outer-space-action i){
+  color:#176b47!important;
+}
+
+/* All three cards share legible snow-gold captions and crisp white icons. */
+body[data-christmas-page="home"] .outer-space-card:is(.outer-space-radio-card,.outer-space-birthday-card,.outer-space-world-card) .outer-space-visual :is(.outer-space-visual-kicker,.outer-space-visual-caption){
+  color:#fff4d9!important;
+}
+body[data-christmas-page="home"] .outer-space-card:is(.outer-space-radio-card,.outer-space-birthday-card,.outer-space-world-card) .outer-space-visual i{
+  color:#fffdf4!important;
+  filter:drop-shadow(0 4px 7px rgba(5,28,18,.32))!important;
+}
+body[data-christmas-page="home"] .outer-space-card:is(.outer-space-radio-card,.outer-space-birthday-card,.outer-space-world-card):hover{
+  transform:translateY(-3px)!important;
+  filter:brightness(1.025)!important;
+}
