@@ -1,0 +1,155 @@
+/* STELLARS — pink plush box system. Intentionally excludes all navigation/navbar selectors. */
+:root {
+  --stellars-box-ink: #70405a;
+  --stellars-box-pink: #d96f9d;
+  --stellars-box-line: #e9a8c2;
+  --stellars-box-soft: #fff0f6;
+}
+.st-pink-shell,
+.st-pink-card {
+  position: relative !important;
+  isolation: isolate;
+  border: 2px solid var(--stellars-box-line) !important;
+  border-radius: 27px !important;
+  color: var(--stellars-box-ink);
+  background:
+    radial-gradient(ellipse at 95% 4%, rgba(255,190,216,.72), transparent 33%),
+    radial-gradient(ellipse at 5% 100%, rgba(255,222,235,.78), transparent 38%),
+    linear-gradient(135deg,#fffafd 0%,#ffeaf2 52%,#fff4f8 100%) !important;
+  box-shadow: 0 18px 42px rgba(174,79,124,.15), inset 0 0 0 5px rgba(255,255,255,.7) !important;
+}
+.st-pink-shell { padding: clamp(24px,3vw,40px) !important; margin-block: 24px; }
+.st-pink-card {
+  border-width: 1.5px !important;
+  border-radius: 21px !important;
+  background: linear-gradient(145deg,#fffafd,#ffeaf3 78%,#fff5f9) !important;
+  box-shadow: 0 9px 24px rgba(174,79,124,.11), inset 0 1px 0 #fff !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.st-pink-card:hover { border-color:#d77ea4 !important; box-shadow:0 14px 29px rgba(174,79,124,.16) !important; }
+.st-pink-shell h1,.st-pink-shell h2,.st-pink-shell h3,
+.st-pink-card h2,.st-pink-card h3,.st-pink-card h4 { color:#824763 !important; }
+.st-pink-shell p,.st-pink-card p { color:#8d6d7e; }
+.st-pink-shell .st-pink-kicker,.st-pink-card .st-pink-kicker { color:#bd6790 !important; }
+
+/* Homepage outer shells and the large Upcoming Birthday box. */
+.home-quick-access,.home-identities,.home-history-section,.home-outer-space,
+.birthday-home-section,.pulse-home-shell,.about-shell {
+  border:2px solid #e8a3bf !important; border-radius:31px !important;
+  background:
+    radial-gradient(ellipse at 94% 0%,rgba(255,185,214,.7),transparent 34%),
+    radial-gradient(ellipse at 3% 100%,rgba(255,219,234,.8),transparent 39%),
+    linear-gradient(135deg,#ffe3ee,#fff2f7 54%,#ffdce9) !important;
+  box-shadow:0 22px 52px rgba(174,79,124,.17),inset 0 0 0 6px rgba(255,255,255,.62) !important;
+}
+.birthday-home-section {
+  width:min(1360px,calc(100% - 112px)) !important;
+  margin:10px auto 82px !important; padding:clamp(28px,4vw,48px) !important;
+  overflow:visible !important;
+}
+.birthday-home-section .birthday-home-heading h2 { color:#743551 !important; font-size:clamp(30px,3.6vw,43px) !important; }
+.birthday-home-section .birthday-home-heading h2 em { color:#d26c9b !important; }
+.birthday-home-link { color:#a64d79 !important; }
+.birthday-home-section .birthday-preview-card {
+  min-height:248px !important; grid-template-columns:minmax(220px,27%) minmax(0,1fr) !important;
+  gap:clamp(20px,2.5vw,34px) !important; padding:clamp(17px,2vw,24px) !important;
+  overflow:visible !important; border:2px solid #fff !important; border-radius:27px !important;
+  background:radial-gradient(ellipse at 92% 4%,rgba(255,195,219,.84),transparent 34%),linear-gradient(120deg,#fffafd,#ffe5ef 55%,#ffd8e8) !important;
+  box-shadow:0 14px 32px rgba(173,83,126,.15),inset 0 0 0 1px #efb3cd !important;
+}
+.birthday-home-section .birthday-preview-person,
+.birthday-home-section .birthday-preview-person img { min-height:205px !important; border-radius:19px !important; }
+.birthday-home-section .birthday-preview-person { border:4px solid #fff !important; box-shadow:0 7px 18px rgba(151,81,115,.16) !important; }
+.birthday-home-section .birthday-preview-copy { padding:34px 94px 12px 0 !important; }
+.birthday-home-section .birthday-preview-copy .birthday-preview-name { color:#793d60 !important; font-size:clamp(26px,3vw,38px) !important; }
+.birthday-home-section .birthday-preview-date,.birthday-home-section .birthday-countdown-label { color:#a9587d !important; }
+.birthday-home-section .birthday-countdown-unit {
+  min-height:72px; border:1.5px solid #efbfd2 !important; border-radius:17px !important;
+  background:linear-gradient(155deg,#fff,#ffe5ef) !important; box-shadow:0 5px 13px rgba(171,89,131,.1) !important;
+}
+.birthday-home-section .birthday-countdown-unit strong { color:#984c74 !important; }
+.birthday-home-section .birthday-countdown-unit small { color:#b17b97 !important; }
+
+/* All the page-level panels/cards get the same pink plush finish. */
+.quick-access-card,.home-identities .accountings .item,.home-history-section .history .entry,
+.outer-space-card,.crew-card,.crewmate-card,.lecturer-card,.featured-lecturer,
+.memory-card,.birthday-person-card,.study-panel,.study-gate-card,.study-content-form,
+.study-folder-create,.study-workspace,.suggestion-panel,.suggestion-gate-card,
+.suggestion-history,.letters-compose-section,.letters-wall-section,.letters-private-view,
+.letters-guidelines,.radio-countdown-card,.radio-prompt-card,.radio-share-card,
+.radio-song-card,.radio-auth-gate,.radio-empty-state,.academic-login-card,
+.academic-access-card,.academic-grade-card,.academic-personal-results-panel,
+.student-personal-results-panel,.activation-manager-panel,.academic-import-step-card,
+.academic-import-history-card,.admin-results-stat,.admin-module-card,
+.academic-result-card,.intro-stats>div,.world-app .panel,.world-app .world-chat-panel,
+.birthday-directory-section,.birthday-hero,.radio-hero,.study-hero,.suggestion-hero,
+.letters-hero,.library-hero,.lecturers-hero {
+  border:1.7px solid #e7a3bf !important; border-radius:23px !important;
+  background:radial-gradient(ellipse at 96% 0%,rgba(255,196,219,.58),transparent 35%),linear-gradient(145deg,#fffafd,#ffedf4 70%,#fff5f9) !important;
+  box-shadow:0 12px 28px rgba(174,79,124,.12),inset 0 1px 0 #fff !important;
+}
+.quick-access-card:hover,.outer-space-card:hover,.crew-card:hover,.crewmate-card:hover,
+.lecturer-card:hover,.featured-lecturer:hover,.memory-card:hover,.birthday-person-card:hover {
+  transform:translateY(-2px); border-color:#d77ea4 !important;
+}
+.quick-access-icon,.home-identities .accountings .item .header i,
+.study-section-icon,.suggestion-icon,.login-mark {
+  color:#fff !important; background:linear-gradient(145deg,#f2a8c6,#c45789) !important;
+  box-shadow:0 7px 17px rgba(177,75,123,.2) !important;
+}
+.quick-access-copy strong,.home-identities .accountings .item .header h5,
+.history .text h5,.memory-card h3,.lecturer-info h3 { color:#79415f !important; }
+input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select {
+  border-color:#e6a8c3 !important; border-radius:13px !important; background:#fff5f9 !important; color:#673b53 !important;
+}
+button.primary,.study-button.primary,.suggestion-button.primary,.letters-primary-button,
+.radio-primary-button,.academic-primary-button,.academic-submit-button {
+  background:linear-gradient(120deg,#c85187,#e985ae) !important; border-color:#fff !important;
+  color:#fff !important; box-shadow:0 4px 0 rgba(135,49,91,.22) !important;
+}
+.academic-page .academic-login-card,.academic-page .academic-access-card,
+.academic-page .academic-grade-card,.academic-page .academic-personal-results-panel,
+.academic-page .student-personal-results-panel,.academic-page .activation-manager-panel,
+.academic-page .academic-import-step-card,.academic-page .academic-import-history-card {
+  color:#673951 !important; background:linear-gradient(145deg,#fffafd,#ffeaf3) !important;
+}
+.world-app .panel,.world-app .world-chat-panel { color:#683d55 !important; background:linear-gradient(145deg,#fffafd,#ffeaf3) !important; }
+
+/* Real plushie SVG stickers are positioned on the box edges, not inside content. */
+.st-pink-decorated { position:relative !important; isolation:isolate; overflow:visible !important; }
+.st-pink-sticker {
+  position:absolute !important; z-index:8; display:block; width:var(--sticker-size,76px); height:auto;
+  max-width:none !important; pointer-events:none; user-select:none;
+  filter:drop-shadow(0 8px 10px rgba(139,56,96,.2));
+  transform:rotate(var(--sticker-tilt,7deg)); animation:stPlushFloat 5.8s ease-in-out infinite;
+}
+.st-pink-sticker.top-right { top:-31px; right:25px; }
+.st-pink-sticker.top-left { top:-24px; left:28px; }
+.st-pink-sticker.bottom-right { right:64px; bottom:-30px; }
+.st-pink-sticker.bottom-left { left:38px; bottom:-26px; }
+.st-pink-sticker.card-right { right:17px; bottom:8px; }
+@keyframes stPlushFloat { 0%,100%{translate:0 0;rotate:-2deg} 50%{translate:0 -7px;rotate:2deg} }
+.st-pink-sticker.delay { animation-delay:-2.8s; }
+
+@media(max-width:900px) {
+  .birthday-home-section { width:calc(100% - 54px) !important; }
+  .birthday-home-section .birthday-preview-card { grid-template-columns:minmax(185px,31%) minmax(0,1fr) !important; }
+}
+@media(max-width:760px) {
+  .birthday-home-section { width:calc(100% - 30px) !important; padding:25px 17px 30px !important; border-radius:26px !important; }
+  .birthday-home-section .birthday-preview-card { grid-template-columns:minmax(0,1fr) !important; gap:13px !important; padding:14px !important; }
+  .birthday-home-section .birthday-preview-person,.birthday-home-section .birthday-preview-person img { min-height:230px !important; }
+  .birthday-home-section .birthday-preview-copy { padding:16px 5px 8px !important; }
+  .birthday-home-section .birthday-countdown-unit { min-height:62px; }
+  .st-pink-sticker { width:min(var(--sticker-size,60px),17vw); }
+  .st-pink-sticker.top-right { top:-19px; right:10px; }
+  .st-pink-sticker.top-left { top:-17px; left:11px; }
+  .st-pink-sticker.bottom-right { right:28px; bottom:-22px; }
+  .st-pink-sticker.bottom-left { left:21px; bottom:-20px; }
+  .home-quick-access,.home-identities,.home-history-section,.home-outer-space,
+  .birthday-home-section,.pulse-home-shell,.about-shell,.study-panel,.suggestion-panel,
+  .letters-compose-section,.letters-wall-section,.letters-private-view,.birthday-directory-section {
+    border-radius:24px !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) { .st-pink-sticker { animation:none !important; } }
