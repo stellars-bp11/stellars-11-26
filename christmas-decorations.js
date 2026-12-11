@@ -2,9 +2,9 @@
 (() => {
 "use strict";
 const body=document.body;
-if(!body||body.dataset.christmasDecorReady==="v6")return;
-body.dataset.christmasDecorReady="v6";
-const themeUrl="christmas-theme.css?v=20261211-solid-v6";
+if(!body||body.dataset.christmasDecorReady==="v7")return;
+body.dataset.christmasDecorReady="v7";
+const themeUrl="christmas-theme.css?v=20261211-solid-v7";
 const themeLink=document.querySelector('link[href*="christmas-theme.css"]');
 if(themeLink)themeLink.href=themeUrl;
 else{const link=document.createElement("link");link.rel="stylesheet";link.href=themeUrl;document.head.appendChild(link)}
@@ -72,20 +72,28 @@ if("MutationObserver"in window){
  watcher.observe(body,{childList:true,subtree:true})
 }
 
-/* Restore the denser original snowfall, but keep flakes small and translucent. */
-const snow=document.createElement("div");snow.className="st-christmas-snowfield";snow.setAttribute("aria-hidden","true");body.appendChild(snow);
-const setSnowHeight=()=>{snow.style.height=Math.max(body.scrollHeight,document.documentElement.scrollHeight,window.innerHeight)+"px"};
-setSnowHeight();
-if("ResizeObserver"in window){const resizeObserver=new ResizeObserver(setSnowHeight);resizeObserver.observe(body)}
-window.addEventListener("load",setSnowHeight,{once:true});window.addEventListener("resize",setSnowHeight,{passive:true});
-let seed=37;const random=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
-const count=Math.min(42,Math.max(22,Math.round(snow.offsetHeight/145)));
+/* Dense viewport snowfall v7: fuller, continuous flakes without blocking interaction. */
+const snow=document.createElement("div");
+snow.className="st-christmas-snowfield";
+snow.setAttribute("aria-hidden","true");
+body.appendChild(snow);
+let seed=71;
+const random=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+const compactViewport=window.matchMedia("(max-width: 760px)").matches;
+const count=compactViewport?64:112;
+const flakeGlyphs=["❄","❅","❆"];
 for(let i=0;i<count;i++){
- const flake=document.createElement("span");flake.className="st-christmas-flake";flake.textContent="❄";
- flake.style.setProperty("--flake-left",random()*98+"%");flake.style.setProperty("--flake-top",random()*96+"%");
- flake.style.setProperty("--flake-size",7+random()*6+"px");flake.style.setProperty("--flake-duration",12+random()*10+"s");
- flake.style.setProperty("--flake-delay",-random()*18+"s");flake.style.setProperty("--flake-drift",(random()*66-33)+"px");
- flake.style.setProperty("--flake-fall",240+random()*180+"px");snow.appendChild(flake)
+ const flake=document.createElement("span");
+ flake.className="st-christmas-flake";
+ flake.textContent=flakeGlyphs[Math.floor(random()*flakeGlyphs.length)];
+ flake.style.setProperty("--flake-top","-12%");
+ flake.style.setProperty("--flake-left",(random()*100)+"%");
+ flake.style.setProperty("--flake-size",(7+random()*10)+"px");
+ flake.style.setProperty("--flake-duration",(9+random()*10)+"s");
+ flake.style.setProperty("--flake-delay",(-random()*19)+"s");
+ flake.style.setProperty("--flake-drift",(random()*110-55)+"px");
+ flake.style.setProperty("--flake-opacity",(.42+random()*.34));
+ snow.appendChild(flake);
 }
 
 /* Compact functional controls: snowfall is on by default and remembers the user's choice. */

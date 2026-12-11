@@ -828,3 +828,168 @@ body.st-snow-paused .st-christmas-snowfield{display:none!important}
  .st-xmas-player{left:12px;right:12px;bottom:66px;width:auto}
 }
 @media(prefers-reduced-motion:reduce){.christmas-tree-art,.christmas-locked-gift.is-open .christmas-gift-art{animation:none!important}}
+
+
+/* =========================================================
+   STELLARS CHRISTMAS v7 — grounded tree, fuller snow, missed
+   lavender surfaces on Library, Radio, Birthday, World & Home.
+========================================================= */
+
+/* Snow is a viewport layer so flakes remain visible while scrolling. */
+.st-christmas-snowfield{
+  position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;
+  width:100vw!important;height:100vh!important;overflow:hidden!important;pointer-events:none!important;
+  z-index:45!important;
+}
+.st-christmas-flake{
+  top:var(--flake-top,-12%)!important;color:rgba(255,255,255,.78)!important;opacity:0;
+  text-shadow:0 1px 4px rgba(15,45,31,.25)!important;
+  animation:stSnowFallV7 var(--flake-duration,14s) linear var(--flake-delay,-5s) infinite!important;
+  will-change:transform,opacity;
+}
+@keyframes stSnowFallV7{
+  0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}
+  10%{opacity:var(--flake-opacity,.64)}
+  88%{opacity:var(--flake-opacity,.64)}
+  100%{transform:translate3d(var(--flake-drift,32px),112vh,0) rotate(260deg);opacity:0}
+}
+body.st-snow-paused .st-christmas-snowfield{display:none!important}
+@media(prefers-reduced-motion:reduce){.st-christmas-flake{animation:none!important;opacity:.2!important}}
+
+/* The tree now reaches its snow base; no floating animation or empty SVG footer. */
+.christmas-tree-art{
+  display:block!important;width:min(100%,490px)!important;height:auto!important;
+  aspect-ratio:620/570!important;object-fit:contain!important;animation:none!important;
+}
+.christmas-tree-gifts{margin-top:-5px!important}
+@media(max-width:760px){
+  .christmas-tree-art{width:min(100%,390px)!important;height:auto!important}
+  .christmas-tree-gifts{margin-top:-4px!important}
+}
+
+/* Library: remove the lavender glass box and gradient-filled title text. */
+body[data-christmas-page="library"] .background-overlay{
+  background-color:#103a2b!important;background-image:url("assets/christmas/winter-night-pattern.svg")!important;
+  background-repeat:repeat!important;background-size:360px auto!important;
+}
+body[data-christmas-page="library"] .library-hero .hero-content{
+  background-color:#176b47!important;background-image:url("assets/christmas/winter-night-pattern.svg")!important;
+  background-repeat:repeat!important;border:2px solid #e9c46c!important;
+  box-shadow:0 9px 0 #8f2435,0 18px 36px rgba(8,40,27,.2)!important;
+}
+body[data-christmas-page="library"] .library-hero .eyebrow{color:#f1d58b!important}
+body[data-christmas-page="library"] .library-hero .eyebrow::before,
+body[data-christmas-page="library"] .library-hero .eyebrow::after{background:#e9c46c!important}
+body[data-christmas-page="library"] .library-hero .hero-content h1{
+  color:#fff9e9!important;background:none!important;-webkit-background-clip:border-box!important;
+  background-clip:border-box!important;-webkit-text-fill-color:#fff9e9!important;filter:none!important;
+}
+body[data-christmas-page="library"] .library-hero .hero-content h1::after{background:#e9c46c!important;box-shadow:none!important}
+body[data-christmas-page="library"] .library-hero .hero-content>p:last-child{color:#fff9e9!important}
+
+/* Home — the "A Little About Us" feature still had its old purple gradient. */
+body[data-christmas-page="home"] .about-shell{
+  color:#fff9e9!important;background-color:#123e2e!important;
+  background-image:url("assets/christmas/winter-night-pattern.svg")!important;
+  background-repeat:repeat!important;background-size:310px auto!important;
+  border:2px solid #e9c46c!important;box-shadow:0 11px 0 #b92f43,0 22px 46px rgba(12,54,37,.18)!important;
+}
+body[data-christmas-page="home"] .about-heading .home-section-kicker{color:#f1d58b!important}
+body[data-christmas-page="home"] .about-heading h2{color:#fff9e9!important}
+body[data-christmas-page="home"] .about-heading h2 span{color:#f1d58b!important}
+body[data-christmas-page="home"] .about-lead,
+body[data-christmas-page="home"] .about-story p{color:#f7f2df!important}
+body[data-christmas-page="home"] .about-highlights>div{
+  background-color:#176b47!important;border:1px solid rgba(233,196,108,.58)!important;
+}
+body[data-christmas-page="home"] .about-highlights>div:nth-child(even){background-color:#8f2435!important}
+body[data-christmas-page="home"] .about-highlights span{color:#f1d58b!important}
+body[data-christmas-page="home"] .about-signoff{border-top-color:rgba(233,196,108,.5)!important}
+body[data-christmas-page="home"] .about-signoff :is(span,strong){color:#fff9e9!important}
+body[data-christmas-page="home"] .about-signoff i{color:#f1d58b!important}
+
+/* Radio: forest-green hero, red record illustration, no lavender orbit or controls. */
+body[data-christmas-page="radio"]{
+  --radio-ink:#20382b;--radio-muted:#58695c;--radio-purple:#176b47;--radio-lavender:#b92f43;
+  --radio-line:rgba(23,107,71,.22);--radio-paper:#edf3eb;
+  background-color:#edf3eb!important;background-image:url("assets/christmas/winter-paper-pattern.svg")!important;
+  background-repeat:repeat!important;
+}
+body[data-christmas-page="radio"] .radio-hero{
+  background-color:#176b47!important;background-image:url("assets/christmas/winter-night-pattern.svg")!important;
+  background-repeat:repeat!important;border:2px solid #e9c46c!important;
+}
+body[data-christmas-page="radio"] .radio-hero :is(.radio-kicker,.radio-kicker span){color:#f1d58b!important}
+body[data-christmas-page="radio"] .radio-hero :is(h1,h1 em,.radio-hero-lead,.radio-hero-description){color:#fff9e9!important}
+body[data-christmas-page="radio"] .radio-hero h1 em{-webkit-text-fill-color:#f1d58b!important}
+body[data-christmas-page="radio"] .radio-hero-tags span{
+  color:#fff9e9!important;background-color:rgba(8,54,35,.55)!important;border-color:rgba(233,196,108,.65)!important;
+}
+body[data-christmas-page="radio"] .radio-orbit-art .orbit{border-color:rgba(241,213,139,.42)!important}
+body[data-christmas-page="radio"] .radio-orbit-art .orbit-disc{
+  color:#fff9e9!important;background-color:#b92f43!important;background-image:none!important;
+  border:3px solid #e9c46c!important;box-shadow:0 0 0 12px rgba(233,196,108,.12),0 15px 34px rgba(7,38,26,.3)!important;
+}
+body[data-christmas-page="radio"] .radio-orbit-art .orbit-star{color:#f1d58b!important;text-shadow:none!important}
+body[data-christmas-page="radio"] .radio-orbit-art .orbit-label{color:#fff4db!important}
+body[data-christmas-page="radio"] .radio-page .site-account-button{
+  background-color:#b92f43!important;background-image:none!important;border:2px solid #e9c46c!important;
+}
+body[data-christmas-page="radio"] :is(.radio-today-heading h2,.radio-feed-heading h2){color:#176b47!important}
+body[data-christmas-page="radio"] :is(.radio-countdown-card strong,.radio-member-strip-copy strong){color:#176b47!important}
+body[data-christmas-page="radio"] .strip-spark,
+body[data-christmas-page="radio"] .radio-member-avatar{background-color:#b92f43!important;background-image:none!important;color:#fff!important}
+body[data-christmas-page="radio"] .radio-cover-preview{background-color:#e8f0e6!important;background-image:none!important;color:#176b47!important}
+body[data-christmas-page="radio"] .radio-member-strip{border-color:#176b47!important;background-color:#e8f0e6!important;background-image:none!important}
+
+/* Birthday: replace its fixed purple wash and full-width purple navbar. */
+body[data-christmas-page="birthday"]{
+  background-color:#edf3eb!important;background-image:url("assets/christmas/winter-paper-pattern.svg")!important;background-repeat:repeat!important;
+}
+body[data-christmas-page="birthday"] .birthday-backdrop{
+  background-color:#edf3eb!important;background-image:url("assets/christmas/winter-paper-pattern.svg")!important;background-repeat:repeat!important;
+}
+body[data-christmas-page="birthday"].birthday-page>.site-header{
+  background-color:#176b47!important;background-image:none!important;border-bottom:3px solid #b92f43!important;
+}
+body[data-christmas-page="birthday"] .birthday-hero{
+  background-color:#b92f43!important;background-image:url("assets/christmas/winter-night-pattern.svg")!important;
+  background-repeat:repeat!important;border:2px solid #e9c46c!important;
+}
+body[data-christmas-page="birthday"] .birthday-hero :is(.birthday-eyebrow,h1){color:#fff9e9!important}
+body[data-christmas-page="birthday"] .birthday-hero h1 em{-webkit-text-fill-color:#f1d58b!important;color:#f1d58b!important}
+body[data-christmas-page="birthday"] .birthday-hero>p{color:#fff9e9!important}
+body[data-christmas-page="birthday"] .birthday-hero :is(.birthday-orbit,.orbit-one,.orbit-two){border-color:rgba(241,213,139,.38)!important}
+body[data-christmas-page="birthday"] :is(.birthday-directory-heading h2,.birthday-directory-heading h2 em,.birthday-section-kicker){color:#176b47!important}
+body[data-christmas-page="birthday"] .birthday-count{background-color:#e8f0e6!important;color:#176b47!important;border-color:#176b47!important}
+body[data-christmas-page="birthday"] .birthday-person-date{color:#b92f43!important}
+body[data-christmas-page="birthday"] .birthday-person-info h3{color:#176b47!important}
+
+/* World: replace the lavender accent token and keep all panels forest/red/gold. */
+body[data-christmas-page="world"]{
+  --lavender:#e9c46c;--mint:#b7d8b5;--panel:#174b34;--panel-2:#1b5b3d;--line:rgba(233,196,108,.22);
+  background-color:#103a2b!important;background-image:url("assets/christmas/winter-night-pattern.svg")!important;background-repeat:repeat!important;
+}
+body[data-christmas-page="world"] .world-app{background-color:transparent!important;background-image:none!important}
+body[data-christmas-page="world"] .world-header{
+  background-color:#176b47!important;background-image:none!important;border-bottom:3px solid #b92f43!important;
+}
+body[data-christmas-page="world"] .world-intro h1 span,
+body[data-christmas-page="world"] .pixel-kicker,
+body[data-christmas-page="world"] .world-season-label{color:#f1d58b!important}
+body[data-christmas-page="world"] :is(.world-toolbar,.stage-footer){
+  background-color:#174b34!important;background-image:none!important;border-color:rgba(233,196,108,.38)!important;
+}
+body[data-christmas-page="world"] :is(.panel,.task-panel,.places-panel,.world-chat-panel,.world-access-gate){
+  background-color:#17593e!important;background-image:none!important;border-color:#b92f43!important;
+}
+body[data-christmas-page="world"] :is(.xp-track span,.project-track span){background-color:#b92f43!important;background-image:none!important}
+body[data-christmas-page="world"] .settings-change-button{
+  background-color:#b92f43!important;background-image:none!important;box-shadow:0 3px 0 #702235!important;
+}
+body[data-christmas-page="world"] :is(.job-dialog,.gender-dialog){background-color:#174b34!important;background-image:none!important;border-color:#e9c46c!important}
+body[data-christmas-page="world"] :is(.job-card,.gender-card,.store-card,.world-quest-card,.world-skill-card,.world-achievement-card,.world-minigame-card){
+  background-color:#104b34!important;background-image:none!important;border-color:rgba(233,196,108,.45)!important;
+}
+body[data-christmas-page="world"] :is(.job-card:hover,.job-card.selected,.gender-card:hover){background-color:#8f2435!important;background-image:none!important}
+body[data-christmas-page="world"] .world-access-icon{background-color:#b92f43!important;background-image:none!important;border-color:#e9c46c!important}
