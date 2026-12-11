@@ -687,17 +687,6 @@
       setStatus("playing");
     }
 
-    // Start on the first real interaction anywhere, without turning the player off
-    // when the first interaction is the player's own play button.
-    function startOnFirstInteraction(event) {
-      if (event && toggle.contains(event.target)) return;
-      startSong();
-      document.removeEventListener("pointerdown", startOnFirstInteraction);
-      document.removeEventListener("keydown", startOnFirstInteraction);
-    }
-    document.addEventListener("pointerdown", startOnFirstInteraction);
-    document.addEventListener("keydown", startOnFirstInteraction);
-
     toggle.addEventListener("click", () => {
       if (!hasStarted) {
         startSong();
@@ -711,7 +700,7 @@
     volume.addEventListener("input", updateVolumeLabel);
     updateVolumeLabel();
     updateTrackLabels();
-    setStatus("tap anywhere to start");
+    setStatus("tap play to start");
   }
   // Type the digital letter once; reduced-motion users receive the complete text immediately.
   const handwrittenLetter = $("handwrittenLetter");
