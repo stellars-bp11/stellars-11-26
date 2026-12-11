@@ -62,6 +62,19 @@
     timerId = window.setInterval(updateCountdown, 1000);
   }
 
+  document.querySelectorAll("[data-sneakpeek]").forEach(card => {
+    const details = card.querySelector(".sneakpeek-card-detail");
+    const hint = card.querySelector(".sneakpeek-card-hint");
+
+    card.addEventListener("click", () => {
+      const isOpen = card.getAttribute("aria-expanded") === "true";
+      card.setAttribute("aria-expanded", String(!isOpen));
+      card.classList.toggle("is-open", !isOpen);
+      if (details) details.hidden = isOpen;
+      if (hint) hint.textContent = isOpen ? "tap to peek ↗" : "tap to close ↑";
+    });
+  });
+
   openNoteButton?.addEventListener("click", event => {
     event.preventDefault();
     document.getElementById("little-note")?.scrollIntoView({
