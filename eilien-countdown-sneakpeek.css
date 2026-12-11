@@ -262,3 +262,74 @@
   .countdown-view .sneakpeek-card-detail { animation: none; }
   .countdown-view .wish-art-flame { animation: none; }
 }
+
+ 
+/* Persistent birthday soundtrack control. It sits outside both page panels,
+   so the same audio element keeps playing when the countdown opens the scrapbook. */
+.birthday-audio-dock {
+  position: fixed;
+  z-index: 1200;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 28px);
+}
+.birthday-audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 14px;
+  border: 1px solid rgba(225,185,207,.9);
+  border-radius: 999px;
+  color: #95677f;
+  background: rgba(255,249,252,.96);
+  box-shadow: 0 5px 18px rgba(116,83,104,.13);
+  font: 700 10px/1 'DM Sans',sans-serif;
+  letter-spacing: .045em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.birthday-audio-toggle:hover {
+  transform: translateY(-2px);
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(116,83,104,.17);
+}
+.birthday-audio-toggle:focus-visible {
+  outline: 3px solid rgba(196,139,171,.55);
+  outline-offset: 3px;
+}
+.birthday-audio-toggle-icon {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #d4a0bb;
+  font-size: 9px;
+}
+.birthday-audio-status {
+  padding: 7px 10px;
+  border: 1px solid rgba(235,213,224,.88);
+  border-radius: 999px;
+  color: #9c7a8e;
+  background: rgba(255,250,252,.91);
+  box-shadow: 0 4px 14px rgba(116,83,104,.08);
+  font: 600 9px/1.3 'DM Sans',sans-serif;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@media(max-width:520px) {
+  .birthday-audio-dock { right: 11px; bottom: calc(11px + env(safe-area-inset-bottom, 0px)); }
+  .birthday-audio-status { display: none; }
+  .birthday-audio-toggle { min-height: 36px; padding: 0 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .birthday-audio-toggle { transition: none; }
+}

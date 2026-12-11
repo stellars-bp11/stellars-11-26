@@ -7,10 +7,11 @@
   <meta name="description" content="A tiny scrapbook corner made for Eilien.">
   <title>For Eilien ✿</title>
   <link rel="stylesheet" href="eilien-dec13.css?v=20261211-no-music-3">
-  <link rel="stylesheet" href="eilien-countdown-sneakpeek.css?v=20261211-scrapbook-final-3">
+  <link rel="stylesheet" href="eilien-countdown-sneakpeek.css?v=20261211-audio-1">
   <script src="eilien-dec13.js?v=20261211-no-music-3" defer></script>
   <script src="eilien-gallery.js" defer></script>
   <script src="eilien-experience.js?v=20261211-no-music-3" defer></script>
+  <script src="eilien-background-audio.js?v=20261211-audio-1" defer></script>
 </head>
 <body>
   <div class="sakura-overlay" id="sakuraOverlay" aria-hidden="true">
@@ -2302,5 +2303,17 @@
       <span aria-hidden="true">✧ &nbsp; 🧸 &nbsp; ✧</span>
     </footer>
   </main>
+
+  <div class="birthday-audio-dock" id="birthdayAudioDock">
+    <button class="birthday-audio-toggle" id="birthdayAudioToggle" type="button"
+      aria-label="Putar musik latar" aria-pressed="false">
+      <span class="birthday-audio-toggle-icon" id="birthdayAudioToggleIcon" aria-hidden="true">▶</span>
+      <span id="birthdayAudioToggleLabel">Play music</span>
+    </button>
+    <span class="birthday-audio-status" id="birthdayAudioStatus" role="status" aria-live="polite">Mencoba memutar musik…</span>
+  </div>
+  <audio id="birthdayBackgroundAudio" autoplay loop preload="auto" playsinline hidden aria-hidden="true">
+    <source src="assets/eilien/dream-lantern.mp3?v=20261211-1" type="audio/mpeg">
+  </audio>
 </body>
 </html>
