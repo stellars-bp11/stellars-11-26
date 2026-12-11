@@ -49,4 +49,4 @@ generate.addEventListener("click",async()=>{
  finally{generate.disabled=!verified;}
 });
 download.addEventListener("click",()=>{if(!generated||!verified)return;const blob=new Blob([output.value],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="stellars-world-members.json";link.click();URL.revokeObjectURL(url);});
-</script></body></html>
+</script><script src="christmas-decorations.js?v=20261211-smooth-v3"></script></body></html>

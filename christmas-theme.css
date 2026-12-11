@@ -1,199 +1,102 @@
-/* STELLARS — Full Christmas takeover: evergreen, cranberry, snowy and festive. */
-:root {
-  --xmas-red: #d52f46;
-  --xmas-green: #16734b;
-  --xmas-deep-green: #0c3929;
-  --xmas-gold: #f4cb69;
-  --xmas-snow: #fffdf7;
-  --xmas-red-glow: rgba(213, 47, 70, .20);
-  --xmas-green-glow: rgba(22, 115, 75, .22);
-}
+/* STELLARS Christmas theme — refined evergreen + cranberry palette. */
+:root{--xmas-red:#c52d43;--xmas-red-deep:#8f1f32;--xmas-green:#176b47;--xmas-green-deep:#0d3f2c;--xmas-gold:#e9c46c;--st-blue:#176b47;--st-violet:#c52d43;--st-glow:23,107,71;--st-star:237,220,174;--radio-purple:#176b47;--radio-lavender:#e7c779;--radio-line:rgba(23,107,71,.18);--radio-paper:#f4f8f3}
+body[data-christmas-page]{position:relative}
+body[data-christmas-page="home"]{--xmas-red:#c52d43;--xmas-green:#176b47;--st-blue:#176b47;--st-violet:#c52d43;--st-glow:23,107,71}
+body[data-christmas-page="library"]{--xmas-red:#bd3347;--xmas-green:#16734c;--st-blue:#16734c;--st-violet:#bd3347;--st-glow:22,115,76}
+body[data-christmas-page="crewmates"]{--xmas-red:#c93448;--xmas-green:#126844;--st-blue:#126844;--st-violet:#c93448;--st-glow:18,104,68}
+body[data-christmas-page="lecturers"]{--xmas-red:#bd2c3f;--xmas-green:#1b754a;--st-blue:#1b754a;--st-violet:#bd2c3f;--st-glow:27,117,74}
+body[data-christmas-page="academic"]{--xmas-red:#bd2d42;--xmas-green:#176c49;--st-blue:#176c49;--st-violet:#bd2d42;--st-glow:23,108,73}
+body[data-christmas-page="world"]{--xmas-red:#ce3444;--xmas-green:#176c43;--st-blue:#176c43;--st-violet:#ce3444;--st-glow:23,108,67}
+body[data-christmas-page="radio"]{--xmas-red:#cb3347;--xmas-green:#165f43;--radio-purple:#176b47;--radio-lavender:#e9c777;--radio-line:rgba(23,107,71,.18);--radio-paper:#f4f8f3}
+body[data-christmas-page="birthday"]{--xmas-red:#c83c51;--xmas-green:#28784e;--st-blue:#28784e;--st-violet:#c83c51;--st-glow:40,120,78}
+body[data-christmas-page="study"]{--xmas-red:#c73346;--xmas-green:#23734a;--st-blue:#23734a;--st-violet:#c73346;--st-glow:35,115,74}
+body[data-christmas-page="letters"]{--xmas-red:#bd2d43;--xmas-green:#176a48;--st-blue:#176a48;--st-violet:#bd2d43;--st-glow:23,106,72}
+body[data-christmas-page="suggestion"]{--xmas-red:#c73245;--xmas-green:#137354;--st-blue:#137354;--st-violet:#c73245;--st-glow:19,115,84}
+body[data-christmas-page="eilien"]{--xmas-red:#c94c67;--xmas-green:#36845a;--st-blue:#36845a;--st-violet:#c94c67;--st-glow:54,132,90}
+body[data-christmas-page="admin"],body[data-christmas-page="hub"]{--xmas-red:#bd2f42;--xmas-green:#176b47;--st-blue:#176b47;--st-violet:#bd2f42;--st-glow:23,107,71}
 
-/* Every page keeps its own personality, but red + green stay unmistakably Christmas. */
-body[data-christmas-page="home"] { --xmas-red:#db3048; --xmas-green:#137a4b; }
-body[data-christmas-page="library"] { --xmas-red:#bf2e42; --xmas-green:#188354; }
-body[data-christmas-page="crewmates"] { --xmas-red:#df4055; --xmas-green:#126b46; }
-body[data-christmas-page="lecturers"] { --xmas-red:#c42e3c; --xmas-green:#1c8050; }
-body[data-christmas-page="academic"] { --xmas-red:#bd263d; --xmas-green:#176e4c; }
-body[data-christmas-page="world"] { --xmas-red:#d63843; --xmas-green:#0e7042; }
-body[data-christmas-page="radio"] { --xmas-red:#e0444d; --xmas-green:#155f45; }
-body[data-christmas-page="birthday"] { --xmas-red:#d64c66; --xmas-green:#287c53; }
-body[data-christmas-page="study"] { --xmas-red:#c93642; --xmas-green:#23754a; }
-body[data-christmas-page="letters"] { --xmas-red:#c9344d; --xmas-green:#176b48; }
-body[data-christmas-page="suggestion"] { --xmas-red:#d33a4a; --xmas-green:#0c7655; }
-body[data-christmas-page="eilien"] { --xmas-red:#d84c69; --xmas-green:#39845b; }
-body[data-christmas-page="admin"],
-body[data-christmas-page="hub"] { --xmas-red:#c92f40; --xmas-green:#176d47; }
+/* Navigation bars */
+body[data-christmas-page] :is(.site-header,.academic-header,.world-header){background:linear-gradient(112deg,#0e5138 0%,#176b47 54%,#a9273e 100%)!important;border-bottom-color:rgba(244,224,184,.24)!important;box-shadow:0 7px 22px rgba(10,52,34,.18)}
+body[data-christmas-page="library"] header,body[data-christmas-page="crewmates"] header,body[data-christmas-page="lecturers"] header{background:linear-gradient(112deg,rgba(14,81,56,.96),rgba(23,107,71,.95) 54%,rgba(169,39,62,.94))!important;border-bottom-color:rgba(244,224,184,.22)!important}
 
-/* A red-and-pine glow subtly recolours the atmosphere without replacing page backgrounds. */
-body[data-christmas-page]::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9990;
-  pointer-events: none;
-  opacity: .97;
-  background-image:
-    radial-gradient(ellipse at 0% 8%, var(--xmas-green-glow), transparent 36%),
-    radial-gradient(ellipse at 100% 88%, var(--xmas-red-glow), transparent 38%),
-    url("assets/christmas/santa.svg"),
-    url("assets/christmas/reindeer.svg"),
-    url("assets/christmas/candy-cane.svg"),
-    url("assets/christmas/tree.svg"),
-    url("assets/christmas/star.svg"),
-    url("assets/christmas/gift.svg"),
-    url("assets/christmas/scarf.svg");
-  background-repeat: no-repeat;
-  background-size:
-    100% 100%, 100% 100%,
-    70px 70px, 76px 76px, 44px 84px, 70px 96px, 42px 42px, 66px 66px, 78px 62px;
-  background-position:
-    center, center,
-    left 12px top 42px, right 12px top 42px,
-    left 18px center, right 14px center,
-    center top 58px, left 22px bottom 42px, right 20px bottom 38px;
-  filter: drop-shadow(0 5px 9px rgba(0,0,0,.22));
-  animation: christmasStickerFloat 8s ease-in-out infinite alternate;
-}
+/* Replace the old blue/purple hero and feature blocks with Christmas reds and greens. */
+body[data-christmas-page="home"] header .left h1 span{color:#48aa72;text-shadow:0 0 16px rgba(23,107,71,.25)}
+body[data-christmas-page="home"] .history .photo{background:linear-gradient(145deg,#0d5037,#b52b43)}
+body[data-christmas-page="home"] .quick-access-card{border-color:rgba(23,107,71,.24);background:linear-gradient(125deg,rgba(23,107,71,.09),rgba(197,45,67,.065)),rgba(255,255,255,.94)}
+body[data-christmas-page="home"] .quick-access-card:hover{border-color:rgba(23,107,71,.45);box-shadow:0 13px 28px rgba(23,74,48,.12)}
+body[data-christmas-page="library"] .library-hero,body[data-christmas-page="crewmates"] .library-hero,body[data-christmas-page="lecturers"] .lecturers-hero{border-radius:28px;background:radial-gradient(circle at 82% 18%,rgba(231,199,119,.18),transparent 30%),linear-gradient(118deg,#0d3f2c,#176b47 55%,#9f263c)}
+body[data-christmas-page="library"] .hero-content h1,body[data-christmas-page="crewmates"] .hero-content h1,body[data-christmas-page="lecturers"] .hero-content h1{background:linear-gradient(180deg,#fffaf0 20%,#e7c779 100%);-webkit-background-clip:text;background-clip:text}
+body[data-christmas-page="library"] .section-heading h2::after,body[data-christmas-page="crewmates"] .section-heading h2::after,body[data-christmas-page="lecturers"] .section-heading h2::after{background:linear-gradient(90deg,#176b47,#c52d43,transparent);box-shadow:0 0 10px rgba(23,107,71,.2)}
+body[data-christmas-page="library"] .library-access-card{background:linear-gradient(135deg,rgba(13,63,44,.97),rgba(25,105,69,.95) 58%,rgba(139,31,49,.94));border-color:rgba(231,199,119,.35)}
+body[data-christmas-page="library"] .library-access-card a{background:linear-gradient(115deg,#176b47,#bd2d43);border-color:rgba(231,199,119,.42)}
+body[data-christmas-page="crewmates"] :is(.crew-card,.crewmate-card),body[data-christmas-page="lecturers"] :is(.lecturer-card,.featured-lecturer){border-color:rgba(23,107,71,.2)}
+body[data-christmas-page="crewmates"] :is(.crew-card,.crewmate-card):hover,body[data-christmas-page="lecturers"] .lecturer-card:hover{box-shadow:0 16px 34px rgba(23,83,54,.13),0 0 0 1px rgba(197,45,67,.13)}
 
-/* Snow banks at the foot of the page. */
-body[data-christmas-page]::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 55px;
-  z-index: 9993;
-  pointer-events: none;
-  opacity: .96;
-  background:
-    radial-gradient(ellipse at 6% 100%, rgba(255,255,255,.98) 0 42%, transparent 44%),
-    radial-gradient(ellipse at 17% 112%, rgba(245,251,255,.97) 0 45%, transparent 47%),
-    radial-gradient(ellipse at 91% 104%, rgba(255,255,255,.98) 0 43%, transparent 45%),
-    radial-gradient(ellipse at 100% 112%, rgba(244,250,255,.96) 0 46%, transparent 48%);
-  background-size: 220px 58px, 260px 62px, 250px 60px, 230px 62px;
-  background-repeat: no-repeat;
-  background-position: left bottom, 110px bottom, right bottom, right 130px bottom;
-}
+body[data-christmas-page="academic"] .academic-access-card{background:linear-gradient(128deg,rgba(13,63,44,.94),rgba(23,107,71,.93) 58%,rgba(143,31,50,.9))!important;border-color:rgba(231,199,119,.35)}
+body[data-christmas-page="academic"] .academic-result-card h3{color:#fff;background:linear-gradient(105deg,#176b47,#bd2d43)}
+body[data-christmas-page="academic"] :is(.admin-module-card>span,.academic-grade-card-icon,.academic-grade-card-button){background:linear-gradient(125deg,#176b47,#bd2d43)!important}
+body[data-christmas-page="academic"] :is(.academic-login-card,.academic-result-card,.admin-module-card,.academic-grade-card){border-color:rgba(23,107,71,.22)}
 
-/* Festoon lights: alternating ruby, pine, warm white and gold bulbs. */
-html::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 37px;
-  z-index: 9998;
-  pointer-events: none;
-  opacity: .98;
-  background-image:
-    linear-gradient(178deg, transparent 0 15px, rgba(29,65,43,.95) 15.5px 17px, transparent 17.8px),
-    radial-gradient(circle at 3% 19px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 8% 23px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px),
-    radial-gradient(circle at 13% 16px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 18% 23px, #f7eee0 0 3.5px, rgba(247,238,224,.25) 4.5px, transparent 7px),
-    radial-gradient(circle at 23% 17px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 28% 23px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 33% 16px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px),
-    radial-gradient(circle at 38% 23px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 43% 17px, #f7eee0 0 3.5px, rgba(247,238,224,.25) 4.5px, transparent 7px),
-    radial-gradient(circle at 48% 23px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 53% 16px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 58% 23px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px),
-    radial-gradient(circle at 63% 17px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 68% 23px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 73% 16px, #f7eee0 0 3.5px, rgba(247,238,224,.25) 4.5px, transparent 7px),
-    radial-gradient(circle at 78% 23px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 83% 17px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px),
-    radial-gradient(circle at 88% 23px, #e83b4c 0 4px, rgba(232,59,76,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 93% 16px, #31a86c 0 4px, rgba(49,168,108,.28) 4.8px, transparent 7px),
-    radial-gradient(circle at 98% 23px, #f4d16f 0 3.5px, rgba(244,209,111,.28) 4.5px, transparent 7px);
-  background-repeat: no-repeat;
-  animation: christmasLightsBlink 1.7s ease-in-out infinite alternate;
-  filter: drop-shadow(0 1px 5px rgba(244,203,105,.45));
-}
+body[data-christmas-page="world"] .world-header{background:linear-gradient(110deg,#0c402c,#176b47 60%,#9f263c)!important;border-bottom-color:rgba(231,199,119,.28)}
+body[data-christmas-page="world"] :is(.panel,.task-panel,.places-panel){border-color:rgba(197,45,67,.25);box-shadow:0 9px 25px rgba(9,45,29,.2)}
+body[data-christmas-page="world"] :is(.job-card:hover,.job-card.selected){border-color:rgba(231,199,119,.65);background:linear-gradient(110deg,rgba(23,107,71,.34),rgba(197,45,67,.19))}
 
-/* Heavy-but-soft snowfall in several different flake sizes and speeds. */
-html::after {
-  content: "";
-  position: fixed;
-  inset: -10vh 0 0;
-  z-index: 9991;
-  pointer-events: none;
-  opacity: .84;
-  background-image:
-    radial-gradient(circle, rgba(255,255,255,.98) 0 1.7px, transparent 2.6px),
-    radial-gradient(circle, rgba(255,255,255,.94) 0 2.2px, transparent 3.2px),
-    radial-gradient(circle, rgba(239,249,255,.92) 0 1.2px, transparent 2.1px),
-    radial-gradient(circle, rgba(255,249,235,.9) 0 2px, transparent 3px),
-    radial-gradient(circle, rgba(255,255,255,.85) 0 1px, transparent 1.9px),
-    radial-gradient(circle, rgba(255,255,255,.78) 0 2.8px, transparent 4px);
-  background-size: 84px 96px, 137px 154px, 61px 72px, 192px 185px, 111px 126px, 255px 230px;
-  background-position: 8px -96px, 55px -154px, 17px -72px, 99px -185px, 42px -126px, 130px -230px;
-  background-repeat: repeat;
-  animation: christmasSnowFall 15s linear infinite;
-}
+body[data-christmas-page="radio"] .radio-hero{border-color:rgba(231,199,119,.28);background:radial-gradient(circle at 82% 18%,rgba(231,199,119,.18),transparent 29%),radial-gradient(circle at 8% 100%,rgba(23,107,71,.42),transparent 38%),linear-gradient(125deg,#0d3f2c,#176b47 54%,#9c263b)}
+body[data-christmas-page="radio"] .radio-share-card{background:linear-gradient(120deg,#104e36,#176b47 55%,#a62940)!important;border-color:rgba(231,199,119,.26)}
+body[data-christmas-page="radio"] :is(.share-card-icon,.radio-primary-button,.radio-form-submit){background:linear-gradient(130deg,#176b47,#bd2d43)!important}
+body[data-christmas-page="radio"] :is(.radio-feed-heading h2 span,.radio-section-kicker,.radio-member-strip-copy strong){color:#176b47}
 
-/* Existing cards pick up a festive red/green trim without moving any content. */
-body[data-christmas-page] :is(
-  .accountings .item, .quick-access-card, .memory-card,
-  .crew-card, .crewmate-card, .featured-lecturer, .lecturer-card,
-  .academic-login-card, .academic-result-card, .admin-module-card, .academic-access-card,
-  .panel, .task-panel, .places-panel, .job-card, .inventory-panel, .gender-card,
-  .radio-countdown-card, .radio-share-card, .radio-station-card, .radio-song-card,
-  .birthday-person-card, .birthday-preview-card, .birthday-wishes-panel,
-  .study-gate-card, .study-panel, .study-folder-card,
-  .letters-card, .letters-compose-card, .suggestion-gate-card, .suggestion-panel, .suggestion-card
-) {
-  border-color: color-mix(in srgb, var(--xmas-green) 68%, var(--xmas-red) 32%) !important;
-}
+body[data-christmas-page="birthday"] .birthday-hero{background:radial-gradient(ellipse at 78% 25%,rgba(231,199,119,.23),transparent 35%),linear-gradient(115deg,#0d3f2c,#176b47 55%,#a9273e)}
+body[data-christmas-page="birthday"] :is(.birthday-hero h1 em,.birthday-section-kicker,.birthday-directory-heading h2 em){color:#d6ad55}
+body[data-christmas-page="birthday"] .birthday-count{color:#176b47;border-color:rgba(23,107,71,.22);background:#eef7ef}
+body[data-christmas-page="home"] .birthday-home-section{border-color:rgba(23,107,71,.34)!important;background:linear-gradient(135deg,#e8f4e9 0%,#f5f8ef 54%,#f9e8e8 100%)!important;color:#174b34!important}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-card{border-color:rgba(23,107,71,.3)!important;background:linear-gradient(120deg,#f6fbf5,#e8f3e9 56%,#f8e9e9)!important}
+body[data-christmas-page="home"] .birthday-home-section .birthday-countdown-unit{border-color:rgba(23,107,71,.28)!important;background:linear-gradient(145deg,#fffdf4,#e9f4e9)!important}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-photo-badge{background:linear-gradient(110deg,#176b47,#bd2d43)!important}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-celebration{border-color:rgba(197,45,67,.24)!important;color:#8f293b!important;background:linear-gradient(100deg,#fcebed,#edf6ec)!important}
 
-/* Heading highlights and focus states share the new holiday palette. */
-body[data-christmas-page] :is(
-  .hero-content .eyebrow, .section-heading .eyebrow,
-  .radio-section-kicker, .study-eyebrow, .suggestion-kicker,
-  .pixel-kicker
-) {
-  text-decoration-color: var(--xmas-red);
-}
-body[data-christmas-page] :is(
-  .radio-hero h1 em, .letters-hero h1 em,
-  .study-hero h1 em, .suggestion-hero h1 em
-) {
-  text-shadow: 0 0 22px var(--xmas-green-glow);
-}
-body[data-christmas-page] :is(button, a, input, select, textarea):focus-visible {
-  outline-color: var(--xmas-gold);
-}
+body[data-christmas-page="study"]{background:radial-gradient(ellipse at 8% 14%,rgba(23,107,71,.12),transparent 30%),radial-gradient(ellipse at 92% 38%,rgba(197,45,67,.09),transparent 28%),linear-gradient(180deg,#f5f8f1,#fbfaf5 56%,#f4f7f0)!important}
+body[data-christmas-page="study"] .study-hero{background:radial-gradient(circle at 80% 17%,rgba(231,199,119,.2),transparent 31%),linear-gradient(125deg,#0d3f2c,#176b47 55%,#a9273e)!important}
+body[data-christmas-page="study"] :is(.study-section-icon,.study-folder-card-head i){color:#fff!important;background:linear-gradient(140deg,#176b47,#bd2d43)!important;border-color:rgba(23,107,71,.22)}
+body[data-christmas-page="study"] :is(.study-button.primary,.study-open-folder:hover){color:#fff!important;background:linear-gradient(130deg,#176b47,#bd2d43)!important}
+body[data-christmas-page="study"] :is(.study-panel,.study-folder-card,.study-content-form){border-color:rgba(23,107,71,.18)}
 
-@keyframes christmasSnowFall {
-  from { background-position: 8px -96px, 55px -154px, 17px -72px, 99px -185px, 42px -126px, 130px -230px; }
-  to   { background-position: 38px 850px, 85px 920px, 47px 790px, 129px 880px, 72px 820px, 160px 900px; }
-}
-@keyframes christmasLightsBlink {
-  0%, 100% { opacity: .72; filter: brightness(.92) drop-shadow(0 1px 3px rgba(244,203,105,.3)); }
-  50% { opacity: 1; filter: brightness(1.24) drop-shadow(0 1px 8px rgba(244,203,105,.65)); }
-}
-@keyframes christmasStickerFloat {
-  from { background-position: center, center, left 12px top 42px, right 12px top 42px, left 18px center, right 14px center, center top 58px, left 22px bottom 42px, right 20px bottom 38px; }
-  to { background-position: center, center, left 12px top 48px, right 12px top 48px, left 18px center, right 14px center, center top 64px, left 22px bottom 48px, right 20px bottom 44px; }
-}
+body[data-christmas-page="letters"] .letters-hero{background:radial-gradient(circle at 78% 20%,rgba(231,199,119,.18),transparent 31%),radial-gradient(circle at 8% 105%,rgba(23,107,71,.35),transparent 40%),linear-gradient(125deg,#0d3f2c,#176b47 58%,#9e263c)}
+body[data-christmas-page="letters"] .letters-card::before{background:linear-gradient(180deg,#176b47,#c52d43)}
+body[data-christmas-page="letters"] :is(.letters-wall-heading h2 em,.letters-wall-heading h2 span){color:#176b47}
+body[data-christmas-page="letters"] :is(.letters-compose-section,.letters-safety-panel,.letters-private-view){border-color:rgba(23,107,71,.2)}
 
-@media (max-width: 760px) {
-  body[data-christmas-page]::before {
-    background-size: 100% 100%, 100% 100%, 52px 52px, 56px 56px, 32px 62px, 52px 72px, 30px 30px, 50px 50px, 58px 46px;
-    background-position: center, center, left 2px top 40px, right 2px top 40px, left 3px center, right 3px center, center top 48px, left 5px bottom 38px, right 5px bottom 36px;
-    opacity: .82;
-  }
-  body[data-christmas-page]::after { height: 34px; }
-  html::before { height: 31px; }
-  html::after { opacity: .72; }
-}
+body[data-christmas-page="suggestion"] .suggestion-hero{background:radial-gradient(circle at 80% 18%,rgba(231,199,119,.18),transparent 31%),linear-gradient(125deg,#0d3f2c,#176b47 60%,#a9273e)!important}
+body[data-christmas-page="suggestion"] .suggestion-hero h1 em{color:#f0d58b}
+body[data-christmas-page="suggestion"] :is(.suggestion-icon,.suggestion-button.primary){background:linear-gradient(130deg,#176b47,#bd2d43)!important;color:#fff!important}
+body[data-christmas-page="suggestion"] :is(.suggestion-panel,.suggestion-card){border-color:rgba(23,107,71,.19)}
+body[data-christmas-page="suggestion"] .suggestion-category{color:#176b47}
+body[data-christmas-page="admin"] :is(button.primary,.primary){background:linear-gradient(125deg,#176b47,#bd2d43)}
 
-@media (prefers-reduced-motion: reduce) {
-  html::before, html::after, body[data-christmas-page]::before {
-    animation: none !important;
-  }
-}
+body[data-christmas-page] :is(.primary-button,.primary-btn,.btn-primary,.action-button.primary){background:linear-gradient(120deg,var(--xmas-green),var(--xmas-red))!important;border-color:rgba(233,196,108,.35)!important}
+body[data-christmas-page] :is(input,select,textarea):focus{outline-color:var(--xmas-green);border-color:rgba(23,107,71,.48)}
+body[data-christmas-page] :is(.memory-card,.crew-card,.crewmate-card,.lecturer-card,.featured-lecturer,.academic-login-card,.academic-result-card,.admin-module-card,.panel,.task-panel,.places-panel,.study-panel,.study-folder-card,.letters-card,.suggestion-panel,.suggestion-card){border-color:color-mix(in srgb,var(--xmas-green) 32%,var(--xmas-red) 12%)}
+
+/* Ornaments become children of actual page boxes/cards. */
+.st-christmas-decorated{position:relative!important}
+.st-christmas-box-ornaments{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;border-radius:inherit}
+.st-christmas-sticker{position:absolute;display:block;width:var(--sticker-size,42px);height:auto;max-height:76px;object-fit:contain;opacity:.78;filter:drop-shadow(0 2px 4px rgba(17,43,29,.16));transform-origin:center;animation:stStickerSway 9s ease-in-out infinite}
+.st-christmas-sticker.top-right{top:7px;right:9px}
+.st-christmas-sticker.top-left{top:7px;left:9px;animation-delay:-2.2s}
+.st-christmas-sticker.bottom-right{bottom:7px;right:9px;animation-delay:-3.6s}
+.st-christmas-sticker.bottom-left{bottom:7px;left:9px;animation-delay:-1.4s}
+.st-christmas-header{position:relative!important}
+.st-christmas-lights{position:absolute;top:0;left:12px;right:12px;height:17px;z-index:8;pointer-events:none;overflow:hidden}
+.st-christmas-lights::before{content:"";position:absolute;left:2px;right:2px;top:1px;height:12px;border-top:1.5px solid rgba(9,52,34,.9);border-radius:50%}
+.st-christmas-bulb{position:absolute;top:7px;width:7px;height:9px;border-radius:50% 50% 45% 45%;background:var(--bulb-color,#d52f46);box-shadow:0 0 6px var(--bulb-color,#d52f46);animation:stBulbTwinkle 3.6s ease-in-out infinite alternate}
+.st-christmas-bulb::before{content:"";position:absolute;width:3px;height:3px;left:2px;top:-2px;border-radius:2px;background:#e7d8b2}
+
+/* Real snowflake glyphs fall through the document; no viewport-fixed overlays. */
+.st-christmas-snowfield{position:absolute;top:0;left:0;right:0;z-index:700;pointer-events:none;overflow:hidden}
+.st-christmas-flake{position:absolute;top:var(--flake-top);left:var(--flake-left);display:block;color:rgba(255,255,255,.78);font:400 var(--flake-size,12px)/1 "Segoe UI Symbol",serif;text-shadow:0 1px 3px rgba(42,67,54,.25);opacity:0;will-change:transform,opacity;animation:stSnowFall var(--flake-duration,17s) linear var(--flake-delay,-4s) infinite}
+.st-christmas-flake.dot{font-family:Arial,sans-serif;color:rgba(255,255,255,.68)}
+@keyframes stSnowFall{0%{transform:translate3d(0,-25px,0) rotate(0);opacity:0}12%{opacity:.58}82%{opacity:.48}100%{transform:translate3d(var(--flake-drift,28px),var(--flake-fall,320px),0) rotate(180deg);opacity:0}}
+@keyframes stBulbTwinkle{from{opacity:.62;filter:brightness(.9)}to{opacity:1;filter:brightness(1.22)}}
+@keyframes stStickerSway{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-2px) rotate(1.5deg)}}
+@media(max-width:760px){.st-christmas-sticker{opacity:.7}.st-christmas-sticker.hero-ornament{width:36px!important}.st-christmas-lights{left:7px;right:7px;height:15px}.st-christmas-bulb{width:6px;height:7px;top:6px}}
+@media(prefers-reduced-motion:reduce){.st-christmas-sticker,.st-christmas-bulb,.st-christmas-flake{animation:none!important}.st-christmas-flake{opacity:.28}}
