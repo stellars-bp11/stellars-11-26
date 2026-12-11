@@ -209,3 +209,38 @@ body[data-christmas-page] :is(.primary-button,.primary-btn,.btn-primary,.action-
 @keyframes stStickerBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2px) rotate(1deg)}}
 @media(max-width:760px){.st-christmas-sticker{max-height:46px;padding:2px}.st-christmas-lights{left:8px;right:8px;height:15px}.st-christmas-bulb{width:6px;height:7px;top:6px}}
 @media(prefers-reduced-motion:reduce){.st-christmas-sticker,.st-christmas-bulb,.st-christmas-flake{animation:none!important}.st-christmas-flake{opacity:.24}}
+
+/* Final selector cleanup: remove remaining original blue/purple buttons and highlights. */
+body[data-christmas-page] nav a.profile-button,
+body[data-christmas-page] .site-header .profile-button{background-color:#fffdf4!important;background-image:none!important;color:#176b47!important;border:1px solid #e9c46c!important}
+body[data-christmas-page] .site-account-button{background-color:#b92f43!important;background-image:none!important;color:#fff!important;border-color:#e9c46c!important}
+body[data-christmas-page] :is(.nav-links a.active,.nav-links a:hover,.admin-login-btn:hover,.add-memory-btn:hover){background-color:#b92f43!important;background-image:none!important;color:#fff!important;border-color:#e9c46c!important;box-shadow:none!important}
+body[data-christmas-page] :is(.modal-submit,.admin-submit,.add-memory-btn,.letters-primary-button,.academic-access-button,.study-button.primary,.suggestion-button.primary){background-color:#176b47!important;background-image:none!important;color:#fff!important;border:1px solid #176b47!important;box-shadow:none!important}
+body[data-christmas-page] :is(.modal-submit:hover,.admin-submit:hover,.add-memory-btn:hover,.letters-primary-button:hover,.academic-access-button:hover){background-color:#b92f43!important;background-image:none!important;color:#fff!important}
+body[data-christmas-page] .history .entry{background-color:#e8f0e6!important;background-image:none!important;border-left:4px solid #b92f43!important}
+body[data-christmas-page] .history .text h5{color:#176b47!important}
+body[data-christmas-page] .about p{background-color:#f6e8e8!important;background-image:none!important;border-left:4px solid #176b47!important}
+body[data-christmas-page] .library-access-icon{background-color:#b92f43!important;background-image:none!important;color:#fff!important}
+body[data-christmas-page] :is(.site-header .nav-links a,.site-header .logo){text-shadow:none!important}
+body[data-christmas-page="academic"] .eyebrow-star{background-color:#b92f43!important;background-image:none!important;box-shadow:none!important}
+body[data-christmas-page="academic"] .academic-access-button{color:#176b47!important;background-color:#fffdf4!important;background-image:none!important;border:1px solid #e9c46c!important}
+body[data-christmas-page="academic"] .academic-access-button:hover{background-color:#e8f0e6!important;color:#176b47!important}
+body[data-christmas-page="academic"] .academic-nav-actions .academic-nav-pill:hover{background-color:#e8f0e6!important;color:#176b47!important;border-color:#176b47!important;box-shadow:none!important}
+body[data-christmas-page="study"] :is(.study-gate-card>i,.study-section-icon,.study-content-form-heading>i,.study-material-top,.study-open-folder,.study-back-button){color:#176b47!important}
+body[data-christmas-page="study"] .study-content-form-heading>i{background-color:#f6e8e8!important;border:1px solid #b92f43!important}
+body[data-christmas-page="study"] :is(.study-form input,.study-content-form input:not([type=checkbox]),.study-content-form textarea,.study-search){border-color:#176b47!important;background-color:#fffdf7!important}
+body[data-christmas-page="study"] :is(.study-open-folder,.study-back-button){background-color:#e8f0e6!important;border-color:#176b47!important}
+body[data-christmas-page="letters"] .letters-kicker span{color:#f1d58b!important}
+body[data-christmas-page="letters"] .letters-primary-button{background-color:#176b47!important;background-image:none!important}
+body[data-christmas-page="letters"] .letters-signin-button{color:#176b47!important}
+body[data-christmas-page="suggestion"] .suggestion-history-heading>span{background-color:#e8f0e6!important;color:#176b47!important;box-shadow:none!important}
+body[data-christmas-page="suggestion"] .suggestion-icon{background-color:#b92f43!important;background-image:none!important}
+body[data-christmas-page="suggestion"] .suggestion-form input:not([type=checkbox]),
+body[data-christmas-page="suggestion"] .suggestion-form select,
+body[data-christmas-page="suggestion"] .suggestion-form textarea,
+body[data-christmas-page="suggestion"] .suggestion-admin-controls select,
+body[data-christmas-page="suggestion"] .suggestion-admin-controls textarea{border-color:#176b47!important;background-color:#fffdf7!important}
+body[data-christmas-page="birthday"] .birthday-directory-heading h2,
+body[data-christmas-page="birthday"] .birthday-person-info h3{color:#176b47!important}
+body[data-christmas-page="radio"] .radio-feed-heading h2 span,
+body[data-christmas-page="radio"] .radio-member-strip-copy strong{color:#176b47!important}
