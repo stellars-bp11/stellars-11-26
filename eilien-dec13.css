@@ -7002,3 +7002,137 @@ body.is-childhood-gallery .childhood-photo.is-merging {
 .wish-last-page-button:focus-visible,.one-last-page-home:focus-visible{outline:3px solid #d7a6cf;outline-offset:4px}
 @media(max-width:460px){.one-last-page{width:calc(100% - 28px);margin:24px auto 38px}.one-last-page-paper{padding:66px 20px 36px}.one-last-page-stamp{top:24px;right:27px}.one-last-page-paper:before{inset:11px}.one-last-page-message{font-size:14px}.one-last-page-home{width:min(100%,280px);justify-content:center;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){.one-last-page.is-revealed{animation:none}.wish-last-page-button{transition:none}}
+
+
+/* Countdown sneak peek — three small, spoiler-light previews. */
+.countdown-sneakpeek {
+  width: min(100%, 680px);
+  margin: 17px auto 0;
+  padding: 24px 25px 19px;
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 24px;
+  background: rgba(255,253,249,.78);
+  box-shadow: 0 15px 38px rgba(113,94,75,.08);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+.sneakpeek-heading { margin-bottom: 17px; }
+.sneakpeek-kicker {
+  color: #b18b92;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+.sneakpeek-heading h2 {
+  margin: 7px 0 5px;
+  color: #765f66;
+  font: 500 clamp(23px,4vw,29px)/1.2 'Playfair Display',Georgia,serif;
+}
+.sneakpeek-heading p {
+  margin: 0;
+  color: #a08d91;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.sneakpeek-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+}
+.sneakpeek-card {
+  display: flex;
+  min-width: 0;
+  min-height: 138px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 14px 10px 12px;
+  border: 1px solid #f0dfe6;
+  border-radius: 17px;
+  color: #806b70;
+  background: linear-gradient(155deg,#fffdfd,#fff5f8 75%,#f8f2fb);
+  box-shadow: 0 6px 16px rgba(151,112,132,.07);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.sneakpeek-card:hover {
+  transform: translateY(-3px);
+  border-color: #e4c2d1;
+  box-shadow: 0 10px 21px rgba(151,112,132,.12);
+}
+.sneakpeek-card:focus-visible {
+  outline: 3px solid #d5a7bf;
+  outline-offset: 3px;
+}
+.sneakpeek-card.is-open {
+  border-color: #dfb9cb;
+  background: linear-gradient(145deg,#fff8fb,#f7f0fa);
+}
+.sneakpeek-card-art {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-bottom: 9px;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 14px;
+  box-shadow: 0 5px 13px rgba(156,116,139,.09);
+  font-size: 21px;
+}
+.sneakpeek-art-memories { color: #b7869a; background: #f9e7ed; }
+.sneakpeek-art-surprises { background: #f8e9ef; }
+.sneakpeek-art-letter { color: #9e8baa; background: #eee8f6; }
+.sneakpeek-card-title {
+  color: #806b70;
+  font: 600 12px 'Playfair Display',Georgia,serif;
+}
+.sneakpeek-card-hint {
+  margin-top: 7px;
+  color: #bb929f;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.sneakpeek-card-detail {
+  display: block;
+  margin-top: 10px;
+  color: #97858b;
+  font-size: 9px;
+  line-height: 1.65;
+  animation: sneakpeekTextIn .28s ease both;
+}
+@keyframes sneakpeekTextIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sneakpeek-footnote {
+  margin: 15px 0 0;
+  color: #b09a9d;
+  font: italic 11px 'Playfair Display',Georgia,serif;
+}
+@media(max-width:560px) {
+  .countdown-sneakpeek { padding: 21px 15px 17px; border-radius: 20px; }
+  .sneakpeek-grid { grid-template-columns: 1fr; gap: 8px; }
+  .sneakpeek-card {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 42px minmax(0,1fr) auto;
+    column-gap: 10px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .sneakpeek-card-art { grid-row: 1 / span 2; width: 39px; height: 39px; margin: 0; }
+  .sneakpeek-card-title { align-self: end; }
+  .sneakpeek-card-hint { grid-column: 3; grid-row: 1 / span 2; margin: 0; white-space: nowrap; font-size: 7px; }
+  .sneakpeek-card-detail { grid-column: 2 / 4; margin-top: 7px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sneakpeek-card { transition: none; }
+  .sneakpeek-card-detail { animation: none; }
+}
