@@ -27,8 +27,26 @@
     }
     countdownView.hidden = true;
     surpriseView.hidden = false;
+    const entryGate = document.getElementById("scrapbookEntryGate");
+    if (entryGate) {
+      entryGate.hidden = false;
+      surpriseView.classList.add("is-entry-pending");
+      Array.from(surpriseView.children).forEach(child => {
+        if (child !== entryGate) child.inert = true;
+      });
+      entryGate.querySelector("#scrapbookEntryTitle")?.focus({ preventScroll: true });
+    }
     document.title = "For Eilien ✿";
   }
+
+  const scrapbookEnterButton = document.getElementById("scrapbookEnterButton");
+  scrapbookEnterButton?.addEventListener("click", () => {
+    const entryGate = document.getElementById("scrapbookEntryGate");
+    if (entryGate) entryGate.hidden = true;
+    surpriseView.classList.remove("is-entry-pending");
+    Array.from(surpriseView.children).forEach(child => { child.inert = false; });
+    document.getElementById("pageTitle")?.focus({ preventScroll: true });
+  });
 
   function pad(value) {
     return String(value).padStart(2, "0");

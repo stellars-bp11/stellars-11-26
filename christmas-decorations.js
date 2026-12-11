@@ -75,6 +75,7 @@ if("MutationObserver"in window){
  watcher.observe(body,{childList:true,subtree:true})
 }
 
+if(page!=="eilien"){
 /* Dense viewport snowfall v7: fuller, continuous flakes without blocking interaction. */
 const snow=document.createElement("div");
 snow.className="st-christmas-snowfield";
@@ -97,6 +98,7 @@ for(let i=0;i<count;i++){
  flake.style.setProperty("--flake-drift",(random()*110-55)+"px");
  flake.style.setProperty("--flake-opacity",(.42+random()*.34));
  snow.appendChild(flake);
+}
 }
 
 if(page!=="eilien"){
