@@ -7208,3 +7208,38 @@ body.is-childhood-gallery .childhood-photo.is-merging {
   }
   .final-mascot-step .mascot-handwritten-message{font-size:20px;line-height:1.45}
 }
+
+
+/* A gentle scrapbook cue points visitors to the final post-credit button. */
+.post-credit-hint{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:fit-content;
+  max-width:calc(100% - 24px);
+  margin:25px auto -13px;
+  color:#a66a94;
+  text-align:center;
+  font:600 13px/1.4 'Caveat',cursive;
+  letter-spacing:.025em;
+}
+.post-credit-hint-arrow{
+  display:block;
+  color:#c05c98;
+  font:700 27px/1 'DM Sans',sans-serif;
+  text-shadow:0 3px 9px rgba(192,92,152,.16);
+  animation:postCreditPointDown 1.35s ease-in-out infinite;
+}
+@keyframes postCreditPointDown{
+  0%,100%{transform:translateY(-2px);opacity:.76}
+  50%{transform:translateY(5px);opacity:1}
+}
+@media(max-width:620px){
+  .post-credit-hint{margin-top:22px;font-size:12px}
+  .post-credit-hint-arrow{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  .post-credit-hint-arrow{animation:none}
+}
