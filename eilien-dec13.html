@@ -7,8 +7,8 @@
   <meta name="description" content="A tiny scrapbook corner made for Eilien.">
   <title>For Eilien ✿</title>
   <link rel="stylesheet" href="eilien-dec13.css?v=20261211-entry-gate-no-snow-v1">
-  <link rel="stylesheet" href="eilien-countdown-sneakpeek.css?v=20261212-midnight-transmission-v1">
-  <script src="eilien-dec13.js?v=20261212-midnight-transmission-v1" defer></script>
+  <link rel="stylesheet" href="eilien-countdown-sneakpeek.css?v=20261212-midnight-preview-only-v2">
+  <script src="eilien-dec13.js?v=20261212-midnight-preview-only-v2" defer></script>
   <script src="eilien-gallery.js" defer></script>
   <script src="eilien-experience.js?v=20261211-no-music-3" defer></script>
   <script src="eilien-background-audio.js?v=20261211-local-audio-v1" defer></script>
@@ -1318,25 +1318,26 @@
           </div>
         </div>
 
-        <section class="midnight-signal" id="midnightSignal" aria-labelledby="midnightSignalTitle" data-youtube-id="">
+        <section class="midnight-signal" id="midnightSignal" aria-labelledby="midnightSignalTitle">
           <div class="midnight-signal-bar">
             <span>TRANSMISSION NO. 001</span>
             <span class="midnight-signal-state" id="midnightSignalState">ENCRYPTED</span>
           </div>
           <div class="midnight-signal-layout">
             <div class="midnight-video-window" id="midnightVideoWindow" aria-hidden="true">
+              <img class="midnight-video-thumbnail" id="midnightVideoThumbnail" alt="" hidden>
               <div class="midnight-video-grid"></div>
               <span class="midnight-video-orbit midnight-video-orbit-one"></span>
               <span class="midnight-video-orbit midnight-video-orbit-two"></span>
-              <span class="midnight-video-mark">?</span>
+              <span class="midnight-video-mark" id="midnightVideoMark">?</span>
               <span class="midnight-video-stamp">SIGNAL / 001</span>
-              <span class="midnight-video-bottomline">A MESSAGE WILL APPEAR HERE</span>
+              <span class="midnight-video-bottomline" id="midnightVideoBottomline">A MESSAGE WILL APPEAR HERE</span>
             </div>
             <div class="midnight-signal-copy">
               <p class="midnight-signal-kicker">A LITTLE SOMETHING AT MIDNIGHT</p>
               <h3 id="midnightSignalTitle">Someone left a signal for you.</h3>
-              <p class="midnight-signal-description">Ada satu hal kecil yang belum bisa dibuka sekarang. Maybe it means something. Maybe it doesn't. You'll know soon.</p>
-              <div class="midnight-unlock-clock" aria-label="Waktu menuju pembukaan transmisi tengah malam">
+              <p class="midnight-signal-description" id="midnightSignalDescription">Ada satu hal kecil yang belum bisa dilihat sekarang. The clue arrives at midnight.</p>
+              <div class="midnight-unlock-clock" id="midnightUnlockClock" aria-label="Waktu menuju petunjuk tengah malam">
                 <span class="midnight-clock-label" id="midnightClockLabel">THE SIGNAL ARRIVES IN</span>
                 <div class="midnight-clock-digits">
                   <span><strong id="midnightHours">00</strong><small>HRS</small></span>
@@ -1347,11 +1348,9 @@
                 </div>
               </div>
               <p class="midnight-signal-message" id="midnightSignalMessage" role="status" aria-live="polite">Come back when the clock says 00:00 WIB.</p>
-              <button class="midnight-signal-button" id="midnightSignalButton" type="button" disabled>Unlocks at 00:00 WIB <span aria-hidden="true">↗</span></button>
             </div>
           </div>
-          <div class="midnight-player-wrap" id="midnightPlayerWrap" hidden></div>
-          <p class="midnight-signal-footnote">The scrapbook itself still opens at <strong>12.00 WIB</strong>. This is only the first little clue. ✦</p>
+          <p class="midnight-signal-footnote">The full message waits inside the scrapbook, after the birthday wish. ✦</p>
         </section>
 
         <div class="sneakpeek-grid">
@@ -1931,7 +1930,7 @@
 
       <section class="final-mascot-step" id="finalMascotStep" aria-labelledby="finalMascotTitle" hidden>
         <p class="flow-kicker">05 · ONE LAST LITTLE MESSAGE</p>
-        <h2 id="finalMascotTitle" class="final-video-heading">Yeayyy, udah habis!</h2>
+        <h2 id="finalMascotTitle" class="final-video-heading">Halo... Elin, sudah saatnya aku ngomongin sesuatu...</h2>
         <div class="final-video-card">
           <div class="final-video-frame">
             <iframe

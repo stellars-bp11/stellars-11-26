@@ -25,13 +25,17 @@
 
   const midnightSignal = document.getElementById("midnightSignal");
   const midnightSignalState = document.getElementById("midnightSignalState");
+  const midnightSignalTitle = document.getElementById("midnightSignalTitle");
+  const midnightSignalDescription = document.getElementById("midnightSignalDescription");
   const midnightClockLabel = document.getElementById("midnightClockLabel");
+  const midnightUnlockClock = document.getElementById("midnightUnlockClock");
   const midnightHours = document.getElementById("midnightHours");
   const midnightMinutes = document.getElementById("midnightMinutes");
   const midnightSeconds = document.getElementById("midnightSeconds");
   const midnightSignalMessage = document.getElementById("midnightSignalMessage");
-  const midnightSignalButton = document.getElementById("midnightSignalButton");
-  const midnightPlayerWrap = document.getElementById("midnightPlayerWrap");
+  const midnightVideoThumbnail = document.getElementById("midnightVideoThumbnail");
+  const midnightVideoMark = document.getElementById("midnightVideoMark");
+  const midnightVideoBottomline = document.getElementById("midnightVideoBottomline");
   let midnightUnlocked = false;
 
   function updateMidnightSignal() {
@@ -42,14 +46,18 @@
         midnightUnlocked = true;
         midnightSignal.dataset.unlocked = "true";
         if (midnightSignalState) midnightSignalState.textContent = "SIGNAL RECEIVED";
-        if (midnightClockLabel) midnightClockLabel.textContent = "THE SIGNAL HAS ARRIVED";
-        if (midnightSignalMessage) {
-          midnightSignalMessage.textContent = "00:00 WIB. A little clue has arrived. The full scrapbook opens at 12:00 WIB.";
+        if (midnightSignalTitle) {
+          midnightSignalTitle.textContent = "Halo... Elin, sudah saatnya aku ngomongin sesuatu...";
         }
-        if (midnightSignalButton) {
-          midnightSignalButton.disabled = false;
-          midnightSignalButton.textContent = "Open the midnight signal ↗";
+        if (midnightSignalDescription) midnightSignalDescription.hidden = true;
+        if (midnightUnlockClock) midnightUnlockClock.hidden = true;
+        if (midnightSignalMessage) midnightSignalMessage.hidden = true;
+        if (midnightVideoThumbnail) {
+          midnightVideoThumbnail.src = "https://i.ytimg.com/vi/gZqZcg_tBbE/hqdefault.jpg";
+          midnightVideoThumbnail.hidden = false;
         }
+        if (midnightVideoMark) midnightVideoMark.hidden = true;
+        if (midnightVideoBottomline) midnightVideoBottomline.textContent = "THE FULL MESSAGE IS WAITING INSIDE";
       }
       if (midnightHours) midnightHours.textContent = "00";
       if (midnightMinutes) midnightMinutes.textContent = "00";
@@ -64,34 +72,6 @@
     if (midnightMinutes) midnightMinutes.textContent = pad(minutes);
     if (midnightSeconds) midnightSeconds.textContent = pad(seconds);
   }
-
-  midnightSignalButton?.addEventListener("click", () => {
-    if (!midnightUnlocked || !midnightPlayerWrap || !midnightSignal) return;
-    const videoId = (midnightSignal.dataset.youtubeId || "").trim();
-    if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
-      if (midnightSignalMessage) {
-        midnightSignalMessage.textContent = "The signal is awake. Its video is still being connected.";
-      }
-      midnightSignalButton.textContent = "Video link is still encrypted";
-      midnightSignalButton.disabled = true;
-      return;
-    }
-    const frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?rel=0&playsinline=1";
-    frame.title = "The midnight mystery video";
-    frame.loading = "lazy";
-    frame.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture; web-share";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.allowFullscreen = true;
-    midnightPlayerWrap.replaceChildren(frame);
-    midnightPlayerWrap.hidden = false;
-    midnightSignalButton.disabled = true;
-    midnightSignalButton.textContent = "Signal opened ✓";
-    midnightPlayerWrap.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "center"
-    });
-  });
 
   function revealPage() {
     if (timerId !== null) {
