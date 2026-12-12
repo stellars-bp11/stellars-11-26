@@ -1,0 +1,186 @@
+/* Eilien countdown signal interference.
+   All selectors are scoped to #countdownView so the scrapbook stays untouched. */
+#countdownView {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Fine CRT scanlines and a slow, barely-visible screen sweep. */
+#countdownView::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: .42;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(79, 65, 106, .045) 0,
+      rgba(79, 65, 106, .045) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(143, 111, 170, .035) 48%,
+      rgba(255, 255, 255, .12) 50%,
+      transparent 53%
+    );
+  background-size: 100% 4px, 100% 240%;
+  animation: eilienSignalScan 12s linear infinite;
+}
+
+/* Short horizontal interference bursts, never a full-screen white flash. */
+#countdownView::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 71;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(90deg, transparent 0 22%, rgba(76, 206, 230, .10) 22.4% 22.8%, transparent 23.2% 100%),
+    linear-gradient(90deg, transparent 0 68%, rgba(235, 105, 166, .10) 68.3% 68.8%, transparent 69.2% 100%),
+    repeating-linear-gradient(to bottom, transparent 0 13px, rgba(103, 91, 132, .10) 13px 14px, transparent 14px 31px);
+  mix-blend-mode: screen;
+  animation: eilienSignalInterference 10.5s steps(1, end) infinite;
+}
+
+#countdownView .countdown-card {
+  animation: eilienCardSignal 10.5s steps(1, end) infinite;
+}
+
+#countdownView .countdown-card::after {
+  content: "SIGNAL / 001";
+  position: absolute;
+  top: 17px;
+  right: 20px;
+  color: rgba(132, 103, 139, .64);
+  font: 800 7px/1.4 "DM Sans", sans-serif;
+  letter-spacing: .2em;
+  text-shadow: 1px 0 rgba(69, 190, 218, .24), -1px 0 rgba(224, 109, 163, .2);
+}
+
+#countdownView #countdownTitle {
+  text-shadow: 1px 0 rgba(66, 192, 222, .14), -1px 0 rgba(227, 104, 161, .12);
+  animation: eilienTitleGlitch 10.5s steps(1, end) infinite;
+}
+
+#countdownView .countdown .time-unit strong {
+  text-shadow: 1px 0 rgba(67, 187, 214, .2), -1px 0 rgba(222, 103, 157, .16);
+  animation: eilienDigitFlicker 7.4s steps(1, end) infinite;
+}
+
+#countdownView .countdown .time-unit:nth-of-type(3) strong { animation-delay: -2.1s; }
+#countdownView .countdown .time-unit:nth-of-type(5) strong { animation-delay: -4.3s; }
+
+#countdownView .sneakpeek-kicker,
+#countdownView .midnight-signal-bar,
+#countdownView .midnight-video-stamp {
+  text-shadow: 1px 0 rgba(67, 187, 214, .2), -1px 0 rgba(222, 103, 157, .17);
+}
+
+#countdownView .midnight-signal {
+  animation: eilienPanelSignal 10.5s steps(1, end) infinite;
+}
+
+#countdownView .midnight-signal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0 28%, rgba(89, 205, 226, .18) 28.5% 30%, transparent 30.5% 100%),
+    linear-gradient(90deg, transparent 0 58%, rgba(236, 119, 173, .13) 58.5% 61%, transparent 61.5% 100%);
+}
+
+#countdownView .midnight-signal[data-unlocked="true"]::after {
+  animation: eilienMidnightArrival .9s steps(1, end) both;
+}
+
+#countdownView .midnight-signal[data-unlocked="true"] .midnight-video-window {
+  animation: eilienThumbnailTune .9s ease-out both;
+}
+
+@keyframes eilienSignalScan {
+  from { background-position: 0 0, 0 -100%; }
+  to { background-position: 0 160px, 0 140%; }
+}
+
+@keyframes eilienSignalInterference {
+  0%, 77%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0 0 0 0); }
+  77.15% { opacity: .48; transform: translateX(-3px); clip-path: inset(19% 0 76% 0); }
+  77.38% { opacity: .28; transform: translateX(4px); clip-path: inset(47% 0 47% 0); }
+  77.62% { opacity: .36; transform: translateX(-2px); clip-path: inset(78% 0 16% 0); }
+  77.9% { opacity: 0; transform: translateX(0); }
+}
+
+@keyframes eilienCardSignal {
+  0%, 77%, 100% { transform: translateX(0); filter: none; }
+  77.15% { transform: translateX(-1px); filter: saturate(1.05); }
+  77.38% { transform: translateX(1px); filter: saturate(.96); }
+  77.62% { transform: translateX(0); filter: none; }
+}
+
+@keyframes eilienTitleGlitch {
+  0%, 77%, 100% { transform: translateX(0); text-shadow: 1px 0 rgba(66, 192, 222, .14), -1px 0 rgba(227, 104, 161, .12); }
+  77.15% { transform: translateX(-1px) skewX(-.6deg); text-shadow: 2px 0 rgba(66, 192, 222, .38), -2px 0 rgba(227, 104, 161, .34); }
+  77.38% { transform: translateX(2px) skewX(.4deg); text-shadow: -2px 0 rgba(66, 192, 222, .3), 2px 0 rgba(227, 104, 161, .3); }
+  77.62% { transform: none; }
+}
+
+@keyframes eilienDigitFlicker {
+  0%, 80%, 100% { opacity: 1; }
+  80.12% { opacity: .78; text-shadow: 2px 0 rgba(66, 192, 222, .5), -2px 0 rgba(227, 104, 161, .4); }
+  80.3% { opacity: 1; }
+  80.48% { opacity: .88; }
+  80.62% { opacity: 1; }
+}
+
+@keyframes eilienPanelSignal {
+  0%, 77%, 100% { filter: none; }
+  77.15% { filter: saturate(1.12) hue-rotate(-4deg); }
+  77.38% { filter: saturate(.92) hue-rotate(3deg); }
+  77.62% { filter: none; }
+}
+
+@keyframes eilienMidnightArrival {
+  0%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0 0 100% 0); }
+  12% { opacity: .9; transform: translateX(-4px); clip-path: inset(20% 0 76% 0); }
+  24% { opacity: .55; transform: translateX(5px); clip-path: inset(48% 0 46% 0); }
+  37% { opacity: .78; transform: translateX(-2px); clip-path: inset(77% 0 17% 0); }
+  55% { opacity: .24; transform: translateX(1px); clip-path: inset(0 0 0 0); }
+  72% { opacity: 0; transform: translateX(0); clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes eilienThumbnailTune {
+  0% { filter: brightness(1.45) saturate(.4); transform: scale(1.035) translateX(-2px); }
+  32% { filter: brightness(.72) saturate(.7); transform: scale(1.02) translateX(2px); }
+  62% { filter: brightness(1.12) saturate(.85); transform: scale(1.01); }
+  100% { filter: none; transform: none; }
+}
+
+@media (max-width: 680px) {
+  #countdownView::before { opacity: .28; }
+  #countdownView::after { opacity: 0; }
+  #countdownView .countdown-card::after { top: 13px; right: 15px; font-size: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #countdownView::before,
+  #countdownView::after,
+  #countdownView .countdown-card,
+  #countdownView .countdown-card::after,
+  #countdownView #countdownTitle,
+  #countdownView .countdown .time-unit strong,
+  #countdownView .midnight-signal,
+  #countdownView .midnight-signal[data-unlocked="true"]::after,
+  #countdownView .midnight-signal[data-unlocked="true"] .midnight-video-window {
+    animation: none !important;
+    transition: none !important;
+  }
+}
