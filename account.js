@@ -952,7 +952,7 @@ authReady
                 const profile = profileSnapshot.data();
                 const fullName = profile.fullName || user.displayName || "STELLARS Member";
                 const normalizedName = String(fullName).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
-                if (profile.isActive === true && normalizedBirthdayName === "eilien ardelia") {
+                if (profile.isActive === true && normalizedName === "eilien ardelia") {
                     import("./eilien-home-keepsake.js?v=post-birthday-keepsake-v1-20261214")
                         .then(({ showEilienKeepsakeLauncher }) => showEilienKeepsakeLauncher())
                         .catch(error => console.error("Eilien birthday launcher could not be loaded:", error));
