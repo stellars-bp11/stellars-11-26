@@ -13,7 +13,7 @@
 
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = "letters-launcher.css?v=private-mail-notifications-v4-20261126";
+    stylesheet.href = "letters-launcher.css?v=christmas-tap-in-v1-20261214";
     document.head.append(stylesheet);
 
     const scrim = document.createElement("button");
@@ -59,6 +59,14 @@
                 <span class="stellars-drawer-item-copy">
                     <strong>Study Corner</strong>
                     <small>Shared folders · notes and materials</small>
+                </span>
+                <i class="bx bx-chevron-right stellars-drawer-item-arrow" aria-hidden="true"></i>
+            </a>
+            <a class="stellars-drawer-item" href="tap-in.html">
+                <span class="stellars-drawer-item-icon"><i class="bx bx-calendar-check" aria-hidden="true"></i></span>
+                <span class="stellars-drawer-item-copy">
+                    <strong>Jangan Lupa Tap-In!</strong>
+                    <small>Class reminder · Christmas edition</small>
                 </span>
                 <i class="bx bx-chevron-right stellars-drawer-item-arrow" aria-hidden="true"></i>
             </a>
@@ -212,6 +220,7 @@
     if (currentPath.endsWith("/letters.html")) lettersLink.setAttribute("aria-current", "page");
     if (currentPath.endsWith("/radio.html")) radioLink.setAttribute("aria-current", "page");
     if (currentPath.endsWith("/study-corner.html")) drawer.querySelector('a[href="study-corner.html"]').setAttribute("aria-current", "page");
+    if (currentPath.endsWith("/tap-in.html")) drawer.querySelector('a[href="tap-in.html"]').setAttribute("aria-current", "page");
     if (currentPath.endsWith("/suggestion-box.html")) drawer.querySelector('a[href="suggestion-box.html"]').setAttribute("aria-current", "page");
 
     const openDrawer = () => {
