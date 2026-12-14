@@ -89,7 +89,7 @@
       });
       entryGate.querySelector("#scrapbookEntryTitle")?.focus({ preventScroll: true });
     }
-    document.title = "For Eilien ✿";
+    document.title = "A Little Keepsake for Eilien ✿";
   }
 
   const scrapbookEnterButton = document.getElementById("scrapbookEnterButton");
