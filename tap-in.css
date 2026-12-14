@@ -1,0 +1,257 @@
+:root {
+    --tapin-green: #176b47;
+    --tapin-green-dark: #10482f;
+    --tapin-red: #b92f43;
+    --tapin-red-dark: #8f2435;
+    --tapin-gold: #f1d58b;
+    --tapin-paper: #edf3eb;
+    --tapin-ink: #20382b;
+}
+body.tapin-page {
+    margin: 0;
+    color: var(--tapin-ink);
+    background: var(--tapin-paper) !important;
+    background-image: none !important;
+    font-family: 'Ubuntu', sans-serif;
+}
+.tapin-main {
+    width: min(1080px, calc(100% - 40px));
+    margin: 38px auto 54px;
+}
+.tapin-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
+    align-items: center;
+    gap: 42px;
+    overflow: hidden;
+    padding: clamp(30px, 6vw, 64px);
+    border: 3px solid var(--tapin-red);
+    border-radius: 28px;
+    color: #fffdf4;
+    background: var(--tapin-green);
+    box-shadow: 0 16px 38px rgba(16, 72, 47, .15);
+}
+.tapin-hero-copy { position: relative; z-index: 1; max-width: 570px; }
+.tapin-eyebrow, .tapin-kicker, .tapin-small-label, .tapin-step-label, .tapin-ticket-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.65px;
+    line-height: 1.5;
+}
+.tapin-eyebrow { color: var(--tapin-gold); }
+.tapin-small-label {
+    margin-top: 34px;
+    color: rgba(255,253,244,.75);
+    letter-spacing: 2px;
+}
+.tapin-hero h1 {
+    margin: 12px 0 18px;
+    color: #fffdf4;
+    font: 400 clamp(48px, 7vw, 78px)/.99 'DM Serif Display', Georgia, serif;
+    letter-spacing: -1.8px;
+}
+.tapin-hero h1 em { color: var(--tapin-gold); font-weight: 400; }
+.tapin-hero-copy > p {
+    max-width: 500px;
+    margin: 0;
+    color: rgba(255,253,244,.88);
+    font-size: 15px;
+    line-height: 1.8;
+}
+.tapin-hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 28px;
+    padding: 12px 17px;
+    border: 1px solid var(--tapin-gold);
+    border-radius: 999px;
+    color: var(--tapin-green-dark);
+    background: #fff8e8;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .18s ease, background .18s ease;
+}
+.tapin-hero-link:hover { transform: translateY(-2px); background: var(--tapin-gold); }
+.tapin-ticket {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 26px 22px;
+    border: 2px solid var(--tapin-gold);
+    border-radius: 22px;
+    color: var(--tapin-green-dark);
+    background: #fff9e9;
+    text-align: center;
+    box-shadow: 7px 7px 0 rgba(143,36,53,.4);
+}
+.tapin-ticket::before, .tapin-ticket::after {
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 36px;
+    content: "";
+    background: var(--tapin-green);
+    transform: translateY(-50%);
+}
+.tapin-ticket::before { left: -10px; border-radius: 0 18px 18px 0; }
+.tapin-ticket::after { right: -10px; border-radius: 18px 0 0 18px; }
+.tapin-ticket-kicker { color: var(--tapin-red); font-size: 9px; }
+.tapin-ticket-icon {
+    display: grid;
+    width: 62px;
+    height: 62px;
+    margin: 18px 0 13px;
+    place-items: center;
+    border-radius: 20px;
+    color: #fff;
+    background: var(--tapin-red);
+    font-size: 34px;
+}
+.tapin-ticket > strong {
+    color: var(--tapin-green-dark);
+    font: 700 25px/1.15 'Ubuntu', sans-serif;
+    letter-spacing: 1.5px;
+}
+.tapin-ticket > strong em { color: var(--tapin-red); font-style: normal; }
+.tapin-ticket > p { margin: 12px 0 18px; color: #5a6c5f; font-size: 11px; }
+.tapin-ticket-stamp {
+    padding: 6px 11px;
+    border: 1px dashed var(--tapin-red);
+    border-radius: 999px;
+    color: var(--tapin-red);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+.tapin-hero-spark { position: absolute; color: var(--tapin-gold); pointer-events: none; }
+.tapin-spark-one { top: 22px; right: 36%; font-size: 25px; }
+.tapin-spark-two { bottom: 25px; left: 42%; font-size: 19px; }
+.tapin-routine-section { padding: 62px 0 10px; }
+.tapin-section-heading { max-width: 700px; margin: 0 auto 28px; text-align: center; }
+.tapin-section-heading .tapin-kicker { color: var(--tapin-red); }
+.tapin-section-heading h2 {
+    margin: 10px 0;
+    color: var(--tapin-green-dark);
+    font: 400 clamp(28px, 4vw, 42px)/1.15 'DM Serif Display', Georgia, serif;
+}
+.tapin-section-heading h2 em { color: var(--tapin-red); }
+.tapin-section-heading p { margin: 0; color: #607066; font-size: 13px; line-height: 1.7; }
+.tapin-reminder-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tapin-reminder-card {
+    position: relative;
+    min-height: 220px;
+    padding: 25px 23px;
+    border: 1px solid rgba(23,107,71,.28);
+    border-top: 5px solid var(--tapin-green);
+    border-radius: 18px;
+    background: #f7faf4;
+    box-shadow: 0 9px 25px rgba(16,72,47,.07);
+}
+.tapin-reminder-card-red {
+    border-color: rgba(185,47,67,.3);
+    border-top-color: var(--tapin-red);
+    background: #fbefec;
+}
+.tapin-step-number {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    color: rgba(23,107,71,.22);
+    font: 400 30px/1 'DM Serif Display', Georgia, serif;
+}
+.tapin-reminder-card-red .tapin-step-number { color: rgba(185,47,67,.25); }
+.tapin-step-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 17px;
+    place-items: center;
+    border-radius: 14px;
+    color: #fff;
+    background: var(--tapin-green);
+    font-size: 24px;
+}
+.tapin-reminder-card-red .tapin-step-icon { background: var(--tapin-red); }
+.tapin-step-label { color: var(--tapin-green); font-size: 8px; letter-spacing: 1.4px; }
+.tapin-reminder-card-red .tapin-step-label { color: var(--tapin-red); }
+.tapin-reminder-card h3 { margin: 8px 0; color: var(--tapin-green-dark); font-size: 18px; }
+.tapin-reminder-card p { margin: 0; color: #5c6c61; font-size: 12px; line-height: 1.75; }
+.tapin-message {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    margin-top: 34px;
+    padding: 28px 30px;
+    overflow: hidden;
+    border: 2px solid var(--tapin-green);
+    border-radius: 22px;
+    color: #fffdf4;
+    background: var(--tapin-red);
+}
+.tapin-message-mark {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border: 1px solid rgba(241,213,139,.8);
+    border-radius: 17px;
+    color: var(--tapin-green-dark);
+    background: var(--tapin-gold);
+    font-size: 24px;
+}
+.tapin-message .tapin-kicker { color: var(--tapin-gold); font-size: 9px; }
+.tapin-message h2 { margin: 6px 0 8px; color: #fffdf4; font: 400 27px/1.15 'DM Serif Display', Georgia, serif; }
+.tapin-message p { max-width: 650px; margin: 0; color: rgba(255,253,244,.9); font-size: 12px; line-height: 1.8; }
+.tapin-message p strong { color: var(--tapin-gold); }
+.tapin-message-signoff {
+    display: grid;
+    gap: 6px;
+    min-width: 145px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(255,253,244,.3);
+}
+.tapin-message-signoff span { color: var(--tapin-gold); font-size: 8px; font-weight: 700; letter-spacing: 1.5px; }
+.tapin-message-signoff strong { color: #fff; font: 400 17px 'DM Serif Display', Georgia, serif; }
+.tapin-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px max(24px, calc((100% - 1080px)/2));
+    border-top: 1px solid rgba(23,107,71,.16);
+    color: #607066;
+    font-size: 10px;
+}
+.tapin-footer > span:first-child { color: var(--tapin-green); font-weight: 700; letter-spacing: 1.5px; }
+.tapin-footer a { color: var(--tapin-red); font-weight: 700; text-decoration: none; }
+.tapin-footer a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+    .tapin-main { width: min(100% - 28px, 560px); margin: 22px auto 36px; }
+    .tapin-hero { grid-template-columns: 1fr; gap: 28px; padding: 30px 24px; border-radius: 22px; }
+    .tapin-hero h1 { font-size: clamp(48px, 14vw, 66px); }
+    .tapin-small-label { margin-top: 24px; }
+    .tapin-ticket { min-height: 250px; }
+    .tapin-hero-spark { display: none; }
+    .tapin-routine-section { padding-top: 44px; }
+    .tapin-reminder-grid { grid-template-columns: 1fr; gap: 12px; }
+    .tapin-reminder-card { min-height: 0; padding: 22px; }
+    .tapin-message { grid-template-columns: 46px minmax(0,1fr); padding: 22px; gap: 14px; }
+    .tapin-message-mark { width: 44px; height: 44px; }
+    .tapin-message-signoff { grid-column: 2; min-width: 0; padding: 12px 0 0; border-left: 0; border-top: 1px solid rgba(255,253,244,.3); }
+    .tapin-footer { flex-wrap: wrap; justify-content: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tapin-hero-link { transition: none; }
+}
