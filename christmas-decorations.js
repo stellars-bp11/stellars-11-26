@@ -22,6 +22,7 @@ world:{hero:[".world-header",".world-intro"],cards:[".panel",".task-panel",".pla
 radio:{hero:[".radio-hero"],cards:[".radio-share-card",".radio-song-card"]},
 birthday:{hero:[".birthday-hero"],cards:[".birthday-person-card",".birthday-preview-card"]},
 study:{hero:[".study-hero"],cards:[".study-panel",".study-folder-card"]},
+tapin:{hero:[".tapin-hero"],cards:[".tapin-reminder-card",".tapin-message"]},
 letters:{hero:[".letters-hero"],cards:[".letters-compose-section",".letters-card",".private-mail-card"]},
 suggestion:{hero:[".suggestion-hero"],cards:[".suggestion-panel",".suggestion-card"]},
 eilien:{hero:["#memoryBookSpread","#pageTitle"],cards:["#birthdayFlow","#giftBoxArt",".memory-page",".challenge-step"]},
