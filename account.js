@@ -69,7 +69,7 @@ portalLink.hidden = true;
 profileLink.hidden = true;
 
 function hideEilienKeepsakeLauncher() {
-    const launcher = document.getElementById("eilienBirthdayLauncher");
+    const launcher = document.getElementById("eilienKeepsakeLauncher");
     if (launcher) {
         launcher.classList.remove("is-visible");
         launcher.hidden = true;
@@ -951,7 +951,7 @@ authReady
             if (profileSnapshot.exists()) {
                 const profile = profileSnapshot.data();
                 const fullName = profile.fullName || user.displayName || "STELLARS Member";
-                const normalizedBirthdayName = String(fullName).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+                const normalizedName = String(fullName).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
                 if (profile.isActive === true && normalizedBirthdayName === "eilien ardelia") {
                     import("./eilien-home-keepsake.js?v=post-birthday-keepsake-v1-20261214")
                         .then(({ showEilienKeepsakeLauncher }) => showEilienKeepsakeLauncher())
