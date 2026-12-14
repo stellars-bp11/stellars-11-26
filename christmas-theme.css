@@ -1076,3 +1076,180 @@ body[data-christmas-page="home"] .outer-space-card:is(.outer-space-radio-card,.o
   transform:translateY(-3px)!important;
   filter:brightness(1.025)!important;
 }
+
+
+/* HOME BIRTHDAY BOX — CHRISTMAS PALETTE OVERRIDE · 2026-12-14 */
+/* Keep the upcoming birthday feature festive and neutral: no pink/plush decor. */
+body[data-christmas-page="home"] .birthday-home-section {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    border: 2px solid #d9b76b !important;
+    border-radius: 28px !important;
+    color: #fffdf4 !important;
+    background:
+        radial-gradient(circle at 92% 10%, rgba(241,213,139,.19), transparent 24%),
+        radial-gradient(circle at 5% 95%, rgba(255,255,255,.08), transparent 32%),
+        linear-gradient(125deg, #10482f 0%, #176b47 58%, #15553a 100%) !important;
+    box-shadow: 0 18px 42px rgba(16,72,47,.19), inset 0 0 0 5px rgba(241,213,139,.09) !important;
+}
+body[data-christmas-page="home"] .birthday-home-section::before,
+body[data-christmas-page="home"] .birthday-home-section::after {
+    position: absolute !important;
+    z-index: 0 !important;
+    display: block !important;
+    color: rgba(241,213,139,.34) !important;
+    font-size: 26px !important;
+    letter-spacing: 12px !important;
+    line-height: 1 !important;
+    pointer-events: none !important;
+    animation: none !important;
+}
+body[data-christmas-page="home"] .birthday-home-section::before {
+    top: 13px !important;
+    right: 18px !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    content: "✦  ❄  ✦" !important;
+    border: 0 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section::after {
+    right: auto !important;
+    bottom: 14px !important;
+    left: 20px !important;
+    content: "❄  ✧" !important;
+}
+body[data-christmas-page="home"] .birthday-home-section > * {
+    position: relative;
+    z-index: 1;
+}
+body[data-christmas-page="home"] .birthday-home-section :is(.home-section-kicker, .birthday-home-heading .home-section-kicker) {
+    color: #f1d58b !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-home-heading h2,
+body[data-christmas-page="home"] .birthday-home-section.has-birthday-today .birthday-home-heading h2 {
+    color: #fffdf4 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-home-heading h2 em,
+body[data-christmas-page="home"] .birthday-home-section.has-birthday-today .birthday-home-heading h2 em {
+    color: #f1d58b !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-home-heading p,
+body[data-christmas-page="home"] .birthday-home-section.has-birthday-today .birthday-home-heading p {
+    color: rgba(255,253,244,.82) !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-home-link,
+body[data-christmas-page="home"] .birthday-home-section.has-birthday-today .birthday-home-link {
+    padding: 10px 15px !important;
+    border: 1px solid rgba(241,213,139,.7) !important;
+    border-radius: 999px !important;
+    color: #17482f !important;
+    background: #fff9e9 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-card,
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-card.is-birthday-today {
+    border: 2px solid #d9b76b !important;
+    border-radius: 22px !important;
+    background: linear-gradient(120deg, #fffdf4 0%, #f3f0df 100%) !important;
+    box-shadow: 0 12px 26px rgba(7,44,28,.22), inset 0 0 0 1px rgba(255,255,255,.75) !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-card.is-birthday-today::before {
+    height: 5px !important;
+    background: linear-gradient(90deg, #176b47, #f1d58b, #b92f43, #176b47) !important;
+    background-size: 100% 100% !important;
+    animation: none !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-person {
+    border: 3px solid #d9b76b !important;
+    border-radius: 15px !important;
+    outline: 0 !important;
+    background: #e7f0e6 !important;
+    box-shadow: 0 6px 16px rgba(16,72,47,.16) !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-person figcaption {
+    background: linear-gradient(transparent, rgba(16,72,47,.9)) !important;
+    color: #fffdf4 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-copy .birthday-preview-kicker,
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-copy .birthday-preview-date,
+body[data-christmas-page="home"] .birthday-home-section .birthday-countdown-label {
+    color: #286344 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-copy .birthday-preview-name,
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-card.is-birthday-today .birthday-preview-copy .birthday-preview-name {
+    color: #10482f !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-date i,
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-card.is-birthday-today .birthday-preview-date i {
+    color: #b92f43 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-countdown-unit {
+    border: 1.5px solid rgba(23,107,71,.36) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(150deg, #fffdf4, #e7f0e6) !important;
+    box-shadow: 0 5px 12px rgba(16,72,47,.09) !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-countdown-unit strong {
+    color: #10482f !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-countdown-unit small {
+    color: #587763 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-photo-badge {
+    border: 1px solid #f1d58b !important;
+    color: #fffdf4 !important;
+    background: #b92f43 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-celebration {
+    border: 1px solid #d9b76b !important;
+    border-radius: 999px !important;
+    color: #fffdf4 !important;
+    background: #b92f43 !important;
+    animation: none !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-wishes-panel {
+    border: 1px solid rgba(217,183,107,.85) !important;
+    border-radius: 16px !important;
+    color: #20382b !important;
+    background: #fff9e9 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-wishes-heading h4 {
+    color: #10482f !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-wishes-status,
+body[data-christmas-page="home"] .birthday-home-section .birthday-wishes-counter,
+body[data-christmas-page="home"] .birthday-home-section .birthday-wish-meta {
+    color: #587763 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-wishes-form textarea {
+    border: 1px solid rgba(23,107,71,.28) !important;
+    border-radius: 12px !important;
+    color: #20382b !important;
+    background: #fffdf4 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-wishes-form button,
+body[data-christmas-page="home"] .birthday-home-section .birthday-preview-wishes-link {
+    border: 1px solid #d9b76b !important;
+    border-radius: 999px !important;
+    color: #fffdf4 !important;
+    background: #176b47 !important;
+}
+body[data-christmas-page="home"] .birthday-home-section .birthday-wish-message,
+body[data-christmas-page="home"] .birthday-home-section .birthday-wishes-empty {
+    color: #355b42 !important;
+    background: #f1f5ed !important;
+    border-color: rgba(23,107,71,.24) !important;
+}
+/* Hide any legacy plush stickers if a stale script or cached markup adds them. */
+body[data-christmas-page="home"] .birthday-home-section .st-pink-sticker,
+body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
+    display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    body[data-christmas-page="home"] .birthday-home-section::before,
+    body[data-christmas-page="home"] .birthday-home-section::after {
+        animation: none !important;
+    }
+}
