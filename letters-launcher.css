@@ -256,3 +256,56 @@ body.stellars-drawer-open { overflow: hidden; }
     white-space: nowrap;
 }
 .stellars-drawer-unread-badge[hidden] { display: none; }
+
+
+/* STELLARS CHRISTMAS DRAWER — evergreen, cranberry, and warm gold. */
+body[data-christmas-page] .stellars-feature-drawer {
+    border-color: rgba(233, 196, 106, .62);
+    color: #fffdf4;
+    background: #10482f;
+    box-shadow: 0 24px 65px rgba(8, 36, 23, .36);
+}
+body[data-christmas-page] .stellars-drawer-kicker,
+body[data-christmas-page] .stellars-drawer-section-label {
+    color: #f1d58b;
+}
+body[data-christmas-page] .stellars-drawer-title,
+body[data-christmas-page] .stellars-drawer-item-copy strong {
+    color: #fffdf4;
+}
+body[data-christmas-page] .stellars-drawer-description,
+body[data-christmas-page] .stellars-drawer-item-copy small {
+    color: rgba(255, 253, 244, .76);
+}
+body[data-christmas-page] .stellars-drawer-divider {
+    background: rgba(241, 213, 139, .32);
+}
+body[data-christmas-page] .stellars-drawer-close {
+    border-color: rgba(241, 213, 139, .6);
+    color: #fffdf4;
+    background: #b92f43;
+}
+body[data-christmas-page] .stellars-drawer-item {
+    border-color: rgba(241, 213, 139, .28);
+    color: #fffdf4;
+    background: rgba(255, 255, 255, .07);
+}
+body[data-christmas-page] .stellars-drawer-item:hover,
+body[data-christmas-page] .stellars-drawer-item[aria-current="page"] {
+    border-color: #f1d58b;
+    color: #fff;
+    background: #176b47;
+    transform: translateX(2px);
+}
+body[data-christmas-page] .stellars-drawer-item-icon {
+    border-color: rgba(241, 213, 139, .62);
+    color: #fff;
+    background: #b92f43;
+}
+body[data-christmas-page] .stellars-drawer-item-arrow,
+body[data-christmas-page] .stellars-drawer-footer i {
+    color: #f1d58b;
+}
+body[data-christmas-page] .stellars-drawer-footer {
+    color: rgba(255, 253, 244, .68);
+}
