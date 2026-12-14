@@ -68,14 +68,14 @@ setMemberOnlyVisibility(false);
 portalLink.hidden = true;
 profileLink.hidden = true;
 
-function hideEilienBirthdayLauncher() {
+function hideEilienKeepsakeLauncher() {
     const launcher = document.getElementById("eilienBirthdayLauncher");
     if (launcher) {
         launcher.classList.remove("is-visible");
         launcher.hidden = true;
     }
-    import("./eilien-home-birthday.js?v=dec13-noon-countdown-v1")
-        .then(({ hideEilienBirthdayLauncher: hideLauncher }) => hideLauncher())
+    import("./eilien-home-keepsake.js?v=post-birthday-keepsake-v1-20261214")
+        .then(({ hideEilienKeepsakeLauncher: hideLauncher }) => hideLauncher())
         .catch(() => {});
 }
 
@@ -904,7 +904,7 @@ authReady
         if (registrationInProgress) return;
 
         if (!user) {
-            hideEilienBirthdayLauncher();
+            hideEilienKeepsakeLauncher();
             setMemberOnlyVisibility(false);
             portalLink.hidden = true;
             profileLink.hidden = true;
@@ -927,7 +927,7 @@ authReady
         }
 
         shouldAutoOpenLogin = false;
-        hideEilienBirthdayLauncher();
+        hideEilienKeepsakeLauncher();
         if (loginDialog.open) loginDialog.close();
         setMemberOnlyVisibility(false);
         portalLink.hidden = true;
@@ -953,8 +953,8 @@ authReady
                 const fullName = profile.fullName || user.displayName || "STELLARS Member";
                 const normalizedBirthdayName = String(fullName).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
                 if (profile.isActive === true && normalizedBirthdayName === "eilien ardelia") {
-                    import("./eilien-home-birthday.js?v=dec13-noon-countdown-v1")
-                        .then(({ showEilienBirthdayLauncher }) => showEilienBirthdayLauncher())
+                    import("./eilien-home-keepsake.js?v=post-birthday-keepsake-v1-20261214")
+                        .then(({ showEilienKeepsakeLauncher }) => showEilienKeepsakeLauncher())
                         .catch(error => console.error("Eilien birthday launcher could not be loaded:", error));
                 }
                 avatar.textContent = initials(fullName);
