@@ -388,3 +388,135 @@ body.tapin-page {
     .tapin-oppa-copy h2 { margin-bottom: 15px; }
     .tapin-oppa-quote { padding: 18px; }
 }
+
+
+/* KIM DANNIEL — one frame, four photos, live WIB clock */
+.tapin-oppa-frame {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(22px, 3.2vw, 42px);
+    margin-top: 28px;
+    padding: clamp(22px, 3.5vw, 40px);
+    overflow: hidden;
+    border: 2px solid var(--tapin-gold);
+    border-radius: 26px;
+    color: #fffdf4;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(241,213,139,.14), transparent 32%),
+        linear-gradient(125deg, var(--tapin-green-dark), var(--tapin-green));
+    box-shadow: 0 16px 36px rgba(16,72,47,.2);
+}
+.tapin-oppa-frame::after {
+    position: absolute;
+    right: -55px;
+    bottom: -88px;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(241,213,139,.17);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+.tapin-oppa-frame-copy {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+.tapin-oppa-frame-copy h2 {
+    margin: 0 0 19px;
+    color: #fffdf4;
+    font: 400 clamp(34px, 4.3vw, 52px)/1.06 'DM Serif Display', Georgia, serif;
+    letter-spacing: -.7px;
+}
+.tapin-oppa-frame-quote {
+    margin: 0;
+    padding: clamp(17px, 2.2vw, 23px);
+    border: 1px solid rgba(241,213,139,.55);
+    border-left: 4px solid var(--tapin-gold);
+    border-radius: 0 16px 16px 0;
+    color: #fffdf4;
+    background: rgba(255,253,244,.09);
+    font: 400 clamp(17px, 1.85vw, 22px)/1.5 'DM Serif Display', Georgia, serif;
+}
+.tapin-oppa-frame-quote strong {
+    color: var(--tapin-gold);
+    font-weight: 400;
+}
+.tapin-oppa-frame-datetime {
+    display: grid;
+    gap: 7px;
+    margin-top: clamp(21px, 3vw, 34px);
+}
+.tapin-oppa-frame-clock {
+    color: var(--tapin-gold);
+    font: 600 clamp(30px, 4.4vw, 48px)/1.05 'DM Serif Display', Georgia, serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .6px;
+    white-space: nowrap;
+}
+.tapin-oppa-frame-date {
+    color: rgba(255,253,244,.91);
+    font-size: clamp(13px, 1.25vw, 16px);
+    font-weight: 600;
+    line-height: 1.45;
+}
+.tapin-oppa-frame-signature {
+    display: inline-block;
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(241,213,139,.48);
+    color: var(--tapin-gold);
+    font: italic 400 23px 'DM Serif Display', Georgia, serif;
+}
+.tapin-oppa-frame-gallery {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 7px;
+    border: 2px solid var(--tapin-gold);
+    border-radius: 19px;
+    background: #fff9e9;
+    box-shadow: 0 12px 26px rgba(0,0,0,.2);
+}
+.tapin-oppa-frame-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 11px;
+    background: #f2ead7;
+}
+@media (max-width: 760px) {
+    .tapin-oppa-frame {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding: 23px 18px;
+        border-radius: 22px;
+    }
+    .tapin-oppa-frame-copy h2 {
+        margin-bottom: 14px;
+        font-size: clamp(32px, 9vw, 42px);
+    }
+    .tapin-oppa-frame-quote {
+        padding: 16px;
+        font-size: clamp(17px, 4.8vw, 21px);
+    }
+    .tapin-oppa-frame-datetime {
+        margin-top: 20px;
+    }
+    .tapin-oppa-frame-clock {
+        font-size: clamp(32px, 9vw, 43px);
+    }
+    .tapin-oppa-frame-signature {
+        margin-top: 17px;
+        font-size: 21px;
+    }
+    .tapin-oppa-frame-gallery {
+        width: min(100%, 480px);
+        margin: 0 auto;
+    }
+}
