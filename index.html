@@ -28,7 +28,7 @@
     <title>Stellars</title>
 
     <link rel="stylesheet" href="account.css?v=activation-v1-20261125">
-    <link rel="stylesheet" href="eilien-home-keepsake.css?v=post-birthday-keepsake-v1-20261214">
+    <link rel="stylesheet" href="eilien-home-keepsake.css?v=home-inline-button-v2-20261215">
     <link rel="stylesheet" href="responsive.css">
     <link rel="stylesheet" href="home-enhancements.css?v=birthday-wishes-delete-v1-20261130">
     <link rel="stylesheet" href="playful-theme.css?v=simple-motion-20261125">
@@ -128,6 +128,17 @@
                     Discover Our Story
                 </a>
             </div>
+
+            <aside class="eilien-keepsake-launcher" id="eilienKeepsakeLauncher" aria-label="A little keepsake for Eilien" hidden>
+                <a class="eilien-keepsake-link" href="eilien-dec13.html">
+                    <span class="eilien-keepsake-icon" aria-hidden="true">✿</span>
+                    <span class="eilien-keepsake-copy">
+                        <small>A LITTLE KEEPSAKE</small>
+                        <strong>A special gift I hope you’ll never forget.</strong>
+                        <span>Open your keepsake <i aria-hidden="true">↗</i></span>
+                    </span>
+                </a>
+            </aside>
 
             <div class="home-hero-note">
                 <span class="home-hero-note-line"></span>
@@ -710,18 +721,9 @@
     </script>
     <script type="module" src="pulse.js?v=firestore-question-bank-sync-v2-20261130"></script>
     <script type="module" src="birthday.js?v=inline-birthday-wishes-delete-v1-20261130"></script>
-    <aside class="eilien-keepsake-launcher" id="eilienKeepsakeLauncher" aria-label="A little keepsake for Eilien" hidden>
-        <a class="eilien-keepsake-link" href="eilien-dec13.html">
-            <span class="eilien-keepsake-icon" aria-hidden="true">✿</span>
-            <span class="eilien-keepsake-copy">
-                <small>A LITTLE KEEPSAKE</small>
-                <strong>A special gift I hope you’ll never forget.</strong>
-                <span>Revisit your little corner <i aria-hidden="true">↗</i></span>
-            </span>
-        </a>
-    </aside>
 
-    <script type="module" src="account.js?v=profile-check-fix-v2-20261214"></script>
+
+    <script type="module" src="account.js?v=home-inline-button-v2-20261215"></script>
 
     <script src="delfina-birthday-promo.js?v=20261210" defer></script>
     <script src="letters-launcher.js?v=christmas-tap-in-v1-20261214" defer></script>
