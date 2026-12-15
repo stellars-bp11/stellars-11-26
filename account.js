@@ -70,13 +70,34 @@ profileLink.hidden = true;
 
 function hideEilienKeepsakeLauncher() {
     const launcher = document.getElementById("eilienKeepsakeLauncher");
-    if (launcher) {
-        launcher.classList.remove("is-visible");
-        launcher.hidden = true;
-    }
-    import("./eilien-home-keepsake.js?v=home-inline-button-v2-20261215")
-        .then(({ hideEilienKeepsakeLauncher: hideLauncher }) => hideLauncher())
-        .catch(() => {});
+    if (!launcher) return;
+    launcher.classList.remove("is-visible");
+    launcher.hidden = true;
+}
+
+function showEilienKeepsakeLauncher() {
+    const launcher = document.getElementById("eilienKeepsakeLauncher");
+    if (!launcher) return;
+    launcher.hidden = false;
+    requestAnimationFrame(() => launcher.classList.add("is-visible"));
+}
+
+function isEilienKeepsakeAccount(...nameValues) {
+    return nameValues.some(value => {
+        if (!value) return false;
+        const normalized = String(value)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z]+/g, " ")
+            .trim();
+
+        return (
+            (normalized.includes("eilien") && normalized.includes("ardelia")) ||
+            normalized === "eilien" ||
+            normalized === "elin"
+        );
+    });
 }
 
 const securityMenuButton = document.createElement("button");
@@ -950,12 +971,9 @@ authReady
             );
             if (profileSnapshot.exists()) {
                 const profile = profileSnapshot.data();
-                const fullName = profile.fullName || user.displayName || "STELLARS Member";
-                const normalizedName = String(fullName).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
-                if (profile.isActive === true && normalizedName === "eilien ardelia") {
-                    import("./eilien-home-keepsake.js?v=home-inline-button-v2-20261215")
-                        .then(({ showEilienKeepsakeLauncher }) => showEilienKeepsakeLauncher())
-                        .catch(error => console.error("Eilien birthday launcher could not be loaded:", error));
+                const fullName = profile.fullName || profile.name || user.displayName || "STELLARS Member";
+                if (isEilienKeepsakeAccount(profile.fullName, profile.name, user.displayName, user.email)) {
+                    showEilienKeepsakeLauncher();
                 }
                 avatar.textContent = initials(fullName);
                 nameLabel.textContent = fullName;
@@ -986,12 +1004,20 @@ authReady
                         alert("Akun ini belum memenuhi syarat untuk mengubah password. Hubungi admin STELLARS.");
                     }
                 }
-            } else if (shouldAutoOpenSecurity) {
-                shouldAutoOpenSecurity = false;
-                alert("Profil akun STELLARS tidak ditemukan. Hubungi admin.");
+            } else {
+                if (isEilienKeepsakeAccount(user.displayName, user.email)) {
+                    showEilienKeepsakeLauncher();
+                }
+                if (shouldAutoOpenSecurity) {
+                    shouldAutoOpenSecurity = false;
+                    alert("Profil akun STELLARS tidak ditemukan. Hubungi admin.");
+                }
             }
         } catch (error) {
             console.error("Could not load the STELLARS account profile:", error);
+            if (isEilienKeepsakeAccount(user.displayName, user.email)) {
+                showEilienKeepsakeLauncher();
+            }
             metaLabel.textContent = "Account check failed";
             profileRetryButton.hidden = false;
             setMemberOnlyVisibility(false);
