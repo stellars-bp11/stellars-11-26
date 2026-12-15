@@ -74,7 +74,7 @@ function hideEilienKeepsakeLauncher() {
         launcher.classList.remove("is-visible");
         launcher.hidden = true;
     }
-    import("./eilien-home-keepsake.js?v=post-birthday-keepsake-v1-20261214")
+    import("./eilien-home-keepsake.js?v=home-inline-button-v2-20261215")
         .then(({ hideEilienKeepsakeLauncher: hideLauncher }) => hideLauncher())
         .catch(() => {});
 }
@@ -953,7 +953,7 @@ authReady
                 const fullName = profile.fullName || user.displayName || "STELLARS Member";
                 const normalizedName = String(fullName).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
                 if (profile.isActive === true && normalizedName === "eilien ardelia") {
-                    import("./eilien-home-keepsake.js?v=post-birthday-keepsake-v1-20261214")
+                    import("./eilien-home-keepsake.js?v=home-inline-button-v2-20261215")
                         .then(({ showEilienKeepsakeLauncher }) => showEilienKeepsakeLauncher())
                         .catch(error => console.error("Eilien birthday launcher could not be loaded:", error));
                 }
