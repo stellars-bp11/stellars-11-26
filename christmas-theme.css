@@ -1253,3 +1253,34 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
         animation: none !important;
     }
 }
+
+
+/* Account-specific Christmas prize reveal: one shared photo, one saved result per Star. */
+.christmas-prize-photo{
+  margin:16px 0 14px;padding:7px;border:1px solid #dfc98f;border-radius:13px;
+  background:#fffdf6;box-shadow:0 4px 0 rgba(23,107,71,.13);
+}
+.christmas-prize-photo img{
+  display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center;
+  border-radius:8px;background:#eee5d4;
+}
+.christmas-prize-photo figcaption{
+  padding:8px 4px 2px;color:#687260;text-align:center;font-size:11px;line-height:1.5;
+}
+.christmas-prize-assignment{
+  display:grid;gap:7px;margin-top:12px;padding:15px 16px;
+  border:2px solid #176b47;border-radius:12px;background:#eaf2e7;
+}
+.christmas-prize-assignment>span{
+  color:#9b2d3c;font-size:9px;font-weight:900;letter-spacing:1.7px;
+}
+.christmas-prize-assignment>strong{
+  color:#15583b;font-size:clamp(19px,3vw,25px);line-height:1.2;
+}
+.christmas-prize-assignment>p{margin:0;color:#4e5d4c;font-size:12px;line-height:1.65}
+#christmasGiftButton:disabled{cursor:wait;opacity:.8}
+@media(max-width:760px){
+  .christmas-prize-photo{padding:5px;margin:12px 0}
+  .christmas-prize-photo img{aspect-ratio:4/3}
+  .christmas-prize-assignment{padding:13px}
+}
