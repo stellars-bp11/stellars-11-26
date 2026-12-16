@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="birthday.css?v=neutral-birthday-box-v1-20261214">
     <link rel="stylesheet" href="delfina-birthday-promo.css?v=20261210">
     
-<link rel="stylesheet" href="christmas-theme.css?v=20261214-birthday-box-v9"></head>
+<link rel="stylesheet" href="christmas-theme.css?v=christmas-prize-reveal-v1-20261216"></head>
 
 
 <body data-christmas-page="home">
@@ -268,7 +268,16 @@
                     <div class="christmas-gift-reveal" id="christmasGiftReveal" hidden>
                         <span class="christmas-reveal-sparkle" aria-hidden="true">✦ ✧ ✦</span>
                         <h4>Merry Christmas, STELLARS!</h4>
-                        <p>Thank you for making this year brighter. Keep shining, growing, and creating stories together. This little universe is special because of every one of you.</p>
+                        <p>One little Christmas surprise for every Star. Your gift is assigned to your account and will stay the same whenever you open it again.</p>
+                        <figure class="christmas-prize-photo">
+                            <img src="assets/christmas/prize-flatlay.webp?v=20261216" alt="A festive display of building bricks, a snack hamper, five instant noodle packs, a storage box, and an oversized pencil" loading="eager">
+                            <figcaption>Five kinds of gifts. Forty-five little surprises.</figcaption>
+                        </figure>
+                        <div class="christmas-prize-assignment" aria-live="polite">
+                            <span>YOUR PERSONAL CHRISTMAS GIFT</span>
+                            <strong id="christmasPrizeName">Your surprise is waiting...</strong>
+                            <p id="christmasPrizeDetails">Sign in to your STELLARS account to reveal the gift assigned to you.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -724,6 +733,7 @@
 
 
     <script type="module" src="account.js?v=eilien-keepsake-detection-v3-20261215"></script>
+    <script type="module" src="christmas-gift.js?v=account-random-prizes-v1-20261216"></script>
 
     <script src="delfina-birthday-promo.js?v=20261210" defer></script>
     <script src="letters-launcher.js?v=christmas-tap-in-v1-20261214" defer></script>
