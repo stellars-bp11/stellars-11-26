@@ -226,7 +226,8 @@ async function openChristmasGift() {
     if (giftStatus) giftStatus.textContent = "Opening your Christmas present...";
 
     try {
-        const user = await authReady;
+        await authReady;
+        const user = currentUser;
         if (!user) {
             if (giftStatus) giftStatus.textContent = "Please sign in with your STELLARS account first. Your personal gift is saved to your account.";
             if (prizeName) prizeName.textContent = "Your surprise is waiting";
