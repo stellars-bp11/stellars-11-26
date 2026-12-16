@@ -31,12 +31,16 @@ const giftButton = document.getElementById("christmasGiftButton");
 const giftTitle = document.getElementById("christmasGiftButtonTitle");
 const giftStatus = document.getElementById("christmasGiftStatus");
 const giftReveal = document.getElementById("christmasGiftReveal");
+const giftOpening = document.getElementById("christmasGiftOpening");
+const giftResult = document.getElementById("christmasGiftResult");
+const giftPhoto = document.getElementById("christmasPrizePhoto");
+const prizeCaption = document.getElementById("christmasPrizeCaption");
 const prizeName = document.getElementById("christmasPrizeName");
 const prizeDetails = document.getElementById("christmasPrizeDetails");
+const closeGiftButton = document.getElementById("christmasGiftClose");
 
 const STOCK_ID = "main";
-const STOCK_PATH = ["christmasGiftStock", STOCK_ID];
-const STOCK_REF = doc(db, ...STOCK_PATH);
+const STOCK_REF = doc(db, "christmasGiftStock", STOCK_ID);
 const INITIAL_STOCK = Object.freeze({
     lego: 20,
     snack: 20,
@@ -48,23 +52,38 @@ const INITIAL_STOCK = Object.freeze({
 const PRIZES = Object.freeze({
     lego: {
         name: "Building Bricks / LEGO",
-        details: "You got one building-brick or LEGO set. Time to build something fun!"
+        details: "You got one building-brick or LEGO set. Time to build something fun!",
+        image: "https://toysrus.com.au/cdn/shop/articles/Lego.webp?v=1698728192&width=1600",
+        alt: "A colorful assortment of LEGO-style building bricks",
+        caption: "A colorful building-brick surprise"
     },
     snack: {
         name: "Christmas Snack Hamper",
-        details: "You got one festive snack bundle. A little box full of treats!"
+        details: "You got one festive snack bundle. A little box full of treats!",
+        image: "https://static-assets-prod.fnp.com/images/pr/usa/l/v20251029185738/the-festive-love-gourmet-gift-basket_1.jpg",
+        alt: "A Christmas-themed hamper filled with assorted snacks and treats",
+        caption: "A bundle of festive snacks"
     },
     indomie: {
         name: "Indomie Bundle — 5 Packs",
-        details: "You got one bundle containing five packs of Indomie. Five little meals, one lucky Star!"
+        details: "You got one bundle containing five packs of Indomie. Five little meals, one lucky Star!",
+        image: "https://down-id.img.susercontent.com/file/5c4aa67e58ba795d8f23998fb2013707",
+        alt: "Five packs of Indomie Mi Goreng instant noodles",
+        caption: "One bundle containing five packs"
     },
     storage: {
         name: "Storage Box",
-        details: "You got one storage box. A new home for all your little things!"
+        details: "You got one storage box. A new home for all your little things!",
+        image: "https://bilder.obi.de/5d66c7b7-0698-4dc6-94ba-d108fcf25282/pr07H/9257023_1550_1.jpg",
+        alt: "A clear rectangular plastic storage box with a lid",
+        caption: "A practical storage box"
     },
     pencil: {
         name: "Jumbo Pencil",
-        details: "You got the one and only jumbo pencil. The rarest surprise under the tree!"
+        details: "You got the one and only jumbo pencil. The rarest surprise under the tree!",
+        image: "https://gotoytime.com/cdn/shop/files/giant-pencil-441013_1200x1200.jpg?v=1724826713",
+        alt: "An oversized yellow novelty pencil",
+        caption: "The jumbo pencil — the rarest surprise"
     }
 });
 
@@ -81,26 +100,116 @@ onAuthStateChanged(auth, user => {
     }
 });
 
-
 let giftOpening = false;
-let giftPhotoPromise = null;
 
-async function loadChristmasPrizePhoto() {
-    const photo = document.getElementById("christmasPrizePhoto");
-    if (!photo || photo.dataset.ready === "true") return;
-    if (!giftPhotoPromise) {
-        giftPhotoPromise = (async () => {
-            const response = await fetch("assets/christmas/prize-flatlay.webp.b64?v=20261216", { cache: "force-cache" });
-            if (!response.ok) throw new Error("The Christmas prize photo could not be loaded.");
-            const encoded = (await response.text()).trim();
-            if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
-                throw new Error("The Christmas prize photo data is incomplete.");
-            }
-            photo.src = "data:image/webp;base64," + encoded;
-            photo.dataset.ready = "true";
-        })();
+function delay(ms) {
+    return new Promise(resolve => window.setTimeout(resolve, ms));
+}
+
+function showOverlay() {
+    if (!giftReveal) return;
+    giftReveal.hidden = false;
+    if (giftButton) giftButton.setAttribute("aria-expanded", "true");
+    if (giftOpening && giftResult) {
+        giftOpening.hidden = false;
+        giftResult.hidden = true;
+        giftOpening.classList.remove("is-bouncing", "is-exploding");
+        void giftOpening.offsetWidth;
+        giftOpening.classList.add("is-bouncing");
     }
-    return giftPhotoPromise;
+}
+
+async function playGiftAnimation() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    await delay(reducedMotion ? 80 : 1320);
+    if (giftOpening) {
+        giftOpening.classList.remove("is-bouncing");
+        giftOpening.classList.add("is-exploding");
+    }
+    await delay(reducedMotion ? 80 : 680);
+}
+
+function displayResult(title, details, status, prizeId = null) {
+    if (giftOpening) giftOpening.hidden = true;
+    if (giftResult) {
+        giftResult.hidden = false;
+        giftResult.classList.remove("is-revealing");
+        void giftResult.offsetWidth;
+        giftResult.classList.add("is-revealing");
+    }
+
+    if (prizeId && PRIZES[prizeId] && giftPhoto) {
+        const prize = PRIZES[prizeId];
+        giftPhoto.hidden = false;
+        giftPhoto.alt = prize.alt;
+        giftPhoto.onerror = () => {
+            giftPhoto.hidden = true;
+            if (prizeCaption) prizeCaption.textContent = "Photo unavailable right now.";
+        };
+        giftPhoto.onload = () => {
+            if (prizeCaption) prizeCaption.textContent = prize.caption;
+        };
+        giftPhoto.src = prize.image;
+        if (prizeCaption) prizeCaption.textContent = prize.caption;
+    } else if (giftPhoto) {
+        giftPhoto.hidden = true;
+        if (prizeCaption) prizeCaption.textContent = "";
+    }
+
+    if (giftTitle) giftTitle.textContent = prizeId ? "Your gift is open!" : "Let's try again";
+    if (prizeName) prizeName.textContent = title;
+    if (prizeDetails) prizeDetails.textContent = details;
+    if (giftStatus) giftStatus.textContent = status;
+
+    if (giftButton) {
+        giftButton.classList.add("is-open");
+        giftButton.setAttribute("aria-expanded", "true");
+    }
+}
+
+function showPrize(prizeId, alreadyAssigned) {
+    const prize = PRIZES[prizeId];
+    if (!prize) throw new Error("Your saved Christmas gift could not be identified.");
+
+    displayResult(
+        prize.name,
+        prize.details,
+        alreadyAssigned
+            ? "Your gift was already saved to this account. It will stay yours whenever you return."
+            : "A little surprise has been assigned and saved to your STELLARS account!",
+        prizeId
+    );
+}
+
+function showGiftError(error) {
+    console.error("STELLARS Christmas Gift:", error);
+    const code = error?.code || "";
+    let title = "Let's try again";
+    let details = error?.message || "Something went wrong while opening your gift. Please try again.";
+    let status = "Your prize will only be shown after the server confirms it.";
+
+    if (code === "permission-denied") {
+        title = "Almost ready!";
+        details = "The STELLARS team needs to publish the latest Firestore Rules before this draw can run.";
+        status = "Your account and gift inventory are safe. Please try again after the system is activated.";
+    } else if (code === "unavailable" || code === "network-request-failed") {
+        title = "Connection needed";
+        details = "The gift could not connect to the server. Check your connection and try again.";
+        status = "Your gift has not been changed. Please try again.";
+    } else if (details.toLowerCase().includes("sign in")) {
+        title = "Your surprise is waiting";
+        status = "Please sign in with your STELLARS account first.";
+    }
+
+    displayResult(title, details, status);
+}
+
+function closeGiftReveal() {
+    if (giftReveal) giftReveal.hidden = true;
+    if (giftButton) {
+        giftButton.setAttribute("aria-expanded", "false");
+        giftButton.focus();
+    }
 }
 
 function randomInteger(max) {
@@ -198,66 +307,22 @@ async function getOrAssignPrize(user) {
     });
 }
 
-function showPrize(prizeId, alreadyAssigned) {
-    const prize = PRIZES[prizeId];
-    if (!prize) throw new Error("Your Christmas gift could not be identified.");
-
-    if (giftReveal) giftReveal.hidden = false;
-    if (giftButton) {
-        giftButton.classList.add("is-open");
-        giftButton.setAttribute("aria-expanded", "true");
-    }
-    if (giftTitle) giftTitle.textContent = "Your gift is open!";
-    if (prizeName) prizeName.textContent = prize.name;
-    if (prizeDetails) prizeDetails.textContent = prize.details;
-    if (giftStatus) {
-        giftStatus.textContent = alreadyAssigned
-            ? "Your gift was already saved to this account. It will stay yours whenever you return."
-            : "A little surprise has been assigned and saved to your STELLARS account!";
-    }
-}
-
-function showGiftError(error) {
-    console.error("STELLARS Christmas Gift:", error);
-    const code = error?.code || "";
-
-    if (code === "permission-denied") {
-        if (giftStatus) giftStatus.textContent = "The Christmas gift system is not activated yet. The STELLARS team needs to publish the latest Firestore Rules.";
-        if (prizeName) prizeName.textContent = "Almost ready!";
-        if (prizeDetails) prizeDetails.textContent = "Your account and gift inventory are safe. Please try again after the system is activated.";
-        return;
-    }
-
-    if (code === "unavailable" || code === "network-request-failed") {
-        if (giftStatus) giftStatus.textContent = "The gift could not connect to the server. Check your connection and try again.";
-        if (prizeName) prizeName.textContent = "Connection needed";
-        if (prizeDetails) prizeDetails.textContent = "Your gift has not been changed. Please try again.";
-        return;
-    }
-
-    if (giftStatus) giftStatus.textContent = error?.message || "Something went wrong while opening your gift. Please try again.";
-    if (prizeName) prizeName.textContent = "Let's try again";
-    if (prizeDetails) prizeDetails.textContent = "Your prize will only be saved after the server confirms it.";
-}
-
 async function openChristmasGift() {
     if (giftOpening) return;
     giftOpening = true;
 
     if (giftButton) giftButton.disabled = true;
-    if (giftReveal) giftReveal.hidden = false;
-    loadChristmasPrizePhoto().catch(error => console.warn("STELLARS Christmas prize photo:", error));
-    if (prizeName) prizeName.textContent = "Unwrapping your surprise...";
-    if (prizeDetails) prizeDetails.textContent = "Checking the gift assigned to your account.";
+    showOverlay();
     if (giftStatus) giftStatus.textContent = "Opening your Christmas present...";
+
+    const animation = playGiftAnimation();
 
     try {
         await authReady;
         const user = currentUser;
         if (!user) {
-            if (giftStatus) giftStatus.textContent = "Please sign in with your STELLARS account first. Your personal gift is saved to your account.";
-            if (prizeName) prizeName.textContent = "Your surprise is waiting";
-            if (prizeDetails) prizeDetails.textContent = "Sign in, then open the gift again to reveal the prize assigned to you.";
+            await animation;
+            showGiftError(new Error("Please sign in with your STELLARS account first. Your personal gift is saved to your account."));
             return;
         }
 
@@ -268,8 +333,10 @@ async function openChristmasGift() {
 
         await ensureGiftStock();
         const assignment = await getOrAssignPrize(user);
+        await animation;
         showPrize(assignment.prizeId, assignment.alreadyAssigned);
     } catch (error) {
+        await animation;
         showGiftError(error);
     } finally {
         giftOpening = false;
@@ -277,4 +344,10 @@ async function openChristmasGift() {
     }
 }
 
+if (closeGiftButton) closeGiftButton.addEventListener("click", closeGiftReveal);
+window.addEventListener("keydown", event => {
+    if (event.key === "Escape" && giftReveal && !giftReveal.hidden && giftResult && !giftResult.hidden) {
+        closeGiftReveal();
+    }
+});
 window.addEventListener("stellars:christmas-gift-open", openChristmasGift);
