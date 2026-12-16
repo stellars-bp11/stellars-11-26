@@ -1,6 +1,7 @@
 import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import {
     getAuth,
+    connectAuthEmulator,
     onAuthStateChanged,
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
@@ -11,12 +12,14 @@ import {
     deleteUser,
     signOut
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+const isLocalEmulatorHost = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
 
 const firebaseConfig = {
     apiKey: "AIzaSyD3ptwKTkLqFCmvrTVJFooFiVLE63mh83c",
     authDomain: "class-web-7241e.firebaseapp.com",
-    projectId: "class-web-7241e",
+    projectId: isLocalEmulatorHost ? "demo-stellars-gifts" : "class-web-7241e",
     storageBucket: "class-web-7241e.firebasestorage.app",
     messagingSenderId: "167560389153",
     appId: "1:167560389153:web:f61f4f821275c48373f960",
@@ -26,6 +29,12 @@ const firebaseConfig = {
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+if (isLocalEmulatorHost) {
+    // Localhost connects to isolated demo emulators; it cannot write production data.
+    connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+    connectFirestoreEmulator(db, "127.0.0.1", 8080);
+}
 
 const button = document.getElementById("siteAccountButton");
 const avatar = document.getElementById("siteAccountAvatar");
