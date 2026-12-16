@@ -76,7 +76,27 @@ onAuthStateChanged(auth, user => {
     }
 });
 
+
 let giftOpening = false;
+let giftPhotoPromise = null;
+
+async function loadChristmasPrizePhoto() {
+    const photo = document.getElementById("christmasPrizePhoto");
+    if (!photo || photo.dataset.ready === "true") return;
+    if (!giftPhotoPromise) {
+        giftPhotoPromise = (async () => {
+            const response = await fetch("assets/christmas/prize-flatlay.webp.b64?v=20261216", { cache: "force-cache" });
+            if (!response.ok) throw new Error("The Christmas prize photo could not be loaded.");
+            const encoded = (await response.text()).replace(/\\s/g, "");
+            if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
+                throw new Error("The Christmas prize photo data is incomplete.");
+            }
+            photo.src = "data:image/webp;base64," + encoded;
+            photo.dataset.ready = "true";
+        })();
+    }
+    return giftPhotoPromise;
+}
 
 function randomInteger(max) {
     if (!Number.isInteger(max) || max <= 0) {
@@ -221,6 +241,7 @@ async function openChristmasGift() {
 
     if (giftButton) giftButton.disabled = true;
     if (giftReveal) giftReveal.hidden = false;
+    loadChristmasPrizePhoto().catch(error => console.warn("STELLARS Christmas prize photo:", error));
     if (prizeName) prizeName.textContent = "Unwrapping your surprise...";
     if (prizeDetails) prizeDetails.textContent = "Checking the gift assigned to your account.";
     if (giftStatus) giftStatus.textContent = "Opening your Christmas present...";
