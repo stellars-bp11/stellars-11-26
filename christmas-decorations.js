@@ -4,7 +4,7 @@
 const body=document.body;
 if(!body||body.dataset.christmasDecorReady==="v8")return;
 body.dataset.christmasDecorReady="v8";
-const themeUrl="christmas-theme.css?v=20261211-solid-v8";
+const themeUrl="christmas-theme.css?v=christmas-prize-reveal-v1-20261216";
 const themeLink=document.querySelector('link[href*="christmas-theme.css"]');
 if(themeLink)themeLink.href=themeUrl;
 else{const link=document.createElement("link");link.rel="stylesheet";link.href=themeUrl;document.head.appendChild(link)}
@@ -184,7 +184,7 @@ if(treeSection){
    giftButton.classList.remove("is-locked-feedback");void giftButton.offsetWidth;giftButton.classList.add("is-locked-feedback");
    return
   }
-  opened();try{localStorage.setItem("stellars-xmas-gift-opened-v1","yes")}catch(_){}
+  window.dispatchEvent(new CustomEvent("stellars:christmas-gift-open"));
  });
  update();setInterval(update,1000)
 }
