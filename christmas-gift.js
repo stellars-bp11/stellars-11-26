@@ -109,6 +109,7 @@ function delay(ms) {
 function showOverlay() {
     if (!giftReveal) return;
     giftReveal.hidden = false;
+    giftReveal.classList.remove("is-opening", "is-blasting");
     if (giftButton) giftButton.setAttribute("aria-expanded", "true");
     if (giftOpening && giftResult) {
         giftOpening.hidden = false;
@@ -121,16 +122,26 @@ function showOverlay() {
 
 async function playGiftAnimation() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    await delay(reducedMotion ? 80 : 1320);
+    if (!reducedMotion && giftReveal) {
+        giftReveal.classList.add("is-opening");
+    }
+    await delay(reducedMotion ? 100 : 2250);
     if (giftOpening) {
         giftOpening.classList.remove("is-bouncing");
         giftOpening.classList.add("is-exploding");
     }
-    await delay(reducedMotion ? 80 : 680);
+    if (!reducedMotion && giftReveal) {
+        giftReveal.classList.add("is-blasting");
+    }
+    await delay(reducedMotion ? 100 : 1050);
+    if (giftReveal) giftReveal.classList.remove("is-blasting");
 }
 
 function displayResult(title, details, status, prizeId = null) {
-    if (giftOpening) giftOpening.hidden = true;
+    if (giftOpening) {
+        giftOpening.classList.remove("is-bouncing", "is-exploding");
+        giftOpening.hidden = true;
+    }
     if (giftResult) {
         giftResult.hidden = false;
         giftResult.classList.remove("is-revealing");
@@ -205,7 +216,10 @@ function showGiftError(error) {
 }
 
 function closeGiftReveal() {
-    if (giftReveal) giftReveal.hidden = true;
+    if (giftReveal) {
+        giftReveal.hidden = true;
+        giftReveal.classList.remove("is-opening", "is-blasting");
+    }
     if (giftButton) {
         giftButton.setAttribute("aria-expanded", "false");
         giftButton.focus();
