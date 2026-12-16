@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="birthday.css?v=neutral-birthday-box-v1-20261214">
     <link rel="stylesheet" href="delfina-birthday-promo.css?v=20261210">
     
-<link rel="stylesheet" href="christmas-theme.css?v=christmas-prize-reveal-v2-20261216"></head>
+<link rel="stylesheet" href="christmas-theme.css?v=cinematic-prize-reveal-v3-20261216"></head>
 
 
 <body data-christmas-page="home">
@@ -266,17 +266,40 @@
                     </div>
                     <p class="christmas-tree-status" id="christmasGiftStatus" role="status">This gift opens on 18 December 2026 at 00:00 WIB.</p>
                     <div class="christmas-gift-reveal" id="christmasGiftReveal" hidden>
-                        <span class="christmas-reveal-sparkle" aria-hidden="true">✦ ✧ ✦</span>
-                        <h4>Merry Christmas, STELLARS!</h4>
-                        <p>One little Christmas surprise for every Star. Your gift is assigned to your account and will stay the same whenever you open it again.</p>
-                        <figure class="christmas-prize-photo">
-                            <img id="christmasPrizePhoto" alt="A festive display of building bricks, a snack hamper, five instant noodle packs, a storage box, and an oversized pencil" loading="eager">
-                            <figcaption>Five kinds of gifts. Forty-five little surprises.</figcaption>
-                        </figure>
-                        <div class="christmas-prize-assignment" aria-live="polite">
-                            <span>YOUR PERSONAL CHRISTMAS GIFT</span>
-                            <strong id="christmasPrizeName">Your surprise is waiting...</strong>
-                            <p id="christmasPrizeDetails">Sign in to your STELLARS account to reveal the gift assigned to you.</p>
+                        <div class="christmas-gift-modal" role="dialog" aria-modal="true" aria-labelledby="christmasResultTitle">
+                            <div class="christmas-gift-opening" id="christmasGiftOpening">
+                                <span class="christmas-opening-kicker">A LITTLE CHRISTMAS MAGIC</span>
+                                <div class="christmas-gift-burst" aria-hidden="true">
+                                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                                </div>
+                                <div class="christmas-gift-box-large" id="christmasGiftBox" aria-hidden="true">
+                                    <i class="christmas-gift-large-shadow"></i>
+                                    <i class="christmas-gift-large-body"></i>
+                                    <i class="christmas-gift-large-lid"></i>
+                                    <i class="christmas-gift-large-ribbon"></i>
+                                    <i class="christmas-gift-large-bow christmas-gift-large-bow-left"></i>
+                                    <i class="christmas-gift-large-bow christmas-gift-large-bow-right"></i>
+                                    <span class="christmas-gift-large-star">✦</span>
+                                </div>
+                                <p class="christmas-opening-caption" id="christmasOpeningCaption">Your surprise is getting ready...</p>
+                            </div>
+
+                            <div class="christmas-gift-result" id="christmasGiftResult" hidden>
+                                <span class="christmas-result-kicker">✦ THE WAIT IS OVER ✦</span>
+                                <h4 id="christmasResultTitle">Merry Christmas, Star!</h4>
+                                <p class="christmas-result-intro">A little surprise has found its way to you.</p>
+                                <figure class="christmas-prize-photo">
+                                    <img id="christmasPrizePhoto" alt="" loading="eager" referrerpolicy="no-referrer">
+                                    <figcaption id="christmasPrizeCaption">Your personal Christmas gift</figcaption>
+                                </figure>
+                                <div class="christmas-prize-assignment" aria-live="polite">
+                                    <span>YOUR PERSONAL CHRISTMAS GIFT</span>
+                                    <strong id="christmasPrizeName">Your surprise is waiting...</strong>
+                                    <p id="christmasPrizeDetails">Your gift is assigned to your STELLARS account.</p>
+                                </div>
+                                <button class="christmas-result-close" id="christmasGiftClose" type="button">Close surprise</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -730,7 +753,7 @@
     </script>
     <!-- Account initializes Auth + Firestore emulators first on localhost. -->
     <script type="module" src="account.js?v=local-emulator-v1-20261216"></script>
-    <script type="module" src="christmas-gift.js?v=local-emulator-v1-20261216"></script>
+    <script type="module" src="christmas-gift.js?v=cinematic-reveal-v1-20261216"></script>
     <script type="module" src="pulse.js?v=firestore-question-bank-sync-v2-20261130"></script>
     <script type="module" src="birthday.js?v=inline-birthday-wishes-delete-v1-20261130"></script>
 
