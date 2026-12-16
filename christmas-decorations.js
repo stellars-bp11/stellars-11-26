@@ -149,7 +149,8 @@ body.appendChild(dock);
 /* The present becomes available at midnight WIB on 18 December 2026. */
 const treeSection=document.querySelector("#stellars-christmas-tree");
 if(treeSection){
- const unlockAt=new Date("2026-12-18T00:00:00+07:00").getTime();
+ const localGiftPreview=["localhost","127.0.0.1","::1"].includes(window.location.hostname);
+ const unlockAt=localGiftPreview?0:new Date("2026-12-18T00:00:00+07:00").getTime();
  const ids={days:treeSection.querySelector("#christmasTreeDays"),hours:treeSection.querySelector("#christmasTreeHours"),minutes:treeSection.querySelector("#christmasTreeMinutes"),seconds:treeSection.querySelector("#christmasTreeSeconds")};
  const giftButton=treeSection.querySelector("#christmasGiftButton");
  const giftTitle=treeSection.querySelector("#christmasGiftButtonTitle");
