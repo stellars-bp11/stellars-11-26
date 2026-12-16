@@ -8,10 +8,12 @@ import {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
+const isLocalEmulatorHost = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+
 const firebaseConfig = {
     apiKey: "AIzaSyD3ptwKTkLqFCmvrTVJFooFiVLE63mh83c",
     authDomain: "class-web-7241e.firebaseapp.com",
-    projectId: "class-web-7241e",
+    projectId: isLocalEmulatorHost ? "demo-stellars-gifts" : "class-web-7241e",
     storageBucket: "class-web-7241e.firebasestorage.app",
     messagingSenderId: "167560389153",
     appId: "1:167560389153:web:f61f4f821275c48373f960",
