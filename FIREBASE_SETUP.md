@@ -344,3 +344,29 @@ firebase deploy --only firestore:rules --project class-web-7241e
 ## STELLARS Suggestion Box
 
 The separate page is `suggestion-box.html`. Active members can send private suggestions and track their own status and admin response. Admins can review the inbox, change status, reply, and delete submissions. The anonymous display option hides the sender's name in the admin interface while the authenticated UID remains stored for moderation; it is pseudonymous, not fully untraceable.
+
+## Christmas Gift Draw
+
+The Home page contains a Christmas present that unlocks on 18 December 2026
+at 00:00 WIB. Once an active account opens it while signed in, the site saves
+one permanent result in `christmasGiftAssignments/{firebaseUid}`.
+
+The shared inventory starts automatically with exactly 45 prizes:
+
+- 20 building-brick / LEGO gifts
+- 20 snack hampers
+- 2 Indomie bundles (5 packs per bundle)
+- 2 storage boxes
+- 1 jumbo pencil
+
+The first active member to open the box initializes the stock document. Each
+successful first-time opening uses a Firestore transaction to choose from the
+remaining stock and save the account's result together. Reopening the box
+shows the saved result; it does not draw again. Members can read only their
+own result. Super Admin accounts can audit the assignment collection.
+
+**Required before the draw opens:** publish the updated complete
+`firestore.rules` file to Firebase Console > Firestore Database > Rules, or
+run `firebase deploy --only firestore:rules --project class-web-7241e` from
+the repository with the authorised Firebase CLI session. The GitHub Pages
+deployment does not publish Firestore Rules.
