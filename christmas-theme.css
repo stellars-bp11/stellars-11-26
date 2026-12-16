@@ -1292,16 +1292,17 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
    prize photos selected from the member's saved assignment.
 ========================================================= */
 .christmas-gift-reveal{
-  position:fixed;inset:0;z-index:12000;margin:0;padding:clamp(14px,3vw,34px);
-  display:grid;place-items:center;overflow-y:auto;border:0;border-radius:0;
-  color:inherit;box-shadow:none;animation:none;
-  background:rgba(5,22,16,.72);backdrop-filter:blur(13px) saturate(.72);
-  -webkit-backdrop-filter:blur(13px) saturate(.72);
+  position:fixed;inset:0;z-index:12000;margin:0;padding:18px;
+  display:grid;place-items:center;align-content:center;overflow:auto;box-sizing:border-box;
+  border:0;border-radius:0;color:inherit;box-shadow:none;animation:none;
+  background:rgba(5,22,16,.76);backdrop-filter:blur(15px) saturate(.72);
+  -webkit-backdrop-filter:blur(15px) saturate(.72);
 }
 .christmas-gift-reveal[hidden]{display:none!important}
 .christmas-gift-modal{
-  position:relative;width:min(100%,760px);min-height:min(78vh,680px);
-  display:grid;place-items:center;padding:clamp(14px,3vw,30px);
+  position:relative;width:min(100%,760px);height:min(88vh,820px);
+  min-height:0;max-height:calc(100vh - 36px);margin:auto;
+  display:grid;place-items:center;padding:clamp(14px,3vw,30px);box-sizing:border-box;
   border:1px solid rgba(241,213,139,.35);border-radius:28px;
   background:radial-gradient(ellipse at 50% 38%,rgba(37,111,75,.88),rgba(9,47,33,.96) 66%);
   box-shadow:0 24px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.12);
@@ -1314,9 +1315,15 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
 }
 .christmas-gift-modal::after{width:620px;height:620px;opacity:.6}
 .christmas-gift-opening{
-  position:relative;z-index:1;width:100%;min-height:520px;
+  position:relative;z-index:1;width:100%;min-height:0;height:100%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   isolation:isolate;
+}
+.christmas-gift-opening[hidden],.christmas-gift-result[hidden]{display:none!important}
+.christmas-gift-result{
+  width:min(100%,570px);max-height:calc(100vh - 90px);height:auto;
+  overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;margin:auto;
+  justify-self:center;align-self:center;
 }
 .christmas-opening-kicker,.christmas-result-kicker{
   position:relative;z-index:4;color:#f6d98e;font-size:10px;font-weight:900;
@@ -1370,15 +1377,42 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
   font-weight:600;letter-spacing:.3px;text-align:center;
 }
 .christmas-gift-opening.is-bouncing .christmas-gift-box-large{
-  animation:stCinematicGiftBounce 1.3s cubic-bezier(.4,0,.2,1) 1;
+  animation:stCinematicGiftBounce 2.25s cubic-bezier(.4,0,.2,1) 1;
+}
+.christmas-gift-opening.is-bouncing .christmas-gift-modal,
+.christmas-gift-reveal.is-opening .christmas-gift-modal{
+  animation:stCinematicAnticipation 2.25s ease-in-out 1;
+}
+.christmas-gift-opening::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:48%;
+  width:min(66vw,500px);aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,222,142,.2),rgba(239,190,91,.08) 42%,transparent 70%);
+  opacity:.45;filter:blur(5px);
+}
+.christmas-gift-opening.is-bouncing::before{animation:stCinematicAura 2.25s ease-in-out 1}
+@keyframes stCinematicAura{
+  0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.72)}
+  38%{opacity:.9;transform:translate(-50%,-50%) scale(1.16)}
+  70%{opacity:.65;transform:translate(-50%,-50%) scale(.94)}
+}
+@keyframes stCinematicAnticipation{
+  0%,100%{transform:translate(0,0) scale(1)}
+  20%{transform:translate(-2px,1px) scale(1.005)}
+  40%{transform:translate(2px,-1px) scale(1.01)}
+  60%{transform:translate(-2px,1px) scale(1.005)}
+  80%{transform:translate(1px,-1px) scale(1.008)}
 }
 @keyframes stCinematicGiftBounce{
   0%,100%{transform:translateY(0) rotate(0) scale(1)}
-  18%{transform:translateY(-40px) rotate(-7deg) scale(1.04)}
-  35%{transform:translateY(0) rotate(4deg) scale(1.1,.91)}
-  52%{transform:translateY(-26px) rotate(-4deg) scale(1.02)}
-  70%{transform:translateY(0) rotate(2deg) scale(1.08,.94)}
-  86%{transform:translateY(-10px) rotate(-2deg) scale(1.02)}
+  9%{transform:translateY(-24px) rotate(-5deg) scale(1.03)}
+  18%{transform:translateY(0) rotate(5deg) scale(1.12,.88)}
+  29%{transform:translateY(-62px) rotate(-9deg) scale(1.08)}
+  40%{transform:translateY(0) rotate(7deg) scale(1.18,.84)}
+  51%{transform:translateY(-42px) rotate(-6deg) scale(1.07)}
+  62%{transform:translateY(0) rotate(5deg) scale(1.15,.88)}
+  74%{transform:translateY(-24px) rotate(-4deg) scale(1.04)}
+  85%{transform:translateY(0) rotate(3deg) scale(1.1,.92)}
+  94%{transform:translateY(-10px) rotate(-2deg) scale(1.02)}
 }
 .christmas-gift-burst{
   position:absolute;z-index:2;left:50%;top:50%;width:12px;height:12px;
@@ -1391,17 +1425,20 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
 }
 .christmas-gift-burst i:nth-child(2n){background:#e34b5b;border-radius:50%}
 .christmas-gift-burst i:nth-child(3n){background:#fff3c5;width:8px;height:8px}
+.christmas-gift-reveal.is-blasting .christmas-gift-modal{
+  animation:stCinematicModalBlast .95s ease-out 1;
+}
 .christmas-gift-opening.is-exploding .christmas-gift-box-large{
-  animation:stCinematicGiftPop .62s cubic-bezier(.16,.7,.3,1) forwards;
+  animation:stCinematicGiftPop .92s cubic-bezier(.16,.7,.3,1) forwards;
 }
 .christmas-gift-opening.is-exploding .christmas-gift-large-lid{
-  animation:stCinematicLidFly .62s cubic-bezier(.16,.7,.3,1) forwards;
+  animation:stCinematicLidFly .92s cubic-bezier(.16,.7,.3,1) forwards;
 }
 .christmas-gift-opening.is-exploding .christmas-gift-burst{
-  opacity:1;animation:stCinematicBurst .7s ease-out forwards;
+  opacity:1;animation:stCinematicBurst .95s ease-out forwards;
 }
 .christmas-gift-opening.is-exploding .christmas-gift-burst i{
-  animation:stCinematicParticle .68s cubic-bezier(.12,.7,.25,1) forwards;
+  animation:stCinematicParticle .9s cubic-bezier(.12,.7,.25,1) forwards;
 }
 .christmas-gift-burst i:nth-child(1){--dx:-150px;--dy:-125px;--rot:-70deg}
 .christmas-gift-burst i:nth-child(2){--dx:150px;--dy:-125px;--rot:75deg}
@@ -1415,19 +1452,34 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
 .christmas-gift-burst i:nth-child(10){--dx:210px;--dy:-90px;--rot:-55deg}
 .christmas-gift-burst i:nth-child(11){--dx:-30px;--dy:205px;--rot:110deg}
 .christmas-gift-burst i:nth-child(12){--dx:30px;--dy:205px;--rot:-110deg}
+.christmas-gift-burst i:nth-child(n+13){width:7px;height:7px;background:#f8e7b1}
+.christmas-gift-burst i:nth-child(13){--dx:-245px;--dy:-165px;--rot:-150deg}
+.christmas-gift-burst i:nth-child(14){--dx:245px;--dy:-165px;--rot:150deg}
+.christmas-gift-burst i:nth-child(15){--dx:-250px;--dy:125px;--rot:130deg}
+.christmas-gift-burst i:nth-child(16){--dx:250px;--dy:125px;--rot:-130deg}
 @keyframes stCinematicGiftPop{
-  0%{transform:scale(1);opacity:1}
-  34%{transform:scale(1.14);opacity:1}
-  100%{transform:scale(.08) rotate(18deg);opacity:0}
+  0%{transform:scale(1) rotate(0);opacity:1;filter:brightness(1)}
+  28%{transform:scale(1.28) rotate(-5deg);opacity:1;filter:brightness(1.35)}
+  48%{transform:scale(1.42) rotate(5deg);opacity:1;filter:brightness(1.8)}
+  100%{transform:scale(.04) rotate(28deg);opacity:0;filter:brightness(2.4)}
+}
+@keyframes stCinematicModalBlast{
+  0%{filter:brightness(1);transform:scale(1)}
+  18%{filter:brightness(1.9);transform:scale(1.012)}
+  45%{filter:brightness(1.35);transform:scale(.995)}
+  70%{filter:brightness(1.7);transform:scale(1.006)}
+  100%{filter:brightness(1);transform:scale(1)}
 }
 @keyframes stCinematicLidFly{
   0%{transform:translateY(0) rotate(0);opacity:1}
-  100%{transform:translate(28px,-170px) rotate(28deg);opacity:0}
+  22%{transform:translate(-12px,-55px) rotate(-10deg);opacity:1}
+  100%{transform:translate(65px,-240px) rotate(42deg);opacity:0}
 }
 @keyframes stCinematicBurst{
-  0%{transform:translate(-50%,-50%) scale(.15);opacity:0}
-  25%{opacity:1}
-  100%{transform:translate(-50%,-50%) scale(1.2);opacity:0}
+  0%{transform:translate(-50%,-50%) scale(.05);opacity:0}
+  18%{opacity:1}
+  42%{transform:translate(-50%,-50%) scale(1.25);opacity:.95}
+  100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}
 }
 @keyframes stCinematicParticle{
   0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:0}
@@ -1435,7 +1487,7 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
   100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0) rotate(var(--rot));opacity:0}
 }
 .christmas-gift-result{
-  position:relative;z-index:5;width:min(100%,570px);max-height:78vh;overflow-y:auto;
+  position:relative;z-index:5;width:min(100%,570px);max-height:calc(100vh - 90px);overflow-y:auto;
   display:flex;flex-direction:column;align-items:center;padding:clamp(19px,3vw,30px);
   border:2px solid #f0d38a;border-radius:23px;background:#fff9ea;
   box-shadow:0 20px 70px rgba(0,0,0,.28);text-align:center;
@@ -1482,8 +1534,10 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
   to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 }
 @media(max-width:600px){
-  .christmas-gift-modal{min-height:78vh;border-radius:20px;padding:12px}
-  .christmas-gift-opening{min-height:470px}
+  .christmas-gift-reveal{padding:10px}
+  .christmas-gift-modal{width:100%;height:calc(100vh - 20px);max-height:calc(100vh - 20px);min-height:0;border-radius:20px;padding:12px}
+  .christmas-gift-opening{min-height:0;height:100%}
+  .christmas-gift-result{max-height:calc(100vh - 64px)}
   .christmas-gift-box-large{width:190px;height:175px}
   .christmas-gift-large-bow{border-width:8px}
   .christmas-opening-caption{margin-top:40px;font-size:12px}
@@ -1492,7 +1546,10 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
 }
 @media(prefers-reduced-motion:reduce){
   .christmas-gift-opening.is-bouncing .christmas-gift-box-large,
+  .christmas-gift-opening.is-bouncing .christmas-gift-modal,
+  .christmas-gift-opening.is-bouncing::before,
   .christmas-gift-opening.is-exploding .christmas-gift-box-large,
+  .christmas-gift-reveal.is-blasting .christmas-gift-modal,
   .christmas-gift-opening.is-exploding .christmas-gift-large-lid,
   .christmas-gift-opening.is-exploding .christmas-gift-burst,
   .christmas-gift-opening.is-exploding .christmas-gift-burst i,
