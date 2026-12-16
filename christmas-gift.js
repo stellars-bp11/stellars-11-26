@@ -87,7 +87,7 @@ async function loadChristmasPrizePhoto() {
         giftPhotoPromise = (async () => {
             const response = await fetch("assets/christmas/prize-flatlay.webp.b64?v=20261216", { cache: "force-cache" });
             if (!response.ok) throw new Error("The Christmas prize photo could not be loaded.");
-            const encoded = (await response.text()).replace(/\\s/g, "");
+            const encoded = (await response.text()).trim();
             if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) {
                 throw new Error("The Christmas prize photo data is incomplete.");
             }
