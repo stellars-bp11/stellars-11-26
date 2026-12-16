@@ -21,6 +21,9 @@ const firebaseConfig = {
 };
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+if (isLocalEmulatorHost && app.options.projectId !== "demo-stellars-gifts") {
+    throw new Error("Local Christmas Gift testing stopped: the app is not connected to the demo Firebase project.");
+}
 const auth = getAuth(app);
 const db = getFirestore(app);
 
