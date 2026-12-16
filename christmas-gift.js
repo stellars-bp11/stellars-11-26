@@ -100,7 +100,7 @@ onAuthStateChanged(auth, user => {
     }
 });
 
-let giftOpening = false;
+let giftBusy = false;
 
 function delay(ms) {
     return new Promise(resolve => window.setTimeout(resolve, ms));
@@ -308,8 +308,8 @@ async function getOrAssignPrize(user) {
 }
 
 async function openChristmasGift() {
-    if (giftOpening) return;
-    giftOpening = true;
+    if (giftBusy) return;
+    giftBusy = true;
 
     if (giftButton) giftButton.disabled = true;
     showOverlay();
@@ -339,7 +339,7 @@ async function openChristmasGift() {
         await animation;
         showGiftError(error);
     } finally {
-        giftOpening = false;
+        giftBusy = false;
         if (giftButton) giftButton.disabled = false;
     }
 }
