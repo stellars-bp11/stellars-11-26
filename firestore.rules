@@ -1160,7 +1160,6 @@ service cloud.firestore {
       allow create: if isAdmin();
       allow update, delete: if false;
     }
-  }
 
     // STELLARS Christmas Gift Draw — one fixed prize per active account.
     // The inventory can only lose one unit when that same account receives
@@ -1327,4 +1326,5 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+  }
 }
