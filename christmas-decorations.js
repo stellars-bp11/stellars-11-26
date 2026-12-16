@@ -2,9 +2,9 @@
 (() => {
 "use strict";
 const body=document.body;
-if(!body||body.dataset.christmasDecorReady==="v8")return;
-body.dataset.christmasDecorReady="v8";
-const themeUrl="christmas-theme.css?v=christmas-prize-reveal-v1-20261216";
+if(!body||body.dataset.christmasDecorReady==="v9")return;
+body.dataset.christmasDecorReady="v9";
+const themeUrl="christmas-theme.css?v=christmas-prize-reveal-v2-20261216";
 const themeLink=document.querySelector('link[href*="christmas-theme.css"]');
 if(themeLink)themeLink.href=themeUrl;
 else{const link=document.createElement("link");link.rel="stylesheet";link.href=themeUrl;document.head.appendChild(link)}
@@ -156,15 +156,12 @@ if(treeSection){
  const status=treeSection.querySelector("#christmasGiftStatus");
  const reveal=treeSection.querySelector("#christmasGiftReveal");
  const pad=n=>String(n).padStart(2,"0");
- const opened=()=>{reveal.hidden=false;giftButton.classList.add("is-open");giftButton.setAttribute("aria-expanded","true");giftTitle.textContent="Your gift is open";status.textContent="The surprise is yours, Stars!";};
  const update=()=>{
   const left=unlockAt-Date.now();
   if(left<=0){
    Object.values(ids).forEach(el=>{if(el)el.textContent="00"});
    giftButton.classList.remove("is-locked");giftButton.classList.add("is-unlocked");
-   if(reveal&&!reveal.hidden){
-    giftTitle.textContent="Your gift is open";status.textContent="The surprise is yours, Stars!";
-   }else{
+   if(!reveal||reveal.hidden){
     giftTitle.textContent="Open Your Gift";status.textContent="The wait is over. Your Christmas gift is ready to open.";
    }
    return
@@ -177,7 +174,6 @@ if(treeSection){
  };
  giftButton.classList.add("is-locked");
  giftButton.setAttribute("aria-expanded","false");
- try{if(Date.now()>=unlockAt&&localStorage.getItem("stellars-xmas-gift-opened-v1")==="yes")opened()}catch(_){}
  giftButton.addEventListener("click",()=>{
   if(Date.now()<unlockAt){
    status.textContent="Still sealed! This present unlocks on 18 December 2026 at 00:00 WIB.";
