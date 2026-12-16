@@ -370,3 +370,40 @@ own result. Super Admin accounts can audit the assignment collection.
 run `firebase deploy --only firestore:rules --project class-web-7241e` from
 the repository with the authorised Firebase CLI session. The GitHub Pages
 deployment does not publish Firestore Rules.
+
+## Local Christmas Gift testing (safe preview)
+
+The Home page opens the gift immediately on `localhost`. On localhost only,
+`account.js` routes Firebase Authentication and Cloud Firestore to the
+Local Emulator Suite and uses the demo project ID `demo-stellars-gifts`.
+The gift module refuses to proceed if the app is not on that demo project.
+The live website continues using the production project and its 18 December
+2026 unlock time.
+
+From the repository root:
+
+1. Start the local Auth and Firestore emulators:
+   `firebase emulators:start --only auth,firestore --project demo-stellars-gifts`
+2. In another terminal, start a local static web server:
+   `python -m http.server 5500`
+3. Open `http://127.0.0.1:5500/`. The gift box is immediately unlocked here.
+4. Open Emulator Suite UI at `http://127.0.0.1:4000`.
+5. In Authentication, create a test user with email
+   `local.test.star@class-web-7241e.firebaseapp.com` and a test password.
+   Copy its UID.
+6. In Firestore, create `users/{UID}` with fields:
+   `fullName` (string: `Local Test Star`),
+   `username` (string: `LOCALTEST001`),
+   `nim` (string: `LOCALTEST001`),
+   `role` (string: `student`),
+   `isActive` (boolean: `true`),
+   `birthDate` (string: empty), and `slogan` (string: empty).
+7. Sign in on the local Home page with username `Local Test Star` and the
+   test password, then open the gift. The stock and assignment are stored only
+   in the local emulator.
+
+Create different test Auth users and matching `users/{UID}` profile documents
+to test multiple independent allocations. Restarting the emulators clears
+their in-memory data unless you explicitly configure import/export. Never
+remove the localhost emulator connections or run the live site as a way to
+test allocations against the real 45-prize inventory.
