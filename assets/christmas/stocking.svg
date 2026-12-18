@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<title>Christmas stocking</title>
+<g stroke="#26213D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 17h58v20H52z" fill="#FFF9EF"/><path d="M60 37v62q0 18 23 18h19q24 0 24 18-1 18-24 18H72q-40 0-40-38V37z" fill="#E84A5F"/>
+<path d="M73 39v43q0 15 18 15h16q13 0 17 9" fill="none" stroke="#FFD166" stroke-width="8"/>
+<circle cx="76" cy="61" r="4" fill="#26213D" stroke="none"/><circle cx="96" cy="61" r="4" fill="#26213D" stroke="none"/>
+<path d="M77 74q9 10 18 0" fill="none"/><ellipse cx="65" cy="73" rx="7" ry="4" fill="#FF8FAE" stroke="none"/><ellipse cx="108" cy="73" rx="7" ry="4" fill="#FF8FAE" stroke="none"/>
+<path d="m106 15 7-8 7 8 9 1-7 7 2 9-11-5-9 5 2-9-7-7z" fill="#FFD166"/>
+</g></svg>
