@@ -1161,15 +1161,20 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // STELLARS Christmas Gift Draw — one fixed prize per active account.
-    // The inventory can only lose one unit when that same account receives
-    // a matching, immutable assignment in the same Firestore transaction.
+    // STELLARS Christmas Live Draw — SuperAdmin assigns one random prize to
+    // one active roster member at a time. Inventory and recipient assignment
+    // must be written atomically in the same Firestore transaction.
     function christmasGiftStockPath() {
       return /databases/$(database)/documents/christmasGiftStock/main;
     }
 
     function christmasGiftAssignmentPath(memberId) {
       return /databases/$(database)/documents/christmasGiftAssignments/$(memberId);
+    }
+
+    function activeMemberById(memberId) {
+      let targetPath = /databases/$(database)/documents/users/$(memberId);
+      return exists(targetPath) && get(targetPath).data.isActive == true;
     }
 
     function validChristmasGiftStockMap(remaining) {
@@ -1204,49 +1209,64 @@ service cloud.firestore {
     }
 
     function validChristmasGiftStockUpdate() {
-      let assignmentPath = christmasGiftAssignmentPath(request.auth.uid);
+      let targetUid = request.resource.data.lastAssignmentUid;
+      let assignmentPath = christmasGiftAssignmentPath(targetUid);
       let assignment = getAfter(assignmentPath).data;
       let before = resource.data.remaining;
       let after = request.resource.data.remaining;
-      return activeMember() &&
+      let prizeId = request.resource.data.lastPrizeId;
+      return isSuperAdmin() &&
+        targetUid is string &&
+        activeMemberById(targetUid) &&
         !exists(assignmentPath) &&
         existsAfter(assignmentPath) &&
-        assignment.uid == request.auth.uid &&
-        assignment.prizeId in ['lego', 'snack', 'indomie', 'storage', 'pencil'] &&
+        assignment.uid == targetUid &&
+        assignment.prizeId == prizeId &&
+        assignment.assignedBy == request.auth.uid &&
         assignment.createdAt is timestamp &&
-        request.resource.data.keys().hasAll(['remaining', 'total', 'initializedAt', 'updatedAt']) &&
-        request.resource.data.keys().hasOnly(['remaining', 'total', 'initializedAt', 'updatedAt']) &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['remaining', 'total', 'updatedAt']) &&
+        request.resource.data.lastAssignedBy == request.auth.uid &&
+        request.resource.data.keys().hasAll([
+          'remaining', 'total', 'initializedAt', 'updatedAt',
+          'lastAssignmentUid', 'lastPrizeId', 'lastAssignedBy'
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          'remaining', 'total', 'initializedAt', 'updatedAt',
+          'lastAssignmentUid', 'lastPrizeId', 'lastAssignedBy'
+        ]) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'remaining', 'total', 'updatedAt',
+          'lastAssignmentUid', 'lastPrizeId', 'lastAssignedBy'
+        ]) &&
         validChristmasGiftStockMap(after) &&
         request.resource.data.initializedAt == resource.data.initializedAt &&
         request.resource.data.total == resource.data.total - 1 &&
         request.resource.data.updatedAt is timestamp &&
         (
-          (assignment.prizeId == 'lego' &&
+          (prizeId == 'lego' &&
             before.lego == after.lego + 1 &&
             before.snack == after.snack &&
             before.indomie == after.indomie &&
             before.storage == after.storage &&
             before.pencil == after.pencil) ||
-          (assignment.prizeId == 'snack' &&
+          (prizeId == 'snack' &&
             before.lego == after.lego &&
             before.snack == after.snack + 1 &&
             before.indomie == after.indomie &&
             before.storage == after.storage &&
             before.pencil == after.pencil) ||
-          (assignment.prizeId == 'indomie' &&
+          (prizeId == 'indomie' &&
             before.lego == after.lego &&
             before.snack == after.snack &&
             before.indomie == after.indomie + 1 &&
             before.storage == after.storage &&
             before.pencil == after.pencil) ||
-          (assignment.prizeId == 'storage' &&
+          (prizeId == 'storage' &&
             before.lego == after.lego &&
             before.snack == after.snack &&
             before.indomie == after.indomie &&
             before.storage == after.storage + 1 &&
             before.pencil == after.pencil) ||
-          (assignment.prizeId == 'pencil' &&
+          (prizeId == 'pencil' &&
             before.lego == after.lego &&
             before.snack == after.snack &&
             before.indomie == after.indomie &&
@@ -1262,15 +1282,19 @@ service cloud.firestore {
       let oldStock = before.remaining;
       let newStock = after.remaining;
       let prizeId = request.resource.data.prizeId;
-      return activeMember() &&
-        request.auth.uid == memberId &&
+      return isSuperAdmin() &&
+        activeMemberById(memberId) &&
         !exists(assignmentPath) &&
         existsAfter(christmasGiftStockPath()) &&
-        request.resource.data.keys().hasAll(['uid', 'prizeId', 'createdAt']) &&
-        request.resource.data.keys().hasOnly(['uid', 'prizeId', 'createdAt']) &&
+        request.resource.data.keys().hasAll(['uid', 'prizeId', 'createdAt', 'assignedBy']) &&
+        request.resource.data.keys().hasOnly(['uid', 'prizeId', 'createdAt', 'assignedBy']) &&
         request.resource.data.uid == memberId &&
+        request.resource.data.assignedBy == request.auth.uid &&
         prizeId in ['lego', 'snack', 'indomie', 'storage', 'pencil'] &&
         request.resource.data.createdAt is timestamp &&
+        after.lastAssignmentUid == memberId &&
+        after.lastPrizeId == prizeId &&
+        after.lastAssignedBy == request.auth.uid &&
         before.total == after.total + 1 &&
         (
           (prizeId == 'lego' &&
@@ -1307,7 +1331,7 @@ service cloud.firestore {
     }
 
     match /christmasGiftStock/{stockId} {
-      // Active members can see stock totals, but never other members' assignments.
+      // Active members can see stock totals, but only SuperAdmin can manage the live draw.
       allow get: if activeMember() && stockId == 'main';
       allow list: if isSuperAdmin();
       allow create: if activeMember() &&
@@ -1319,7 +1343,7 @@ service cloud.firestore {
     }
 
     match /christmasGiftAssignments/{memberId} {
-      // A member can read only their own saved result. Super Admin may audit allocations.
+      // Recipients can read only their own result. SuperAdmin may audit the full draw.
       allow get: if activeMember() && request.auth.uid == memberId;
       allow list: if isSuperAdmin();
       allow create: if validChristmasGiftAssignment(memberId);
