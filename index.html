@@ -267,7 +267,28 @@
                     <p class="christmas-tree-status" id="christmasGiftStatus" role="status">This gift opens on 18 December 2026 at 12:00 WIB.</p>
                     <div class="christmas-gift-reveal" id="christmasGiftReveal" hidden>
                         <div class="christmas-gift-modal" role="dialog" aria-modal="true" aria-labelledby="christmasResultTitle">
-                            <div class="christmas-gift-opening" id="christmasGiftOpening">
+                            <section class="christmas-host-panel" id="christmasHostPanel">
+                                <span class="christmas-host-kicker">STELLARS CHRISTMAS · LIVE DRAW</span>
+                                <h3>Who will be the next Star?</h3>
+                                <p class="christmas-host-subtitle">Undi nama terlebih dahulu, lalu buka hadiah untuk Star yang terpilih.</p>
+                                <div class="christmas-host-stats">
+                                    <span id="christmasHostProgress">0 / 45 Stars</span>
+                                    <span>45 hadiah tersedia</span>
+                                </div>
+                                <div class="christmas-host-current">
+                                    <span>NEXT STAR</span>
+                                    <strong id="christmasHostMemberName">Menyiapkan daftar penerima...</strong>
+                                    <small id="christmasHostMemberRole">45 akun · termasuk Admin &amp; SuperAdmin</small>
+                                </div>
+                                <p class="christmas-host-stock" id="christmasHostStock">Bricks 20 · Snack 20 · Indomie 2 · Storage 2 · Jumbo Pencil 1</p>
+                                <p class="christmas-host-status" id="christmasHostStatus" aria-live="polite">Memverifikasi roster dan inventaris hadiah...</p>
+                                <div class="christmas-host-actions">
+                                    <button class="christmas-host-button" id="christmasHostDrawName" type="button">UNDI NAMA STAR</button>
+                                    <button class="christmas-host-button christmas-host-button-gift" id="christmasHostOpenGift" type="button" hidden>OPEN THIS STAR'S GIFT</button>
+                                </div>
+                                <small class="christmas-host-footnote">Satu nama · satu hadiah · hasil tersimpan ke akun penerima.</small>
+                            </section>
+                            <div class="christmas-gift-opening" id="christmasGiftOpening" hidden>
                                 <span class="christmas-opening-kicker">A LITTLE CHRISTMAS MAGIC</span>
                                 <div class="christmas-gift-burst" aria-hidden="true">
                                     <i></i><i></i><i></i><i></i><i></i><i></i>
@@ -288,7 +309,7 @@
                             <div class="christmas-gift-result" id="christmasGiftResult" hidden>
                                 <span class="christmas-result-kicker">✦ THE WAIT IS OVER ✦</span>
                                 <h4 id="christmasResultTitle">Merry Christmas, Star!</h4>
-                                <p class="christmas-result-intro">A little surprise has found its way to you.</p>
+                                <p class="christmas-result-intro" id="christmasResultIntro">A little surprise has found its way to you.</p>
                                 <figure class="christmas-prize-photo">
                                     <img id="christmasPrizePhoto" alt="" loading="eager" referrerpolicy="no-referrer">
                                     <figcaption id="christmasPrizeCaption">Your personal Christmas gift</figcaption>
@@ -298,7 +319,7 @@
                                     <strong id="christmasPrizeName">Your surprise is waiting...</strong>
                                     <p id="christmasPrizeDetails">Your gift is assigned to your STELLARS account.</p>
                                 </div>
-                                <button class="christmas-result-close" id="christmasGiftClose" type="button">Close surprise</button>
+                                <button class="christmas-result-close" id="christmasGiftClose" type="button">Draw Next Star</button>
                             </div>
                         </div>
                     </div>
