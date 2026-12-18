@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<title>Jolly Christmas bell</title>
+<g stroke="#26213D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 44q0-25 28-28 28 3 28 28" fill="none"/><path d="M37 112q12-11 12-38 0-40 31-40t31 40q0 27 12 38z" fill="#FFD166"/>
+<path d="M30 112h100q-5 19-18 19H48q-13 0-18-19z" fill="#E84A5F"/><circle cx="80" cy="137" r="10" fill="#FFD166"/>
+<circle cx="68" cy="78" r="4" fill="#26213D" stroke="none"/><circle cx="92" cy="78" r="4" fill="#26213D" stroke="none"/>
+<path d="M69 91q11 11 22 0" fill="none"/><ellipse cx="56" cy="88" rx="7" ry="4" fill="#FF8FAE" stroke="none"/><ellipse cx="104" cy="88" rx="7" ry="4" fill="#FF8FAE" stroke="none"/>
+<path d="m33 31 8-8m78 8-8-8" fill="none" stroke="#64D7F2"/>
+</g></svg>
