@@ -14,7 +14,7 @@
   --xmas-snow-count:42;
 }
 html{color-scheme:dark}
-body[data-christmas-page]{
+body[data-christmas-page]{isolation:isolate;
   background-color:var(--xmas-night)!important;
   background-image:
     radial-gradient(ellipse at 14% 8%,rgba(93,74,166,.22),transparent 42%),
@@ -23,16 +23,15 @@ body[data-christmas-page]{
   background-attachment:fixed;
 }
 body[data-christmas-page]::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.34;
   background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 72% 28%,#ffe6a3 98%,transparent),radial-gradient(1.5px 1.5px at 42% 73%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 82%,#fff 98%,transparent);
   background-size:230px 210px,310px 270px,270px 240px,190px 220px;
   animation:xmas-star-drift 42s linear infinite;
 }
 body[data-christmas-page]::after{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse at 50% 0%,var(--xmas-aurora),transparent 58%);
 }
-body[data-christmas-page]>*{position:relative;z-index:1}
 body[data-christmas-page] .site-header,
 body[data-christmas-page] .academic-header,
 body[data-christmas-page] .world-header{
@@ -71,7 +70,7 @@ body[data-christmas-page] .world-header{
 html.xmas-theme-off body[data-christmas-page]::before,html.xmas-theme-off body[data-christmas-page]::after,
 html.xmas-theme-off .xmas-snow-layer,html.xmas-theme-off .xmas-fairy-wire,
 html.xmas-theme-off .xmas-santa-hat,html.xmas-theme-off .xmas-decor-sticker,
-html.xmas-theme-off .xmas-cursor-spark,html.xmas-theme-off .xmas-rocket-trail{display:none!important}
+html.xmas-theme-off .xmas-cursor-spark,html.xmas-theme-off .xmas-rocket-trail,html.xmas-theme-off .st-christmas-snowfield,html.xmas-theme-off .st-christmas-lights,html.xmas-theme-off .st-christmas-sticker,html.xmas-theme-off .st-xmas-tools,html.xmas-theme-off .st-xmas-player{display:none!important}
 html.xmas-theme-off .xmas-theme-toggle{background:#3a3850}
 @keyframes xmas-fall{to{transform:translate3d(var(--drift),112vh,0) rotate(360deg)}}
 @keyframes xmas-star-drift{to{background-position:230px 210px,-310px 270px,270px -240px,-190px -220px}}
