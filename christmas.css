@@ -44,7 +44,7 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(h1,h2,h3,h4,h5,.home-her
 html:not(.xmas-theme-off) body[data-christmas-page] :is(.site-header,.academic-header,.world-header){
   position:relative;
   isolation:isolate;
-  border-bottom:var(--xmas-outline) solid var(--xmas-gold)!important;
+  box-shadow:inset 0 -3px 0 var(--xmas-gold),0 4px 0 rgba(38,33,61,.42);
   box-shadow:0 4px 0 rgba(38,33,61,.42);
 }
 .xmas-fairy-wire{
@@ -58,7 +58,7 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(.site-header,.academic-h
   box-shadow:0 1px 0 rgba(255,255,255,.35);
 }
 .xmas-fairy-wire i{
-  position:relative;z-index:1;width:9px;height:11px;border:2px solid var(--xmas-ink);
+  position:relative;z-index:1;width:9px;height:11px;outline:2px solid var(--xmas-ink);outline-offset:-2px;
   border-radius:50% 50% 48% 48%;background:var(--bulb,var(--xmas-red));
   box-shadow:0 2px 0 var(--xmas-ink),0 0 9px var(--bulb,var(--xmas-red));
   animation:xmas-bulb-pop 1.55s ease-in-out infinite alternate;
@@ -72,19 +72,19 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(.site-header,.academic-h
 }
 .xmas-santa-hat::before{
   content:"";position:absolute;left:3px;top:1px;width:21px;height:17px;
-  border:2px solid var(--xmas-ink);border-radius:90% 15% 8% 15%;
+  outline:2px solid var(--xmas-ink);outline-offset:-2px;border-radius:90% 15% 8% 15%;
   background:var(--xmas-red);transform:skew(-16deg) rotate(-8deg);
 }
 .xmas-santa-hat::after{
   content:"";position:absolute;left:0;bottom:0;width:25px;height:7px;
-  border:2px solid var(--xmas-ink);border-radius:var(--xmas-radius-pill);
+  outline:2px solid var(--xmas-ink);outline-offset:-2px;border-radius:var(--xmas-radius-pill);
   background:var(--xmas-snow);box-shadow:17px -13px 0 -2px var(--xmas-snow);
 }
 html:not(.xmas-theme-off) .site-header .logo:hover .xmas-santa-hat,
 html:not(.xmas-theme-off) .logo:hover .xmas-santa-hat{animation:xmas-hat-wiggle .65s ease-in-out}
 .xmas-theme-toggle{
   position:fixed;right:15px;bottom:15px;z-index:99999;display:inline-flex;
-  align-items:center;gap:7px;padding:9px 14px;border:3px solid var(--xmas-ink);
+  align-items:center;gap:7px;padding:9px 14px;outline:3px solid var(--xmas-ink);outline-offset:-3px;
   border-radius:var(--xmas-radius-pill);background:var(--xmas-green);color:#fff;
   font:900 12px/1 'Nunito',sans-serif;letter-spacing:.2px;
   box-shadow:0 4px 0 var(--xmas-ink);cursor:pointer;
@@ -144,7 +144,7 @@ html:not(.xmas-theme-off) .logo:hover .xmas-santa-hat{animation:xmas-hat-wiggle 
 }
 .xmas-themed-card{
   position:relative;isolation:isolate;
-  border:var(--xmas-outline) solid var(--xmas-ink)!important;
+  outline:var(--xmas-outline) solid var(--xmas-ink)!important;outline-offset:-3px;
   border-radius:var(--xmas-radius-lg)!important;
   box-shadow:var(--xmas-shadow),0 12px 22px rgba(8,6,24,.13)!important;
   transition:transform var(--xmas-motion-base) cubic-bezier(.2,.8,.2,1),box-shadow var(--xmas-motion-base),filter var(--xmas-motion-base);
@@ -162,7 +162,7 @@ html:not(.xmas-theme-off) .logo:hover .xmas-santa-hat{animation:xmas-hat-wiggle 
 .xmas-themed-card:nth-child(3n).xmas-in{animation-name:xmas-pop-right}
 html:not(.xmas-theme-off) body[data-christmas-page] :is(button,.home-hero-button,.birthday-home-link,.birthday-crew-link,.tapin-hero-link,.academic-grade-card-button,.library-access-button,.site-account-button,.party-toggle,.letters-compose-action){
   border-radius:var(--xmas-radius-pill);
-  border:3px solid var(--xmas-ink);
+  outline:3px solid var(--xmas-ink);outline-offset:-3px;
   box-shadow:0 4px 0 var(--xmas-ink);
   transition:transform var(--xmas-motion-fast),box-shadow var(--xmas-motion-fast),filter var(--xmas-motion-fast);
   font-family:'Nunito',sans-serif;
@@ -176,7 +176,7 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(button,.home-hero-button
   transform:translateY(2px) scale(.98);box-shadow:0 1px 0 var(--xmas-ink);
 }
 html:not(.xmas-theme-off) body[data-christmas-page] :is(input,textarea,select){
-  border:2px solid var(--xmas-ink);
+  outline:2px solid var(--xmas-ink);outline-offset:-2px;
   border-radius:13px;
   font-family:'Nunito',sans-serif;
 }
@@ -185,12 +185,12 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(input,textarea,select):f
   box-shadow:0 0 0 5px rgba(255,209,102,.18);
 }
 html:not(.xmas-theme-off) body[data-christmas-page] :is(.lecturer-card,.crew-card,.crewmate-card,.library-access-card,.library-memory-card,.memory-card,.academic-access-card,.academic-grade-card,.academic-result-card,.admin-results-stat,.radio-share-card,.radio-prompt-card,.radio-countdown-card,.birthday-preview-card,.birthday-person-card,.study-gate-card,.study-panel,.study-folder-card,.suggestion-gate-card,.suggestion-panel,.tapin-reminder-card,.tapin-message,.world-access-gate,.world-chat-panel,.panel,.letters-compose-section,.letters-card,.private-mail-card,.modal-content,.dialog,.popup,.site-account-menu,[role="dialog"]){
-  border:var(--xmas-outline) solid var(--xmas-ink)!important;
+  outline:var(--xmas-outline) solid var(--xmas-ink)!important;outline-offset:-3px;
   border-radius:var(--xmas-radius)!important;
   box-shadow:var(--xmas-shadow)!important;
 }
 html:not(.xmas-theme-off) body[data-christmas-page] :is(.crew-photo,.crewmate-photo,.lecturer-photo,.birthday-person-photo,.birthday-preview-person,.library-memory-photo,.memory-photo){
-  border:3px solid var(--xmas-ink);
+  outline:3px solid var(--xmas-ink);outline-offset:-3px;
   border-radius:15px;
   box-shadow:0 4px 0 var(--xmas-ink);
 }
@@ -198,7 +198,7 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(.crew-coming-art,.crew-c
   filter:drop-shadow(2px 3px 0 var(--xmas-ink));
 }
 html:not(.xmas-theme-off) body[data-christmas-page] :is(.home-hero,.lecturers-hero,.library-hero,.radio-hero,.birthday-hero,.study-hero,.suggestion-hero,.tapin-hero,.world-intro){
-  border:3px solid var(--xmas-ink);
+  outline:3px solid var(--xmas-ink);outline-offset:-3px;
   border-radius:var(--xmas-radius-lg);
   box-shadow:0 7px 0 var(--xmas-ink),0 15px 30px rgba(5,4,20,.18);
 }
@@ -213,7 +213,7 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(.nav-links a,.site-nav a
 }
 html:not(.xmas-theme-off) body[data-christmas-page] :is(.nav-links a,.site-nav a):hover{transform:translateY(-2px)}
 html:not(.xmas-theme-off) body[data-christmas-page] :is(.site-account-menu,#siteAccountMenu){
-  border:3px solid var(--xmas-ink);border-radius:18px;
+  outline:3px solid var(--xmas-ink);outline-offset:-3px;border-radius:18px;
   box-shadow:0 6px 0 var(--xmas-ink);
 }
 html:not(.xmas-theme-off) body[data-christmas-page] #stellars-loader .star-wrap{
@@ -248,7 +248,7 @@ html:not(.xmas-theme-off) body[data-christmas-page="home"] .quick-access-card{
   border-color:var(--xmas-ink)!important;
 }
 html:not(.xmas-theme-off) body[data-christmas-page="home"] .christmas-tree-section{
-  border:4px solid var(--xmas-ink);border-radius:28px;
+  outline:4px solid var(--xmas-ink);outline-offset:-4px;border-radius:28px;
   box-shadow:0 8px 0 var(--xmas-ink),0 18px 35px rgba(5,4,20,.2);
 }
 html:not(.xmas-theme-off) body[data-christmas-page="home"] .christmas-locked-gift{
@@ -267,7 +267,7 @@ html:not(.xmas-theme-off) body[data-christmas-page="world"] :is(.panel,.town-pan
   border-style:solid!important;
 }
 html:not(.xmas-theme-off) body[data-christmas-page="crewmates"] .crew-coming-art{
-  border:3px solid var(--xmas-ink);border-radius:18px;background:var(--xmas-snow);
+  outline:3px solid var(--xmas-ink);outline-offset:-3px;border-radius:18px;background:var(--xmas-snow);
   box-shadow:0 4px 0 var(--xmas-ink);
 }
 html:not(.xmas-theme-off) body[data-christmas-page="crewmates"] .crew-coming-label{
@@ -338,7 +338,7 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(.nav-links a.active,.nav
   animation:xmas-star-wobble 1.7s ease-in-out infinite;
 }
 html:not(.xmas-theme-off) body[data-christmas-page] :is(.lecturer-card,.crew-card,.crewmate-card,.memory-card,.library-grid,.birthday-person-card,.birthday-preview-person) img{
-  border:3px solid var(--xmas-ink);border-radius:14px;
+  outline:3px solid var(--xmas-ink);outline-offset:-3px;border-radius:14px;
   box-shadow:0 3px 0 var(--xmas-ink);
 }
 .xmas-reveal.xmas-in{animation-delay:var(--xmas-stagger,0ms)}
@@ -346,11 +346,11 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(.lecturer-card,.crew-car
   animation-play-state:paused!important;
 }
 html:not(.xmas-theme-off) body[data-christmas-page="world"] :is(.world-toolbar,.world-location,.world-season-label,.world-mode-pill){
-  border:2px solid var(--xmas-ink);border-radius:12px;
+  outline:2px solid var(--xmas-ink);outline-offset:-2px;border-radius:12px;
   box-shadow:0 3px 0 var(--xmas-ink);
 }
 html:not(.xmas-theme-off) body[data-christmas-page="world"] :is(.world-chat-panel,.town-panel,.world-sidebar){
-  border:3px solid var(--xmas-ink);border-radius:18px;
+  outline:3px solid var(--xmas-ink);outline-offset:-3px;border-radius:18px;
 }
 html:not(.xmas-theme-off) body[data-christmas-page="birthday"] .birthday-directory-heading h2,
 html:not(.xmas-theme-off) body[data-christmas-page="birthday"] .birthday-home-heading h2{
