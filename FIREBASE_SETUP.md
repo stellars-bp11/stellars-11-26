@@ -345,28 +345,13 @@ firebase deploy --only firestore:rules --project class-web-7241e
 
 The separate page is `suggestion-box.html`. Active members can send private suggestions and track their own status and admin response. Admins can review the inbox, change status, reply, and delete submissions. The anonymous display option hides the sender's name in the admin interface while the authenticated UID remains stored for moderation; it is pseudonymous, not fully untraceable.
 
-## Christmas Gift Draw — one-device live event
+## Christmas Gift Draw
 
-The Home page contains the Christmas gift that unlocks on **18 December 2026
-at 12:00 WIB**. The event is designed to run from one signed-in SuperAdmin
-device, with the browser mirrored to the room's screen.
+The Home page contains a Christmas present that unlocks on 18 December 2026
+at 00:00 WIB. Once an active account opens it while signed in, the site saves
+one permanent result in `christmasGiftAssignments/{firebaseUid}`.
 
-The host flow is sequential:
-
-1. The host opens **Start Live Gift Draw**.
-2. The website loads all 45 active account profiles from `users`, including
-   student, Admin, and SuperAdmin accounts. It stops if the active roster is
-   not exactly 45 accounts.
-3. The host clicks **Undi Nama Star**. One account that has not received a
-   gift is selected randomly.
-4. The selected name appears on the shared screen. The host clicks
-   **Open This Star's Gift**.
-5. The gift animation plays, a random remaining prize is assigned, and the
-   recipient's name plus the matching prize photo appears.
-6. The host clicks **Draw Next Star** and repeats until all 45 accounts have
-   a saved result.
-
-The inventory starts with exactly 45 prizes:
+The shared inventory starts automatically with exactly 45 prizes:
 
 - 20 building-brick / LEGO gifts
 - 20 snack hampers
@@ -374,44 +359,26 @@ The inventory starts with exactly 45 prizes:
 - 2 storage boxes
 - 1 jumbo pencil
 
-Each result is saved in
-`christmasGiftAssignments/{recipientUid}`, with the recipient UID, prize ID,
-timestamp, and the SuperAdmin host UID. The inventory decrement and assignment
-are written in the same Firestore transaction. A recipient cannot be selected
-again after receiving a gift. The host can refresh the page and continue:
-completed assignments remain saved and are removed from the remaining name
-pool.
+The first active member to open the box initializes the stock document. Each
+successful first-time opening uses a Firestore transaction to choose from the
+remaining stock and save the account's result together. Reopening the box
+shows the saved result; it does not draw again. Members can read only their
+own result. Super Admin accounts can audit the assignment collection.
 
-**Required before the live event:** publish the updated complete
+**Required before the draw opens:** publish the updated complete
 `firestore.rules` file to Firebase Console > Firestore Database > Rules, or
-run the following from the repository root using the authorised Firebase CLI
-session:
+run `firebase deploy --only firestore:rules --project class-web-7241e` from
+the repository with the authorised Firebase CLI session. The GitHub Pages
+deployment does not publish Firestore Rules.
 
-```bash
-firebase deploy --only firestore:rules --project class-web-7241e
-```
+## Local Christmas Gift testing (safe preview)
 
-A successful GitHub Pages deployment does not publish Firestore Rules. The
-live draw is intended to be operated by a signed-in `superAdmin` or
-`super_admin` account. Student and Admin accounts are included as recipients
-when their `users/{uid}` profiles have `isActive: true`.
-
-## Local Christmas Live Draw testing (safe preview)
-
-The Home page unlocks immediately on `localhost`. Localhost uses the
-`demo-stellars-gifts` Firebase Emulator project only; it does not connect to
-the production account or prize inventory.
-
-For a full local rehearsal, the emulator needs:
-- one test Authentication user whose `users/{UID}` profile has role
-  `superAdmin` (or `super_admin`) and `isActive: true`;
-- 45 active test `users/{UID}` profile documents in total, including the
-  host profile, so the roster check matches the live event.
-
-Do not change a production user's role for local testing. Create the test
-profiles only in the emulator. The current one-account test setup is enough to
-check that Authentication works, but it is not enough to pass the 45-member
-live-draw roster check.
+The Home page opens the gift immediately on `localhost`. On localhost only,
+`account.js` routes Firebase Authentication and Cloud Firestore to the
+Local Emulator Suite and uses the demo project ID `demo-stellars-gifts`.
+The gift module refuses to proceed if the app is not on that demo project.
+The live website continues using the production project and its 18 December
+2026 unlock time.
 
 From the repository root:
 
@@ -419,16 +386,24 @@ From the repository root:
    `firebase emulators:start --only auth,firestore --project demo-stellars-gifts`
 2. In another terminal, start a local static web server:
    `python -m http.server 5500`
-3. Open `http://127.0.0.1:5500/` and the Emulator Suite UI at
-   `http://127.0.0.1:4000`.
-4. Create a test Authentication account and an active `users/{UID}` profile
-   with role `superAdmin`.
-5. Create 44 additional active mock `users/{UID}` profiles in the emulator.
-   They do not need Authentication accounts because the host assigns the
-   prizes to their profile UIDs.
-6. Run the live draw from the local Home page. All test data remains in the
-   emulator.
+3. Open `http://127.0.0.1:5500/`. The gift box is immediately unlocked here.
+4. Open Emulator Suite UI at `http://127.0.0.1:4000`.
+5. In Authentication, create a test user with email
+   `local.test.star@class-web-7241e.firebaseapp.com` and a test password.
+   Copy its UID.
+6. In Firestore, create `users/{UID}` with fields:
+   `fullName` (string: `Local Test Star`),
+   `username` (string: `LOCALTEST001`),
+   `nim` (string: `LOCALTEST001`),
+   `role` (string: `student`),
+   `isActive` (boolean: `true`),
+   `birthDate` (string: empty), and `slogan` (string: empty).
+7. Sign in on the local Home page with username `Local Test Star` and the
+   test password, then open the gift. The stock and assignment are stored only
+   in the local emulator.
 
-Restarting the emulators clears their in-memory data unless import/export is
-configured. Never remove the localhost emulator connections or test the draw
-against the real 45-prize inventory.
+Create different test Auth users and matching `users/{UID}` profile documents
+to test multiple independent allocations. Restarting the emulators clears
+their in-memory data unless you explicitly configure import/export. Never
+remove the localhost emulator connections or run the live site as a way to
+test allocations against the real 45-prize inventory.
