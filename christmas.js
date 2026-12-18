@@ -496,6 +496,16 @@
     }
   }
 
+  // Tiny snow/star burst on ordinary buttons; gift reveal and theme controls keep their own feedback.
+  document.addEventListener("click", event => {
+    if (!themeOn || reducedMotion) return;
+    const button = event.target.closest("button");
+    if (!button || button.classList.contains("xmas-global-control")) return;
+    if (button.id === "christmasGiftButton" || button.closest(".crew-coming-soon-card")) return;
+    const rect = button.getBoundingClientRect();
+    burstStars(rect.left + rect.width / 2, rect.top + rect.height / 2, 7);
+  }, { passive: true });
+
   function santaFlyby() {
     if (!themeOn || reducedMotion) return;
     const sleigh = document.createElement("div");
