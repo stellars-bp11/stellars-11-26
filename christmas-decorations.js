@@ -154,6 +154,7 @@ if(treeSection){
  const ids={days:treeSection.querySelector("#christmasTreeDays"),hours:treeSection.querySelector("#christmasTreeHours"),minutes:treeSection.querySelector("#christmasTreeMinutes"),seconds:treeSection.querySelector("#christmasTreeSeconds")};
  const giftButton=treeSection.querySelector("#christmasGiftButton");
  const giftTitle=treeSection.querySelector("#christmasGiftButtonTitle");
+  const giftHint=giftButton.querySelector(".christmas-gift-label small");
  const status=treeSection.querySelector("#christmasGiftStatus");
  const reveal=treeSection.querySelector("#christmasGiftReveal");
  const pad=n=>String(n).padStart(2,"0");
@@ -163,7 +164,7 @@ if(treeSection){
    Object.values(ids).forEach(el=>{if(el)el.textContent="00"});
    giftButton.classList.remove("is-locked");giftButton.classList.add("is-unlocked");
    if(!reveal||reveal.hidden){
-    giftTitle.textContent="Open Your Gift";status.textContent="The wait is over. Your Christmas gift is ready to open.";
+    giftTitle.textContent="Open Your Gift";if(giftHint)giftHint.textContent="Tap to reveal your surprise!";status.textContent="The wait is over. Your Christmas gift is ready to open.";
    }
    return
   }
