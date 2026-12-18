@@ -53,35 +53,35 @@ const PRIZES = Object.freeze({
     lego: {
         name: "Building Bricks / LEGO",
         details: "You got one building-brick or LEGO set. Time to build something fun!",
-        image: "https://toysrus.com.au/cdn/shop/articles/Lego.webp?v=1698728192&width=1600",
+        image: "assets/christmas/prize-bricks.webp",
         alt: "A colorful assortment of LEGO-style building bricks",
         caption: "A colorful building-brick surprise"
     },
     snack: {
         name: "Christmas Snack Hamper",
         details: "You got one festive snack bundle. A little box full of treats!",
-        image: "https://static-assets-prod.fnp.com/images/pr/usa/l/v20251029185738/the-festive-love-gourmet-gift-basket_1.jpg",
+        image: "assets/christmas/prize-snack.webp",
         alt: "A Christmas-themed hamper filled with assorted snacks and treats",
         caption: "A bundle of festive snacks"
     },
     indomie: {
         name: "Indomie Bundle — 5 Packs",
         details: "You got one bundle containing five packs of Indomie. Five little meals, one lucky Star!",
-        image: "https://down-id.img.susercontent.com/file/5c4aa67e58ba795d8f23998fb2013707",
+        image: "assets/christmas/prize-indomie.webp",
         alt: "Five packs of Indomie Mi Goreng instant noodles",
         caption: "One bundle containing five packs"
     },
     storage: {
         name: "Storage Box",
         details: "You got one storage box. A new home for all your little things!",
-        image: "https://bilder.obi.de/5d66c7b7-0698-4dc6-94ba-d108fcf25282/pr07H/9257023_1550_1.jpg",
+        image: "assets/christmas/prize-storage.webp",
         alt: "A clear rectangular plastic storage box with a lid",
         caption: "A practical storage box"
     },
     pencil: {
         name: "Jumbo Pencil",
         details: "You got the one and only jumbo pencil. The rarest surprise under the tree!",
-        image: "https://gotoytime.com/cdn/shop/files/giant-pencil-441013_1200x1200.jpg?v=1724826713",
+        image: "assets/christmas/prize-pencil.webp",
         alt: "An oversized yellow novelty pencil",
         caption: "The jumbo pencil — the rarest surprise"
     }
