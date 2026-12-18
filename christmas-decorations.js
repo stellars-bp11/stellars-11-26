@@ -164,7 +164,7 @@ if(treeSection){
    Object.values(ids).forEach(el=>{if(el)el.textContent="00"});
    giftButton.classList.remove("is-locked");giftButton.classList.add("is-unlocked");
    if(!reveal||reveal.hidden){
-    giftTitle.textContent="Open Your Gift";if(giftHint)giftHint.textContent="Tap to reveal your surprise!";status.textContent="The wait is over. Your Christmas gift is ready to open.";
+    giftTitle.textContent="Start Live Gift Draw";if(giftHint)giftHint.textContent="Host screen · 45 Stars · 45 gifts";status.textContent="The wait is over. Your Christmas gift is ready to open.";
    }
    return
   }
