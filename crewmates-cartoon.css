@@ -513,3 +513,284 @@
   animation-duration: .55s;
   filter: drop-shadow(5px 6px 0 var(--toon-ink)) saturate(1.22);
 }
+
+
+/* =========================================================
+   CREWMATES LAYOUT FIX — CHAPTER TABS + VISIBLE PHOTO CARDS
+   Overrides legacy global nav/flex rules from the shared stylesheets.
+========================================================= */
+
+/* The chapter selector is a <nav>, so explicitly reset the global nav box. */
+.crewmates-page.cosmic-page nav.crew-era-switch {
+  position: relative !important;
+  z-index: 5;
+  width: min(590px, calc(100% - 36px)) !important;
+  max-width: 590px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: -24px auto 58px !important;
+  padding: 0 !important;
+  display: block !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-copy {
+  display: block !important;
+  margin: 0 0 12px !important;
+  padding: 0 4px !important;
+  text-align: center;
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-copy strong {
+  color: #fffaf5 !important;
+  font-family: "Fredoka", sans-serif;
+  font-size: 17px;
+  text-shadow: 2px 2px 0 var(--toon-ink);
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-copy span {
+  display: block;
+  margin-top: 3px;
+  color: #d9ddf6 !important;
+  font-size: 11px;
+  font-weight: 800;
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-links {
+  width: 100% !important;
+  min-width: 0;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 14px !important;
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-link {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 76px;
+  margin: 0 !important;
+  padding: 13px 17px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px !important;
+  border: 3px solid var(--toon-ink) !important;
+  border-radius: 19px !important;
+  color: var(--toon-ink) !important;
+  background: var(--toon-white) !important;
+  box-shadow: 5px 5px 0 var(--toon-ink) !important;
+  text-align: left;
+  text-decoration: none;
+  transform: none;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-link strong {
+  color: var(--toon-ink) !important;
+  font-family: "Fredoka", sans-serif;
+  font-size: 20px;
+  line-height: 1.05;
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-link small {
+  display: block;
+  color: #535a7b !important;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-link.is-active {
+  background: var(--toon-yellow) !important;
+  box-shadow: 6px 6px 0 var(--toon-ink) !important;
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-link:hover {
+  transform: translate(-2px, -3px) rotate(-1deg) !important;
+  box-shadow: 8px 8px 0 var(--toon-ink) !important;
+}
+.crewmates-page.cosmic-page nav.crew-era-switch .crew-era-link:active {
+  transform: translate(4px, 4px) !important;
+  box-shadow: 1px 1px 0 var(--toon-ink) !important;
+}
+
+/* Do not let old .crew-grid-3 flex sizing or reveal opacity hide the photo cards. */
+.crewmates-page.cosmic-page .crew-grid-3.crew-coming-soon-grid {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  justify-items: stretch;
+  gap: 23px !important;
+}
+.crewmates-page.cosmic-page .crew-grid-3.crew-coming-soon-grid > article.crew-coming-soon-card {
+  position: relative;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: none !important;
+  align-self: stretch;
+  visibility: visible !important;
+  opacity: 1 !important;
+  translate: 0 0;
+  rotate: 0deg;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card[data-scroll-reveal="pending"],
+.crewmates-page.cosmic-page.crew-js-ready .crew-coming-soon-card[data-scroll-reveal="pending"] {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card.is-revealed {
+  visibility: visible !important;
+  opacity: 1 !important;
+  translate: 0 0;
+  rotate: 0deg;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-card-tilt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 405px;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-card-flipper {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 405px;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-card-front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 405px;
+  height: 100%;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-card-face {
+  box-sizing: border-box;
+  width: 100%;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-coming-photo {
+  position: relative;
+  width: 100%;
+  height: 252px !important;
+  min-height: 252px !important;
+  flex: 0 0 252px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 4px solid var(--toon-ink);
+  border-radius: 20px 20px 0 0;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-coming-art {
+  position: relative;
+  z-index: 1;
+  width: min(150px, 64%);
+  height: 142px;
+  margin: 0 0 7px;
+  display: grid;
+  place-items: center;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-coming-art svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-info {
+  position: relative;
+  display: flex !important;
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 148px;
+  padding: 17px 18px 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  border-radius: 0 0 20px 20px;
+  background: var(--toon-white) !important;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-role,
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-info h3,
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-quote {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-info h3 {
+  overflow-wrap: anywhere;
+}
+.crewmates-page.cosmic-page .crew-coming-soon-card .crew-quote {
+  margin-top: 6px;
+}
+
+/* Tablet and phone grids: 2 columns, then a single comfortable photo column. */
+@media (max-width: 920px) {
+  .crewmates-page.cosmic-page .crew-grid-3.crew-coming-soon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+}
+@media (max-width: 580px) {
+  .crewmates-page.cosmic-page nav.crew-era-switch {
+    width: calc(100% - 30px) !important;
+    margin: -15px auto 42px !important;
+  }
+  .crewmates-page.cosmic-page nav.crew-era-switch .crew-era-copy {
+    margin-bottom: 10px !important;
+  }
+  .crewmates-page.cosmic-page nav.crew-era-switch .crew-era-links {
+    gap: 10px !important;
+  }
+  .crewmates-page.cosmic-page nav.crew-era-switch .crew-era-link {
+    min-height: 72px;
+    padding: 11px 12px !important;
+    border-radius: 15px !important;
+    box-shadow: 4px 4px 0 var(--toon-ink) !important;
+  }
+  .crewmates-page.cosmic-page nav.crew-era-switch .crew-era-link strong {
+    font-size: 17px;
+  }
+  .crewmates-page.cosmic-page nav.crew-era-switch .crew-era-link small {
+    font-size: 9px;
+  }
+  .crewmates-page.cosmic-page .crew-cosmic-coming {
+    width: calc(100% - 28px);
+    padding: 17px;
+  }
+  .crewmates-page.cosmic-page .crew-grid-3.crew-coming-soon-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 370px !important;
+    margin-inline: auto !important;
+    gap: 20px !important;
+  }
+  .crewmates-page.cosmic-page .crew-coming-soon-card .crew-card-tilt,
+  .crewmates-page.cosmic-page .crew-coming-soon-card .crew-card-flipper,
+  .crewmates-page.cosmic-page .crew-coming-soon-card .crew-card-front {
+    min-height: 395px;
+  }
+  .crewmates-page.cosmic-page .crew-coming-soon-card .crew-coming-photo {
+    height: 245px !important;
+    min-height: 245px !important;
+    flex-basis: 245px;
+  }
+}
+
+/* Cards remain visible even if the animation script or observer is unavailable. */
+@media (prefers-reduced-motion: reduce) {
+  .crewmates-page.cosmic-page .crew-coming-soon-card,
+  .crewmates-page.cosmic-page.crew-js-ready .crew-coming-soon-card[data-scroll-reveal="pending"] {
+    visibility: visible !important;
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    rotate: 0deg !important;
+  }
+}
