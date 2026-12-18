@@ -4,6 +4,10 @@ import {
     getFirestore,
     doc,
     getDoc,
+    getDocs,
+    collection,
+    query,
+    where,
     runTransaction,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
@@ -38,6 +42,15 @@ const prizeCaption = document.getElementById("christmasPrizeCaption");
 const prizeName = document.getElementById("christmasPrizeName");
 const prizeDetails = document.getElementById("christmasPrizeDetails");
 const closeGiftButton = document.getElementById("christmasGiftClose");
+const hostPanel = document.getElementById("christmasHostPanel");
+const hostProgress = document.getElementById("christmasHostProgress");
+const hostStock = document.getElementById("christmasHostStock");
+const hostStatus = document.getElementById("christmasHostStatus");
+const hostMemberName = document.getElementById("christmasHostMemberName");
+const hostMemberRole = document.getElementById("christmasHostMemberRole");
+const hostDrawNameButton = document.getElementById("christmasHostDrawName");
+const hostOpenGiftButton = document.getElementById("christmasHostOpenGift");
+const resultIntro = document.getElementById("christmasResultIntro");
 
 const STOCK_ID = "main";
 const STOCK_REF = doc(db, "christmasGiftStock", STOCK_ID);
@@ -101,6 +114,11 @@ onAuthStateChanged(auth, user => {
 });
 
 let giftBusy = false;
+let activeMembers = [];
+let assignedMemberIds = new Set();
+let selectedMember = null;
+let currentStock = null;
+let currentHostProfile = null;
 
 function delay(ms) {
     return new Promise(resolve => window.setTimeout(resolve, ms));
@@ -111,33 +129,29 @@ function showOverlay() {
     giftReveal.hidden = false;
     giftReveal.classList.remove("is-opening", "is-blasting");
     if (giftButton) giftButton.setAttribute("aria-expanded", "true");
-    if (giftOpening && giftResult) {
-        giftOpening.hidden = false;
-        giftResult.hidden = true;
+    if (hostPanel) hostPanel.hidden = false;
+    if (giftOpening) {
+        giftOpening.hidden = true;
         giftOpening.classList.remove("is-bouncing", "is-exploding");
-        void giftOpening.offsetWidth;
-        giftOpening.classList.add("is-bouncing");
     }
+    if (giftResult) giftResult.hidden = true;
 }
 
 async function playGiftAnimation() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reducedMotion && giftReveal) {
-        giftReveal.classList.add("is-opening");
-    }
+    if (!reducedMotion && giftReveal) giftReveal.classList.add("is-opening");
     await delay(reducedMotion ? 100 : 2250);
     if (giftOpening) {
         giftOpening.classList.remove("is-bouncing");
         giftOpening.classList.add("is-exploding");
     }
-    if (!reducedMotion && giftReveal) {
-        giftReveal.classList.add("is-blasting");
-    }
+    if (!reducedMotion && giftReveal) giftReveal.classList.add("is-blasting");
     await delay(reducedMotion ? 100 : 1050);
     if (giftReveal) giftReveal.classList.remove("is-blasting");
 }
 
-function displayResult(title, details, status, prizeId = null) {
+function displayResult(title, details, status, prizeId = null, recipientName = "") {
+    if (hostPanel) hostPanel.hidden = true;
     if (giftOpening) {
         giftOpening.classList.remove("is-bouncing", "is-exploding");
         giftOpening.hidden = true;
@@ -155,7 +169,7 @@ function displayResult(title, details, status, prizeId = null) {
         giftPhoto.alt = prize.alt;
         giftPhoto.onerror = () => {
             giftPhoto.hidden = true;
-            if (prizeCaption) prizeCaption.textContent = "Photo unavailable right now.";
+            if (prizeCaption) prizeCaption.textContent = "Foto hadiah tidak dapat dimuat.";
         };
         giftPhoto.onload = () => {
             if (prizeCaption) prizeCaption.textContent = prize.caption;
@@ -167,208 +181,20 @@ function displayResult(title, details, status, prizeId = null) {
         if (prizeCaption) prizeCaption.textContent = "";
     }
 
-    if (giftTitle) giftTitle.textContent = prizeId ? "Your gift is open!" : "Let's try again";
+    if (giftTitle) giftTitle.textContent = prizeId ? "Live Gift Draw" : "Draw perlu diperiksa";
+    if (resultIntro) {
+        resultIntro.textContent = recipientName
+            ? `${recipientName} terpilih sebagai penerima hadiah STELLARS!`
+            : "Periksa pesan sistem sebelum melanjutkan undian.";
+    }
     if (prizeName) prizeName.textContent = title;
     if (prizeDetails) prizeDetails.textContent = details;
     if (giftStatus) giftStatus.textContent = status;
-
-    if (giftButton) {
-        giftButton.classList.add("is-open");
-        giftButton.setAttribute("aria-expanded", "true");
-    }
-}
-
-function showPrize(prizeId, alreadyAssigned) {
-    const prize = PRIZES[prizeId];
-    if (!prize) throw new Error("Your saved Christmas gift could not be identified.");
-
-    displayResult(
-        prize.name,
-        prize.details,
-        alreadyAssigned
-            ? "Your gift was already saved to this account. It will stay yours whenever you return."
-            : "A little surprise has been assigned and saved to your STELLARS account!",
-        prizeId
-    );
-}
-
-function showGiftError(error) {
-    console.error("STELLARS Christmas Gift:", error);
-    const code = error?.code || "";
-    let title = "Let's try again";
-    let details = error?.message || "Something went wrong while opening your gift. Please try again.";
-    let status = "Your prize will only be shown after the server confirms it.";
-
-    if (code === "permission-denied") {
-        title = "Almost ready!";
-        details = "The STELLARS team needs to publish the latest Firestore Rules before this draw can run.";
-        status = "Your account and gift inventory are safe. Please try again after the system is activated.";
-    } else if (code === "aborted" || code === "deadline-exceeded") {
-        title = "Lots of Stars are opening gifts!";
-        details = "The gift draw is busy right now. Your account has not been given a second gift. Please tap Open Your Gift once more in a moment.";
-        status = "A saved prize will remain the same. The system will check your account before trying again.";
-    } else if (code === "unavailable" || code === "network-request-failed") {
-        title = "Connection needed";
-        details = "The gift could not connect to the server. Check your connection and try again.";
-        status = "Your gift has not been changed. Please try again.";
-    } else if (details.toLowerCase().includes("sign in")) {
-        title = "Your surprise is waiting";
-        status = "Please sign in with your STELLARS account first.";
-    }
-
-    displayResult(title, details, status);
-}
-
-function closeGiftReveal() {
-    if (giftReveal) {
-        giftReveal.hidden = true;
-        giftReveal.classList.remove("is-opening", "is-blasting");
-    }
-    if (giftButton) {
-        giftButton.setAttribute("aria-expanded", "false");
-        giftButton.focus();
-    }
-}
-
-function randomInteger(max) {
-    if (!Number.isInteger(max) || max <= 0) {
-        throw new Error("No gifts remain in the Christmas inventory.");
-    }
-
-    if (window.crypto && window.crypto.getRandomValues) {
-        const limit = Math.floor(0x100000000 / max) * max;
-        const buffer = new Uint32Array(1);
-        do {
-            window.crypto.getRandomValues(buffer);
-        } while (buffer[0] >= limit);
-        return buffer[0] % max;
-    }
-
-    return Math.floor(Math.random() * max);
-}
-
-function pickPrize(remaining, total) {
-    let ticket = randomInteger(total);
-    for (const prizeId of Object.keys(INITIAL_STOCK)) {
-        const amount = Number(remaining[prizeId] || 0);
-        if (ticket < amount) return prizeId;
-        ticket -= amount;
-    }
-    throw new Error("The Christmas gift stock is inconsistent. Please contact the STELLARS team.");
-}
-
-async function ensureGiftStock() {
-    await runTransaction(db, async transaction => {
-        const stockSnapshot = await transaction.get(STOCK_REF);
-        if (stockSnapshot.exists()) return;
-
-        transaction.set(STOCK_REF, {
-            remaining: { ...INITIAL_STOCK },
-            total: 45,
-            initializedAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-        });
-    }, { maxAttempts: 50 });
-}
-
-async function getOrAssignPrize(user) {
-    const assignmentRef = doc(db, "christmasGiftAssignments", user.uid);
-
-    return runTransaction(db, async transaction => {
-        const assignmentSnapshot = await transaction.get(assignmentRef);
-        if (assignmentSnapshot.exists()) {
-            const savedPrizeId = assignmentSnapshot.data().prizeId;
-            if (!PRIZES[savedPrizeId]) {
-                throw new Error("Your saved Christmas gift record needs to be checked by the STELLARS team.");
-            }
-            return { prizeId: savedPrizeId, alreadyAssigned: true };
-        }
-
-        const stockSnapshot = await transaction.get(STOCK_REF);
-        if (!stockSnapshot.exists()) {
-            throw new Error("The Christmas gift inventory is not ready yet. Please open the gift again.");
-        }
-
-        const stock = stockSnapshot.data();
-        const remaining = {};
-        let availableTotal = 0;
-
-        for (const prizeId of Object.keys(INITIAL_STOCK)) {
-            const amount = Number(stock.remaining?.[prizeId]);
-            if (!Number.isInteger(amount) || amount < 0 || amount > INITIAL_STOCK[prizeId]) {
-                throw new Error("The Christmas gift stock is inconsistent. Please contact the STELLARS team.");
-            }
-            remaining[prizeId] = amount;
-            availableTotal += amount;
-        }
-
-        if (Number(stock.total) !== availableTotal) {
-            throw new Error("The Christmas gift stock count needs to be checked by the STELLARS team.");
-        }
-
-        const prizeId = pickPrize(remaining, availableTotal);
-        remaining[prizeId] -= 1;
-
-        transaction.update(STOCK_REF, {
-            remaining,
-            total: availableTotal - 1,
-            updatedAt: serverTimestamp()
-        });
-
-        transaction.set(assignmentRef, {
-            uid: user.uid,
-            prizeId,
-            createdAt: serverTimestamp()
-        });
-
-        return { prizeId, alreadyAssigned: false };
-    }, { maxAttempts: 50 });
-}
-
-async function openChristmasGift() {
-    if (giftBusy) return;
-    giftBusy = true;
-
-    if (giftButton) giftButton.disabled = true;
-    showOverlay();
-    if (giftStatus) giftStatus.textContent = "Opening your Christmas present...";
-
-    const animation = playGiftAnimation();
-
-    try {
-        await authReady;
-        const user = currentUser;
-        if (!user) {
-            await animation;
-            showGiftError(new Error("Please sign in with your STELLARS account first. Your personal gift is saved to your account."));
-            return;
-        }
-
-        const profileSnapshot = await getDoc(doc(db, "users", user.uid));
-        if (!profileSnapshot.exists() || profileSnapshot.data().isActive !== true) {
-            throw new Error("This gift is available to active STELLARS accounts only. Please contact the class team if this looks incorrect.");
-        }
-
-        // Small per-account jitter spreads the initial stock transactions
-        // so a group opening at once does not hit the same inventory document
-        // in a single burst. The visual opening animation runs during this wait.
-        await delay(Math.floor(Math.random() * 1500));
-        await ensureGiftStock();
-        const assignment = await getOrAssignPrize(user);
-        await animation;
-        showPrize(assignment.prizeId, assignment.alreadyAssigned);
-    } catch (error) {
-        await animation;
-        showGiftError(error);
-    } finally {
-        giftBusy = false;
-        if (giftButton) giftButton.disabled = false;
-    }
-}
-
-if (closeGiftButton) closeGiftButton.addEventListener("click", closeGiftReveal);
+    if (hostDrawNameButton) hostDrawNameButton.addEventListener("click", drawNextStar);
+if (hostOpenGiftButton) hostOpenGiftButton.addEventListener("click", openSelectedGift);
+if (closeGiftButton) closeGiftButton.addEventListener("click", advanceHostDraw);
 window.addEventListener("keydown", event => {
-    if (event.key === "Escape" && giftReveal && !giftReveal.hidden && giftResult && !giftResult.hidden) {
+    if (event.key === "Escape" && giftReveal && !giftReveal.hidden) {
         closeGiftReveal();
     }
 });
