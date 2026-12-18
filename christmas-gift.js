@@ -203,6 +203,10 @@ function showGiftError(error) {
         title = "Almost ready!";
         details = "The STELLARS team needs to publish the latest Firestore Rules before this draw can run.";
         status = "Your account and gift inventory are safe. Please try again after the system is activated.";
+    } else if (code === "aborted" || code === "deadline-exceeded") {
+        title = "Lots of Stars are opening gifts!";
+        details = "The gift draw is busy right now. Your account has not been given a second gift. Please tap Open Your Gift once more in a moment.";
+        status = "A saved prize will remain the same. The system will check your account before trying again.";
     } else if (code === "unavailable" || code === "network-request-failed") {
         title = "Connection needed";
         details = "The gift could not connect to the server. Check your connection and try again.";
@@ -264,7 +268,7 @@ async function ensureGiftStock() {
             initializedAt: serverTimestamp(),
             updatedAt: serverTimestamp()
         });
-    });
+    }, { maxAttempts: 50 });
 }
 
 async function getOrAssignPrize(user) {
@@ -318,7 +322,7 @@ async function getOrAssignPrize(user) {
         });
 
         return { prizeId, alreadyAssigned: false };
-    });
+    }, { maxAttempts: 50 });
 }
 
 async function openChristmasGift() {
@@ -345,6 +349,10 @@ async function openChristmasGift() {
             throw new Error("This gift is available to active STELLARS accounts only. Please contact the class team if this looks incorrect.");
         }
 
+        // Small per-account jitter spreads the initial stock transactions
+        // so a group opening at once does not hit the same inventory document
+        // in a single burst. The visual opening animation runs during this wait.
+        await delay(Math.floor(Math.random() * 1500));
         await ensureGiftStock();
         const assignment = await getOrAssignPrize(user);
         await animation;
