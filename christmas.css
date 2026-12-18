@@ -60,7 +60,7 @@ html:not(.xmas-theme-off) body[data-christmas-page] .world-header{
 .xmas-decor-sticker{position:absolute;z-index:3;width:clamp(30px,4vw,52px);height:auto;pointer-events:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18));animation:xmas-sticker-float 4s ease-in-out infinite}
 .xmas-decor-sticker.is-top{top:12px;right:14px}.xmas-decor-sticker.is-bottom{bottom:12px;left:14px;animation-delay:-1.8s}
 .xmas-themed-card{position:relative;isolation:isolate}
-.xmas-themed-card::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(255,215,121,.32);border-radius:inherit;pointer-events:none;opacity:.0;transition:opacity .2s ease}
+html:not(.xmas-theme-off) .xmas-themed-card::after{content:"";position:absolute;inset:5px;border:1px dashed rgba(255,215,121,.32);border-radius:inherit;pointer-events:none;opacity:.0;transition:opacity .2s ease}
 .xmas-themed-card:hover::after{opacity:1}
 .xmas-confetti{position:fixed;z-index:99993;pointer-events:none;font-size:16px;animation:xmas-confetti .95s ease-out forwards}
 .xmas-party body{animation:xmas-party-hue 7s linear infinite}
