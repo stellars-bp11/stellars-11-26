@@ -1,65 +1,305 @@
-/* STELLARS — Christmas Under the Stars. Vanilla JS, additive and safe for existing app logic. */
+/* STELLARS — Christmas Under the Stars.
+   Decorative-only layer: no Firebase, Cloudinary, auth, game, or countdown logic. */
 (() => {
- "use strict";
- const root=document.documentElement, body=document.body;
- if(!body || body.dataset.xmasLayerReady==="1") return;
- body.dataset.xmasLayerReady="1";
- const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const mobile=window.matchMedia("(max-width: 600px)").matches;
- const legacySheets=[...document.querySelectorAll('link[rel="stylesheet"][href*="christmas-theme.css"]')];
- const KEY="stellars-christmas-theme-v2";
- let enabled=true;
- try{enabled=localStorage.getItem(KEY)!=="off"}catch(_){}
- const setEnabled=value=>{
-   enabled=!!value;root.classList.toggle("xmas-theme-off",!enabled);
-   legacySheets.forEach(link=>{link.disabled=!enabled});
-   toggle.setAttribute("aria-pressed",String(enabled));
-   toggle.textContent=enabled?"🎄 Tema Natal: ON":"🎄 Tema Natal: OFF";
-   try{localStorage.setItem(KEY,enabled?"on":"off")}catch(_){}
-   snow.hidden=!enabled;
- };
- const toggle=document.createElement("button");
- toggle.type="button";toggle.className="xmas-theme-toggle";toggle.setAttribute("aria-label","Toggle Christmas theme");toggle.addEventListener("click",()=>setEnabled(!enabled));
- document.body.appendChild(toggle);
- const snow=document.createElement("div");snow.className="xmas-snow-layer";snow.setAttribute("aria-hidden","true");document.body.appendChild(snow);
- const seed=Math.random;
- const count=reduced?0:(mobile?18:42);
- const glyphs=["❄","✦","❅"];
- for(let i=0;i<count;i++){
-   const f=document.createElement("span");f.className="xmas-flake";f.textContent=glyphs[i%glyphs.length];
-   f.style.setProperty("--x",(seed()*100)+"vw");f.style.setProperty("--size",(8+seed()*10)+"px");
-   f.style.setProperty("--alpha",(.32+seed()*.56).toFixed(2));f.style.setProperty("--duration",(9+seed()*13)+"s");
-   f.style.setProperty("--delay",(-seed()*22)+"s");f.style.setProperty("--drift",(-35+seed()*70)+"px");snow.appendChild(f);
- }
- const header=document.querySelector(".site-header,.academic-header,.world-header,header");
- if(header){
-   const wire=document.createElement("div");wire.className="xmas-fairy-wire";wire.setAttribute("aria-hidden","true");
-   const colors=["#d94b59","#ffd779","#42b883","#fffaf0"];
-   for(let i=0;i<15;i++){const bulb=document.createElement("i");bulb.style.setProperty("--bulb",colors[i%colors.length]);bulb.style.animationDelay=(-Math.random()*2)+"s";wire.appendChild(bulb)}
-   header.appendChild(wire);
- }
- const logo=document.querySelector(".site-header .logo,.academic-brand,.world-brand,.logo");
- if(logo && getComputedStyle(logo).position==="static")logo.style.position="relative";
- if(logo && !logo.querySelector(".xmas-santa-hat")){const hat=document.createElement("span");hat.className="xmas-santa-hat";hat.setAttribute("aria-hidden","true");logo.appendChild(hat)}
- document.querySelectorAll(".site-header,.academic-header,.world-header").forEach(el=>el.classList.add("xmas-themed-card"));
- document.querySelectorAll(".quick-access-card,.pulse-home-shell,.library-access-card,.memory-card,.crew-card,.crewmate-card,.lecturer-card,.academic-result-card,.radio-song-card,.birthday-person-card,.study-folder-card,.suggestion-card,.tapin-reminder-card,.panel").forEach(el=>el.classList.add("xmas-themed-card"));
- const burst=(x,y)=>{
-   if(!enabled||reduced)return;
-   for(let i=0;i<7;i++){const p=document.createElement("span");p.className="xmas-confetti";p.textContent=["✦","❄","★","•"][i%4];p.style.left=x+"px";p.style.top=y+"px";p.style.setProperty("--dx",(Math.random()*110-55)+"px");p.style.setProperty("--dy",(Math.random()*-100-15)+"px");document.body.appendChild(p);p.addEventListener("animationend",()=>p.remove(),{once:true})}
- };
- document.addEventListener("click",e=>{
-   if(!enabled)return;
-   const target=e.target.closest("button,a,[role=button]");
-   if(target && !target.classList.contains("xmas-theme-toggle"))burst(e.clientX,e.clientY);
- });
- let logoClicks=0,logoTimer;
- if(logo){logo.addEventListener("click",()=>{if(!enabled)return;logoClicks++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoClicks=0,1800);if(logoClicks>=5){logoClicks=0;const rocket=document.createElement("span");rocket.className="xmas-rocket-trail";rocket.textContent="🎅🛷";document.body.appendChild(rocket);rocket.addEventListener("animationend",()=>rocket.remove(),{once:true});}})}
- if(!reduced&&!mobile){
-   let last=0;document.addEventListener("pointermove",e=>{if(!enabled||performance.now()-last<90)return;last=performance.now();const s=document.createElement("span");s.className="xmas-cursor-spark";s.textContent=Math.random()>.5?"✦":"❄";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);s.addEventListener("animationend",()=>s.remove(),{once:true})},{passive:true});
- }
- document.addEventListener("keydown",e=>{
-   if(!enabled||reduced)return;
-   if(e.key==="*" || e.key.toLowerCase()==="p"){root.classList.add("xmas-party");setTimeout(()=>root.classList.remove("xmas-party"),5000)}
- });
- setEnabled(enabled);
+  "use strict";
+  const root = document.documentElement;
+  const body = document.body;
+  if (!body || body.dataset.xmasLayerReady === "cartoon-v2") return;
+  body.dataset.xmasLayerReady = "cartoon-v2";
+
+  const KEY = "stellars-christmas-theme-v2";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobile = window.matchMedia("(max-width: 760px)").matches;
+  const page = body.dataset.christmasPage || "general";
+  const oldThemeSheets = Array.from(document.querySelectorAll('link[rel="stylesheet"][href*="christmas-theme.css"]'));
+  let enabled = true;
+  try { enabled = localStorage.getItem(KEY) !== "off"; } catch (_) {}
+
+  const snowLayers = [];
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "xmas-theme-toggle";
+  toggle.textContent = "🎄 Tema Natal: ON";
+  toggle.setAttribute("aria-label", "Aktifkan atau matikan tema Natal");
+  toggle.setAttribute("aria-pressed", "true");
+  body.appendChild(toggle);
+
+  const setEnabled = (value) => {
+    enabled = Boolean(value);
+    root.classList.toggle("xmas-theme-off", !enabled);
+    oldThemeSheets.forEach((sheet) => { sheet.disabled = !enabled; });
+    toggle.textContent = enabled ? "🎄 Tema Natal: ON" : "🎄 Tema Natal: OFF";
+    toggle.setAttribute("aria-pressed", String(enabled));
+    snowLayers.forEach((layer) => { layer.hidden = !enabled; });
+    try { localStorage.setItem(KEY, enabled ? "on" : "off"); } catch (_) {}
+  };
+  toggle.addEventListener("click", () => setEnabled(!enabled));
+
+  const makeSnowLayer = (modifier, amount) => {
+    const layer = document.createElement("div");
+    layer.className = "xmas-snow-layer " + modifier;
+    layer.setAttribute("aria-hidden", "true");
+    const glyphs = ["❄", "❅", "✦"];
+    for (let i = 0; i < amount; i += 1) {
+      const flake = document.createElement("span");
+      flake.className = "xmas-flake";
+      flake.textContent = glyphs[i % glyphs.length];
+      flake.style.setProperty("--x", (Math.random() * 100) + "vw");
+      flake.style.setProperty("--size", (7 + Math.random() * 12) + "px");
+      flake.style.setProperty("--alpha", (0.3 + Math.random() * 0.55).toFixed(2));
+      flake.style.setProperty("--duration", (10 + Math.random() * 15) + "s");
+      flake.style.setProperty("--delay", (-Math.random() * 22) + "s");
+      flake.style.setProperty("--drift", (-38 + Math.random() * 76) + "px");
+      layer.appendChild(flake);
+    }
+    body.appendChild(layer);
+    snowLayers.push(layer);
+  };
+
+  if (!reducedMotion) {
+    const baseCount = mobile ? 10 : 22;
+    makeSnowLayer("xmas-snow-layer--back", Math.max(5, Math.round(baseCount * 0.55)));
+    makeSnowLayer("xmas-snow-layer--middle", baseCount);
+    makeSnowLayer("xmas-snow-layer--front", mobile ? 7 : 14);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    body.classList.toggle("xmas-paused", document.hidden);
+  });
+
+  // Header lights and Santa hat. Existing logo dimensions are untouched.
+  const header = document.querySelector(".site-header, .academic-header, .world-header, header");
+  if (header && !header.querySelector(".xmas-fairy-wire")) {
+    const wire = document.createElement("div");
+    wire.className = "xmas-fairy-wire";
+    wire.setAttribute("aria-hidden", "true");
+    const colors = ["var(--xmas-red)", "var(--xmas-gold)", "var(--xmas-green)", "var(--xmas-ice)"];
+    for (let i = 0; i < 17; i += 1) {
+      const bulb = document.createElement("i");
+      bulb.style.setProperty("--bulb", colors[i % colors.length]);
+      bulb.style.animationDelay = (-Math.random() * 1.8) + "s";
+      wire.appendChild(bulb);
+    }
+    header.appendChild(wire);
+  }
+  const logo = document.querySelector(".site-header .logo, .academic-header .logo, .world-header .logo, a.logo, .logo");
+  if (logo && !logo.querySelector(".xmas-santa-hat")) {
+    const computed = window.getComputedStyle(logo);
+    if (computed.position === "static") logo.style.position = "relative";
+    const hat = document.createElement("span");
+    hat.className = "xmas-santa-hat";
+    hat.setAttribute("aria-hidden", "true");
+    logo.appendChild(hat);
+  }
+
+  // A different local SVG mascot gives each page its own tiny holiday identity.
+  const mascotByPage = {
+    home: "santa.svg",
+    lecturers: "reindeer.svg",
+    crewmates: "gingerbread.svg",
+    "crewmates-archive": "gingerbread.svg",
+    library: "stocking.svg",
+    academic: "bell.svg",
+    radio: "candy-cane.svg",
+    birthday: "snowman.svg",
+    world: "tree.svg",
+    study: "holly.svg",
+    suggestion: "gift.svg",
+    tapin: "santa.svg",
+    letters: "gift.svg",
+    hub: "reindeer.svg",
+    admin: "bell.svg",
+    eilien: "star.svg"
+  };
+  const mascot = mascotByPage[page] || "star.svg";
+  const mascotHostSelectors = {
+    home: ".home-hero",
+    lecturers: ".lecturers-hero",
+    crewmates: ".crew-coming-soon,.site-header",
+    "crewmates-archive": ".site-header",
+    library: ".library-hero,.library-access-card",
+    academic: ".academic-header,.academic-access-card",
+    radio: ".radio-hero",
+    birthday: ".birthday-hero",
+    world: ".world-intro,.world-header",
+    study: ".study-hero",
+    suggestion: ".suggestion-hero",
+    tapin: ".tapin-hero",
+    letters: ".letters-hero",
+    hub: "main,header",
+    admin: "main",
+    eilien: "#memoryBookSpread,#pageTitle"
+  };
+  const host = document.querySelector(mascotHostSelectors[page] || "main,header");
+  if (host && !host.querySelector(":scope > .xmas-mascot")) {
+    host.classList.add("xmas-mascot-host");
+    const img = document.createElement("img");
+    img.className = "xmas-mascot";
+    img.src = "assets/christmas/" + mascot;
+    img.alt = "";
+    img.setAttribute("aria-hidden", "true");
+    img.decoding = "async";
+    img.addEventListener("error", () => img.remove(), { once: true });
+    host.appendChild(img);
+  }
+
+  // Video overlay is an absolute layer; the video element and playback are untouched.
+  document.querySelectorAll("video.background-video, .home-hero video, .hero video").forEach((video) => {
+    const parent = video.parentElement;
+    if (!parent || parent.querySelector(":scope > .xmas-video-overlay")) return;
+    if (window.getComputedStyle(parent).position === "static") parent.style.position = "relative";
+    const overlay = document.createElement("span");
+    overlay.className = "xmas-video-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+    parent.appendChild(overlay);
+  });
+
+  // Small sticker frames and gentle reveal/tilt on existing cards only.
+  const cardSelector = [
+    ".quick-access-card", ".pulse-home-shell", ".lecturer-card", ".crew-card", ".crewmate-card",
+    ".library-access-card", ".memory-card", ".academic-access-card", ".academic-grade-card",
+    ".academic-result-card", ".admin-results-stat", ".radio-share-card", ".radio-prompt-card",
+    ".birthday-preview-card", ".birthday-person-card", ".study-panel", ".study-folder-card",
+    ".suggestion-panel", ".suggestion-card", ".tapin-reminder-card", ".tapin-message",
+    ".world-access-gate", ".world-chat-panel", ".panel", ".letters-compose-section",
+    ".letters-card", ".private-mail-card", ".crew-coming-soon-card"
+  ].join(",");
+  const cards = Array.from(document.querySelectorAll(cardSelector));
+  cards.forEach((card, index) => {
+    card.classList.add("xmas-themed-card", "xmas-reveal");
+    if (!reducedMotion && !mobile) {
+      card.classList.add("xmas-hover-card");
+      card.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty("--tilt-x", (x * 3.2).toFixed(2) + "deg");
+        card.style.setProperty("--tilt-y", (-y * 3.2).toFixed(2) + "deg");
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--tilt-x");
+        card.style.removeProperty("--tilt-y");
+      }, { passive: true });
+    }
+    card.style.setProperty("--xmas-stagger", Math.min(index % 6, 5) * 65 + "ms");
+  });
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("xmas-in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
+    cards.forEach((card) => revealObserver.observe(card));
+  } else {
+    cards.forEach((card) => card.classList.add("xmas-in"));
+  }
+
+  // Footer snow bump and waving reindeer; no extra layout height.
+  const footer = document.querySelector("footer");
+  if (footer && !footer.querySelector(".xmas-footer-mascot")) {
+    const footerMascot = document.createElement("img");
+    footerMascot.className = "xmas-footer-mascot";
+    footerMascot.src = "assets/christmas/reindeer.svg";
+    footerMascot.alt = "";
+    footerMascot.setAttribute("aria-hidden", "true");
+    footerMascot.addEventListener("error", () => footerMascot.remove(), { once: true });
+    footer.appendChild(footerMascot);
+  }
+
+  const confettiSymbols = ["✦", "★", "❄", "✧", "🎁"];
+  const burst = (x, y, amount = 9) => {
+    if (!enabled || reducedMotion || document.hidden) return;
+    for (let i = 0; i < amount; i += 1) {
+      const piece = document.createElement("span");
+      piece.className = "xmas-confetti";
+      piece.textContent = confettiSymbols[i % confettiSymbols.length];
+      piece.style.left = x + "px";
+      piece.style.top = y + "px";
+      piece.style.setProperty("--dx", (Math.random() * 150 - 75) + "px");
+      piece.style.setProperty("--dy", (Math.random() * -130 - 18) + "px");
+      body.appendChild(piece);
+      piece.addEventListener("animationend", () => piece.remove(), { once: true });
+    }
+  };
+
+  // Easter egg: five logo clicks launch Santa's sleigh.
+  let logoClicks = 0;
+  let logoClickTimer = 0;
+  if (logo) {
+    logo.addEventListener("click", () => {
+      if (!enabled) return;
+      logoClicks += 1;
+      window.clearTimeout(logoClickTimer);
+      logoClickTimer = window.setTimeout(() => { logoClicks = 0; }, 1900);
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        const sleigh = document.createElement("span");
+        sleigh.className = "xmas-rocket-trail";
+        sleigh.textContent = "🎅🛷🦌";
+        body.appendChild(sleigh);
+        sleigh.addEventListener("animationend", () => sleigh.remove(), { once: true });
+        burst(window.innerWidth * 0.45, window.innerHeight * 0.22, 20);
+      }
+    });
+  }
+
+  // Click on the Christmas tree illustration triggers a five-second snow burst.
+  const treeArt = document.querySelector(".christmas-tree-art");
+  if (treeArt) {
+    treeArt.addEventListener("click", () => {
+      if (!enabled || reducedMotion) return;
+      const snow = snowLayers[1];
+      if (snow) {
+        snow.style.opacity = "1";
+        snow.querySelectorAll(".xmas-flake").forEach((flake) => {
+          flake.style.setProperty("--duration", (4 + Math.random() * 4) + "s");
+        });
+        window.setTimeout(() => { snow.style.opacity = ""; }, 5000);
+      }
+      const rect = treeArt.getBoundingClientRect();
+      burst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.2, 22);
+    });
+  }
+
+  // Existing Party Mode button gains a temporary Christmas burst.
+  const partyButton = document.querySelector(".party-toggle");
+  if (partyButton) {
+    let partyTimer = 0;
+    partyButton.addEventListener("click", () => {
+      if (!enabled || reducedMotion) return;
+      root.classList.add("xmas-party");
+      burst(window.innerWidth * 0.5, window.innerHeight * 0.35, 24);
+      window.clearTimeout(partyTimer);
+      partyTimer = window.setTimeout(() => root.classList.remove("xmas-party"), 6000);
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!enabled || reducedMotion) return;
+    const target = event.target.closest("button,a,[role='button']");
+    if (!target || target === toggle || target.disabled) return;
+    burst(event.clientX, event.clientY, 6);
+  });
+
+  // Desktop-only cursor stardust, throttled to keep phones cool.
+  if (!reducedMotion && !mobile) {
+    let lastSpark = 0;
+    document.addEventListener("pointermove", (event) => {
+      if (!enabled || document.hidden || performance.now() - lastSpark < 115) return;
+      lastSpark = performance.now();
+      const spark = document.createElement("span");
+      spark.className = "xmas-cursor-spark";
+      spark.textContent = Math.random() > 0.5 ? "✦" : "❄";
+      spark.style.left = event.clientX + "px";
+      spark.style.top = event.clientY + "px";
+      body.appendChild(spark);
+      spark.addEventListener("animationend", () => spark.remove(), { once: true });
+    }, { passive: true });
+  }
+
+  setEnabled(enabled);
 })();
