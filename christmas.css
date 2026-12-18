@@ -356,3 +356,13 @@ html:not(.xmas-theme-off) body[data-christmas-page="birthday"] .birthday-home-he
   text-shadow:2px 3px 0 rgba(38,33,61,.22);
 }
 @keyframes xmas-star-wobble{0%,100%{transform:translateX(-50%) rotate(-12deg) scale(1)}50%{transform:translateX(-50%) rotate(16deg) scale(1.22)}}
+
+html:not(.xmas-theme-off) body[data-christmas-page] :is(#siteAccountLoginButton,.sign-in-button,.login-button){
+  color:#fff!important;
+  background:repeating-linear-gradient(135deg,var(--xmas-red) 0 9px,#fff9ef 9px 18px)!important;
+  text-shadow:1px 1px 0 var(--xmas-ink);
+}
+html:not(.xmas-theme-off) body[data-christmas-page] #siteAccountLoginButton{
+  outline:3px solid var(--xmas-ink);outline-offset:-3px;
+}
+html:not(.xmas-theme-off) body[data-christmas-page] .christmas-tree-art{cursor:pointer}
