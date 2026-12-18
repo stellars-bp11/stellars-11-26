@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crewmates Cawu 1 Archive | Stellars</title>
+
+    <link
+        href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="crewmates.css">
+    <link rel="stylesheet" href="account.css?v=activation-v1-20261125">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="crewmates-enhancements.css">
+    <link rel="stylesheet" href="playful-theme.css?v=simple-motion-20261125">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=stellars-constellation-20261125">
+    <meta name="theme-color" content="#17152D">
+    <link rel="stylesheet" href="navbar-unification.css?v=full-width-v1-20261126">
+<link rel="stylesheet" href="crewmates-cosmic.css?v=cawu2-galaxy-20261218"></head>
+
+<body class="crewmates-page archive-page">
+
+    <!-- LOADER (hilang setelah halaman selesai dimuat) -->
+    <div id="stellars-loader">
+        <div class="star-wrap">
+            <div class="orbit"></div>
+            <span class="kelip"></span>
+            <span class="kelip"></span>
+            <span class="kelip"></span>
+            <span class="kelip"></span>
+            <svg class="bintang" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,10 60,36.25 88.04,37.64 66.17,55.25 73.51,82.36 50,67 26.49,82.36 33.83,55.25 11.96,37.64 40.01,36.25"/>
+            </svg>
+        </div>
+        <div class="teks" id="loader-teks">Memuat</div>
+    </div>
+
+
+    <!-- BACKGROUND -->
+    <video class="background-video" autoplay muted loop playsinline>
+        <source src="Videos/Bp1.mp4" type="video/mp4">
+    </video>
+
+    <div class="background-overlay"></div>
+
+
+    <!-- NAVBAR -->
+    
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html" class="logo" data-stellars-drawer-trigger aria-controls="stellarsFeatureDrawer" aria-expanded="false"><span>Stellars</span><i class="bx bx-chevron-down stellars-drawer-chevron" aria-hidden="true"></i></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="lecturers.html">Lecturers</a></li>
+                <li><a href="crewmates.html" class="active">Crewmates</a></li>
+                <li><a href="library.html">Library</a></li>
+                <li><a href="academic.html">Academics</a></li>
+            </ul>
+            
+            <div class="site-nav-actions">
+                <div class="site-account-wrap">
+                    <button class="site-account-button" id="siteAccountButton" type="button"
+                            aria-label="Open account menu" aria-haspopup="true" aria-expanded="false">
+                        <span id="siteAccountAvatar">★</span>
+                    </button>
+                    <div class="site-account-menu" id="siteAccountMenu" hidden>
+                        <div class="site-account-heading">
+                            <strong id="siteAccountName">Welcome, Star!</strong>
+                            <span id="siteAccountMeta">Sign in to see your profile</span>
+                        </div>
+                        <button id="siteAccountLoginButton" type="button">Sign In</button>
+                        <a id="siteAccountPortalLink" href="academic.html">Academic Results</a>
+                        <a id="siteAccountProfileLink" href="academic.html?profile=1" hidden>My Profile</a>
+                        <button id="siteAccountLogout" type="button" hidden>Log Out</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- MAIN -->
+    <main>
+        <div class="crew-archive-banner">
+            <div>
+                <strong>ARCHIVED CHAPTER · CAWU 1</strong><br>
+                <span>The first crew that helped our constellation shine.</span>
+            </div>
+            <a href="crewmates.html">← Return to Current Crew (Cawu 2)</a>
+        </div>
+
+        <!-- HERO -->
+        <section class="library-hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    THE PEOPLE OF STELLARS
+                </p>
+
+                <h1>
+                    Crews
+                </h1>
+
+                <p>
+                    Setiap crew punya peran, dan setiap peran
+                    punya cerita masing-masing.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- NAVIGATORS (2) -->
+        <section class="crew-role-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">CREW ROLE</p>
+                <h2>Navigators</h2>
+            </div>
+
+            <div class="crew-grid crew-grid-2">
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Quinetta Aulya Winata.jpg" alt="Quinetta Aulya Winata" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Navigator</p>
+                        <h3>Quinetta Aulya Winata</h3>
+                        <p class="crew-quote">"Kalo org lain bisa, kenapa harus saya? "</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Darren Leinad Cahaya.jpg" alt="Darren Leinad Cahaya" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Navigator</p>
+                        <h3>Darren Leinad Cahaya</h3>
+                        <p class="crew-quote">"Dont follow your dream, Follow my instagram @darrenleinadchy"</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ARCHIVISTS (2) -->
+        <section class="crew-role-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">CREW ROLE</p>
+                <h2>Archivists</h2>
+            </div>
+
+            <div class="crew-grid crew-grid-2">
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_ Vianney Yovella Kristanto.jpg" alt="Vianney Yovella Kristanto" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Archivist</p>
+                        <h3>Vianney Yovella Kristanto</h3>
+                        <p class="crew-quote">"Asikin aja"</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Levinne Emerson Mulia.jpg" alt="Levinne Emerson Mulia" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Archivist</p>
+                        <h3>Levinne Emerson Mulia</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- THINKERS (6) -->
+        <section class="crew-role-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">CREW ROLE</p>
+                <h2>Thinkers</h2>
+            </div>
+
+            <div class="crew-grid crew-grid-3">
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Delfina Calista Ciu Putri.jpg" alt="Delfina Calista Ciu Putri" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Thinker</p>
+                        <h3>Delfina Calista Ciu Putri</h3>
+                        <p class="crew-quote">"bello-! papoi papoii 🍌"</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Kelly Patricia Last.jpeg" alt="Kelly Patricia Ongkodjojo" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Thinker</p>
+                        <h3>Kelly Patricia Ongkodjojo</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Felicia Zefanya.jpg" alt="Felicia Zefanya" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Thinker</p>
+                        <h3>Felicia Zefanya</h3>
+                        <p class="crew-quote">"Aku cinta kopi gula aren ;D"</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Nicke Mega Amelia Trijonoo.jpg" alt="Nicke Mega Amelia Trijono" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Thinker</p>
+                        <h3>Nicke Mega Amelia Trijono</h3>
+                        <p class="crew-quote">"Saya mau kentang goreng.....♥️"</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Tesalonika Uli Putri Silalahi.jpg" alt="Tesalonika Uli Putri Silalahi" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Thinker</p>
+                        <h3>Tesalonika Uli Putri Silalahi</h3>
+                        <p class="crew-quote">"Rejoice, pray, live gratefully"</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Ersya Fely.jpg" alt="Ersya Fely" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Thinker</p>
+                        <h3>Ersya Fely</h3>
+                        <p class="crew-quote">"Life is a choice"</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONNECTORS (5 - 3 atas, 2 bawah center) -->
+        <section class="crew-role-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">CREW ROLE</p>
+                <h2>Connectors</h2>
+            </div>
+
+            <div class="crew-grid crew-grid-3">
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Shareen Tesalonika S.jpg" alt="Shareen Tesalonika Setiawan" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Connector</p>
+                        <h3>Shareen Tesalonika Setiawan</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Marsha Setiawan.jpg" alt="Marsha Setiawan" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Connector</p>
+                        <h3>Marsha Setiawan</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_ Anita Lestari Elisabet Siregar.jpg" alt="Anita Lestari Elisabet" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Connector</p>
+                        <h3>Anita Lestari Elisabet</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_ANJELIE.jpg" alt="Anjelie" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Connector</p>
+                        <h3>Anjelie</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Johanna Avrilla Hapsari Putri.jpg" alt="Johanna Avrilla Hapsari Putri" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Connector</p>
+                        <h3>Johanna Avrilla Hapsari Putri</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ENGINEERS (3) -->
+        <section class="crew-role-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">CREW ROLE</p>
+                <h2>Engineers</h2>
+            </div>
+
+            <div class="crew-grid crew-grid-3">
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Kevano Mareto.jpg" alt="Kevano Mareto" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Engineer</p>
+                        <h3>Kevano Mareto</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Vincent Farrelius.jpg" alt="Vincent Farrelius" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Engineer</p>
+                        <h3>Vincent Farrelius</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Elmarsha Hannabella.jpg" alt="Elmarsha Hannabella" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Engineer</p>
+                        <h3>Elmarsha Hannabella</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- STORYTELLERS (4) -->
+        <section class="crew-role-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">CREW ROLE</p>
+                <h2>Storytellers</h2>
+            </div>
+
+            <div class="crew-grid crew-grid-2">
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Kioko Rei.jpg" alt="Kioko Rei" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Storyteller</p>
+                        <h3>Kioko Rei</h3>
+                        <p class="crew-quote">"Surpass your limits "</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_ Raisya Thalita Jasmine .jpg" alt="Raisya Thalita Jasmine" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Storyteller</p>
+                        <h3>Raisya Thalita Jasmine</h3>
+                        <p class="crew-quote">"carpe diem"</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_Ellie Margaretta.jpg" alt="Ellie Margaretta" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Storyteller</p>
+                        <h3>Ellie Margaretta</h3>
+                        <p class="crew-quote">"Cita-citaku jadi es batu, sukses ga sukses tetep cair💸🥶"</p>
+                    </div>
+                </article>
+
+                <article class="crew-card">
+                    <div class="crew-photo">
+                        <img src="images/PPBP 11_JASPER_VLADINO_ALVIS 2.png" alt="Jasper Vladino Alvis" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crew-info">
+                        <p class="crew-role">Storyteller</p>
+                        <h3>Jasper Vladino Alvis</h3>
+                        <p class="crew-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CREWMATES (23 = 4 baris x 5 + 1 baris x 3 di tengah, dengan foto) -->
+        <section class="library-section crewmates-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">ALL CREWMATES</p>
+                <h2>Crewmates</h2>
+            </div>
+
+            <div class="crewmates-grid">
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Adeline Nadia Nicola.jpg" alt="Adeline Nadia Nicola" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Adeline Nadia Nicola</h3>
+                        <p class="crewmate-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Andre Praditya Pratama.jpg" alt="Andre Praditya Pratama" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Andre Praditya Pratama</h3>
+                        <p class="crewmate-quote">"Lebih baik kita telah mencoba meskipun gagal sekali sebab dengan kegagalan tersebut kita dapat bangkit dan meraih keberhasilan berkali-kali"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Carmella Wibowo Widhianto.jpg" alt="Carmella Wibowo Widhianto" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Carmella Wibowo Widhianto</h3>
+                        <p class="crewmate-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Chairine Aretha Nathania.jpg" alt="Chairine Aretha Nathania" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Chairine Aretha Nathania</h3>
+                        <p class="crewmate-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Danniel.jpg" alt="Danniel" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Danniel</h3>
+                        <p class="crewmate-quote">"Work Smarter, Not Harder"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Eilien Ardelia.jpg" alt="Eilien Ardelia" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Eilien Ardelia</h3>
+                        <p class="crewmate-quote">"Lakukan yang terbaik dan biarkan Tuhan melakukan sisanya"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Grace Abigail Wijaya .jpg" alt="Grace Abigail Wijaya" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Grace Abigail Wijaya</h3>
+                        <p class="crewmate-quote">"Hidup saya isinya batagor, mie ayam, matcha, dan taro"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Gracielle Fellisca Tjoa.jpg" alt="Gracielle Fellisca Tjoa" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Gracielle Fellisca Tjoa</h3>
+                        <p class="crewmate-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Hosea Bowie Immanuel.jpg" alt="Hosea Bowie Immanuel" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Hosea Bowie Immanuel</h3>
+                        <p class="crewmate-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_JEAN ROMEO JUNIOR SEMBIRING.jpg" alt="Jean Romeo Junior Sembiring" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Jean Romeo Junior Sembiring</h3>
+                        <p class="crewmate-quote">"No Risk, No Reward"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Keely Michiko Mulyanto .jpg" alt="Keely Michiko Mulyanto" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Keely Michiko Mulyanto</h3>
+                        <p class="crewmate-quote">"I have big dreams, but first… let me eat"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Maresha Majesty Wales.jpg" alt="Maresha Majesty Wales" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Maresha Majesty Wales</h3>
+                        <p class="crewmate-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_MAYA CAROLINE .jpg" alt="Maya Caroline" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Maya Caroline</h3>
+                        <p class="crewmate-quote">"My daily motivation: what are we eating?"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Pande Kadek Redita Julia Dewi.jpg" alt="Pande Kadek Redita Julia Dewi" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Pande Kadek Redita Julia Dewi</h3>
+                        <p class="crewmate-quote">"everything you lost will be replaced with something better"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Patricia Devuba.jpg" alt="Patricia Devina" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Patricia Devina</h3>
+                        <p class="crewmate-quote">"Ubur-ubur ikan lele, tetaplah waras le"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Putu Adelia Nariswari.jpg" alt="Putu Adelia Nariswari" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Putu Adelia Nariswari</h3>
+                        <p class="crewmate-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Reynard Christian .jpg" alt="Reynard Christian" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Reynard Christian</h3>
+                        <p class="crewmate-quote">"When was the last time you felt so alive in a room before? -Reynard Christian 26/09/2026 19:01"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Samantha Angel.jpg" alt="Samantha Angel" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Samantha Angel</h3>
+                        <p class="crewmate-quote">"aku suka tidur"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_ Stevander Rusli.jpg" alt="Stevander Rusli" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Stevander Rusli</h3>
+                        <p class="crewmate-quote">"Kunci kemenangan adalah Stellaris"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Stephanie Felita Widodo.jpg" alt="Stephanie Felita Widodo" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Stephanie Felita Widodo</h3>
+                        <p class="crewmate-quote">"Hidup ini tak ada artinya Maka kau bebas mengarang maknanya seorang"</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="crewmates-grid-bottom">
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_ Chantika Anastasia.jpg" alt="Chantika Anastasia" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Chantika Anastasia</h3>
+                        <p class="crewmate-quote">"Tulis quote di sini."</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Vivian Renata Chandra.jpg" alt="Vivian Renata Chandra" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Vivian Renata Chandra</h3>
+                        <p class="crewmate-quote">"Reality called, so I hung up🙂‍↕️"</p>
+                    </div>
+                </article>
+
+                <article class="crewmate-card">
+                    <div class="crewmate-photo">
+                        <img src="images/PPBP 11_Zalika Afarin Azura.jpg" alt="Zalika Afarin Azura" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+                    </div>
+                    <div class="crewmate-info">
+                        <h3>Zalika Afarin Azura</h3>
+                        <p class="crewmate-quote">"obrolan satu arah namanya khotbah, obrolan salah arah namanya fitnah, obrolan segala arah namanya ghibah"</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Stellars — BP11
+        </p>
+    </footer>
+
+
+    <!-- JAVASCRIPT LOADER -->
+    <script>
+        (function () {
+
+            var loader = document.getElementById("stellars-loader");
+            var mulai = Date.now();
+            var sudahHilang = false;
+
+            function sembunyikanLoading() {
+
+                if (sudahHilang) return;
+                sudahHilang = true;
+
+                // minimal tampil 1,5 detik supaya animasinya terlihat
+                var sisa = Math.max(0, 1500 - (Date.now() - mulai));
+
+                setTimeout(function () {
+
+                    loader.classList.add("hilang");
+
+                    setTimeout(function () {
+                        loader.hidden = true;
+                    }, 400);
+
+                }, sisa);
+
+            }
+
+            if (document.readyState === "complete") {
+                sembunyikanLoading();
+            } else {
+                window.addEventListener("load", sembunyikanLoading);
+            }
+
+            // Pengaman: kalau ada file yang lambat, loader tetap hilang
+            setTimeout(sembunyikanLoading, 8000);
+
+        })();
+    </script>
+
+    <script type="module" src="account.js?v=login-check-optimized-v11-20261127"></script>
+
+    <script src="letters-launcher.js?v=christmas-tap-in-v1-20261214" defer></script>
+</body>
+</html>
