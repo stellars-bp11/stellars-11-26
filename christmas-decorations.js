@@ -146,11 +146,11 @@ body.appendChild(dock);
 }
 
 
-/* The present becomes available at midnight WIB on 18 December 2026. */
+/* The present becomes available at noon WIB on 18 December 2026. */
 const treeSection=document.querySelector("#stellars-christmas-tree");
 if(treeSection){
  const localGiftPreview=["localhost","127.0.0.1","::1"].includes(window.location.hostname);
- const unlockAt=localGiftPreview?0:new Date("2026-12-18T00:00:00+07:00").getTime();
+ const unlockAt=localGiftPreview?0:new Date("2026-12-18T12:00:00+07:00").getTime();
  const ids={days:treeSection.querySelector("#christmasTreeDays"),hours:treeSection.querySelector("#christmasTreeHours"),minutes:treeSection.querySelector("#christmasTreeMinutes"),seconds:treeSection.querySelector("#christmasTreeSeconds")};
  const giftButton=treeSection.querySelector("#christmasGiftButton");
  const giftTitle=treeSection.querySelector("#christmasGiftButtonTitle");
@@ -177,7 +177,7 @@ if(treeSection){
  giftButton.setAttribute("aria-expanded","false");
  giftButton.addEventListener("click",()=>{
   if(Date.now()<unlockAt){
-   status.textContent="Still sealed! This present unlocks on 18 December 2026 at 00:00 WIB.";
+   status.textContent="Still sealed! This present unlocks on 18 December 2026 at 12:00 WIB.";
    giftButton.classList.remove("is-locked-feedback");void giftButton.offsetWidth;giftButton.classList.add("is-locked-feedback");
    return
   }
