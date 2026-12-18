@@ -83,48 +83,29 @@ const db = getFirestore(app);
         const photos = new Map();
         let fallbackBaseUrl = primaryCrewUrl;
 
-        // Cawu 2 is a Coming Soon page; Cawu 1 holds the published member portraits.
-        // Read both pages so birthday cards can still resolve archive-member photos.
+        // Cawu 2 is a Coming Soon page; Cawu 1 contains the published portraits.
+        // Reading both pages restores archive-member photos without changing Firebase data.
         const pages = [primaryCrewUrl, archiveCrewUrl];
-        const results = await Promise.allSettled(pages.map(url =>
-            fetch(url, { cache: "force-cache" })
-        ));
+        const results = await Promise.allSettled(pages.map(async url => {
+            const response = await fetch(url, { cache: "force-cache" });
+            if (!response.ok) return null;
+            return {
+                pageUrl: response.url || url,
+                markup: await response.text()
+            };
+        }));
 
         results.forEach((result, index) => {
-            if (result.status !== "fulfilled" || !result.value.ok) return;
-            const response = result.value;
-            const pageUrl = response.url || pages[index];
+            if (result.status !== "fulfilled" || !result.value) return;
+            const { pageUrl, markup } = result.value;
             if (index === 0) fallbackBaseUrl = pageUrl;
-
-            // Fetch body text asynchronously below; failures remain non-fatal.
-            result.value.text().then(markup => {
-                const parsed = new DOMParser().parseFromString(markup, "text/html");
-                parsed.querySelectorAll(".crew-card, .crewmate-card").forEach(card => {
-                    const name = card.querySelector(".crew-info h3, .crewmate-info h3")?.textContent?.trim();
-                    const image = card.querySelector(".crew-photo img, .crewmate-photo img")?.getAttribute("src");
-                    if (name && image) photos.set(normalizeName(name), resolveAssetPath(image, pageUrl));
-                });
-            }).catch(error => {
-                console.warn("STELLARS Birthday: Could not read a crew photo page.", error);
+            const parsed = new DOMParser().parseFromString(markup, "text/html");
+            parsed.querySelectorAll(".crew-card, .crewmate-card").forEach(card => {
+                const name = card.querySelector(".crew-info h3, .crewmate-info h3")?.textContent?.trim();
+                const image = card.querySelector(".crew-photo img, .crewmate-photo img")?.getAttribute("src");
+                if (name && image) photos.set(normalizeName(name), resolveAssetPath(image, pageUrl));
             });
         });
-
-        // Wait for each page's markup to populate the map before returning.
-        await Promise.all(results.map(async (result) => {
-            if (result.status !== "fulfilled" || !result.value.ok) return;
-            try {
-                const pageUrl = result.value.url || (result.value.url === archiveCrewUrl ? archiveCrewUrl : primaryCrewUrl);
-                const markup = await result.value.clone().text();
-                const parsed = new DOMParser().parseFromString(markup, "text/html");
-                parsed.querySelectorAll(".crew-card, .crewmate-card").forEach(card => {
-                    const name = card.querySelector(".crew-info h3, .crewmate-info h3")?.textContent?.trim();
-                    const image = card.querySelector(".crew-photo img, .crewmate-photo img")?.getAttribute("src");
-                    if (name && image) photos.set(normalizeName(name), resolveAssetPath(image, pageUrl));
-                });
-            } catch (error) {
-                console.warn("STELLARS Birthday: Crew photos unavailable; using fallback portraits.", error);
-            }
-        }));
 
         return { photos, fallbackImage: resolveAssetPath(FALLBACK, fallbackBaseUrl) };
     }
