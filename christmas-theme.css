@@ -780,6 +780,10 @@ body[data-christmas-page="home"] .christmas-tree-section{
 .christmas-locked-gift.is-locked-feedback{animation:stGiftNudge .34s ease}
 @keyframes stGiftNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .christmas-locked-gift.is-unlocked{background-color:#b92f43;box-shadow:0 7px 0 #702235}
+/* The countdown is over, so the decorative padlock must disappear too. */
+.christmas-locked-gift.is-unlocked .gift-lock,.christmas-locked-gift.is-open .gift-lock{display:none!important}
+.christmas-locked-gift.is-unlocked .gift-lid{transform:translateY(-5px);transition:transform .28s ease}
+.christmas-locked-gift.is-unlocked .christmas-gift-label small{color:#fff4ce}
 .christmas-locked-gift.is-open .christmas-gift-art{animation:stGiftOpen .65s ease forwards}
 @keyframes stGiftOpen{0%{transform:scale(1)}45%{transform:translateY(-14px) rotate(-8deg) scale(1.08)}100%{transform:translateY(-5px) rotate(4deg) scale(1.03)}}
 .christmas-tree-copy{padding:clamp(18px,3vw,32px);border:1px solid rgba(233,196,108,.56);border-radius:22px;background-color:rgba(9,49,34,.78)}
