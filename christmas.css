@@ -22,6 +22,7 @@
 html.xmas-theme-on body[data-christmas-page],
 html.xmas-theme-on body.crewmates-page {
   background-color: var(--xmas-night) !important;
+  color: var(--xmas-snow);
 }
 html.xmas-theme-on body {
   --xmas-surface: rgba(28, 27, 57, .94);
