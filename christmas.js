@@ -496,7 +496,11 @@
     const image = document.createElement("img");
     image.src = "assets/christmas/santa.svg";
     image.alt = "";
-    sleigh.append(image);
+    const reindeer = document.createElement("img");
+    reindeer.className = "xmas-flyby-reindeer";
+    reindeer.src = "assets/christmas/reindeer.svg";
+    reindeer.alt = "";
+    sleigh.append(image, reindeer);
     body.append(sleigh);
     window.setTimeout(() => sleigh.remove(), 4400);
     burstStars(window.innerWidth * .5, window.innerHeight * .22, 35);
@@ -510,6 +514,8 @@
     let resetTimer = 0;
     logo.addEventListener("click", event => {
       if (page !== "home") return;
+      // On Home the logo already points to the current page, so keep the user here while counting taps.
+      event.preventDefault();
       taps += 1;
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => { taps = 0; }, 1900);
