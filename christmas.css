@@ -433,7 +433,7 @@ html.xmas-theme-on .christmas-tree-copy h3 {
   color: #fff9ed;
   background: rgba(23, 21, 45, .94);
   box-shadow: 0 3px 0 rgba(4, 8, 24, .65), 0 0 14px rgba(233, 196, 108, .15);
-  font: 800 11px/1.1 inherit;
+  font-family: inherit;\n  font-size: 11px;\n  font-weight: 800;\n  line-height: 1.1;
   cursor: pointer;
   backdrop-filter: blur(8px);
   transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
@@ -488,7 +488,7 @@ html.xmas-theme-on .christmas-tree-copy h3 {
 }
 
 /* Turn off all theme-only layers without removing any source code. */
-html.xmas-theme-off .xmas-global-sky,
+html.xmas-theme-on .st-christmas-snowfield { display: none !important; }\nhtml.xmas-theme-off .xmas-global-sky,
 html.xmas-theme-off .xmas-snow-canvas,
 html.xmas-theme-off .xmas-light-string,
 html.xmas-theme-off .st-christmas-lights,
