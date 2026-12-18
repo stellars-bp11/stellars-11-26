@@ -1,0 +1,515 @@
+/* =========================================================
+   STELLARS CREWMATES — CARTOON SPACE / STICKER GAME UI
+   Page scoped; keeps the existing account menu and chapter URLs.
+========================================================= */
+:root {
+  --toon-ink: #1a2042;
+  --toon-deep: #11152f;
+  --toon-purple: #b99aff;
+  --toon-pink: #ff86c8;
+  --toon-yellow: #ffe36e;
+  --toon-cyan: #7de0f4;
+  --toon-orange: #ff8a55;
+  --toon-white: #fffaf5;
+  --toon-radius: 24px;
+  --toon-outline: 4px solid var(--toon-ink);
+  --toon-shadow: 7px 7px 0 var(--toon-ink);
+  --toon-shadow-hover: 10px 10px 0 var(--toon-ink);
+}
+
+.crewmates-page.cosmic-page {
+  min-height: 100vh;
+  overflow-x: clip;
+  color: var(--toon-white);
+  background: var(--toon-deep);
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+}
+.crewmates-page.cosmic-page *,
+.crewmates-page.cosmic-page *::before,
+.crewmates-page.cosmic-page *::after { box-sizing: border-box; }
+
+.crewmates-page .background-video { opacity: .035; filter: saturate(.5); }
+.crewmates-page .background-overlay {
+  opacity: .72;
+  background:
+    radial-gradient(ellipse 60% 50% at 14% 12%, rgba(185,154,255,.22), transparent 72%),
+    radial-gradient(ellipse 52% 50% at 86% 25%, rgba(125,224,244,.14), transparent 72%),
+    linear-gradient(145deg, #10142f, #181338 58%, #0c1530);
+}
+.cosmic-backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 8% 18%, #fff9d9 60%, transparent 70%),
+    radial-gradient(2px 2px at 23% 61%, #fff 60%, transparent 70%),
+    radial-gradient(1.5px 1.5px at 43% 29%, #ffe36e 60%, transparent 70%),
+    radial-gradient(2px 2px at 72% 17%, #fff 60%, transparent 70%),
+    radial-gradient(1.5px 1.5px at 89% 67%, #7de0f4 60%, transparent 70%),
+    radial-gradient(2px 2px at 62% 84%, #fff 60%, transparent 70%);
+}
+.cosmic-backdrop::before,
+.cosmic-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  opacity: .36;
+  background-image:
+    radial-gradient(2px 2px at 15% 25%, #fff, transparent 70%),
+    radial-gradient(1px 1px at 34% 82%, #ffe36e, transparent 70%),
+    radial-gradient(2px 2px at 78% 39%, #fff, transparent 70%),
+    radial-gradient(1.5px 1.5px at 93% 12%, #ff86c8, transparent 70%);
+  animation: cosmic-star-drift 34s linear infinite;
+}
+.cosmic-backdrop::after { opacity: .2; transform: scale(1.2); animation-duration: 48s; animation-direction: reverse; }
+@keyframes cosmic-star-drift { to { transform: translate3d(2%, -2%, 0) rotate(2deg); } }
+
+.cosmic-cloud {
+  position: absolute;
+  transform:translate(var(--parallax-x,0px),var(--parallax-y,0px));
+  width: 280px;
+  height: 90px;
+  border: 3px solid rgba(26,32,66,.7);
+  border-radius: 100px;
+  opacity: .18;
+  filter: blur(.2px);
+  background: linear-gradient(90deg, var(--toon-purple), var(--toon-pink), var(--toon-cyan));
+  animation: cloud-wander 22s ease-in-out infinite alternate;
+}
+.cosmic-cloud::before,.cosmic-cloud::after {
+  content:""; position:absolute; bottom:15px; border:inherit; border-bottom:0;
+  border-radius:100px 100px 0 0; background:inherit;
+}
+.cosmic-cloud::before { left:48px; width:94px; height:75px; }
+.cosmic-cloud::after { right:40px; width:118px; height:92px; }
+.cloud-a { top:25%; left:-150px; }
+.cloud-b { top:72%; right:-170px; transform:scale(.75); animation-delay:-8s; }
+@keyframes cloud-wander { to { translate: 85px -24px; rotate: 7deg; } }
+
+.cosmic-floating-planet {
+  position:absolute;
+  transform:translate(var(--parallax-x,0px),var(--parallax-y,0px)); display:block; width:58px; aspect-ratio:1; border:4px solid var(--toon-ink);
+  border-radius:50%; opacity:.68; background:var(--toon-purple);
+  box-shadow: inset -8px -7px 0 rgba(26,32,66,.15), 3px 4px 0 rgba(26,32,66,.7);
+  animation: planet-bob 8s ease-in-out infinite;
+}
+.cosmic-floating-planet::after {
+  content:""; position:absolute; width:78px; height:23px; left:-14px; top:15px;
+  border:4px solid var(--toon-ink); border-radius:50%; transform:rotate(-25deg);
+}
+.planet-a { top:34%; right:3%; }
+.planet-b { width:34px; bottom:12%; left:4%; background:var(--toon-orange); animation-delay:-3s; }
+.planet-b::after { width:48px; height:14px; left:-10px; top:8px; }
+@keyframes planet-bob { 50% { translate:0 -15px; rotate:9deg; } }
+.cosmic-background-star { position:absolute; color:var(--toon-yellow); font-size:28px; text-shadow:2px 2px 0 var(--toon-ink); animation: twinkle-pop 2.8s ease-in-out infinite alternate; }
+.star-a { top:14%; left:78%; }.star-b { top:56%; left:7%; animation-delay:-1s; color:var(--toon-pink); }.star-c { top:84%; right:13%; animation-delay:-1.8s; }
+@keyframes twinkle-pop { from { opacity:.35; scale:.7; rotate:-12deg; } to { opacity:1; scale:1.2; rotate:12deg; } }
+
+.crewmates-page .site-header { z-index:100; }
+.crewmates-page .cosmic-cawu2-main,
+.crewmates-page footer { position:relative; z-index:2; }
+.crewmates-page .site-header .site-nav {
+  border:3px solid var(--toon-ink);
+  border-radius:0 0 22px 22px;
+  background:rgba(255,250,245,.96);
+  box-shadow:0 5px 0 var(--toon-ink);
+}
+.crewmates-page .site-header .logo {
+  color:var(--toon-ink);
+  font-family:"Fredoka",sans-serif;
+  font-weight:700;
+  letter-spacing:.2px;
+  text-shadow:1px 2px 0 var(--toon-yellow);
+}
+.crewmates-page .site-header .nav-links a {
+  position:relative;
+  border-radius:13px;
+  color:var(--toon-ink);
+  font-family:"Nunito",sans-serif;
+  font-weight:900;
+  transition:transform .18s ease,background .18s ease;
+}
+.crewmates-page .site-header .nav-links a:hover { transform:translateY(-3px) rotate(-2deg); background:#f2eaff; }
+.crewmates-page .site-header .nav-links a:active { transform:translate(2px,2px) scale(.97); }
+.crewmates-page .site-header .nav-links a.active {
+  color:var(--toon-ink);
+  background:var(--toon-yellow);
+  box-shadow:3px 3px 0 var(--toon-ink);
+}
+.crewmates-page .site-header .nav-links a.active::after {
+  content:"★"; position:absolute; top:-9px; right:-4px; color:var(--toon-pink);
+  font-size:15px; text-shadow:1px 1px 0 var(--toon-ink); animation:active-star-bob 1.4s ease-in-out infinite alternate;
+}
+@keyframes active-star-bob { to { translate:0 -4px; rotate:18deg; } }
+.crewmates-page .site-header .site-account-button {
+  border:3px solid var(--toon-ink);
+  background:var(--toon-cyan);
+  color:var(--toon-ink);
+  box-shadow:3px 3px 0 var(--toon-ink);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.crewmates-page .site-header .site-account-button:hover { transform:translate(2px,2px) rotate(7deg); box-shadow:1px 1px 0 var(--toon-ink); }
+.crewmates-page .site-header .site-account-menu {
+  border:3px solid var(--toon-ink);
+  border-radius:18px;
+  box-shadow:5px 5px 0 var(--toon-ink);
+  font-family:"Nunito",sans-serif;
+}
+.crewmates-page .site-header .site-account-menu > a,
+.crewmates-page .site-header .site-account-menu > button { font-family:"Nunito",sans-serif; font-weight:900; }
+.crewmates-page a:focus-visible,
+.crewmates-page button:focus-visible,
+.crewmates-page [tabindex="0"]:focus-visible {
+  outline:4px dashed var(--toon-yellow);
+  outline-offset:4px;
+}
+
+/* Launch loader */
+.cartoon-loader {
+  position:fixed; z-index:10000; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  overflow:hidden; color:var(--toon-ink);
+  background:radial-gradient(circle at 50% 38%, #d9ceff, #a8c8f8 48%, #7de0f4);
+  transition:opacity .42s ease,visibility .42s ease;
+}
+.cartoon-loader::before,.cartoon-loader::after {
+  content:""; position:absolute; width:210px; height:80px; border:4px solid var(--toon-ink); border-radius:80px;
+  background:var(--toon-white); opacity:.65;
+}
+.cartoon-loader::before { left:-70px; top:17%; }.cartoon-loader::after { right:-55px; bottom:17%; transform:scale(1.35); }
+.cartoon-loader.hilang { opacity:0; visibility:hidden; pointer-events:none; }
+.loader-orbit { position:absolute; width:270px; height:270px; border:3px dashed rgba(26,32,66,.35); border-radius:50%; animation:loader-orbit-spin 14s linear infinite; }
+.loader-orbit::after { content:""; position:absolute; width:16px; height:16px; left:32px; top:36px; border:3px solid var(--toon-ink); border-radius:50%; background:var(--toon-yellow); }
+.orbit-two { width:330px; height:190px; transform:rotate(-35deg); animation-direction:reverse; }
+@keyframes loader-orbit-spin { to { rotate:360deg; } }
+.loader-mascot { position:relative; z-index:1; width:132px; margin-bottom:10px; animation:loader-rocket-bounce 1s ease-in-out infinite alternate; }
+.loader-mascot svg { display:block; width:100%; filter:drop-shadow(5px 6px 0 var(--toon-ink)); }
+@keyframes loader-rocket-bounce { to { translate:0 -15px; rotate:5deg; } }
+.loader-kicker { z-index:1; margin:10px 0 0; font-size:11px; font-weight:1000; letter-spacing:2px; }
+.loader-countdown { z-index:1; min-height:66px; margin:0; color:var(--toon-ink); font-family:"Bangers","Fredoka",sans-serif; font-size:58px; line-height:1.1; text-shadow:3px 3px 0 var(--toon-yellow); animation:countdown-pop .4s cubic-bezier(.2,1.5,.5,1); }
+.loader-caption { z-index:1; margin:5px 0 18px; font-size:13px; font-weight:900; }
+.loader-progress { z-index:1; width:min(250px,64vw); height:13px; overflow:hidden; border:3px solid var(--toon-ink); border-radius:20px; background:var(--toon-white); box-shadow:3px 3px 0 var(--toon-ink); }
+.loader-progress span { display:block; height:100%; width:0; border-radius:20px; background:var(--toon-pink); animation:launch-progress 1.9s ease forwards; }
+@keyframes launch-progress { to { width:100%; } }
+@keyframes countdown-pop { from { scale:.55; rotate:-10deg; opacity:0; } to { scale:1; rotate:0; opacity:1; } }
+
+/* Hero */
+.crewmates-page .crew-cosmic-hero {
+  position:relative; z-index:1; min-height:500px; margin:0; padding:105px max(7vw,28px) 100px;
+  overflow:hidden; isolation:isolate;
+  background:
+    radial-gradient(ellipse at 79% 47%,rgba(185,154,255,.3),transparent 28%),
+    linear-gradient(130deg,rgba(18,20,55,.75),rgba(35,23,73,.56));
+  border-bottom:4px solid var(--toon-ink);
+}
+.crewmates-page .crew-cosmic-hero::before {
+  content:""; position:absolute; z-index:-1; width:340px; height:340px; right:14%; top:50%;
+  border:3px dashed rgba(255,227,110,.24); border-radius:50%; transform:translateY(-50%);
+}
+.crewmates-page .crew-cosmic-hero .hero-content { width:min(780px,72%); }
+.crewmates-page .crew-cosmic-hero .eyebrow {
+  display:inline-flex; padding:9px 15px; border:3px solid var(--toon-ink); border-radius:999px;
+  color:var(--toon-ink); background:var(--toon-yellow); box-shadow:4px 4px 0 var(--toon-ink);
+  font-family:"Nunito",sans-serif; font-size:11px; font-weight:1000; letter-spacing:1.4px;
+}
+.crewmates-page .crew-cosmic-hero .hero-content h1 {
+  margin:23px 0 16px; color:var(--toon-white); background:none; -webkit-text-fill-color:var(--toon-white);
+  font-family:"Fredoka",sans-serif; font-size:clamp(58px,9vw,112px); font-weight:700; letter-spacing:-2px; line-height:.98;
+  text-shadow:4px 5px 0 var(--toon-purple),8px 9px 0 var(--toon-ink);
+}
+.hero-letter { display:inline-block; transform-origin:50% 90%; animation:hero-letter-pop .65s cubic-bezier(.2,1.55,.45,1) both; animation-delay:calc(var(--letter-i,0) * 55ms); }
+@keyframes hero-letter-pop { from { opacity:0; transform:translateY(36px) rotate(-12deg) scale(.5); } to { opacity:1; transform:translateY(0) rotate(0) scale(1); } }
+.crewmates-page .crew-cosmic-hero .hero-content > p:last-of-type { max-width:590px; color:#f4efff; font-size:16px; font-weight:800; line-height:1.8; text-shadow:1px 2px 0 rgba(0,0,0,.28); }
+.crewmates-page .crew-hero-caption { display:flex; flex-wrap:wrap; align-items:center; gap:11px; margin-top:23px; color:#f7efff; font-size:12px; font-weight:900; }
+.crewmates-page .crew-hero-caption span:first-child {
+  padding:8px 13px; border:3px solid var(--toon-ink); border-radius:999px; color:var(--toon-ink);
+  background:var(--toon-cyan); box-shadow:3px 3px 0 var(--toon-ink); font-weight:1000;
+}
+.crewmates-page .cosmic-hero-planet {
+  position:absolute; z-index:0; top:50%; right:15%; width:clamp(150px,20vw,240px); aspect-ratio:1;
+  border:5px solid var(--toon-ink); border-radius:50%; transform:translateY(-50%);
+  background:radial-gradient(circle at 34% 28%,#f9e9ff 0 7%,transparent 8%),linear-gradient(140deg,#ffb0df,#9c87f3 60%,#5b57ad);
+  box-shadow:inset -18px -20px 0 rgba(26,32,66,.16),7px 8px 0 var(--toon-ink);
+  animation:hero-planet-float 6s ease-in-out infinite;
+}
+.crewmates-page .cosmic-hero-planet::before {
+  content:""; position:absolute; left:-24%; top:38%; width:148%; height:29%; border:7px solid var(--toon-ink);
+  border-top-color:var(--toon-yellow); border-bottom-color:var(--toon-orange); border-radius:50%; transform:rotate(-18deg);
+}
+.crewmates-page .cosmic-hero-planet::after {
+  content:""; position:absolute; left:32%; top:42%; width:12px; height:17px; border-radius:50%; background:var(--toon-ink);
+  box-shadow:36px 0 0 var(--toon-ink);
+}
+@keyframes hero-planet-float { 50% { translate:0 -13px; rotate:6deg; } }
+.crewmates-page .cosmic-hero-rocket { position:absolute; z-index:2; top:15%; right:7%; width:clamp(58px,8vw,100px); font-size:0; animation:hero-rocket-float 3s ease-in-out infinite; }
+.cartoon-rocket-svg { display:block; width:100%; overflow:visible; filter:drop-shadow(5px 6px 0 var(--toon-ink)); }
+@keyframes hero-rocket-float { 50% { translate:0 -15px; rotate:8deg; } }
+.crewmates-page .cosmic-hero-star { color:var(--toon-yellow); text-shadow:2px 2px 0 var(--toon-ink); }
+.crewmates-page .cosmic-hero-star.star-one { font-size:30px; animation:twinkle-pop 1.7s infinite alternate; }
+.crewmates-page .cosmic-hero-star.star-two { font-size:24px; animation-delay:-.6s; }
+.crewmates-page .cosmic-hero-star.star-three { font-size:18px; animation-delay:-1.2s; }
+
+/* Chapter selector */
+.crewmates-page .crew-era-switch {
+  width:min(1120px,calc(100% - 48px)); margin:-27px auto 66px; padding:19px 22px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  border:4px solid var(--toon-ink); border-radius:22px; background:var(--toon-white);
+  box-shadow:var(--toon-shadow); color:var(--toon-ink);
+  transition:transform .25s cubic-bezier(.2,1.4,.4,1);
+}
+.crewmates-page .crew-era-copy { display:grid; gap:4px; }
+.crewmates-page .crew-era-copy strong { color:var(--toon-ink); font-family:"Fredoka",sans-serif; font-size:19px; }
+.crewmates-page .crew-era-copy span { color:#4f5575; font-size:12px; font-weight:800; }
+.crewmates-page .crew-era-links { display:flex; gap:11px; }
+.crewmates-page .crew-era-link {
+  min-width:140px; padding:10px 16px; display:grid; gap:3px; border:3px solid var(--toon-ink);
+  border-radius:15px; color:var(--toon-ink); background:#f1edff; text-decoration:none;
+  box-shadow:3px 3px 0 var(--toon-ink); transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+}
+.crewmates-page .crew-era-link strong { color:inherit; font-family:"Fredoka",sans-serif; font-size:16px; }
+.crewmates-page .crew-era-link small { color:#4f5575; font-size:10px; font-weight:900; }
+.crewmates-page .crew-era-link.is-active { background:var(--toon-yellow); transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--toon-ink); }
+.crewmates-page .crew-era-link:hover { transform:translate(2px,2px) rotate(-2deg); box-shadow:1px 1px 0 var(--toon-ink); }
+.crewmates-page .crew-era-link.is-active:hover { transform:translate(0,0) rotate(1deg); }
+
+/* Crew cards — prepared for eventual member data */
+.crewmates-page .crew-cosmic-coming {
+  width:min(1240px,calc(100% - 64px)); margin:0 auto 72px; padding:30px;
+  border:4px solid var(--toon-ink); border-radius:30px;
+  background:linear-gradient(145deg,rgba(29,25,71,.96),rgba(21,30,68,.96));
+  box-shadow:9px 9px 0 var(--toon-ink),0 20px 60px rgba(0,0,0,.28);
+  backdrop-filter:blur(12px);
+}
+.crewmates-page .crew-cosmic-coming .section-heading { margin-bottom:16px; }
+.crewmates-page .crew-cosmic-coming .section-heading .eyebrow {
+  display:inline-block; padding:7px 12px; border:2px solid var(--toon-ink); border-radius:99px;
+  color:var(--toon-ink); background:var(--toon-pink); font-size:10px; font-weight:1000; letter-spacing:1.6px;
+  box-shadow:3px 3px 0 var(--toon-ink);
+}
+.crewmates-page .crew-cosmic-coming .section-heading h2 {
+  margin:14px 0 8px; color:var(--toon-white); font-family:"Fredoka",sans-serif;
+  font-size:clamp(30px,4vw,46px); text-shadow:3px 3px 0 var(--toon-purple),5px 5px 0 var(--toon-ink);
+}
+.crewmates-page .crew-cosmic-coming .section-heading h2::after { display:none; }
+.crewmates-page .crew-coming-intro { max-width:720px; margin:0 0 28px; color:#e0e5ff; font-size:14px; font-weight:700; line-height:1.8; }
+.crewmates-page .crew-coming-preview-note { margin:26px 0 0; color:#bdc8eb; font-size:11px; font-weight:800; text-align:center; }
+
+.crewmates-page .crew-coming-soon-card {
+  --card-accent:var(--toon-purple);
+  min-width:0; perspective:1000px; overflow:visible; border:0; border-radius:25px; background:transparent;
+  box-shadow:none; cursor:pointer; outline:none;
+  opacity:1; translate:0 0; rotate:0deg;
+  transition:opacity .6s ease,translate .6s cubic-bezier(.2,1.3,.4,1),rotate .6s ease;
+}
+.crewmates-page .crew-coming-soon-card:nth-child(2) { --card-accent:var(--toon-cyan); }
+.crewmates-page .crew-coming-soon-card:nth-child(3) { --card-accent:var(--toon-orange); }
+.crewmates-page .crew-coming-soon-card:nth-child(4) { --card-accent:var(--toon-pink); }
+.crewmates-page .crew-coming-soon-card:nth-child(5) { --card-accent:var(--toon-yellow); }
+.crewmates-page .crew-coming-soon-card:nth-child(6) { --card-accent:var(--toon-purple); }
+.crewmates-page.crew-js-ready .crew-coming-soon-card[data-scroll-reveal="pending"] { opacity:0; translate:0 26px; rotate:-2deg; }
+.crewmates-page .crew-coming-soon-card.is-revealed { opacity:1; translate:0 0; rotate:0deg; }
+.crewmates-page .crew-card-tilt {
+  height:100%; transform:perspective(950px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) scale(var(--card-scale,1));
+  transform-style:preserve-3d; transition:transform .22s ease; transform-origin:center;
+  animation:crew-card-float 4.7s ease-in-out infinite;
+}
+.crewmates-page .crew-coming-soon-card:nth-child(2) .crew-card-tilt { animation-delay:-1.1s; }
+.crewmates-page .crew-coming-soon-card:nth-child(3) .crew-card-tilt { animation-delay:-2.1s; }
+.crewmates-page .crew-coming-soon-card:nth-child(4) .crew-card-tilt { animation-delay:-.6s; }
+.crewmates-page .crew-coming-soon-card:nth-child(5) .crew-card-tilt { animation-delay:-2.8s; }
+.crewmates-page .crew-coming-soon-card:nth-child(6) .crew-card-tilt { animation-delay:-1.7s; }
+@keyframes crew-card-float { 50% { translate:0 -7px; } }
+.crewmates-page .crew-coming-soon-card:hover .crew-card-tilt,
+.crewmates-page .crew-coming-soon-card:focus-visible .crew-card-tilt { --card-scale:1.045; animation-play-state:paused; }
+.crewmates-page .crew-coming-soon-card:active .crew-card-tilt { --card-scale:.975; }
+.crewmates-page .crew-card-flipper { position:relative; width:100%; height:100%; min-height:365px; transform-style:preserve-3d; transition:transform .72s cubic-bezier(.2,1.2,.35,1); }
+.crewmates-page .crew-coming-soon-card.is-flipped .crew-card-flipper { transform:rotateY(180deg); }
+.crewmates-page .crew-card-face {
+  overflow:hidden; border:4px solid var(--toon-ink); border-radius:25px; background:var(--toon-white);
+  box-shadow:var(--toon-shadow); backface-visibility:hidden; -webkit-backface-visibility:hidden;
+}
+.crewmates-page .crew-card-front { position:relative; z-index:1; display:flex; flex-direction:column; height:100%; }
+.crewmates-page .crew-card-back { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; text-align:center; background:var(--card-accent); transform:rotateY(180deg); }
+.crewmates-page .crew-card-back svg { width:90px; height:90px; filter:drop-shadow(3px 3px 0 var(--toon-ink)); }
+.crewmates-page .crew-card-back strong { margin-top:10px; color:var(--toon-ink); font-family:"Fredoka",sans-serif; font-size:26px; text-shadow:1px 2px 0 rgba(255,255,255,.5); }
+.crewmates-page .crew-card-back span { margin-top:7px; color:var(--toon-ink); font-size:12px; font-weight:900; }
+.crewmates-page .crew-coming-photo {
+  position:relative; display:flex; min-height:245px; height:clamp(230px,24vw,280px);
+  flex-direction:column; align-items:center; justify-content:center; overflow:hidden; isolation:isolate;
+  background:var(--card-accent); border-bottom:4px solid var(--toon-ink);
+}
+.crewmates-page .crew-coming-photo::before {
+  content:""; position:absolute; z-index:-1; inset:0;
+  background-image:radial-gradient(circle at 15% 20%,rgba(255,255,255,.6) 0 3px,transparent 4px),radial-gradient(circle at 83% 75%,rgba(255,255,255,.55) 0 4px,transparent 5px);
+}
+.crewmates-page .crew-coming-photo::after {
+  content:""; position:absolute; z-index:-1; width:175px; height:175px; border:3px dashed rgba(26,32,66,.25); border-radius:50%;
+  animation:art-orbit 18s linear infinite;
+}
+@keyframes art-orbit { to { rotate:360deg; } }
+.crewmates-page .crew-coming-art { width:145px; height:138px; display:grid; place-items:center; margin:0 0 6px; }
+.crewmates-page .crew-coming-art svg { display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(4px 5px 0 var(--toon-ink)); animation:sticker-bob 2.8s ease-in-out infinite; }
+.crewmates-page .crew-coming-soon-card:nth-child(even) .crew-coming-art svg { animation-delay:-1.3s; }
+@keyframes sticker-bob { 50% { transform:translateY(-7px) rotate(4deg); } }
+.crewmates-page .crew-coming-label {
+  padding:7px 13px; border:3px solid var(--toon-ink); border-radius:999px; color:var(--toon-ink);
+  background:var(--toon-white); box-shadow:3px 3px 0 var(--toon-ink);
+  font-family:"Fredoka",sans-serif; font-size:17px; font-weight:700; letter-spacing:1.1px; text-align:center;
+  transform:rotate(-2deg);
+}
+.crewmates-page .crew-coming-sub { margin-top:10px; color:var(--toon-ink); font-size:10px; font-weight:1000; letter-spacing:.7px; text-transform:uppercase; }
+.crewmates-page .crew-coming-soon-card .crew-info {
+  min-height:125px; padding:17px 19px 20px; display:flex; flex-direction:column; align-items:flex-start;
+  color:var(--toon-ink); background:var(--toon-white);
+}
+.crewmates-page .crew-coming-soon-card .crew-role {
+  display:inline-flex; padding:5px 10px; border:2px solid var(--toon-ink); border-radius:99px;
+  color:var(--toon-ink); background:var(--toon-cyan); font-size:9px; font-weight:1000; letter-spacing:1.1px;
+}
+.crewmates-page .crew-coming-soon-card .crew-info h3 { margin:8px 0 5px; color:var(--toon-ink); font-family:"Fredoka",sans-serif; font-size:21px; font-weight:600; }
+.crewmates-page .crew-coming-soon-card .crew-quote { width:100%; margin:4px 0 0; padding-top:9px; border-top:2px dashed #c9cbe0; color:#555b78; font-size:11px; font-weight:800; line-height:1.5; }
+.crewmates-page .crew-coming-soon-card:hover .crew-card-face,
+.crewmates-page .crew-coming-soon-card:focus-visible .crew-card-face { box-shadow:var(--toon-shadow-hover); }
+.crewmates-page .crew-coming-soon-card.is-flipped:hover .crew-card-face { box-shadow:var(--toon-shadow-hover); }
+.crewmates-page .crew-coming-soon-card.is-flipped .crew-card-back { box-shadow:var(--toon-shadow); }
+.crewmates-page .crew-coming-soon-card.is-flipped:hover .crew-card-back { box-shadow:var(--toon-shadow-hover); }
+.crewmates-page .crew-chapter-footnote { margin:0 auto 74px; color:#eeeaff; font-size:13px; font-weight:900; text-align:center; }
+.crewmates-page .crew-chapter-footnote span { color:var(--toon-yellow); font-size:24px; text-shadow:2px 2px 0 var(--toon-ink); }
+
+/* Footer, party mode, cursor and small effects */
+.crewmates-page .cartoon-footer {
+  min-height:90px; padding:20px 28px; display:flex; align-items:center; justify-content:center; gap:15px; flex-wrap:wrap;
+  border-top:4px solid var(--toon-ink); background:#fffaf5; color:var(--toon-ink);
+  box-shadow:0 -5px 0 rgba(26,32,66,.3); text-align:center;
+}
+.crewmates-page .cartoon-footer p { margin:0; color:var(--toon-ink); font-size:12px; font-weight:1000; }
+.footer-planet { width:34px; height:34px; }
+.footer-planet svg { width:100%; height:100%; animation:footer-planet-spin 9s linear infinite; }
+@keyframes footer-planet-spin { to { rotate:360deg; } }
+.footer-blink { margin-left:5px; color:#6550a9; animation:footer-soft-blink 2.3s ease-in-out infinite alternate; }
+@keyframes footer-soft-blink { to { opacity:.45; } }
+.party-toggle {
+  display:inline-flex; align-items:center; gap:7px; padding:9px 13px; border:3px solid var(--toon-ink); border-radius:999px;
+  color:var(--toon-ink); background:var(--toon-yellow); box-shadow:3px 3px 0 var(--toon-ink);
+  font-family:"Nunito",sans-serif; font-size:11px; font-weight:1000; cursor:pointer;
+  transition:transform .14s ease,box-shadow .14s ease;
+}
+.party-toggle:hover { transform:translateY(-3px) rotate(-2deg); }
+.party-toggle:active { transform:translate(3px,3px); box-shadow:0 0 0 var(--toon-ink); }
+.party-toggle[aria-pressed="true"] { background:var(--toon-pink); }
+.cosmic-cursor-star,.cosmic-burst-star,.cosmic-meteor,.cosmic-party-bit {
+  position:fixed; z-index:9998; pointer-events:none; user-select:none;
+}
+.cosmic-cursor-star { color:var(--toon-yellow); font-size:17px; text-shadow:2px 2px 0 var(--toon-ink); animation:cursor-pop .68s ease-out forwards; }
+@keyframes cursor-pop { to { opacity:0; transform:translateY(-18px) rotate(80deg) scale(.2); } }
+.cosmic-burst-star { color:var(--toon-yellow); font-size:24px; text-shadow:2px 2px 0 var(--toon-ink); animation:burst-fly .9s cubic-bezier(.1,.7,.3,1) forwards; }
+@keyframes burst-fly { to { opacity:0; transform:translate(var(--dx),var(--dy)) rotate(150deg) scale(.2); } }
+.cosmic-meteor { top:12%; left:-90px; width:90px; height:8px; border-radius:99px; background:linear-gradient(90deg,transparent,var(--toon-yellow),var(--toon-pink)); box-shadow:0 0 14px var(--toon-yellow); transform:rotate(-25deg); animation:meteor-flight 1.5s ease-in forwards; }
+@keyframes meteor-flight { to { transform:translate(115vw,45vh) rotate(-25deg); opacity:0; } }
+.cosmic-party-bit { width:12px; height:17px; border:2px solid var(--toon-ink); border-radius:3px; animation:party-fall 2.2s ease-in forwards; }
+@keyframes party-fall { to { transform:translate3d(var(--fall-x),100vh,0) rotate(720deg); opacity:0; } }
+.party-mode .cosmic-floating-planet { filter:hue-rotate(90deg) saturate(1.4); }
+.party-mode .crew-card-face { animation:party-card-color 2s linear infinite; }
+@keyframes party-card-color { 50% { outline:3px solid var(--toon-pink); } }
+.cosmic-transition { position:fixed; z-index:9997; inset:0; display:grid; place-items:center; pointer-events:none; opacity:0; background:rgba(17,21,47,.0); transition:opacity .25s ease; }
+.cosmic-transition span { font-size:64px; filter:drop-shadow(4px 4px 0 var(--toon-ink)); }
+.cosmic-transition.is-active { opacity:1; background:rgba(17,21,47,.36); }
+.cosmic-transition.is-active span { animation:transition-rocket .45s ease-in forwards; }
+@keyframes transition-rocket { from { transform:translate(-45vw,35vh) rotate(35deg); } to { transform:translate(45vw,-35vh) rotate(35deg); } }
+
+/* Responsive layout */
+@media (max-width:900px) {
+  .crewmates-page .crew-cosmic-hero { min-height:450px; }
+  .crewmates-page .crew-cosmic-hero .hero-content { width:75%; }
+  .crewmates-page .cosmic-hero-planet { right:8%; width:155px; }
+  .crewmates-page .crew-cosmic-coming { width:calc(100% - 44px); padding:23px; }
+  .crewmates-page .crew-card-flipper { min-height:350px; }
+}
+@media (max-width:700px) {
+  .crewmates-page .site-header .site-nav { border-radius:0 0 18px 18px; }
+  .crewmates-page .crew-cosmic-hero { min-height:400px; padding:74px 23px 80px; }
+  .crewmates-page .crew-cosmic-hero .hero-content { width:100%; }
+  .crewmates-page .crew-cosmic-hero .hero-content h1 { font-size:clamp(54px,14vw,82px); }
+  .crewmates-page .cosmic-hero-planet { top:76%; right:7%; width:108px; opacity:.55; }
+  .crewmates-page .cosmic-hero-rocket { top:12%; right:6%; width:54px; }
+  .crewmates-page .crew-era-switch { width:calc(100% - 28px); margin:-20px auto 48px; padding:15px; align-items:flex-start; flex-direction:column; gap:12px; }
+  .crewmates-page .crew-era-links { width:100%; }
+  .crewmates-page .crew-era-link { flex:1; min-width:0; padding:9px 11px; }
+  .crewmates-page .crew-cosmic-coming { width:calc(100% - 28px); margin-bottom:48px; padding:18px; border-radius:22px; }
+  .crewmates-page .crew-grid-3.crew-coming-soon-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+  .crewmates-page .crew-coming-photo { height:210px; min-height:210px; }
+  .crewmates-page .crew-coming-art { width:120px; height:112px; }
+  .crewmates-page .crew-coming-label { font-size:14px; padding:6px 9px; }
+  .crewmates-page .crew-card-flipper { min-height:330px; }
+  .crewmates-page .crew-coming-soon-card .crew-info { min-height:115px; padding:13px; }
+  .crewmates-page .crew-coming-soon-card .crew-info h3 { font-size:18px; }
+  .crewmates-page .cartoon-footer { gap:11px; padding:18px; }
+}
+@media (max-width:440px) {
+  .crewmates-page .crew-grid-3.crew-coming-soon-grid { grid-template-columns:1fr; max-width:340px; margin-inline:auto; }
+  .crewmates-page .crew-card-flipper { min-height:345px; }
+  .crewmates-page .crew-coming-photo { height:235px; min-height:235px; }
+  .crewmates-page .crew-coming-art { width:138px; height:128px; }
+  .crewmates-page .crew-era-links { gap:8px; }
+  .crewmates-page .crew-era-link strong { font-size:14px; }
+  .crewmates-page .crew-era-link small { font-size:9px; }
+  .crewmates-page .footer-blink { display:block; margin:4px 0 0; }
+  .cosmic-floating-planet.planet-a { right:-18px; opacity:.4; }
+}
+@media (pointer:coarse) { .cosmic-cursor-star { display:none !important; } }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .crewmates-page .crew-coming-soon-card { opacity:1; translate:0 0; rotate:0; }
+  .crewmates-page .crew-card-tilt { animation:none !important; transform:none !important; }
+  .crewmates-page .crew-card-flipper { transition:none !important; }
+  .cosmic-backdrop::before,.cosmic-backdrop::after { animation:none !important; }
+}
+
+
+/* Optional real-member slots: replace the sticker SVG with a photo and fill these fields. */
+.crewmates-page .crew-member-avatar {
+  width: 132px;
+  aspect-ratio: 1;
+  margin: 0 auto 10px;
+  overflow: hidden;
+  border: 4px solid var(--toon-ink);
+  border-radius: 50%;
+  background: var(--toon-white);
+  box-shadow: 5px 5px 0 var(--toon-ink);
+}
+.crewmates-page .crew-member-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.crewmates-page .crew-member-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.crewmates-page .crew-member-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 2px solid var(--toon-ink);
+  border-radius: 999px;
+  color: var(--toon-ink);
+  background: var(--toon-cyan);
+  box-shadow: 2px 2px 0 var(--toon-ink);
+  font-size: 10px;
+  font-weight: 1000;
+  text-decoration: none;
+}
+.crewmates-page .crew-member-socials a:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--toon-ink);
+}
+.crewmates-page .crew-coming-soon-card:hover .crew-coming-art svg {
+  animation-duration: .55s;
+  filter: drop-shadow(5px 6px 0 var(--toon-ink)) saturate(1.22);
+}
