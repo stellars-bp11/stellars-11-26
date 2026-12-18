@@ -8,6 +8,7 @@
   const body = document.body;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  body.classList.add("crew-js-ready");
 
   // Launch countdown: keep the original page loader element and reveal the page safely.
   const loader = document.getElementById("stellars-loader");
