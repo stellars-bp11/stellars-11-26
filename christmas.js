@@ -51,6 +51,14 @@
   sky.setAttribute("aria-hidden", "true");
   body.prepend(sky);
 
+  // Optional tint above existing full-bleed video backgrounds; it never changes the video's box.
+  if (document.querySelector(".background-video, .home-hero video, .profile-hero video")) {
+    const videoWash = document.createElement("div");
+    videoWash.className = "xmas-video-wash";
+    videoWash.setAttribute("aria-hidden", "true");
+    body.append(videoWash);
+  }
+
   const snowCanvas = document.createElement("canvas");
   snowCanvas.className = "xmas-snow-canvas";
   snowCanvas.setAttribute("aria-hidden", "true");
@@ -545,6 +553,14 @@
       keyIndex = key === konami[0] ? 1 : 0;
     }
   });
+
+  // Bell sounds are opt-in and only play for deliberate buttons/important actions.
+  document.addEventListener("click", event => {
+    if (!soundOn || !themeOn) return;
+    const control = event.target.closest("button, .button, .site-account-button");
+    if (!control || control.classList.contains("xmas-global-control")) return;
+    playBell();
+  }, { passive: true });
 
   // Chapter/page transitions are kept native; no click interception or delayed navigation.
 
