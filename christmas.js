@@ -164,8 +164,10 @@
     ".world-access-gate", ".world-chat-panel", ".panel", ".letters-compose-section",
     ".letters-card", ".private-mail-card", ".crew-coming-soon-card"
   ].join(",");
-  const cards = Array.from(document.querySelectorAll(cardSelector));
-  cards.forEach((card, index) => {
+  let cardSequence = 0;
+  const decorateCard = (card) => {
+    if (card.classList.contains("xmas-themed-card")) return;
+    const index = cardSequence++;
     card.classList.add("xmas-themed-card", "xmas-reveal");
     if (!reducedMotion && !mobile) {
       card.classList.add("xmas-hover-card");
@@ -183,9 +185,12 @@
       }, { passive: true });
     }
     card.style.setProperty("--xmas-stagger", Math.min(index % 6, 5) * 65 + "ms");
-  });
+    if (revealObserver) revealObserver.observe(card);
+    else card.classList.add("xmas-in");
+  };
+  let revealObserver = null;
   if (!reducedMotion && "IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("xmas-in");
@@ -193,9 +198,17 @@
         }
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
-    cards.forEach((card) => revealObserver.observe(card));
-  } else {
-    cards.forEach((card) => card.classList.add("xmas-in"));
+  }
+  const decorateCards = () => {
+    document.querySelectorAll(cardSelector).forEach(decorateCard);
+  };
+  decorateCards();
+
+  // Birthday, Library and Radio cards can arrive after Firebase/Cloudinary data loads.
+  // Observe only new children; app logic and data requests are not modified.
+  if ("MutationObserver" in window) {
+    const cardObserver = new MutationObserver(() => decorateCards());
+    cardObserver.observe(body, { childList: true, subtree: true });
   }
 
   // Footer snow bump and waving reindeer; no extra layout height.
@@ -247,21 +260,33 @@
     });
   }
 
-  // Click on the Christmas tree illustration triggers a five-second snow burst.
+  // Click the tree-top area for a five-second snowfall burst.
   const treeArt = document.querySelector(".christmas-tree-art");
   if (treeArt) {
-    treeArt.addEventListener("click", () => {
+    treeArt.addEventListener("click", (event) => {
       if (!enabled || reducedMotion) return;
-      const snow = snowLayers[1];
-      if (snow) {
-        snow.style.opacity = "1";
-        snow.querySelectorAll(".xmas-flake").forEach((flake) => {
-          flake.style.setProperty("--duration", (4 + Math.random() * 4) + "s");
-        });
-        window.setTimeout(() => { snow.style.opacity = ""; }, 5000);
-      }
       const rect = treeArt.getBoundingClientRect();
+      const relativeY = (event.clientY - rect.top) / Math.max(rect.height, 1);
+      if (relativeY > 0.32) return;
+      const snow = snowLayers[1];
+      const temporaryFlakes = [];
+      if (snow) {
+        for (let i = 0; i < (mobile ? 12 : 28); i += 1) {
+          const flake = document.createElement("span");
+          flake.className = "xmas-flake";
+          flake.textContent = i % 2 ? "❄" : "✦";
+          flake.style.setProperty("--x", (Math.random() * 100) + "vw");
+          flake.style.setProperty("--size", (10 + Math.random() * 12) + "px");
+          flake.style.setProperty("--alpha", "0.9");
+          flake.style.setProperty("--duration", (3 + Math.random() * 3) + "s");
+          flake.style.setProperty("--delay", "0s");
+          flake.style.setProperty("--drift", (-55 + Math.random() * 110) + "px");
+          snow.appendChild(flake);
+          temporaryFlakes.push(flake);
+        }
+      }
       burst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.2, 22);
+      window.setTimeout(() => temporaryFlakes.forEach((flake) => flake.remove()), 5000);
     });
   }
 
