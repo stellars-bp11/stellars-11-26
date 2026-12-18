@@ -458,6 +458,14 @@ html.xmas-theme-on .christmas-tree-copy h3 {
   animation: xmas-sleigh-cross 4.2s ease-in-out forwards;
 }
 .xmas-santa-flyby img { display: block; width: 100%; height: auto; }
+.xmas-santa-flyby .xmas-flyby-reindeer {
+  position: absolute;
+  top: 15px;
+  left: 112px;
+  width: 112px;
+  height: auto;
+  filter: drop-shadow(0 3px 4px rgba(4,8,24,.24));
+}
 @keyframes xmas-sleigh-cross {
   0% { transform: translate3d(-5vw, 0, 0) rotate(-4deg); }
   14% { transform: translate3d(12vw, -12px, 0) rotate(2deg); }
