@@ -29,7 +29,8 @@ const db = getFirestore(app);
         "anita lestari elisabet siregar": "anita lestari elisabet",
         "nicke mega amelia truono": "nicke mega amelia trijono",
         "chairine aretha nathania chung": "chairine aretha nathania",
-        "mareshah majesty wales": "maresha majesty wales"
+        "mareshah majesty wales": "maresha majesty wales",
+        "kim danniel": "danniel"
     };
 
     function normalizeName(value) {
@@ -77,23 +78,55 @@ const db = getFirestore(app);
     }
 
     async function loadCrewPhotos() {
-        let crewPageUrl = new URL("crewmates.html", document.baseURI).href;
+        const primaryCrewUrl = new URL("crewmates.html", document.baseURI).href;
+        const archiveCrewUrl = new URL("crewmates-cawu-1.html", document.baseURI).href;
         const photos = new Map();
-        try {
-            const response = await fetch(crewPageUrl, { cache: "force-cache" });
-            if (response.ok) {
-                crewPageUrl = response.url || crewPageUrl;
-                const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
+        let fallbackBaseUrl = primaryCrewUrl;
+
+        // Cawu 2 is a Coming Soon page; Cawu 1 holds the published member portraits.
+        // Read both pages so birthday cards can still resolve archive-member photos.
+        const pages = [primaryCrewUrl, archiveCrewUrl];
+        const results = await Promise.allSettled(pages.map(url =>
+            fetch(url, { cache: "force-cache" })
+        ));
+
+        results.forEach((result, index) => {
+            if (result.status !== "fulfilled" || !result.value.ok) return;
+            const response = result.value;
+            const pageUrl = response.url || pages[index];
+            if (index === 0) fallbackBaseUrl = pageUrl;
+
+            // Fetch body text asynchronously below; failures remain non-fatal.
+            result.value.text().then(markup => {
+                const parsed = new DOMParser().parseFromString(markup, "text/html");
                 parsed.querySelectorAll(".crew-card, .crewmate-card").forEach(card => {
                     const name = card.querySelector(".crew-info h3, .crewmate-info h3")?.textContent?.trim();
                     const image = card.querySelector(".crew-photo img, .crewmate-photo img")?.getAttribute("src");
-                    if (name && image) photos.set(normalizeName(name), resolveAssetPath(image, crewPageUrl));
+                    if (name && image) photos.set(normalizeName(name), resolveAssetPath(image, pageUrl));
                 });
+            }).catch(error => {
+                console.warn("STELLARS Birthday: Could not read a crew photo page.", error);
+            });
+        });
+
+        // Wait for each page's markup to populate the map before returning.
+        await Promise.all(results.map(async (result) => {
+            if (result.status !== "fulfilled" || !result.value.ok) return;
+            try {
+                const pageUrl = result.value.url || (result.value.url === archiveCrewUrl ? archiveCrewUrl : primaryCrewUrl);
+                const markup = await result.value.clone().text();
+                const parsed = new DOMParser().parseFromString(markup, "text/html");
+                parsed.querySelectorAll(".crew-card, .crewmate-card").forEach(card => {
+                    const name = card.querySelector(".crew-info h3, .crewmate-info h3")?.textContent?.trim();
+                    const image = card.querySelector(".crew-photo img, .crewmate-photo img")?.getAttribute("src");
+                    if (name && image) photos.set(normalizeName(name), resolveAssetPath(image, pageUrl));
+                });
+            } catch (error) {
+                console.warn("STELLARS Birthday: Crew photos unavailable; using fallback portraits.", error);
             }
-        } catch (error) {
-            console.warn("STELLARS Birthday: Crew photos unavailable; using fallback portraits.", error);
-        }
-        return { photos, fallbackImage: resolveAssetPath(FALLBACK, crewPageUrl) };
+        }));
+
+        return { photos, fallbackImage: resolveAssetPath(FALLBACK, fallbackBaseUrl) };
     }
 
     function makePerson(record, photos, fallbackImage) {
