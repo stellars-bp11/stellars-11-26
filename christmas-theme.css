@@ -1559,3 +1559,100 @@ body[data-christmas-page="home"] .birthday-home-section img[src*="plush-"] {
   .christmas-gift-opening.is-exploding .christmas-gift-burst i,
   .christmas-gift-result.is-revealing{animation:none!important}
 }
+
+
+/* STELLARS Christmas one-device host draw: name first, prize second. */
+.christmas-host-panel{
+  position:relative;z-index:6;width:min(100%,660px);margin:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(24px,4vw,42px);border:1px solid rgba(240,211,138,.55);
+  border-radius:25px;background:
+    radial-gradient(ellipse at 50% 0%,rgba(225,185,97,.16),transparent 55%),
+    linear-gradient(150deg,#104b34 0%,#092f22 74%,#08281d 100%);
+  box-shadow:0 22px 75px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.1);
+  color:#fff9e9;text-align:center;box-sizing:border-box;
+}
+.christmas-host-panel[hidden]{display:none!important}
+.christmas-host-kicker{
+  color:#f3d58f;font-size:10px;font-weight:900;letter-spacing:3px;
+}
+.christmas-host-panel h3{
+  margin:13px 0 7px;color:#fff7df;font-size:clamp(26px,4vw,39px);
+  line-height:1.1;font-family:'DM Serif Display',Georgia,serif;
+}
+.christmas-host-subtitle{
+  max-width:480px;margin:0 auto;color:#dce8d9;font-size:13px;line-height:1.7;
+}
+.christmas-host-stats{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:22px 0 18px;
+}
+.christmas-host-stats span{
+  padding:8px 13px;border:1px solid rgba(240,211,138,.48);border-radius:999px;
+  background:rgba(4,26,18,.45);color:#f7dfaa;font-size:11px;font-weight:800;
+}
+.christmas-host-current{
+  width:min(100%,500px);min-height:135px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;padding:20px 16px;
+  border:2px solid rgba(240,211,138,.72);border-radius:19px;
+  background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+  box-shadow:0 8px 24px rgba(0,0,0,.16),inset 0 0 30px rgba(238,205,129,.05);
+}
+.christmas-host-current>span{
+  color:#f2d48b;font-size:9px;font-weight:900;letter-spacing:2.7px;
+}
+.christmas-host-current>strong{
+  color:#fff9e9;font-size:clamp(23px,4vw,36px);line-height:1.2;
+  overflow-wrap:anywhere;text-shadow:0 2px 18px rgba(240,211,138,.18);
+}
+.christmas-host-current>small{color:#d4e2d4;font-size:11px}
+.christmas-host-panel.is-name-revealed .christmas-host-current{
+  animation:stHostNameReveal .55s cubic-bezier(.16,.85,.25,1) both;
+  border-color:#f4d88d;box-shadow:0 0 0 5px rgba(244,216,141,.08),0 0 35px rgba(244,216,141,.16);
+}
+@keyframes stHostNameReveal{
+  0%{opacity:.35;transform:scale(.93);filter:blur(7px)}
+  65%{opacity:1;transform:scale(1.035);filter:blur(0)}
+  100%{transform:scale(1)}
+}
+.christmas-host-stock{
+  max-width:540px;margin:16px auto 0;color:#e5e8d7;
+  font-size:10px;line-height:1.8;letter-spacing:.15px;
+}
+.christmas-host-status{
+  min-height:38px;max-width:520px;margin:13px auto 0;
+  color:#f3dca6;font-size:12px;line-height:1.65;
+}
+.christmas-host-actions{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;margin-top:15px;
+}
+.christmas-host-button{
+  min-width:min(250px,100%);padding:14px 21px;border:1px solid #f5d98d;border-radius:999px;
+  background:linear-gradient(135deg,#f4d68f,#d6a94e);color:#173b2a;
+  font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer;
+  box-shadow:0 5px 0 #97712e,0 12px 24px rgba(0,0,0,.2);
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.christmas-host-button:hover:not(:disabled){
+  transform:translateY(-3px);filter:brightness(1.08);
+  box-shadow:0 8px 0 #97712e,0 17px 30px rgba(0,0,0,.24);
+}
+.christmas-host-button:disabled{opacity:.55;cursor:wait}
+.christmas-host-button[hidden]{display:none!important}
+.christmas-host-button-gift{
+  background:linear-gradient(135deg,#f7b5a2,#db4b5a);border-color:#ffc9b9;
+  color:#fff9ec;box-shadow:0 5px 0 #87303a,0 12px 24px rgba(0,0,0,.2);
+}
+.christmas-host-footnote{
+  display:block;margin-top:19px;color:rgba(238,239,220,.66);
+  font-size:9px;letter-spacing:.35px;
+}
+.christmas-gift-modal>.christmas-host-panel[hidden],
+.christmas-gift-modal>.christmas-gift-opening[hidden],
+.christmas-gift-modal>.christmas-gift-result[hidden]{display:none!important}
+@media(max-width:600px){
+  .christmas-host-panel{padding:21px 15px;border-radius:19px}
+  .christmas-host-stats{margin:16px 0 13px}
+  .christmas-host-current{min-height:118px;padding:16px 11px}
+  .christmas-host-button{width:100%;min-width:0}
+  .christmas-host-stock{font-size:9px}
+}
