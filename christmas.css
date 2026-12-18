@@ -45,7 +45,6 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(.site-header,.academic-h
   position:relative;
   isolation:isolate;
   box-shadow:inset 0 -3px 0 var(--xmas-gold),0 4px 0 rgba(38,33,61,.42);
-  box-shadow:0 4px 0 rgba(38,33,61,.42);
 }
 .xmas-fairy-wire{
   position:absolute;left:0;right:0;bottom:-8px;height:15px;z-index:12;
@@ -142,24 +141,24 @@ html:not(.xmas-theme-off) .logo:hover .xmas-santa-hat{animation:xmas-hat-wiggle 
   position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(115deg,rgba(23,21,45,.22),rgba(40,168,121,.08) 48%,rgba(232,74,95,.13));
 }
-.xmas-themed-card{
+html:not(.xmas-theme-off) .xmas-themed-card{
   position:relative;isolation:isolate;
   outline:var(--xmas-outline) solid var(--xmas-ink)!important;outline-offset:-3px;
   border-radius:var(--xmas-radius-lg)!important;
   box-shadow:var(--xmas-shadow),0 12px 22px rgba(8,6,24,.13)!important;
   transition:transform var(--xmas-motion-base) cubic-bezier(.2,.8,.2,1),box-shadow var(--xmas-motion-base),filter var(--xmas-motion-base);
 }
-.xmas-themed-card::after{
+html:not(.xmas-theme-off) .xmas-themed-card::after{
   content:"";position:absolute;inset:5px;border:1.5px dashed rgba(255,209,102,.48);
   border-radius:calc(var(--xmas-radius-lg) - 7px);pointer-events:none;z-index:1;opacity:.72;
 }
-.xmas-themed-card.xmas-hover-card{transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-2px)}
-.xmas-themed-card:hover{box-shadow:var(--xmas-shadow-hover)!important;filter:saturate(1.06)}
-.xmas-themed-card.xmas-hover-card:hover{transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-4px)}
+html:not(.xmas-theme-off) .xmas-themed-card.xmas-hover-card{transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-2px)}
+html:not(.xmas-theme-off) .xmas-themed-card:hover{box-shadow:var(--xmas-shadow-hover)!important;filter:saturate(1.06)}
+html:not(.xmas-theme-off) .xmas-themed-card.xmas-hover-card:hover{transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-4px)}
 .xmas-reveal{opacity:1}
 .xmas-reveal.xmas-in{animation:xmas-pop-in .62s cubic-bezier(.16,1.2,.3,1) both}
-.xmas-themed-card:nth-child(3n+2).xmas-in{animation-name:xmas-pop-left}
-.xmas-themed-card:nth-child(3n).xmas-in{animation-name:xmas-pop-right}
+html:not(.xmas-theme-off) .xmas-themed-card:nth-child(3n+2).xmas-in{animation-name:xmas-pop-left}
+html:not(.xmas-theme-off) .xmas-themed-card:nth-child(3n).xmas-in{animation-name:xmas-pop-right}
 html:not(.xmas-theme-off) body[data-christmas-page] :is(button,.home-hero-button,.birthday-home-link,.birthday-crew-link,.tapin-hero-link,.academic-grade-card-button,.library-access-button,.site-account-button,.party-toggle,.letters-compose-action){
   border-radius:var(--xmas-radius-pill);
   outline:3px solid var(--xmas-ink);outline-offset:-3px;
@@ -292,7 +291,7 @@ html.xmas-theme-off .st-christmas-sticker,
 html.xmas-theme-off .st-xmas-tools,
 html.xmas-theme-off .st-xmas-player{display:none!important}
 html.xmas-theme-off .xmas-theme-toggle{background:#4d4968}
-html.xmas-theme-off .xmas-themed-card{border-color:initial!important;box-shadow:initial!important}
+html.xmas-theme-off html:not(.xmas-theme-off) .xmas-themed-card{border-color:initial!important;box-shadow:initial!important}
 @media(max-width:760px){
   .xmas-theme-toggle{right:9px;bottom:9px;padding:8px 11px;font-size:11px}
   .xmas-santa-hat{left:5px;top:-8px;transform:scale(.88) rotate(-24deg)}
@@ -341,7 +340,7 @@ html:not(.xmas-theme-off) body[data-christmas-page] :is(.lecturer-card,.crew-car
   outline:3px solid var(--xmas-ink);outline-offset:-3px;border-radius:14px;
   box-shadow:0 3px 0 var(--xmas-ink);
 }
-.xmas-reveal.xmas-in{animation-delay:var(--xmas-stagger,0ms)}
+html:not(.xmas-theme-off) .xmas-reveal.xmas-in{animation-delay:var(--xmas-stagger,0ms)}
 .xmas-paused :is(.xmas-flake,.xmas-mascot,.xmas-footer-mascot,.xmas-santa-hat,.xmas-fairy-wire i,.xmas-themed-card,.xmas-cursor-spark){
   animation-play-state:paused!important;
 }
