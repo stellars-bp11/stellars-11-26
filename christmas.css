@@ -541,3 +541,35 @@ html.xmas-theme-off .xmas-nav-star { display: none !important; }
   }
   .xmas-snow-canvas { display: none !important; }
 }
+
+
+/* Tree/gift controls already exist in Home; accent them without changing their boxes. */
+html.xmas-theme-on #christmasGiftButton,
+html.xmas-theme-on .christmas-locked-gift {
+  border-color: var(--xmas-gold) !important;
+  color: #fff9ed;
+  background-color: var(--xmas-red);
+  box-shadow: 0 5px 0 var(--xmas-green-deep), 0 0 20px rgba(233,196,108,.2);
+}
+html.xmas-theme-on #christmasGiftButton:hover,
+html.xmas-theme-on .christmas-locked-gift:hover {
+  filter: brightness(1.08);
+}
+html.xmas-theme-on .christmas-gift-art .gift-ribbon,
+html.xmas-theme-on .christmas-gift-art .gift-lid {
+  filter: drop-shadow(0 0 5px rgba(233,196,108,.35));
+}
+html.xmas-theme-on #christmasGiftButtonTitle,
+html.xmas-theme-on .christmas-gift-label small {
+  color: #fff9ed;
+}
+html.xmas-theme-on .christmas-tree-countdown > div {
+  border-color: rgba(233,196,108,.5);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 4px 0 rgba(16,72,47,.7);
+}
+html.xmas-theme-on .christmas-tree-countdown strong {
+  color: var(--xmas-gold);
+}
+html.xmas-theme-on .christmas-tree-status {
+  color: var(--xmas-snow);
+}
