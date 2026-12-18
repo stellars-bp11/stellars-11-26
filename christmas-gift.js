@@ -514,11 +514,18 @@ async function openChristmasGift() {
     if (hostStatus) hostStatus.textContent = "Memverifikasi roster, hasil undian, dan stok hadiah...";
     try {
         await loadHostDraw();
-        if (hostStatus) hostStatus.textContent = "Semua siap. Undi nama Star pertama untuk memulai!";
-        if (hostMemberName) hostMemberName.textContent = "Siapa Star pertama?";
-        if (hostMemberRole) hostMemberRole.textContent = "45 akun · termasuk Admin & SuperAdmin";
+        const eventComplete = assignedMemberIds.size >= 45;
+        if (hostStatus) hostStatus.textContent = eventComplete
+            ? "Semua 45 Star sudah mendapatkan hadiah. Selamat Natal!"
+            : "Semua siap. Undi nama Star pertama untuk memulai!";
+        if (hostMemberName) hostMemberName.textContent = eventComplete
+            ? "Semua hadiah sudah dibagikan!"
+            : "Siapa Star pertama?";
+        if (hostMemberRole) hostMemberRole.textContent = eventComplete
+            ? "45 / 45 Stars"
+            : "45 akun · termasuk Admin & SuperAdmin";
         if (hostDrawNameButton) {
-            hostDrawNameButton.hidden = false;
+            hostDrawNameButton.hidden = eventComplete;
             hostDrawNameButton.disabled = false;
         }
     } catch (error) {
