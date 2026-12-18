@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<title>Snowman</title>
+<g stroke="#26213D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M47 55 30 35m83 22 17-21" fill="none"/><circle cx="80" cy="107" r="38" fill="#FFF9EF"/><circle cx="80" cy="53" r="29" fill="#FFF9EF"/>
+<path d="M52 28h56l-5-17H57z" fill="#E84A5F"/><path d="M48 29h64" stroke="#26213D"/><path d="M77 57 104 64 78 70z" fill="#FFD166"/>
+<circle cx="71" cy="49" r="3.8" fill="#26213D" stroke="none"/><circle cx="90" cy="49" r="3.8" fill="#26213D" stroke="none"/>
+<path d="M73 64q7 9 15 0" fill="none"/><ellipse cx="60" cy="59" rx="6" ry="4" fill="#FF8FAE" stroke="none"/><ellipse cx="101" cy="59" rx="6" ry="4" fill="#FF8FAE" stroke="none"/>
+<path d="M50 91q30 17 60 0" fill="none" stroke="#E84A5F" stroke-width="12"/><path d="M80 98v21m0 15v1" fill="none"/>
+</g></svg>
