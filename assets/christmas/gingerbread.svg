@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+<title>Gingerbread friend</title>
+<g stroke="#26213D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 33c-12-19-42-9-36 13 3 11 15 14 23 8v69c-8-4-15-2-21 5-9 12 4 26 16 18l18-14 18 14c12 8 25-6 16-18-6-7-13-9-21-5V54c8 6 20 3 23-8 6-22-24-32-36-13z" fill="#C9824B"/>
+<circle cx="67" cy="48" r="4" fill="#26213D" stroke="none"/><circle cx="94" cy="48" r="4" fill="#26213D" stroke="none"/>
+<path d="M69 63q11 12 22 0" fill="none"/><ellipse cx="56" cy="61" rx="7" ry="4" fill="#FF8FAE" stroke="none"/><ellipse cx="104" cy="61" rx="7" ry="4" fill="#FF8FAE" stroke="none"/>
+<path d="M61 89q19 13 38 0m-35 20h32" stroke="#FFF9EF" stroke-width="7" fill="none"/><circle cx="80" cy="80" r="4" fill="#E84A5F"/><circle cx="80" cy="100" r="4" fill="#28A879"/>
+</g></svg>
